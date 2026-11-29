@@ -62,7 +62,7 @@
     {
       "source": "marketing/film/social-card.html, rendered at 1280x640 by marketing/scripts/social-card.mjs; no version number",
       "path": "assets/product/social-card.png",
-      "sha256": "fb5c563f6c30c274ac9955b4746bf87e3cc8b9a9d989312bdfc4fec1e56cc003"
+      "sha256": "a96607c93806a629a9a838828eb5b39fb60016cb1e96201ab165cd32760f9e31"
     },
     {
       "source": "demo-src/CoordinationDemo.tsx and CapabilityExplorer.tsx (generated from marketing/story.json; restored geometry and PR #24 copy)",
