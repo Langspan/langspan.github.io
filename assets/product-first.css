@@ -258,7 +258,7 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
   .live-tools{position:static;padding:8px 12px;border-bottom:1px solid var(--card-line);background:var(--card)}
 }
 @media (max-width:759px){
-  .live-canvas{--card-w:96px;--card-h:100px;--held-h:150px;--row-h:200px;--row-top:48px;--gutter:84px;--card-gap:8px;--flow-k:46;--card-min-text:12;--layout:narrow;height:640px}
+  .live-canvas{--card-w:96px;--card-h:144px;--held-h:150px;--row-h:200px;--row-top:48px;--gutter:84px;--card-gap:8px;--flow-k:46;--card-min-text:12;--layout:narrow;height:640px}
   .live-status{left:10px;right:10px;top:8px;font-size:12px}
   .live-status strong{font-weight:400;color:var(--slate)}
   .lane-name{left:8px;font-size:12px;padding-left:16px}
