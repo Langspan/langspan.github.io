@@ -125,7 +125,7 @@ records the pinned upstream files and the one local `Stage` extension.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home page, revision 2: recorded Live replay in the hero, thesis, scenes, how it works, pending proof, across computers, works with, get started, open source, questions, for agents and closing |
+| `index.html` | Home page, revision 2: recorded Live replay in the hero, thesis, scenes from the same slice, how it works, the K1 proof, one checkout, across computers, works with, get started, open source, questions, for agents and closing |
 | `assets/product-first.css`, `assets/product-first.js` | Home page layout, light and dark themes, the hero loop clock, camera and inspector, and `window.LangSpanHero` |
 | `assets/evidence/hero-slice.json` | The recorded event slice the hero flows over; every hero card and wire cites its seq numbers. Export it with `marketing/scripts/export-hero-slice.py` and turn it into the clock with `marketing/scripts/build-hero-timeline.py` |
 | `assets/proof.css` | Recorded, Simulated and Illustration chips and the host evidence table, shared by both pages |
@@ -220,6 +220,23 @@ normal and reduced motion, JavaScript disabled, and behavior when the page or
 demonstration is offscreen. Keep availability beside setup. Report only checks
 actually performed, with the source revision and remaining limitations.
 Publish through a feature branch and pull request to this GitHub Pages repo.
+
+To run the pull-request checks on your computer, install the pinned browser
+tools once, serve the site and run the checks:
+
+```sh
+npm install --prefix review --no-save --ignore-scripts playwright@1.65.1 axe-core@4.10.3 puppeteer-core@24.39.0
+npx --prefix review playwright install chromium
+python3 -m http.server 8123 --bind 127.0.0.1 &
+node review/link-check.mjs
+node review/site-check.mjs
+```
+
+The visual design review runs two pinned outside audits, Hallmark and Taste
+Skill. To run them, check out the commits that
+`.github/workflows/visual-design-review.yml` names and run its commands. Their
+output folders (`visual-review-output/`, `.taste-skill/`, `.hallmark/`) are
+ignored by Git.
 
 ## Interactive experience
 

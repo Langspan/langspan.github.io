@@ -444,3 +444,54 @@ Checks run locally on macOS: `node review/link-check.mjs`,
 `review/product-first-check.mjs` and the release fallback checks) against
 `python3 -m http.server`; all passed. The new section was inspected at
 1440 px and 390 px in light and dark.
+
+## v0.16.1: scenes from the Live view, the K1 proof and the visual review (LangSpan.dev #767)
+
+The home page now teaches one picture. The three numbered scenes in "Git
+understands which files changed" and the three steps in "How it works" are
+stills of the hero's own Live view. `marketing/scripts/build-hero-timeline.py`
+writes them between `BEGIN SCENE` markers from cards of the same recorded
+slice, named by seq in its `SCENES` table: a held write, its re-read and save
+(seq 28617, 29204, 29230, 29243); two edits to different lines of one file
+(29075, 29128); a message and its delivery 14 s later (29178, 29196); and
+single cards for the three steps (28551, 29224, 28584). Time runs left to
+right as in the hero; on a phone each lane stacks. The hand-drawn mini cards
+are gone, so no scene shows data the log doesn't hold.
+`review/product-first-check.mjs` checks that every scene card cites the seq
+numbers of a hero card and keeps its verb.
+
+The mechanism is one inline SVG (vertical, so its 14 px labels stay readable
+at 390 px), with every arrow labeled. The proof section is back, after how it
+works: the K1 `private_decision` result as a table drawn as a chart, five
+squares per setup for the trials whose combined build passed before repair,
+and bars for tokens per trial. The caption states the cost (1.25 to 1.54
+times the tokens of shared task descriptions) and the limits, and the
+section links the evidence and every trial. The check compares the six rows
+with the published evidence. The question "Is there a measured result?" now
+answers from it.
+
+Copy: one hero paragraph instead of two; the hero facts line has no middle
+dots; the page title has no dash. The guide pages show v0.16.1 output: the
+setup plan lists the three skills it adds, and the reference drops the
+`conformance` commands and Ruby, which v0.16.1 doesn't have. The version
+shown before `assets/latest-release.js` answers is v0.16.1.
+
+Visual design review: CI's Chrome couldn't start its sandbox on Ubuntu 24.04,
+so neither audit rendered a page and the job failed on every branch. The job
+now allows unprivileged user namespaces first. Findings fixed here: colour
+literals in `product-first.css` moved into tokens; `overflow-x: clip` on
+`html` and `body` instead of `hidden`; the held card's label is sentence
+case, untracked; the camera buttons don't wrap. Findings not adopted: the
+Hallmark stamp comment; the eyebrow over the H1 (approved design); the 450-word
+page limit and one-idea-per-screen rule; lane labels with a middle dot and
+line ranges with an en dash (both are data from the recording); hero cards
+passing under the pinned lane names (the hero's design); the 4 px spacing
+reflexes.
+
+Checks run locally on macOS with the pinned Playwright 1.65.1 Chromium:
+`node review/link-check.mjs`, `node review/site-check.mjs` (with
+`review/product-first-check.mjs`), `node review/check-parallel-story.mjs`,
+`node review/semantic-git-example.mjs` and `sh tools/assemble-site.sh`; all
+passed. Hallmark and Taste Skill ran at their pinned commits; their results
+are in the pull request. The changed sections were inspected at 1440 px and
+390 px, light and dark.

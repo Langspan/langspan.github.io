@@ -4,8 +4,9 @@ import {mockLatestRelease} from './release-links-check.mjs';
 // Home page, revision 2 (langspan.github.io#39). The hero is LangSpan Live's
 // "Now" view flowing over a recorded slice: assets/evidence/hero-slice.json,
 // turned into a clock by marketing/scripts/build-hero-timeline.py.
-const ORDER=['top','problem','agent-sees','how-it-works','one-checkout','across-computers','verified','start','open-source','questions','for-agents','get-langspan'];
+const ORDER=['top','problem','agent-sees','how-it-works','proof','one-checkout','across-computers','verified','start','open-source','questions','for-agents','get-langspan'];
 const TAG='v0.16.1';
+const K1=[['Worktrees only','0 of 5','228,579'],['Task descriptions shared','0 of 5','233,830'],['LangSpan','5 of 5','291,508'],['Worktrees only','0 of 5','571,392'],['Task descriptions shared','0 of 5','532,804'],['LangSpan','5 of 5','818,883']];
 const fixture=JSON.parse(readFileSync(new URL('../assets/evidence/hero-slice.json',import.meta.url),'utf8'));
 const timing=JSON.parse(readFileSync(new URL('../marketing/motion/hero-loop/timing.json',import.meta.url),'utf8'));
 const bySeq=new Map(fixture.events.map(e=>[e.seq,e]));
@@ -85,12 +86,18 @@ export async function checkProductFirst(browser,base,out,axe){
    assert.equal(await hero.locator('[data-hero-play]').textContent(),'Play');
    // The page carries no dates and no Recorded or replay wording.
    const visible=await p.locator('body').innerText();
-   assert.ok(!/\b20\d\d\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d|\bas of\b|recorded|replay/i.test(visible.replace(/arXiv \d{4}\.\d+/g,'')),'no dates, as-of, recorded or replay wording');
-   assert.equal(await p.locator('#proof').count(),0,'proof section hidden until the benchmark publishes');
+   assert.ok(!/\b20\d\d\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d|\bas of\b|recorded|replay/i.test(visible.replace(/arXiv \d{4}\.\d+/g,'').replace(/\blines [\d–, ]+/g,'')),'no dates, as-of, recorded or replay wording');
+   // The K1 result, as published in LangSpan.dev docs/evidence/k1-private-decision/README.md.
+   assert.deepEqual(await p.locator('#proof tbody tr:not(.k1-n)').evaluateAll(r=>r.map(x=>[...x.children].map(c=>c.innerText.replace(/\s+/g,' ').trim().replace(/^(Build passed|Tokens per trial) /,'')))),K1,'K1 figure matches its evidence');
+   assert.equal(await p.locator('#proof a[href$="k1-private-decision/README.md"]').count(),1,'K1 figure links its evidence');
    const body=await p.locator('main').innerText();
    assert.ok(!/pending|recording needed|coming soon|coming in the next release/i.test(body),'no placeholder wording');
    assert.equal((body.match(/Coming next/g)||[]).length,1,'one Coming next line');
-   assert.equal(await p.locator('#agent-sees .scene').count(),5);
+   assert.equal(await p.locator('#agent-sees .scene').count(),3);
+   // Each scene is a still of the hero's view: every card cites seq numbers the clock draws.
+   const sceneCards=await p.locator('.scene-live .card').evaluateAll(cs=>cs.map(c=>({seq:c.dataset.seq,text:c.innerText})));
+   assert.ok(sceneCards.length>=9,'scenes draw '+sceneCards.length+' cards');
+   for(const c of sceneCards){const card=timing.cards.find(t=>t.seq.join(' ')===c.seq);assert.ok(card,'scene card cites seq '+c.seq+', which no hero card draws');assert.ok(c.text.includes(card.verb),'scene card '+c.seq+' keeps its verb');}
    // Hosts match the product README.
    const hosts=await p.locator('#verified tbody tr').evaluateAll(r=>r.map(x=>x.innerText.replace(/\s+/g,' ').trim()));
    assert.deepEqual(hosts.map(h=>h.split(' ').slice(0,2).join(' ')),['Claude Code','Codex Tested','Antigravity Tested','Cursor Built','Other agents']);
@@ -120,7 +127,7 @@ export async function checkProductFirst(browser,base,out,axe){
  assert.equal(await nojs.locator('[data-camera]').isVisible(),false);
  assert.equal(await nojs.locator('[data-copy]:visible').count(),0);
  await nojs.close();
- console.log('PASS home page: fixture provenance, privacy, order and pacing; five widths, light and dark; section order; hero flow, wires on screen, no overlaps, bounded cards, frame time; details popover, keyboard, drag; pause and resume; loop seam; proof hidden; hosts; reduced motion; no-JS; automated accessibility');
+ console.log('PASS home page: fixture provenance, privacy, order and pacing; five widths, light and dark; section order; hero flow, wires on screen, no overlaps, bounded cards, frame time; details popover, keyboard, drag; pause and resume; loop seam; scenes cite the slice; K1 figure; hosts; reduced motion; no-JS; automated accessibility');
 }
 
 // Popover, keyboard, drag and focus order on the canvas.

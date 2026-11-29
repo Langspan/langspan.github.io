@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
-  <title>LangSpan — The open-source coordination layer for coding agents</title>
+  <title>LangSpan: the open-source coordination layer for coding agents</title>
   <meta name="description" content="Your agents. On the same page. Connect the coding agents you already use across sessions, worktrees and machines. When one agent changes a file another agent is working on, LangSpan tells the other one before it saves over the change.">
   <link rel="canonical" href="https://langspan.dev/">
-  <meta property="og:title" content="LangSpan — Your agents. On the same page.">
+  <meta property="og:title" content="LangSpan: your agents, on the same page">
   <meta property="og:description" content="The open-source coordination layer for coding agents. When one agent changes a file another agent is working on, LangSpan tells the other one before it saves over the change.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://langspan.dev/">
@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="LangSpan. Your agents. On the same page. Recorded output of the langspan demo command: alice's edit of src/session.rs is admitted; bob's edit of the same file is refused; alice's edit is written and her hold ends; bob reads the file again and his edit is admitted.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LangSpan — Your agents. On the same page.">
+  <meta name="twitter:title" content="LangSpan: your agents, on the same page">
   <meta name="twitter:description" content="The open-source coordination layer for coding agents. LangSpan tells an agent when another agent changed the file it is about to save.">
   <meta name="twitter:image" content="https://langspan.dev/assets/product/social-card.png">
   <meta name="twitter:image:alt" content="LangSpan. Your agents. On the same page. Recorded output of the langspan demo command: alice's edit of src/session.rs is admitted; bob's edit of the same file is refused; alice's edit is written and her hold ends; bob reads the file again and his edit is admitted.">
@@ -47,12 +47,11 @@
     <div class="hero-row">
       <div class="hero-text">
         <h1 id="hero-title">Your agents.<br><span>On the same page.</span></h1>
-        <p class="hero-line">Run agents in parallel. They tell each other what changed, so you don’t have to.</p>
-        <p class="lede">Connect the coding agents you already use across sessions, worktrees and machines. When one agent changes a file another agent is working on, LangSpan tells the other one before it saves over the change.</p>
+        <p class="lede">When several coding agents work in one repository, LangSpan tells each one what the others changed. It holds an edit that would save over newer work.</p>
       </div>
       <div class="hero-cta">
         <div class="cmd"><code id="install-hero">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="install-hero" hidden>Copy</button></div>
-        <div class="cta-row"><a class="btn secondary" href="https://github.com/Langspan/LangSpan.dev">View on GitHub</a><span>Open source · runs on your computer · macOS and Linux</span></div>
+        <div class="cta-row"><a class="btn secondary" href="https://github.com/Langspan/LangSpan.dev">View on GitHub</a><span>Open source. Runs on your macOS or Linux computer.</span></div>
       </div>
     </div>
   </div>
@@ -110,39 +109,29 @@
   <div class="wrap stack">
     <p class="setup">Your agents each pass their own tests. The trouble starts when their work meets.</p>
     <h2 id="scenes-title">Git understands which files changed.</h2>
-    <p class="body-l">LangSpan helps agents understand how those changes relate to their work. Each card shows one moment where that matters.</p>
-    <div class="scenes">
-      <article class="scene">
-        <div class="mini" aria-hidden="true"><div class="mini-lane"><span class="mini-who lane-b"><i></i>Codex</span><div class="mini-row"><span class="mc lane-b"><b>Told about</b><code>src/gate.rs</code><small>Claude Code is editing it</small></span></div></div></div>
-        <div class="scene-tag"><span class="scene-name">Briefed</span></div>
-        <h3>Know what the others are doing.</h3>
-        <p>When an agent starts, and with each new prompt, LangSpan tells it what the other agents are working on and which files they’re editing. That includes work they haven’t committed yet.</p>
-      </article>
-      <article class="scene">
-        <div class="mini" aria-hidden="true"><div class="mini-lane"><span class="mini-who lane-a"><i></i>Claude Code</span><div class="mini-row"><span class="mc lane-a"><b>Edited</b><code>src/hook.rs</code></span></div></div><div class="mini-wire held"><i></i><span>Held</span><i></i></div><div class="mini-lane"><span class="mini-who lane-b"><i></i>Claude Code</span><div class="mini-row"><span class="mc held"><em>LangSpan</em><b>Write held</b><code>src/hook.rs</code></span><span class="mc saved"><b>Saved after re-reading</b><code>src/hook.rs</code></span></div></div></div>
-        <div class="scene-tag"><span class="scene-name">Held then saved</span></div>
-        <h3>Don’t save over a newer change.</h3>
-        <p>If another agent changed a file after your agent read it, LangSpan holds the edit once and says who changed it. Your agent reads the new version, and its edit saves.</p>
-      </article>
-      <article class="scene">
-        <div class="mini" aria-hidden="true"><div class="mini-lane"><span class="mini-who lane-a"><i></i>Claude Code</span><div class="mini-row"><span class="mc lane-a"><b>Editing</b><code>gate.rs · name()</code></span></div></div><div class="mini-lane"><span class="mini-who lane-b"><i></i>Codex</span><div class="mini-row"><span class="mc lane-b"><b>Edited</b><code>gate.rs · limit()</code><small>a different function</small></span></div></div></div>
-        <div class="scene-tag"><span class="scene-name">Same file, different functions</span></div>
-        <h3>Share a file without colliding.</h3>
-        <p>LangSpan holds the function an agent is editing, not the whole file. Another agent can change a different function in that file. If it tries the same function, LangSpan stops that edit and names the agent that has it.</p>
-      </article>
-      <article class="scene">
-        <div class="mini" aria-hidden="true"><div class="mini-lane"><span class="mini-who lane-b"><i></i>Claude Code</span><div class="mini-row"><span class="mc lane-b"><b>Sent a message</b><small>about src/hook.rs</small></span></div></div><div class="mini-wire msg"><i></i><span>Message</span><i></i></div><div class="mini-lane"><span class="mini-who lane-a"><i></i>Claude Code</span><div class="mini-row"><span class="mc lane-a"><b>Got the message</b><small>with its next prompt</small></span></div></div></div>
-        <div class="scene-tag"><span class="scene-name">Talked</span></div>
-        <h3>Agree on who does what.</h3>
-        <p>An agent can send a short message to another agent on the same computer. The message arrives with the other agent’s next prompt, and LangSpan records that it was delivered.</p>
-      </article>
-      <article class="scene try">
-        <span class="scene-name">Try it</span>
-        <h3>See a held edit on your own computer.</h3>
-        <div class="cmd"><code id="demo-scene">langspan demo</code><button type="button" data-copy="demo-scene" hidden>Copy</button></div>
-        <p>Two example agents edit one file, and LangSpan holds the second edit. Your agents, settings and repositories aren’t touched.</p>
-        <a class="btn" href="#start">Install LangSpan</a>
-      </article>
+    <p class="body-l">LangSpan helps agents understand how those changes relate to their work. Each scene is LangSpan Live while three agents built LangSpan itself: one row per agent, one card per step.</p>
+    <ol class="scenes">
+      <li class="scene">
+        <!-- BEGIN SCENE held --><div class="scene-live" role="img" data-scene="held" style="--steps:4" aria-label="LangSpan Live. Agent · #29 renames: saved after re-reading tests/break_alerts.rs. Agent · #28 signature alerts: write held tests/break_alerts.rs (changed since this agent read it), then read tests/break_alerts.rs, then saved after re-reading tests/break_alerts.rs."><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:1"><i></i>Agent · #29 renames</span><ol class="cards"><li class="card saved lane-a" data-seq="28617" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Saved after re-reading</span><code class="path">tests/<wbr>break_alerts.rs</code></span></li></ol></div><div class="sl-wire held" aria-hidden="true" style="grid-row:2;grid-column:3"><span>Held</span></div><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:3"><i></i>Agent · #28 signature alerts</span><ol class="cards"><li class="card held lane-b" data-seq="29204" style="grid-row:3;grid-column:3"><span class="card-hit"><span class="who">LangSpan</span><span class="verb">Write held</span><code class="path">tests/<wbr>break_alerts.rs</code><span class="sub">changed since this agent read it</span></span></li><li class="card read lane-b" data-seq="29230" style="grid-row:3;grid-column:4"><span class="card-hit"><span class="verb">Read</span><code class="path">tests/<wbr>break_alerts.rs</code></span></li><li class="card saved lane-b" data-seq="29243 29244" style="grid-row:3;grid-column:5"><span class="card-hit"><span class="verb">Saved after re-reading</span><code class="path">tests/<wbr>break_alerts.rs</code></span></li></ol></div></div><!-- END SCENE held -->
+        <div class="scene-cap"><span class="scene-n">01</span><h3>Don’t save over a newer change.</h3>
+        <p>#29 changed <code>break_alerts.rs</code> after #28 read it, so LangSpan held #28’s write until #28 read the new version.</p></div>
+      </li>
+      <li class="scene">
+        <!-- BEGIN SCENE one-file --><div class="scene-live" role="img" data-scene="one-file" style="--steps:2" aria-label="LangSpan Live. Agent · #28 signature alerts: edited src/hook.rs (lines 506–556, 3202–3331). Agent · #29 renames: edited src/hook.rs (lines 1773–2097, 4234–4278, 4281–4346)."><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:1"><i></i>Agent · #28 signature alerts</span><ol class="cards"><li class="card edit lane-b" data-seq="29075 29076 29085 29086" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Edited</span><code class="path">src/<wbr>hook.rs</code><span class="sub">lines 506–556, 3202–3331</span></span></li></ol></div><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:2"><i></i>Agent · #29 renames</span><ol class="cards"><li class="card edit lane-a" data-seq="29128 29129 29140 29141 29145 29146" style="grid-row:2;grid-column:3"><span class="card-hit"><span class="verb">Edited</span><code class="path">src/<wbr>hook.rs</code><span class="sub">lines 1773–2097, 4234–4278, 4281–4346</span></span></li></ol></div></div><!-- END SCENE one-file -->
+        <div class="scene-cap"><span class="scene-n">02</span><h3>Share a file without colliding.</h3>
+        <p>Two agents edited different lines of <code>src/hook.rs</code>. LangSpan holds only the lines an agent is editing, so both went through.</p></div>
+      </li>
+      <li class="scene">
+        <!-- BEGIN SCENE message --><div class="scene-live" role="img" data-scene="message" style="--steps:2" aria-label="LangSpan Live. Agent · #28 signature alerts: sent a message (to #29 renames). Agent · #29 renames: got a message (with its next prompt)."><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:1"><i></i>Agent · #28 signature alerts</span><ol class="cards"><li class="card sent lane-b" data-seq="29178" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Sent a message</span><span class="sub">to #29 renames</span></span></li></ol></div><div class="sl-wire message" aria-hidden="true" style="grid-row:2;grid-column:3"><span>Message</span></div><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:3"><i></i>Agent · #29 renames</span><ol class="cards"><li class="card got lane-a" data-seq="29196" style="grid-row:3;grid-column:3"><span class="card-hit"><span class="verb">Got a message</span><span class="sub">with its next prompt</span></span></li></ol></div></div><!-- END SCENE message -->
+        <div class="scene-cap"><span class="scene-n">03</span><h3>Agree on who does what.</h3>
+        <p>#28 sent #29 a message about the two files they shared. It arrived with #29’s next prompt, 14 seconds later.</p></div>
+      </li>
+    </ol>
+    <div class="try-it">
+      <h3>See a held edit on your own computer.</h3>
+      <div class="cmd"><code id="demo-scene">langspan demo</code><button type="button" data-copy="demo-scene" hidden>Copy</button></div>
+      <p>The demo runs two example agents in a temporary folder and removes it when it ends.</p>
+      <a class="btn" href="#start">Install LangSpan</a>
     </div>
   </div>
 </section>
@@ -151,19 +140,54 @@
   <div class="wrap stack">
     <p class="setup">You already have agents you like and a Git routine that works. You don’t want to replace either.</p>
     <h2 id="how-title">LangSpan sits between your agents and Git.</h2>
-    <div class="flow">
-      <div class="flow-box"><strong>Your agents</strong><ul><li>Claude Code</li><li>Codex</li><li>Cursor</li><li>Antigravity</li></ul><span>They keep running where they run now.</span></div>
-      <span class="flow-arrow" aria-hidden="true"></span>
-      <div class="flow-box core"><strong>LangSpan</strong><ul><li><b>Understands how changes relate</b>Which functions changed, and which files use them</li><li><b>Coordinates the work</b>Notes to each agent, edit holds, messages, tests before you merge</li></ul><span>One program on your computer, with its records in a local database.</span></div>
-      <span class="flow-arrow" aria-hidden="true"></span>
-      <div class="flow-box"><strong>Git and your review</strong><ul><li>Branches</li><li>Worktrees</li><li>CI and code review</li></ul><span>Each test result is tied to the exact code it tested.</span></div>
-    </div>
+    <div class="flow-row">
+    <figure class="flow">
+      <svg viewBox="0 0 400 440" role="img" aria-label="Hooks in each agent report reads and edits to the LangSpan coordinator, which answers with briefings, holds and messages. The coordinator reads file and branch changes from Git, and lands commits after checks pass." xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="flow-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-head" d="M0 0L10 5L0 10z"/></marker><marker id="flow-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-head-accent" d="M0 0L10 5L0 10z"/></marker></defs>
+        <g class="fl-box"><rect x="20" y="4" width="360" height="80" rx="12"/><text x="40" y="36" class="fl-title">Your agents</text><text x="40" y="62">Claude Code, Codex, Cursor, Antigravity</text></g>
+        <g class="fl-box fl-core"><rect x="20" y="180" width="360" height="80" rx="12"/><text x="40" y="212" class="fl-title">LangSpan</text><text x="40" y="238">one coordinator on your computer</text></g>
+        <g class="fl-box"><rect x="20" y="356" width="360" height="80" rx="12"/><text x="40" y="388" class="fl-title">Git and your review</text><text x="40" y="414">branches, worktrees, CI and review</text></g>
+        <g class="fl-arrow"><path d="M70 88V174" marker-end="url(#flow-head)"/><text x="84" y="122">hooks report each read and edit</text></g>
+        <g class="fl-arrow fl-accent"><path d="M330 174V88" marker-end="url(#flow-head-accent)"/><text x="316" y="152" text-anchor="end">briefings, holds and messages</text></g>
+        <g class="fl-arrow"><path d="M70 352V266" marker-end="url(#flow-head)"/><text x="84" y="298">file and branch changes</text></g>
+        <g class="fl-arrow"><path d="M330 266V352" marker-end="url(#flow-head)"/><text x="316" y="328" text-anchor="end">lands commits after checks pass</text></g>
+      </svg>
+      <figcaption class="body-s">Hooks report each step to the coordinator, and it answers inside the agent’s own session. Git stays the record of your code.</figcaption>
+    </figure>
     <p class="body-m">LangSpan doesn’t start your agents, assign tasks or plan work. Your agents stay independent, and LangSpan keeps them informed of each other’s changes. You choose what to build and review the result.</p>
-    <div class="mechanism">
-      <article><h3>Agents report.</h3><p>LangSpan adds hooks to each agent. A hook is a small check the agent runs on its own around each step. Hooks tell LangSpan’s background service what the agent reads and edits. Your agent makes no extra calls.</p></article>
-      <article><h3>Others hear.</h3><p>When an agent starts, and with each new prompt, LangSpan adds a short note about related work to what the agent sees.</p><div class="quote"><span>What Codex saw in a real session</span><code>claude-code session a990eb45 in this checkout on branch "main": editing now: "src/gate.rs"</code></div></article>
-      <article><h3>Overlaps wait.</h3><p>Before an edit saves, LangSpan checks it. If another agent is editing that function, or the file changed since your agent read it, LangSpan holds the edit and tells your agent why.</p><div class="quote"><span>What the agent is told</span><code>Read each file again, then make the edit against its current content.</code></div></article>
     </div>
+    <ol class="mechanism">
+      <li><!-- BEGIN SCENE report --><div class="scene-live" role="img" data-scene="report" style="--steps:1" aria-label="LangSpan Live. Agent · #28 signature alerts: edited src/hook.rs (13 edits)."><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:1"><i></i>Agent · #28 signature alerts</span><ol class="cards"><li class="card edit lane-b" data-seq="28551 28552 28556 28557 28563 28564 28568 28569 28573 28574 28595 28596 28602 28603 28607 28608 28612 28624 28625 28638 28639 28643 28644 28648 28649" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Edited</span><code class="path">src/<wbr>hook.rs</code><span class="sub">13 edits</span></span></li></ol></div></div><!-- END SCENE report --><span class="scene-n">1</span><h3>Agents report.</h3><p>LangSpan adds hooks to each agent. A hook is a small check the agent runs on its own around each step. Hooks tell LangSpan’s background service what the agent reads and edits. Your agent makes no extra calls.</p></li>
+      <li><!-- BEGIN SCENE hear --><div class="scene-live" role="img" data-scene="hear" style="--steps:1" aria-label="LangSpan Live. Agent · #28 signature alerts: got a message (with its next prompt)."><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:1"><i></i>Agent · #28 signature alerts</span><ol class="cards"><li class="card got lane-b" data-seq="29224" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Got a message</span><span class="sub">with its next prompt</span></span></li></ol></div></div><!-- END SCENE hear --><span class="scene-n">2</span><h3>Others hear.</h3><p>When an agent starts, and with each new prompt, LangSpan adds a short note about related work to what the agent sees. Messages arrive the same way.</p><div class="quote"><span>What Codex saw in a real session</span><code>claude-code session a990eb45 in this checkout on branch "main": editing now: "src/gate.rs"</code></div></li>
+      <li><!-- BEGIN SCENE wait --><div class="scene-live" role="img" data-scene="wait" style="--steps:1" aria-label="LangSpan Live. Agent · #29 renames: write held tests/break_alerts.rs (changed since this agent read it)."><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:1"><i></i>Agent · #29 renames</span><ol class="cards"><li class="card held lane-a" data-seq="28584" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="who">LangSpan</span><span class="verb">Write held</span><code class="path">tests/<wbr>break_alerts.rs</code><span class="sub">changed since this agent read it</span></span></li></ol></div></div><!-- END SCENE wait --><span class="scene-n">3</span><h3>Overlaps wait.</h3><p>Before an edit saves, LangSpan checks it. If another agent is editing those lines, or the file changed since your agent read it, LangSpan holds the edit and tells your agent why.</p><div class="quote"><span>What the agent is told</span><code>Read each file again, then make the edit against its current content.</code></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section night" id="proof" aria-labelledby="proof-title">
+  <div class="wrap stack">
+    <p class="setup">One agent changes how a shared function is called, and only that agent knows the new form. Git merges every branch without a conflict.</p>
+    <h2 id="proof-title">In the K1 benchmark, the combined build passed only with LangSpan.</h2>
+    <p class="body-l">Claude Code agents shared one task. One changed <code>days_left(day)</code> to <code>days_left(day, *, on)</code>, and the others called it from their own modules. Each trial ran with worktrees only, with each other’s task descriptions, or with LangSpan.</p>
+    <figure class="k1">
+      <table class="k1-table">
+      <caption class="sr-only">K1 private_decision results, five trials per setup</caption>
+      <thead><tr><th scope="col">Setup</th><th scope="col">Combined build passed before repair</th><th scope="col">Tokens per trial, run and repair</th></tr></thead>
+      <tbody><tr class="k1-n"><th colspan="3" scope="colgroup">2 agents</th></tr>
+        <tr><th scope="row">Worktrees only</th><td data-label="Build passed"><span class="k1-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="k1-v">0 of 5</span></td><td data-label="Tokens per trial"><span class="k1-bar" aria-hidden="true" style="--v:0.279"></span><span class="k1-v">228,579</span></td></tr>
+        <tr><th scope="row">Task descriptions shared</th><td data-label="Build passed"><span class="k1-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="k1-v">0 of 5</span></td><td data-label="Tokens per trial"><span class="k1-bar" aria-hidden="true" style="--v:0.286"></span><span class="k1-v">233,830</span></td></tr>
+        <tr class="k1-with"><th scope="row">LangSpan</th><td data-label="Build passed"><span class="k1-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="k1-v">5 of 5</span></td><td data-label="Tokens per trial"><span class="k1-bar" aria-hidden="true" style="--v:0.356"></span><span class="k1-v">291,508</span></td></tr>
+      </tbody>
+      <tbody><tr class="k1-n"><th colspan="3" scope="colgroup">5 agents</th></tr>
+        <tr><th scope="row">Worktrees only</th><td data-label="Build passed"><span class="k1-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="k1-v">0 of 5</span></td><td data-label="Tokens per trial"><span class="k1-bar" aria-hidden="true" style="--v:0.698"></span><span class="k1-v">571,392</span></td></tr>
+        <tr><th scope="row">Task descriptions shared</th><td data-label="Build passed"><span class="k1-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="k1-v">0 of 5</span></td><td data-label="Tokens per trial"><span class="k1-bar" aria-hidden="true" style="--v:0.651"></span><span class="k1-v">532,804</span></td></tr>
+        <tr class="k1-with"><th scope="row">LangSpan</th><td data-label="Build passed"><span class="k1-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="k1-v">5 of 5</span></td><td data-label="Tokens per trial"><span class="k1-bar" aria-hidden="true" style="--v:1.000"></span><span class="k1-v">818,883</span></td></tr>
+      </tbody>
+      </table>
+      <figcaption><p>LangSpan passed 10 of 10 combined builds and the other setups passed 0 of 20. LangSpan used 1.25 to 1.54 times the tokens of shared task descriptions, and it needed no repair session. The others needed one in every trial.</p>
+      <p class="k1-limits">One task family, five trials per setup, one Mac, Claude Code only. Most notices arrived after an agent’s first write, and the agent fixed its call before committing.</p></figcaption>
+    </figure>
+    <div class="proof-foot"><a class="btn light" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-private-decision/README.md">Read the K1 evidence</a><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-private-decision/results.md">See every trial</a></div>
   </div>
 </section>
 
@@ -189,33 +213,6 @@
     </figure>
   </div>
 </section>
-
-<!-- The proof section stays out of the page until the benchmark publishes real numbers.
-     Restore it from this block when LangSpan.dev #495 lands, with results from #172.
-<section class="section night" id="proof" aria-labelledby="proof-title">
-  <div class="wrap stack">
-    <p class="setup">One agent renames a function. Another agent, in its own worktree, adds a call to the old name. Git merges both without a conflict.</p>
-    <h2 id="proof-title">Proof</h2>
-    <p class="body-l">We’re running the same task twice, once with worktrees only and once with LangSpan. We’ll publish every run here, including the ones that fail.</p>
-    <div class="arms">
-      <section class="arm" aria-label="Worktrees only">
-        <div class="arm-head"><strong>Worktrees only</strong><span class="chip chip-ill">Illustration</span></div>
-        <div class="arm-scene" aria-hidden="true"><div class="mini"><div class="mini-lane"><span class="mini-who lane-a"><i></i>Agent 1</span><div class="mini-row"><span class="mc lane-a"><b>Renamed a function</b></span></div></div><div class="mini-lane"><span class="mini-who lane-b"><i></i>Agent 2</span><div class="mini-row"><span class="mc lane-b"><b>Called the old name</b></span></div></div></div><div class="arm-result"><span>Merged without a conflict</span><b class="bad">Build fails</b></div></div>
-        <p class="arm-summary">Agent 1 renamed a function. Agent 2 called the old name. Both merged, and the build failed.</p>
-        <ul class="tiles"><li><span class="pending">from benchmark, pending</span>Calls to the old name that got through</li><li><span class="pending">from benchmark, pending</span>Combined build passed</li><li><span class="pending">from benchmark, pending</span>Time until the last caller was fixed</li></ul>
-      </section>
-      <section class="arm with" aria-label="With LangSpan">
-        <div class="arm-head"><strong>With LangSpan</strong><span class="chip chip-ill">Illustration</span></div>
-        <div class="arm-scene" aria-hidden="true"><div class="mini"><div class="mini-lane"><span class="mini-who lane-a"><i></i>Agent 1</span><div class="mini-row"><span class="mc held"><em>LangSpan</em><b>Rename paused once</b></span><span class="mc lane-a"><b>Kept the old name working</b></span></div></div><div class="mini-wire msg"><i></i><span>Heads-up</span><i></i></div><div class="mini-lane"><span class="mini-who lane-b"><i></i>Agent 2</span><div class="mini-row"><span class="mc lane-b"><b>Called the old name</b><small>still works</small></span></div></div></div><div class="arm-result"><span>Merged without a conflict</span><b class="good">Build passes</b></div></div>
-        <p class="arm-summary">Agent 1’s rename paused once, because Agent 2 still called the old name. Agent 1 kept the old name working. Both merged, and the build passed.</p>
-        <ul class="tiles"><li><span class="pending">from benchmark, pending</span>Calls to the old name that got through</li><li><span class="pending">from benchmark, pending</span>Combined build passed</li><li><span class="pending">from benchmark, pending</span>Time until the last caller was fixed</li></ul>
-      </section>
-    </div>
-    <dl class="run-facts"><div><dt>Date of the run</dt><dd>from the run record</dd></div><div><dt>Agents and model</dt><dd>from the run record</dd></div><div><dt>Runs on each side</dt><dd>failures included</dd></div><div><dt>Task</dt><dd>a shared function has to change partway through</dd></div></dl>
-    <div class="proof-foot"><a class="btn light" href="https://github.com/Langspan/LangSpan.dev/blob/main/benchmarks/coordination/README.md">Read how the benchmark works</a><p>A third group of agents sees only each other’s task descriptions; its results go on the method page. Each number appears only after the benchmark publishes it, with the number of runs.</p></div>
-  </div>
-</section>
--->
 
 <section class="section" id="across-computers" aria-labelledby="machines-title">
   <div class="wrap machines">
@@ -301,7 +298,7 @@
       <div><h3>Can an agent get past a hold?</h3><p>Yes. LangSpan sees edits that an agent makes with its edit tools. An edit made another way, such as by a script, can get past it. So can an edit you approve after a hold has ended. Your agent’s own permission prompts and your review still apply.</p></div>
       <div><h3>Do I still need worktrees, branches and CI?</h3><p>You still need branches, CI and review. LangSpan ties each test result to the exact code that was tested. Worktrees are optional. By default, your agents share one checkout. There, one agent’s unfinished edit can break another’s build. If you give each agent its own worktree, LangSpan tells each one about the others’ work, but it doesn’t hold an edit in one worktree for another.</p></div>
       <div><h3>Does LangSpan run my agents for me?</h3><p>No. It doesn’t start agents, assign tasks or plan work. You start your agents as usual, choose the work and review the result. LangSpan coordinates them: each agent hears what the others changed.</p></div>
-      <div><h3>Is there a measured result?</h3><p>Not yet. We’re running a benchmark that gives the same task to agents with worktrees only, with each other’s task descriptions, and with LangSpan. No result is published yet. The method is public.</p></div>
+      <div><h3>Is there a measured result?</h3><p>One so far. In the K1 benchmark, the combined build passed before repair in 10 of 10 trials with LangSpan and 0 of 20 without it, at a cost of more tokens. It covers one task family on one Mac with Claude Code. <a href="#proof">See the K1 result</a>.</p></div>
       <div><h3>Which languages get heads-ups about changed functions?</h3><p>Rust, Python, TypeScript, JavaScript, Go, Java, C# and C. LangSpan matches function names, not their full meaning, so treat each one as a heads-up.</p></div>
       <div><h3>What does it cost?</h3><p>LangSpan is open source under the Apache-2.0 license. There’s no account and no hosted service.</p></div>
     </div>
