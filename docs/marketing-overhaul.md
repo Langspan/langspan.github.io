@@ -495,3 +495,48 @@ Checks run locally on macOS with the pinned Playwright 1.65.1 Chromium:
 passed. Hallmark and Taste Skill ran at their pinned commits; their results
 are in the pull request. The changed sections were inspected at 1440 px and
 390 px, light and dark.
+
+## Story v2: run agents in parallel, ship together (#44)
+
+The home page now sells delivery, not only awareness, following the owner's
+story v2 (29 November 2026): "Run agents in parallel. Ship together." Ten
+sections: the hero (the same Live timeline), the problem (three cards with a
+small diagram each), how it works (four numbered stages: awareness and
+coordination as scenes from the hero's log, integration and delivery as inline
+SVG flows with a vertical version for phones), many agents in one checkout (a
+side-by-side SVG), the dashboard (captures of the Live, Value and Moments views
+from a real run on the owner's Mac), proof (K1, with the arms named as the
+evidence runs them: separate clones, shared task descriptions, LangSpan in
+worktrees), the host table, get started, questions, and the closing with the
+footer. Removed: what Git doesn't tell your agents (its held and message scenes
+moved into the stages), across computers, open source and for agents. The
+build script's `SCENES` table keeps only `held` and `message`.
+
+The story's eyebrow over the H1 and the middle dots in the hero's facts line
+are not used: Hallmark rules 54 and 63 fail them. The category line stays in
+the page title and the footer, and the facts are a list with hairlines. Two-part
+"X. Y." headings are limited to the H1 (Taste copy-lint budget). No Homebrew or
+npm line: LangSpan.dev's `docs/concepts/limits.md` says no formula is
+published, and `npm view langspan` returns 404.
+
+Visual design review: every rule now passes, with no rule disabled or
+weakened. The fixes: each section after the hero is exactly one or two screens
+at 1440x900 and holds one heading; the hero is one screen; no caption under a
+visual; every section and card carries a visual; one split line (five columns
+of text, seven of visual) on every split; the header, sections and footer on
+the container lines; the hero's lane names on two lines with no middle dot,
+and its cards' words fading before they reach the pinned names or the frame's
+edge; one button style and 44 px controls; colour literals in `proof.css`
+moved into tokens; the Hallmark stamp on line 1 of `product-first.css`; the 4
+px spacing scale; `:active` and `:disabled` states; and headings that name a
+part of the product.
+
+Checks run locally on macOS with the pinned Playwright 1.65.1 Chromium and the
+pinned Hallmark and Taste Skill commits, exactly as
+`.github/workflows/visual-design-review.yml` runs them: Hallmark exit 0 (0
+FAIL), Taste copy-lint exit 0, Taste consistency exit 0 (0 FAIL at 1440 and
+390), `review/visual-rehearsal.mjs` exit 0. Also `node review/link-check.mjs`,
+`node review/check-parallel-story.mjs`, `node review/semantic-git-example.mjs`,
+`node review/site-check.mjs` (with `review/product-first-check.mjs`) and
+`sh tools/assemble-site.sh`: all passed. The page was inspected at 1440 px and
+390 px, light and dark.
