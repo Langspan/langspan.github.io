@@ -235,21 +235,21 @@
     <div class="screen">
     <div class="split">
       <div class="stack">
+        <h3 class="view-name">Value: what your agents shipped</h3>
+        <p class="body-m">What reached a release and what’s still waiting, read from your repository’s tags and landings. The view also reports lead time and batch size. Shown here: LangSpan’s own releases, from the <a href="https://github.com/Langspan/LangSpan.dev">Langspan/LangSpan.dev</a> repository.</p>
         <h3 class="view-name">Moments: what your agents ran into</h3>
         <p class="body-m">Step through briefings, held writes and changes heard, each with the events it came from. The Scoreboard counts them.</p>
-        <h3 class="view-name">Value: what your agents shipped</h3>
-        <p class="body-m">What reached a release and what’s still waiting, read from your repository. The view also reports lead time and batch size.</p>
+        <picture class="dash-shot" data-slot="dashboard-moments" data-kind="product">
+          <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-moments-dark.webp" width="1536" height="912">
+          <img src="assets/product/dashboard-moments-light.webp" width="1536" height="912" loading="lazy" decoding="async" alt="The Moments view: scene 28 of 175, a write held then written to crates/langspan-core/src/lib.rs. The Scoreboard counts 167 briefings delivered, 2 writes held and 7 changes heard before editing.">
+        </picture>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/the-live-dashboard.md">How the dashboard works</a>
       </div>
-      <picture class="dash-shot" data-slot="dashboard-moments" data-kind="product">
-        <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-moments-dark.webp" width="1536" height="912">
-        <img src="assets/product/dashboard-moments-light.webp" width="1536" height="912" loading="lazy" decoding="async" alt="The Moments view: scene 28 of 175, a write held then written to crates/langspan-core/src/lib.rs. The Scoreboard counts 167 briefings delivered, 2 writes held and 7 changes heard before editing.">
+      <picture class="dash-shot" data-slot="dashboard-value" data-kind="product">
+        <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-value-dark.webp" width="1500" height="1180">
+        <img src="assets/product/dashboard-value-light.webp" width="1500" height="1180" loading="lazy" decoding="async" alt="The Value view of LangSpan's own repository: 115 features and 81 fixes released in 24 hours, 2 changes waiting for a release, the oldest for 34 minutes, and the features and fixes in each release from v0.19.0 back to v0.17.0.">
       </picture>
     </div>
-    <picture class="dash-shot" data-slot="dashboard-value" data-kind="product">
-      <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-value-dark.webp" width="2304" height="390">
-      <img src="assets/product/dashboard-value-light.webp" width="2304" height="390" loading="lazy" decoding="async" alt="The Value view of LangSpan's own repository: 129 features and 84 fixes released in 24 hours, and 3 changes waiting for a release, the oldest for 1.2 hours.">
-    </picture>
     </div>
   </div>
 </section>

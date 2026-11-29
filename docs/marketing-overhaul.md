@@ -540,3 +540,34 @@ FAIL), Taste copy-lint exit 0, Taste consistency exit 0 (0 FAIL at 1440 and
 `node review/site-check.mjs` (with `review/product-first-check.mjs`) and
 `sh tools/assemble-site.sh`: all passed. The page was inspected at 1440 px and
 390 px, light and dark.
+
+### Polish before review (#44)
+
+- Awareness, stage 01: its scene shows one agent's message reaching another
+  with its next prompt, so the copy now says exactly that and links to how
+  messages work. The slice keeps a briefing's type and time but not what it
+  said, so a scene can't show an interface notice without a new export.
+- Dashboard: the Value view is a larger real capture (LangSpan's own releases
+  and the changes waiting on `trunk`, from langspan 0.18.2), beside the Value
+  and Moments text. The text names the repository the capture reads, and
+  `AGENTS.md` now says a dashboard capture whose view doesn't name its
+  repository needs that; a Recorded chip isn't used, because the home page
+  carries no "recorded" wording (`review/product-first-check.mjs`). Provenance
+  is in `assets/evidence/dashboard-captures.md`.
+- Install: `brew install langspan/tap/langspan` and `npm install -g langspan`
+  sit in a disclosure under the install script, both checked on macOS arm64
+  (29 November 2026: each installed langspan 0.18.2). Open, they would put the
+  get-started screen over Hallmark's 95-word budget (104 words).
+- Social card: the tagline is "Run agents in parallel. Ship together."; the
+  card is rendered again by `marketing/scripts/social-card.mjs`, and its hash
+  in `marketing/published-assets.json` and the image's alt text follow.
+
+Checks run locally on macOS with the pinned Playwright 1.65.1 Chromium, and
+Hallmark and Taste Skill at their pinned commits as
+`.github/workflows/visual-design-review.yml` runs them: Hallmark exit 0 (0
+FAIL), Taste copy-lint exit 0, Taste consistency exit 0 (0 FAIL at 1440 and
+390), `review/visual-rehearsal.mjs` exit 0, `node review/link-check.mjs`,
+`node review/site-check.mjs`, `node review/product-first-check.mjs`,
+`node review/check-parallel-story.mjs`, `node marketing/scripts/social-card.mjs`
+and `sh tools/assemble-site.sh`: all passed. The changed sections were
+inspected at 1440 px and 390 px, light and dark.
