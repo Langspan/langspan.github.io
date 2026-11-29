@@ -15,7 +15,7 @@ import {readFileSync,readdirSync,statSync} from 'node:fs';
 import {join} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
-const pages=['index.html','technical.html','walkthrough.html','404.html'];
+const pages=['index.html','technical.html','walkthrough.html','404.html','protocol.html'];
 const failures=[];
 const fail=m=>failures.push(m);
 const ids={};
