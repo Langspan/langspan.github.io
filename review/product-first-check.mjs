@@ -4,8 +4,8 @@ import {mockLatestRelease} from './release-links-check.mjs';
 // Home page, revision 2 (langspan.github.io#39). The hero is LangSpan Live's
 // "Now" view flowing over a recorded slice: assets/evidence/hero-slice.json,
 // turned into a clock by marketing/scripts/build-hero-timeline.py.
-const ORDER=['top','problem','agent-sees','how-it-works','across-computers','verified','start','open-source','questions','for-agents','get-langspan'];
-const TAG='v0.8.0';
+const ORDER=['top','problem','agent-sees','how-it-works','one-checkout','across-computers','verified','start','open-source','questions','for-agents','get-langspan'];
+const TAG='v0.15.1';
 const fixture=JSON.parse(readFileSync(new URL('../assets/evidence/hero-slice.json',import.meta.url),'utf8'));
 const timing=JSON.parse(readFileSync(new URL('../marketing/motion/hero-loop/timing.json',import.meta.url),'utf8'));
 const bySeq=new Map(fixture.events.map(e=>[e.seq,e]));

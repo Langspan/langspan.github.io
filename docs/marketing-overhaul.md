@@ -412,3 +412,35 @@ limit stated once in the questions, no placeholders and no dates on the page.
   may run through it, and the move must still change the decoded pixels. It
   also checks that every beat starts within 50 ms of its time in the timing
   file, and the renderer writes stills at 1, 4, 4.8, 6, 7.5 and 10 s.
+
+## v0.16.0 refresh (LangSpan.dev #767)
+
+The home page gains a twelfth section, `#one-checkout`, after how it works.
+It covers what v0.16.0 makes the default: many agents in one checkout,
+`langspan commit --mine`, `langspan land` under the repository's checks,
+and stop the line. Each item carries its evidence level from the core
+repository: `commit --mine` ran on a real Codex 0.171.0 session
+(`docs/evidence/codex-real-host`, run 6a); landing and stop the line are
+tested with real Git and a real coordinator (`tests/land_gate.rs`,
+`tests/stop_the_line.rs`) and have no run by a real agent yet.
+
+The figure is the Value view's delivery performance row, cropped 1:1 from
+the core repository's retained `docs/evidence/value-page` screenshots at
+390 px (light and dark; provenance in `marketing/published-assets.json`).
+It is shown at its own size on every width, so its text stays at the size
+the dashboard drew it. The crop holds no date, as the home page rule asks.
+
+Other changes: the open-source band links the protocol specification
+(version 1; no coordinator implements all of it yet, the reference
+included) and the release notes; the questions name C among the languages
+with interface notices and describe worktrees as optional; the agent rules
+name `commit --mine` and `land`; the version shown before
+`assets/latest-release.js` answers is v0.15.1, the latest published release
+with all four archives and `SHA256SUMS`. v0.16.0 is still a draft with no
+assets, so the script shows it once it is published.
+
+Checks run locally on macOS: `node review/link-check.mjs`,
+`sh tools/assemble-site.sh`, and `node review/site-check.mjs` (which runs
+`review/product-first-check.mjs` and the release fallback checks) against
+`python3 -m http.server`; all passed. The new section was inspected at
+1440 px and 390 px in light and dark.

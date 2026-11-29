@@ -34,7 +34,7 @@
 <div class="topbar"><header class="wrap top-header">
   <a class="brand" href="#top" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" width="144" height="40" alt="LangSpan"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" width="144" height="40" alt="LangSpan"></a>
   <nav class="nav" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage.md">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav>
-  <a class="version" data-release-tag-link href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.8.0" aria-label="Release notes for the latest release"><span data-release-version>v0.8.0</span></a>
+  <a class="version" data-release-tag-link href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.15.1" aria-label="Release notes for the latest release"><span data-release-version>v0.15.1</span></a>
   <a class="btn nav-cta" href="#start"><span class="wide-only">Install LangSpan</span><span class="narrow-only">Install</span></a>
   <details class="mobile-nav"><summary>Menu</summary>
     <nav aria-label="Explore LangSpan"><a href="#how-it-works">How it works</a><a href="#start">Get started</a><a href="#questions">Questions</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage.md">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav></details>
@@ -167,6 +167,29 @@
   </div>
 </section>
 
+<section class="section" id="one-checkout" aria-labelledby="checkout-title">
+  <div class="wrap machines">
+    <div class="stack">
+      <p class="setup">A worktree for each agent means a separate build and a separate merge for each one.</p>
+      <h2 id="checkout-title">Run many agents in one checkout.</h2>
+      <p class="body-m">By default, every agent works in the same checkout of your repository. LangSpan holds overlapping edits, so the agents can share one build and one branch. When an agent finishes, it commits and lands only its own part.</p>
+      <ul class="bullets ship">
+        <li><strong>Commit only your own lines.</strong> <code>langspan commit --mine</code> commits only the lines this agent wrote. Other agents’ changes stay in the checkout. <span class="tag tag-rec">Tested on a real Codex session</span></li>
+        <li><strong>Land only what passes.</strong> <code>langspan land</code> adds the agent’s commits to your integration branch. It lands them only after the checks your repository names pass on the result. <span class="tag tag-now">Tested with real Git; not yet run by a real agent</span></li>
+        <li><strong>Stop the line on red.</strong> When a check fails on the integration branch, LangSpan holds every landing except the fix. The hold ends when the checks pass again. <span class="tag tag-now">Tested with real Git; not yet run by a real agent</span></li>
+      </ul>
+      <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/commits-in-a-shared-checkout.md">Read how commits work in a shared checkout</a>
+    </div>
+    <figure class="value-shot">
+      <picture>
+        <source media="(prefers-color-scheme:dark)" srcset="assets/product/value-view-dark.webp" width="356" height="452">
+        <img src="assets/product/value-view-light.webp" width="356" height="452" loading="lazy" decoding="async" alt="The Value view's delivery performance row: 2.6 releases a day, 2.4 hours from landing to release, 12 percent of main CI runs failed, and 1 minute to restore.">
+      </picture>
+      <figcaption><p class="body-s">The Value view in LangSpan Live, reading LangSpan’s own repository. It shows the work released and the work waiting for a release, with the four delivery keys of DevOps Research and Assessment (DORA). It reads Git and LangSpan’s own records. It reads GitHub only if you turn that on. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/value-first-delivery.md">Read how to deliver value first</a></p></figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- The proof section stays out of the page until the benchmark publishes real numbers.
      Restore it from this block when LangSpan.dev #495 lands, with results from #172.
 <section class="section night" id="proof" aria-labelledby="proof-title">
@@ -246,7 +269,7 @@
       <li><span class="step-n">01</span><h3>Install LangSpan</h3><p>The script checks the download against the release’s published checksums and installs <code>langspan</code> in your home folder. It doesn’t need admin rights.</p><div class="cmd"><code id="install-step">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="install-step" hidden>Copy</button></div></li>
       <li><span class="step-n">02</span><h3>Connect your agents</h3><p>Setup finds your agents, shows what it will change and asks once. It also starts LangSpan’s background service. In Codex, approve the new hooks in <code>/hooks</code>.</p><div class="cmd"><code id="setup-command">langspan setup</code><button type="button" data-copy="setup-command" hidden>Copy</button></div></li>
       <li><span class="step-n">03</span><h3>See it work</h3><p>The demo plays out two example agents editing one file and shows LangSpan holding the second edit. It doesn’t touch your agents, settings or repositories, and it removes what it made.</p><div class="cmd"><code id="demo-command">langspan demo</code><button type="button" data-copy="demo-command" hidden>Copy</button></div></li>
-      <li><span class="step-n">04</span><h3>Watch your agents</h3><p>Open two agents in one repository as you normally would. This opens LangSpan Live in your browser. The page only reads; it changes nothing.</p><div class="cmd"><code id="live-command">langspan dashboard --open</code><button type="button" data-copy="live-command" hidden>Copy</button></div></li>
+      <li><span class="step-n">04</span><h3>Watch your agents</h3><p>Open two agents in one checkout of a repository, as you normally would. This opens LangSpan Live in your browser. The page only reads; it changes nothing.</p><div class="cmd"><code id="live-command">langspan dashboard --open</code><button type="button" data-copy="live-command" hidden>Copy</button></div></li>
     </ol>
     <p class="body-s">To remove LangSpan, run <code>langspan uninstall --purge</code>. It lists what it will remove. Add <code>--apply</code> to remove it.</p>
   </div>
@@ -263,6 +286,8 @@
       <li><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/roadmap.md"><strong>Roadmap</strong><span>Each planned feature is an open issue</span></a></li>
       <li><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md"><strong>Security</strong><span>What LangSpan protects, and its limits</span></a></li>
       <li><a href="https://github.com/Langspan/LangSpan.dev/blob/main/CONTRIBUTING.md"><strong>Contributing</strong><span>How to send a change</span></a></li>
+      <li><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/README.md"><strong>Protocol specification</strong><span>Version 1, for other clients and coordinators. No coordinator implements all of it yet, ours included.</span></a></li>
+      <li><a href="https://github.com/Langspan/LangSpan.dev/releases"><strong>Release notes</strong><span>What changed in each version</span></a></li>
     </ul>
   </div>
 </section>
@@ -274,10 +299,10 @@
       <div><h3>Does my code leave my computer?</h3><p>LangSpan keeps its records on your computer. If you turn on sharing, it posts a short status to your Git remote: which agents are working, on which branches and files. It never sends your code. Your agents still send code to their AI providers, as they do today.</p></div>
       <div><h3>Does LangSpan stop every broken merge?</h3><p>No. Edit holds stop two agents from changing the same function at once on one computer. Changes in different files, or on different computers, can still break each other. Heads-ups about changed functions narrow that gap. Testing the branches together before you merge is the final check.</p></div>
       <div><h3>Can an agent get past a hold?</h3><p>Yes. LangSpan sees edits that an agent makes with its edit tools. An edit made another way, such as by a script, can get past it. So can an edit you approve after a hold has ended. Your agent’s own permission prompts and your review still apply.</p></div>
-      <div><h3>Do I still need worktrees, branches and CI?</h3><p>Yes. LangSpan works alongside them. It connects agents across worktrees on one computer, and it ties each test result to the exact code that was tested.</p></div>
+      <div><h3>Do I still need worktrees, branches and CI?</h3><p>You still need branches, CI and review. LangSpan ties each test result to the exact code that was tested. Worktrees are optional. By default, your agents share one checkout. There, one agent’s unfinished edit can break another’s build. If you give each agent its own worktree, LangSpan tells each one about the others’ work, but it doesn’t hold an edit in one worktree for another.</p></div>
       <div><h3>Does LangSpan run my agents for me?</h3><p>No. It doesn’t start agents, assign tasks or plan work. You start your agents as usual, choose the work and review the result. LangSpan coordinates them: each agent hears what the others changed.</p></div>
       <div><h3>Is there a measured result?</h3><p>Not yet. We’re running a benchmark that gives the same task to agents with worktrees only, with each other’s task descriptions, and with LangSpan. No result is published yet. The method is public.</p></div>
-      <div><h3>Which languages get heads-ups about changed functions?</h3><p>Rust, Python, TypeScript, JavaScript, Go, Java and C#. LangSpan matches function names, not their full meaning, so treat each one as a heads-up.</p></div>
+      <div><h3>Which languages get heads-ups about changed functions?</h3><p>Rust, Python, TypeScript, JavaScript, Go, Java, C# and C. LangSpan matches function names, not their full meaning, so treat each one as a heads-up.</p></div>
       <div><h3>What does it cost?</h3><p>LangSpan is open source under the Apache-2.0 license. There’s no account and no hosted service.</p></div>
     </div>
   </div>
@@ -300,10 +325,13 @@ If an edit is held because the file changed since you read it:
   Read each file again, then make the edit against its current content.
 If an edit is held because another agent is editing it:
   Choose other work, or try this edit again later.
+If a commit is held because it would take another agent's changes:
+  Commit only your own lines, and leave theirs as they are.
 
 To see the other agents:     langspan status
 To message another agent:    langspan message   (MCP: langspan_send_message)
-To test branches together:   langspan integrate check, then langspan land
+To commit your own lines:    langspan commit --mine -m MESSAGE
+To land your commits:        langspan land
 
 To set up LangSpan, ask your person to run `langspan setup`.
 It shows one plan and asks once. Don't confirm it for them.</pre>

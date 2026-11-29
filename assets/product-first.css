@@ -370,6 +370,9 @@ h1 span{color:var(--slate)}
 .remote-mid small{display:block;color:#a6a5a0;font-size:12px}
 .remote figcaption{display:flex;flex-direction:column;gap:12px}
 .remote-quote{background:var(--night);color:var(--night-text);border-radius:12px;padding:14px;font-size:14px}
+.bullets.ship .tag{margin-top:6px}
+.value-shot{flex:0 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.value-shot img{width:100%;max-width:356px;border:1px solid var(--line);border-radius:12px}
 
 /* Works with */
 #verified .setup,#start .setup{font-size:20px}

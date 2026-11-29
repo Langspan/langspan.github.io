@@ -3,7 +3,7 @@ const api='https://api.github.com/repos/Langspan/LangSpan.dev/releases/latest';
 const base='https://github.com/Langspan/LangSpan.dev/releases';
 const targets=["aarch64-apple-darwin","x86_64-apple-darwin","x86_64-unknown-linux-gnu","aarch64-unknown-linux-gnu"];
 // The version each page shows before the API answers, and when it fails.
-const FALLBACK='v0.8.0';
+const FALLBACK='v0.15.1';
 function fixture(tag){
  return {tag_name:tag,draft:false,prerelease:false,published_at:'2026-11-26T14:06:24Z',
   assets:[...targets.map(t=>'langspan-'+tag+'-'+t+'.tar.gz'),'SHA256SUMS'].map(name=>({name,state:'uploaded',size:100}))};
