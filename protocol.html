@@ -61,7 +61,7 @@
       <article><span class="stage-n">Specification</span><h3>Normative text.</h3><p>Every frame, outcome, error and logged event, written with RFC 2119 requirement words.</p><p><a class="text-link" href="https://github.com/Langspan/LangSpan.dev/blob/v0.16.0/docs/protocol/README.md">docs/protocol/README.md</a></p></article>
       <article><span class="stage-n">Schemas</span><h3>JSON Schema for every frame.</h3><p>Requests, responses, events and subscription frames, so a client validates before it sends.</p><p><a class="text-link" href="https://github.com/Langspan/LangSpan.dev/tree/v0.16.0/docs/protocol/schema">docs/protocol/schema</a></p></article>
       <article><span class="stage-n">Vectors</span><h3>Golden scenarios.</h3><p>Nine files that give a starting log, a series of requests and the exact answers: admission, regions, expiry, stale bases, versioned keys and the conflict table.</p><p><a class="text-link" href="https://github.com/Langspan/LangSpan.dev/tree/v0.16.0/docs/protocol/vectors">docs/protocol/vectors</a></p></article>
-      <article><span class="stage-n">Clients</span><h3>TypeScript, no dependencies.</h3><p>A typed client for Node 22.18 or later. You can also link the reference engine, <code>langspan-core</code>, and decide in-process.</p><p><a class="text-link" href="https://github.com/Langspan/LangSpan.dev/blob/v0.16.0/docs/protocol/embedding.md">Embedding guide</a></p></article>
+      <article><span class="stage-n">Clients</span><h3>TypeScript, no dependencies.</h3><p>A typed client for Node 22.18 or later. You can also link the reference engine, <code>langspan-core</code>, and decide in-process.</p><p><a class="text-link" href="https://github.com/Langspan/LangSpan.dev/tree/v0.16.0/clients/typescript">clients/typescript</a> · <a class="text-link" href="https://github.com/Langspan/LangSpan.dev/blob/v0.16.0/docs/protocol/embedding.md">Embedding guide</a></p></article>
     </div>
   </div>
 </section>
@@ -69,10 +69,12 @@
 <section class="section band" id="conformance" aria-labelledby="conformance-title">
   <div class="wrap stack">
     <h2 id="conformance-title">Check a coordinator against the same scenarios.</h2>
-    <p class="body-l">A vector fixes the starting log and the time of each decision, and the wire carries neither. So the suite talks to your coordinator through a small <strong>adapter</strong>, a program that wraps your decision code without its clock or its socket.</p>
-    <div class="cmd"><code id="conformance-cmd">langspan conformance run docs/protocol/vectors -- ./your-adapter</code></div>
-    <p>For each step, the suite compares the outcome, the request ID, the generation, the lease validity, the granted capabilities and the entries the request appended. For a successful step it then replays the request to check an identical retry returns the same answer without a new entry. It exits with status 1 when any vector fails.</p>
-    <p><code>langspan conformance adapter</code> is the reference coordinator as an adapter, so you can send it the same lines and compare. The repository also holds a second coordinator, written in Python from the specification alone, that passes the sessions vector and fails the admission vector at its first <code>admit</code>.</p>
+    <p class="body-l">A vector fixes the starting log and the time of each decision. In release v0.16.0, two suites replay the vectors.</p>
+    <ul>
+      <li><a class="text-link" href="https://github.com/Langspan/LangSpan.dev/blob/v0.16.0/tests/protocol_conformance.rs">tests/protocol_conformance.rs</a> replays them against the reference coordinator’s decision core, so the specification cannot drift from the code without a failing test.</li>
+      <li><a class="text-link" href="https://github.com/Langspan/LangSpan.dev/blob/v0.16.0/clients/typescript/test/conformance.test.ts">The TypeScript client’s suite</a> sends each step to a running coordinator over its real socket and checks the reply and the logged events.</li>
+    </ul>
+    <p>Checking your own coordinator takes a small <strong>adapter</strong>, a program that wraps your decision code without its clock or its socket, and the <code>langspan conformance run</code> command. That command is on the main branch and not yet in a release.</p>
   </div>
 </section>
 
