@@ -167,7 +167,7 @@ h1 span{color:var(--slate)}
 .card{position:absolute;width:var(--card-w);height:var(--card-h);padding:0;overflow:hidden;transform-origin:50% 50%;background:var(--card);border:1px solid var(--card-line);border-radius:10px;color:var(--ink)}
 .card>*,.card-hit>*{flex:none}
 .card-hit{all:unset;box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:column;gap:3px;padding:8px 10px;cursor:pointer;border-radius:10px;font:inherit}
-.card-hit:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.card-hit:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .card-hit[aria-expanded=true]{outline:2px solid var(--ink);outline-offset:1px}
 .card .verb{font-size:13px;font-weight:600;line-height:1.25}
 .card code{align-self:flex-start;max-width:100%;font-size:12px;background:var(--pill);border-radius:4px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -481,7 +481,7 @@ so neither audit rendered a page and the job failed on every branch. The job
 now allows unprivileged user namespaces first. Findings fixed here: colour
 literals in `product-first.css` moved into tokens; `overflow-x: clip` on
 `html` and `body` instead of `hidden`; the held card's label is sentence
-case, untracked; the camera buttons don't wrap. Findings not adopted: the
+case, untracked; the camera buttons don't wrap; a hero card's keyboard focus ring is drawn inside the card, because the card clips anything outside it and the ring wasn't visible. Findings not adopted: the
 Hallmark stamp comment; the eyebrow over the H1 (approved design); the 450-word
 page limit and one-idea-per-screen rule; lane labels with a middle dot and
 line ranges with an en dash (both are data from the recording); hero cards
