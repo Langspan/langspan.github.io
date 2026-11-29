@@ -122,6 +122,7 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 .cta-row span{font-size:14px;color:var(--slate)}
 .hero-meta{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 0;font-size:14px;color:var(--slate)}
 .hero-meta li+li{border-left:1px solid var(--line);margin-left:12px;padding-left:12px}
+@media (max-width:600px){.hero-meta{gap:4px 16px}.hero-meta li+li{border-left:0;margin-left:0;padding-left:0}}
 
 /* Hero: the LangSpan Live "Now" view replaying the recorded slice.
    Two layouts. Wide (1280 px and up): time runs left to right, and the
@@ -165,6 +166,7 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 .chain.idle line{stroke-dasharray:4 5;stroke-opacity:.5}
 .zoom-blocks .chain line{stroke-width:3}
 .source-chip .chip-short{display:none}
+.live-world .card code .dir{display:none}
 .source-chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .source-chip b{color:var(--held);font-weight:700}
 .source-chip{position:absolute;width:max-content;max-width:240px;font:inherit;font-size:12px;line-height:1.25;text-align:left;padding:4px 8px;border-radius:8px;background:var(--raised);color:var(--slate);border:1px dashed var(--held);cursor:pointer;z-index:1}
@@ -267,6 +269,7 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
   .card code,.card .sub,.card.held .who,.wire-label,.wire-label-message,.wire-label-held,.card .verb{font-size:12px}
   .card-hit{padding:8px}
   .card code{white-space:normal;padding:1px 4px}
+  .live-world .card code .dir{display:inline}
   .pop-close{width:44px;height:44px;right:0;top:0}
   .pop dl{grid-template-columns:1fr}
   .pop dt{padding-top:4px}

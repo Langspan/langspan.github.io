@@ -202,7 +202,15 @@
       b.type = 'button'; b.className = 'card-hit'; b.dataset.detailOpen = 'card:' + c.id;
       b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
       const add = (tag, cls, text) => { if (!text) return; const e = document.createElement(tag); e.className = cls; e.textContent = text; b.append(e); };
-      add('span', 'who', c.who); add('span', 'verb', c.verb); add('code', 'path', c.code && c.code.split('/').pop().replace(/([_.])/g, '$1\u200b')); add('span', 'sub', c.sub);
+      add('span', 'who', c.who); add('span', 'verb', c.verb); if (c.code) {
+        // The narrow layout wraps a path and shows its folder; the wide one keeps
+        // the file name on one line, so no path is cut at the card's edge.
+        const e = document.createElement('code'), parts = c.code.split('/'), name = parts.pop();
+        e.className = 'path';
+        if (parts.length) { const d = document.createElement('span'); d.className = 'dir'; d.textContent = parts.pop() + '/\u200b'; e.append(d); }
+        e.append(name.replace(/([_.])/g, '$1\u200b'));
+        b.append(e);
+      } add('span', 'sub', c.sub);
       if (c.code) b.title = c.code;
       // The name stays when the card's words fade at the canvas edges.
       b.setAttribute('aria-label', [c.verb, c.code && c.code.split('/').pop(), c.sub].filter(Boolean).join(' '));
@@ -310,6 +318,8 @@
       // Zooming keeps the first lane at its place under the status line.
       const ty = L.top * (1 - s) + cam.y;
       world.style.transform = 'translate(' + (-cam.x * s).toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+      // The dot grid is the plane the work flows on, so it pans with the cards.
+      canvas.style.backgroundPosition = (-cam.x * s).toFixed(1) + 'px ' + ty.toFixed(1) + 'px';
       // The dot grid is part of the plane, so it moves and scales with the work.
       const dot = 18 * s;
       canvas.style.backgroundSize = dot.toFixed(2) + 'px ' + dot.toFixed(2) + 'px';
