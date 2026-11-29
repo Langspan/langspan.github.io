@@ -398,6 +398,12 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 .step-n{font-size:14px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .term{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:14px;background:var(--term-bg);border:1px solid var(--term-line);min-width:0}
 .term .cmd{border:0;padding:8px 8px 8px 12px;background:var(--term-2)}
+.install-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.alt-install summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink)}
+.alt-install summary::-webkit-details-marker{display:none}
+.alt-install summary::after{content:"";flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--chev) center/20px no-repeat;mask:var(--chev) center/20px no-repeat;transition:transform 150ms var(--ease-in)}
+.alt-install[open] summary::after{transform:rotate(180deg)}
+.alt-install .term{margin-top:8px}
 
 /* Questions: each answer opens under its question. */
 .faq{display:flex;flex-direction:column}
@@ -407,7 +413,7 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--chev) center/24px no-repeat;mask:var(--chev) center/24px no-repeat;transition:transform 150ms var(--ease-in)}
 .faq details[open] summary::after{transform:rotate(180deg)}
-.faq{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+.faq,.alt-install{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
 .faq details:not([open])>:not(summary){display:none}
 .faq p{padding:0 0 20px;color:var(--slate);max-width:720px}
 

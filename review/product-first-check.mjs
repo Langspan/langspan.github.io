@@ -109,6 +109,10 @@ export async function checkProductFirst(browser,base,out,axe){
    if(colorScheme==='light'){
     await p.locator('[data-copy=setup-command]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'langspan setup');
     await p.locator('[data-copy=install-step]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh');
+    // Homebrew and npm sit in a closed disclosure under the script; the keyboard opens it.
+    assert.equal(await p.locator('#install-npm').isVisible(),false,'the other installs start closed');
+    await p.locator('.alt-install summary').focus();await p.keyboard.press('Enter');
+    for(const [id,cmd] of [['install-brew','brew install langspan/tap/langspan'],['install-npm','npm install -g langspan']]){await p.locator('[data-copy='+id+']').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),cmd);}
     if(width===1440||width===390)await checkCanvas(p,hero,width);
     await p.addScriptTag({content:axe});const report=await p.evaluate(()=>axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));
     assert.deepEqual(report.violations.map(x=>({id:x.id,nodes:x.nodes.map(n=>n.target)})),[],'homepage accessibility '+width);

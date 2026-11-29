@@ -331,11 +331,19 @@
         <li><span class="step-n">03</span><h3>See LangSpan work</h3><p>Two example agents share one file.</p></li>
         <li><span class="step-n">04</span><h3>Watch your agents</h3><p>LangSpan Live opens in your browser.</p></li>
       </ol>
+      <div class="install-col">
       <div class="term" data-ui>
         <div class="cmd"><code id="install-step">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="install-step" hidden>Copy</button></div>
         <div class="cmd"><code id="setup-command">langspan setup</code><button type="button" data-copy="setup-command" hidden>Copy</button></div>
         <div class="cmd"><code id="demo-command">langspan demo</code><button type="button" data-copy="demo-command" hidden>Copy</button></div>
         <div class="cmd"><code id="live-command">langspan dashboard --open</code><button type="button" data-copy="live-command" hidden>Copy</button></div>
+      </div>
+      <details class="alt-install"><summary>Install with Homebrew or npm</summary>
+      <div class="term" data-ui>
+        <div class="cmd"><code id="install-brew">brew install langspan/tap/langspan</code><button type="button" data-copy="install-brew" hidden>Copy</button></div>
+        <div class="cmd"><code id="install-npm">npm install -g langspan</code><button type="button" data-copy="install-npm" hidden>Copy</button></div>
+      </div>
+      </details>
       </div>
     </div>
     <p class="body-s">To remove it, run <code>langspan uninstall --purge --apply</code>.</p>
