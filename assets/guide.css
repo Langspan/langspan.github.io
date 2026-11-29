@@ -1,0 +1,40 @@
+/* Documentation pages (guide/). Tokens come from product-first.css; diagrams use currentColor and one accent. */
+.guide{max-width:860px;padding:48px 20px 80px}
+.guide h1{font-size:44px;margin:6px 0 20px}
+.guide h2{font-size:28px;margin:48px 0 14px;max-width:none}
+.guide h3{font-size:19px;margin:28px 0 10px}
+.guide p,.guide li{max-width:70ch;line-height:1.6}
+.guide p{margin:0 0 14px}
+.guide ul,.guide ol{padding-left:22px;margin:0 0 16px}
+.guide pre{margin:0 0 16px;padding:14px 16px;border-radius:10px;background:var(--night);color:var(--night-text);overflow-x:auto;font-size:13px;line-height:1.5}
+.guide :not(pre)>code{background:var(--pill);padding:1px 5px;border-radius:4px;font-size:.9em}
+.crumb{font-size:14px;margin:0}
+.page-meta{display:grid;gap:10px;margin:0 0 28px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}
+.page-meta dt{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.page-meta dd{margin:0}
+.scope{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+.nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:0 0 8px}
+.card{display:block;padding:18px;border:1px solid var(--card-line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
+.card:hover{border-color:var(--accent)}
+.card h2{font-size:20px;margin:0 0 8px}
+.card p{margin:0;font-size:15px;color:var(--slate)}
+table.ref{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:14px}
+table.ref th,table.ref td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.ref th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+table.ref td code{overflow-wrap:anywhere;white-space:normal}
+.diagram{margin:20px 0 24px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--canvas)}
+.diagram svg{display:block;width:100%;max-width:100%;height:auto;color:var(--ink);font:12px var(--sans)}
+.diagram text{fill:currentColor}
+.diagram .mono{font-family:var(--mono)}
+.diagram .box{fill:var(--raised);stroke:currentColor;stroke-width:1.2}
+.diagram .box.hl{stroke:var(--accent);stroke-width:2}
+.diagram .arr{fill:none;stroke:currentColor;stroke-width:1.4}
+.diagram .arr.hl{stroke:var(--accent);stroke-width:2}
+.diagram .hl-fill{fill:var(--accent)}
+.diagram .lbl{font-size:11.5px;fill:var(--muted)}
+.diagram .lbl.hl{fill:var(--accent);font-weight:600}
+.diagram .bar{fill:var(--accent)}
+.diagram .barz{fill:none;stroke:currentColor;stroke-dasharray:3 3}
+.diagram figcaption{margin-top:10px;font-size:14px;color:var(--slate);max-width:70ch}
+@media (max-width:560px){.guide h1{font-size:34px}.diagram{padding:8px}}
