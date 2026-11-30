@@ -450,6 +450,11 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 @media (max-width:900px){
   h1{font-size:52px}h2{font-size:40px}
 }
+/* Just above the mobile menu the full header needs about 786px; drop the version tag first, with room for a longer tag */
+@media (max-width:819px){
+  .version{display:none}
+  .nav-cta{margin-left:auto}
+}
 @media (max-width:760px){
   .nav-links,.version{display:none}
   .mobile-nav{display:block}
