@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>LangSpan coordination protocol: specification, schemas and conformance suite</title>
+  <meta name="description" content="The LangSpan coordination protocol is the contract between a coordinator and its clients. Read the specification, the JSON Schemas, the scenario vectors, the conformance suite and the TypeScript client.">
+  <link rel="canonical" href="https://langspan.dev/protocol.html">
+  <meta property="og:title" content="LangSpan coordination protocol">
+  <meta property="og:description" content="The contract between a LangSpan coordinator and its clients: a specification, JSON Schemas, scenario vectors and a conformance suite.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://langspan.dev/protocol.html">
+  <meta property="og:image" content="https://langspan.dev/assets/product/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-5.2.5/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/product-first.css">
+  <link rel="stylesheet" href="assets/proof.css">
+  <link rel="stylesheet" href="assets/protocol.css">
+  <script src="assets/latest-release.js" defer></script>
+</head>
+<body>
+<header class="nav"><div class="wrap top-header"><a class="skip" href="#main">Skip to content</a>
+  <a class="brand" href="index.html" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" width="144" height="40" alt="LangSpan"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" width="144" height="40" alt="LangSpan"></a>
+  <nav class="nav-links" aria-label="Main navigation"><a href="index.html#how-it-works">How it works</a><a href="index.html#proof">Evidence</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav>
+  <a class="version" data-release-tag-link href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.16.1" aria-label="Release notes for the latest release"><span data-release-version>v0.16.1</span></a>
+  <a class="btn nav-cta" href="index.html#start"><span class="wide-only">Install LangSpan</span><span class="narrow-only">Install</span></a>
+  <details class="mobile-nav"><summary>Menu</summary>
+    <nav aria-label="Explore LangSpan"><a href="index.html#how-it-works">How it works</a><a href="index.html#proof">Evidence</a><a href="index.html#start">Get started</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav></details>
+</div></header>
+
+<main id="main" class="protocol">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap">
+  <div class="hero-text">
+    <div class="lead-row split">
+      <div class="lead-text">
+        <h1 id="hero-title">One contract for every coordination tool.</h1>
+      </div>
+      <div class="lead-cta">
+        <p class="lede">How a coordinator decides which agent may edit which files.</p>
+        <div class="cta-row"><a class="btn" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/README.md">Read the specification</a><a class="btn secondary" href="#conformance">How conformance works</a></div>
+      </div>
+    </div>
+    <figure class="frames" aria-labelledby="frames-cap">
+      <figcaption id="frames-cap">From the <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/vectors/admission.json">admission vector</a>: Alice holds one of the files Bob asks for, so the coordinator refuses the whole request and names her.</figcaption>
+      <div class="frame-pair">
+      <pre class="cmd" tabindex="0" aria-label="Request"><code>{
+  "version": 10,
+  "request_id": "r-6",
+  "command": {
+    "op": "admit",
+    "session_id": "claude-code.bob",
+    "paths": [
+      "src/api.rs",
+      "src/lib.rs"
+    ],
+    "ttl_ms": 30000
+  }
+}</code></pre>
+      <pre class="cmd" tabindex="0" aria-label="Answer"><code>{
+  "type": "conflict",
+  "holders": [
+    {
+      "lease_id": "r-5",
+      "session_id": "claude-code.alice",
+      "paths": [
+        "src/api.rs"
+      ]
+    }
+  ]
+}</code></pre>
+      </div>
+    </figure>
+  </div>
+  </div>
+</section>
+
+<section class="section band" id="what" aria-labelledby="what-title">
+  <div class="wrap stack">
+    <h2 id="what-title">What protocol 1 covers.</h2>
+        <div class="stages covers">
+      <article><h3>Framing and versions</h3><p>One JSON object per line.</p></article>
+      <article><h3>Sessions</h3><p>Registration and process liveness.</p></article>
+      <article><h3>Admission</h3><p>All-or-none leases on files and regions.</p></article>
+      <article><h3>Stale bases</h3><p>A refused edit of an outdated file.</p></article>
+      <article><h3>The event log</h3><p>Every change, streamed to subscribers.</p></article>
+      <article><h3>Not in protocol 1</h3><p>Briefings, messages, checks and landing.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="parts" aria-labelledby="parts-title">
+  <div class="wrap stack">
+    <h2 id="parts-title">Protocol 1 in four parts.</h2>
+    <div class="stages parts">
+      <article><span class="stage-n">Specification</span><h3>Normative text.</h3><p>Every frame, outcome and event.</p><p class="golink"><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/README.md">docs/protocol/README.md</a></p></article>
+      <article><span class="stage-n">Schemas</span><h3>JSON Schema for every frame.</h3><p>Validate before you send.</p><p class="golink"><a href="https://github.com/Langspan/LangSpan.dev/tree/main/docs/protocol/schema">docs/protocol/schema</a></p></article>
+      <article><span class="stage-n">Vectors</span><h3>Nine golden scenarios.</h3><p>Requests with their exact answers.</p><p class="golink"><a href="https://github.com/Langspan/LangSpan.dev/tree/main/docs/protocol/vectors">docs/protocol/vectors</a></p></article>
+      <article><span class="stage-n">Clients</span><h3>TypeScript, no dependencies.</h3><p>Node 22.18 or later. Rust can link <code>langspan-core</code>.</p><p class="golink"><a href="https://github.com/Langspan/LangSpan.dev/tree/main/clients/typescript">clients/typescript</a> · <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/embedding.md">Embedding guide</a></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="conformance" aria-labelledby="conformance-title">
+  <div class="wrap stack">
+    <h2 id="conformance-title">Three suites check a coordinator.</h2>
+    <div class="stages">
+      <article><span class="stage-n">Decision core</span><p>Replays every vector, so the specification can’t drift from the code.</p><p class="golink"><a href="https://github.com/Langspan/LangSpan.dev/blob/main/tests/protocol_conformance.rs">tests/protocol_conformance.rs</a></p></article>
+      <article><span class="stage-n">Running coordinator</span><p>The TypeScript client replays them over the real socket.</p><p class="golink"><a href="https://github.com/Langspan/LangSpan.dev/blob/main/clients/typescript/test/conformance.test.ts">conformance.test.ts</a></p></article>
+      <article><span class="stage-n">Your coordinator</span><p><code>langspan conformance run</code> tests your coordinator through an adapter, since v0.17.0.</p><p class="golink"><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/README.md#conformance-suite">Conformance suite</a></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="security" aria-labelledby="security-title">
+  <div class="wrap stack">
+    <h2 id="security-title">Who can reach a coordinator.</h2>
+    <div class="stages">
+      <article><span class="stage-n">Unix socket</span><p>Owner-only, for processes of the same user.</p></article>
+      <article><span class="stage-n">WebSocket</span><p>Opt-in, loopback only, with an owner-issued token.</p></article>
+      <article><span class="stage-n">Cooperative</span><p>Writes outside the hooks <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">bypass admission</a>.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="status" aria-labelledby="status-title">
+  <div class="wrap stack">
+    <h2 id="status-title">Where protocol 1 stands.</h2>
+    <table class="hosts">
+      <caption class="sr-only">Protocol 1 capabilities in the reference coordinator</caption>
+      <thead><tr><th scope="col">Capability</th><th scope="col">Reference coordinator</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>subscriptions</code></th><td><span class="tag tag-now">Built</span></td></tr>
+        <tr><th scope="row"><code>versioned_keys</code></th><td><span class="tag tag-now">Built</span> No hook sends it yet.</td></tr>
+        <tr><th scope="row"><code>composition_table</code></th><td><span class="tag tag-now">Built</span></td></tr>
+        <tr><th scope="row"><code>chained_events</code></th><td><span class="tag tag-next">Not built</span></td></tr>
+      </tbody>
+    </table>
+    <p class="body-m"><strong>No coordinator conforms to protocol 1 yet, the reference included.</strong> A partial second coordinator, in Python, handles registration and liveness only. Whether an outside implementer can build one is untested.</p>
+    <p class="note">The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/README.md#status">status table</a> in the specification is the current record.</p>
+  </div>
+</section>
+
+<section class="section closing" id="start-building" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="close-call">
+      <h2 id="close-title">Build a client or a coordinator, then check it against the vectors.</h2>
+      <div class="cta-row"><a class="btn" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/embedding.md">Embed the protocol</a><a class="btn secondary" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/adr/0043-coordination-protocol.md">Read the design decisions</a></div>
+    </div>
+    <footer class="footer footer-row">
+      <a href="index.html" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" width="118" height="33" alt="LangSpan" loading="lazy"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" width="118" height="33" alt="LangSpan" loading="lazy"></a>
+      <span>The open-source coordination layer for coding agents.</span>
+      <nav aria-label="Footer"><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/reference-overview.md#current-availability">Test records</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">Security</a><a href="protocol.html" aria-current="page">Protocol</a><a href="technical.html">Technical guide</a><span>Apache-2.0</span></nav>
+    </footer>
+  </div>
+</section>
+</main>
+</body>
+</html>

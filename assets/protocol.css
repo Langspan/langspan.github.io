@@ -1,0 +1,18 @@
+/* The protocol page (protocol.html). Tokens and the hero come from
+   product-first.css. A reference page this short reads better without the
+   home page's one-section-per-screen rhythm, so its sections keep their
+   natural height, as the guide pages do. */
+.protocol>.section{min-height:0;padding:var(--padt) 0 var(--padb);display:block}
+.protocol .body-m{max-width:68ch}
+.stages.parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stages .golink{margin-top:auto}
+.frames{display:flex;flex-direction:column;gap:12px;min-width:0}
+.frames figcaption{font-size:14px;color:var(--slate);max-width:68ch}
+.frame-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.frame-pair pre.cmd{align-items:flex-start;overflow-x:auto;padding:24px 28px}
+.frame-pair pre.cmd code{white-space:pre;overflow-wrap:normal;font-size:15px;line-height:1.7}
+.protocol .hosts th code{font-size:14px}
+.protocol .hosts .tag{margin-right:8px}
+.footer-row a[aria-current=page]{color:var(--ink)}
+@media (max-width:1023px){.stages.parts,.frame-pair{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.protocol>.section{padding:48px 0}.frame-pair pre.cmd{padding:12px 16px}.frame-pair pre.cmd code{font-size:13px;line-height:1.5}}
