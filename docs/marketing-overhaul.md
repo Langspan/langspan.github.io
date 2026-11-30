@@ -412,3 +412,168 @@ limit stated once in the questions, no placeholders and no dates on the page.
   may run through it, and the move must still change the decoded pixels. It
   also checks that every beat starts within 50 ms of its time in the timing
   file, and the renderer writes stills at 1, 4, 4.8, 6, 7.5 and 10 s.
+
+## v0.16.0 refresh (LangSpan.dev #767)
+
+The home page gains a twelfth section, `#one-checkout`, after how it works.
+It covers what v0.16.0 makes the default: many agents in one checkout,
+`langspan commit --mine`, `langspan land` under the repository's checks,
+and stop the line. Each item carries its evidence level from the core
+repository: `commit --mine` ran on a real Codex 0.171.0 session
+(`docs/evidence/codex-real-host`, run 6a); landing and stop the line are
+tested with real Git and a real coordinator (`tests/land_gate.rs`,
+`tests/stop_the_line.rs`) and have no run by a real agent yet.
+
+The figure is the Value view's delivery performance row, cropped 1:1 from
+the core repository's retained `docs/evidence/value-page` screenshots at
+390 px (light and dark; provenance in `marketing/published-assets.json`).
+It is shown at its own size on every width, so its text stays at the size
+the dashboard drew it. The crop holds no date, as the home page rule asks.
+
+Other changes: the open-source band links the protocol specification
+(version 1; no coordinator implements all of it yet, the reference
+included) and the release notes; the questions name C among the languages
+with interface notices and describe worktrees as optional; the agent rules
+name `commit --mine` and `land`; the version shown before
+`assets/latest-release.js` answers is v0.15.1, the latest published release
+with all four archives and `SHA256SUMS`. v0.16.0 is still a draft with no
+assets, so the script shows it once it is published.
+
+Checks run locally on macOS: `node review/link-check.mjs`,
+`sh tools/assemble-site.sh`, and `node review/site-check.mjs` (which runs
+`review/product-first-check.mjs` and the release fallback checks) against
+`python3 -m http.server`; all passed. The new section was inspected at
+1440 px and 390 px in light and dark.
+
+## v0.16.1: scenes from the Live view, the K1 proof and the visual review (LangSpan.dev #767)
+
+The home page now teaches one picture. The three numbered scenes in "Git
+understands which files changed" and the three steps in "How it works" are
+stills of the hero's own Live view. `marketing/scripts/build-hero-timeline.py`
+writes them between `BEGIN SCENE` markers from cards of the same recorded
+slice, named by seq in its `SCENES` table: a held write, its re-read and save
+(seq 28617, 29204, 29230, 29243); two edits to different lines of one file
+(29075, 29128); a message and its delivery 14 s later (29178, 29196); and
+single cards for the three steps (28551, 29224, 28584). Time runs left to
+right as in the hero; on a phone each lane stacks. The hand-drawn mini cards
+are gone, so no scene shows data the log doesn't hold.
+`review/product-first-check.mjs` checks that every scene card cites the seq
+numbers of a hero card and keeps its verb.
+
+The mechanism is one inline SVG (vertical, so its 14 px labels stay readable
+at 390 px), with every arrow labeled. The proof section is back, after how it
+works: the K1 `private_decision` result as a table drawn as a chart, five
+squares per setup for the trials whose combined build passed before repair,
+and bars for tokens per trial. The caption states the cost (1.25 to 1.54
+times the tokens of shared task descriptions) and the limits, and the
+section links the evidence and every trial. The check compares the six rows
+with the published evidence. The question "Is there a measured result?" now
+answers from it.
+
+Copy: one hero paragraph instead of two; the hero facts line has no middle
+dots; the page title has no dash. The guide pages show v0.16.1 output: the
+setup plan lists the three skills it adds, and the reference drops the
+`conformance` commands and Ruby, which v0.16.1 doesn't have. The version
+shown before `assets/latest-release.js` answers is v0.16.1.
+
+Visual design review: CI's Chrome couldn't start its sandbox on Ubuntu 24.04,
+so neither audit rendered a page and the job failed on every branch. The job
+now allows unprivileged user namespaces first. Findings fixed here: colour
+literals in `product-first.css` moved into tokens; `overflow-x: clip` on
+`html` and `body` instead of `hidden`; the held card's label is sentence
+case, untracked; the camera buttons don't wrap; a hero card's keyboard focus ring is drawn inside the card, because the card clips anything outside it and the ring wasn't visible. Findings not adopted: the
+Hallmark stamp comment; the eyebrow over the H1 (approved design); the 450-word
+page limit and one-idea-per-screen rule; lane labels with a middle dot and
+line ranges with an en dash (both are data from the recording); hero cards
+passing under the pinned lane names (the hero's design); the 4 px spacing
+reflexes.
+
+Checks run locally on macOS with the pinned Playwright 1.65.1 Chromium:
+`node review/link-check.mjs`, `node review/site-check.mjs` (with
+`review/product-first-check.mjs`), `node review/check-parallel-story.mjs`,
+`node review/semantic-git-example.mjs` and `sh tools/assemble-site.sh`; all
+passed. Hallmark and Taste Skill ran at their pinned commits; their results
+are in the pull request. The changed sections were inspected at 1440 px and
+390 px, light and dark.
+
+## Story v2: run agents in parallel, ship together (#44)
+
+The home page now sells delivery, not only awareness, following the owner's
+story v2 (29 November 2026): "Run agents in parallel. Ship together." Ten
+sections: the hero (the same Live timeline), the problem (three cards with a
+small diagram each), how it works (four numbered stages: awareness and
+coordination as scenes from the hero's log, integration and delivery as inline
+SVG flows with a vertical version for phones), many agents in one checkout (a
+side-by-side SVG), the dashboard (captures of the Live, Value and Moments views
+from a real run on the owner's Mac), proof (K1, with the arms named as the
+evidence runs them: separate clones, shared task descriptions, LangSpan in
+worktrees), the host table, get started, questions, and the closing with the
+footer. Removed: what Git doesn't tell your agents (its held and message scenes
+moved into the stages), across computers, open source and for agents. The
+build script's `SCENES` table keeps only `held` and `message`.
+
+The story's eyebrow over the H1 and the middle dots in the hero's facts line
+are not used: Hallmark rules 54 and 63 fail them. The category line stays in
+the page title and the footer, and the facts are a list with hairlines. Two-part
+"X. Y." headings are limited to the H1 (Taste copy-lint budget). No Homebrew or
+npm line: LangSpan.dev's `docs/concepts/limits.md` says no formula is
+published, and `npm view langspan` returns 404.
+
+Visual design review: every rule now passes, with no rule disabled or
+weakened. The fixes: each section after the hero is exactly one or two screens
+at 1440x900 and holds one heading; the hero is one screen; no caption under a
+visual; every section and card carries a visual; one split line (five columns
+of text, seven of visual) on every split; the header, sections and footer on
+the container lines; the hero's lane names on two lines with no middle dot,
+and its cards' words fading before they reach the pinned names or the frame's
+edge; one button style and 44 px controls; colour literals in `proof.css`
+moved into tokens; the Hallmark stamp on line 1 of `product-first.css`; the 4
+px spacing scale; `:active` and `:disabled` states; and headings that name a
+part of the product.
+
+Checks run locally on macOS with the pinned Playwright 1.65.1 Chromium and the
+pinned Hallmark and Taste Skill commits, exactly as
+`.github/workflows/visual-design-review.yml` runs them: Hallmark exit 0 (0
+FAIL), Taste copy-lint exit 0, Taste consistency exit 0 (0 FAIL at 1440 and
+390), `review/visual-rehearsal.mjs` exit 0. Also `node review/link-check.mjs`,
+`node review/check-parallel-story.mjs`, `node review/semantic-git-example.mjs`,
+`node review/site-check.mjs` (with `review/product-first-check.mjs`) and
+`sh tools/assemble-site.sh`: all passed. The page was inspected at 1440 px and
+390 px, light and dark.
+
+### Polish before review (#44)
+
+- Awareness, stage 01: its scene shows one agent's message reaching another
+  with its next prompt, so the copy now says exactly that and links to how
+  messages work. The slice keeps a briefing's type and time but not what it
+  said, so a scene can't show an interface notice without a new export.
+- Dashboard: the Value view is a larger real capture (LangSpan's own releases
+  and the changes waiting on `trunk`, from langspan 0.18.2), beside the Value
+  and Moments text. The text names the repository the capture reads, and
+  `AGENTS.md` now says a dashboard capture whose view doesn't name its
+  repository needs that; a Recorded chip isn't used, because the home page
+  carries no "recorded" wording (`review/product-first-check.mjs`). Provenance
+  is in `assets/evidence/dashboard-captures.md`.
+- Dashboard, Live: a fuller real frame (two agents, 12 cards) replaces the one
+  whose lanes were mostly empty. No write was held in the half hour the view
+  was watched, and the Live view names a lane by its branch, so agents in one
+  checkout show as `trunk` and `trunk (2)`. A cropped version left the
+  section's first screen short enough to fail Taste's section-gaps rule; the
+  whole frame passes.
+- Install: `brew install langspan/tap/langspan` and `npm install -g langspan`
+  sit in a disclosure under the install script, both checked on macOS arm64
+  (29 November 2026: each installed langspan 0.18.2). Open, they would put the
+  get-started screen over Hallmark's 95-word budget (104 words).
+- Social card: the tagline is "Run agents in parallel. Ship together."; the
+  card is rendered again by `marketing/scripts/social-card.mjs`, and its hash
+  in `marketing/published-assets.json` and the image's alt text follow.
+
+Checks run locally on macOS with the pinned Playwright 1.65.1 Chromium, and
+Hallmark and Taste Skill at their pinned commits as
+`.github/workflows/visual-design-review.yml` runs them: Hallmark exit 0 (0
+FAIL), Taste copy-lint exit 0, Taste consistency exit 0 (0 FAIL at 1440 and
+390), `review/visual-rehearsal.mjs` exit 0, `node review/link-check.mjs`,
+`node review/site-check.mjs`, `node review/product-first-check.mjs`,
+`node review/check-parallel-story.mjs`, `node marketing/scripts/social-card.mjs`
+and `sh tools/assemble-site.sh`: all passed. The changed sections were
+inspected at 1440 px and 390 px, light and dark.

@@ -229,7 +229,7 @@ def write_markup(timing):
     from html import escape
     lanes = ''.join(
         f'            <button type="button" class="lane-name lane-{"abcdefghij"[i % 10]}" data-lane="{i}" data-detail-open="lane:{i}" aria-haspopup="dialog" aria-expanded="false">'
-        f'<span class="full">{escape(l["label"])}</span><span class="short">{escape(l["short"])}</span></button>\n'
+        f'<span class="full">{lane_label(l["label"])}</span><span class="short">{escape(l["short"])}</span></button>\n'
         for i, l in enumerate(timing['lanes']))
     L = PACE['static_layout']
     flow = {c['id']: c['flow'] for c in timing['cards']}
@@ -247,13 +247,80 @@ def write_markup(timing):
         left = x[c['id']] - cam
         if left + L['W'] < 0:
             continue
-        inner = ''.join(f'<{tag} class="{cls}">{escape(c[k])}</{tag}>' for tag, cls, k in (('span', 'who', 'who'), ('span', 'verb', 'verb'), ('code', 'path', 'code'), ('span', 'sub', 'sub')) if c.get(k))
-        cards.append(f'<li class="card {c["kind"]} lane-{"abcdefghij"[c["lane"] % 10]}" style="left:{left:.0f}px;top:{L["top"] + c["lane"] * L["row"]}px"><span class="card-hit">{inner}</span></li>')
+        cards.append(f'<li class="card {c["kind"]} lane-{"abcdefghij"[c["lane"] % 10]}" style="left:{left:.0f}px;top:{L["top"] + c["lane"] * L["row"]}px"><span class="card-hit">{card_inner(c)}</span></li>')
     still = ('          <div class="live-static" data-static aria-hidden="true"><ol class="cards">' + ''.join(cards) + '</ol></div>\n')
     page = ROOT / 'index.html'
     html = page.read_text()
     html = re.sub(r'(<!-- BEGIN HERO LANES -->\n).*?(\s*<!-- END HERO LANES -->)', lambda m: m.group(1) + lanes.rstrip('\n') + m.group(2), html, flags=re.S)
     html = re.sub(r'(<!-- BEGIN HERO STATIC -->\n).*?(\s*<!-- END HERO STATIC -->)', lambda m: m.group(1) + still.rstrip('\n') + m.group(2), html, flags=re.S)
+    page.write_text(html)
+    write_scenes(timing)
+
+
+def lane_label(label):
+    """A lane's name as shown: its kind ("Agent") on one line and its task on
+    the next, so a column of names reads without a middle dot in each."""
+    from html import escape
+    kind, sep, name = label.partition(' · ')
+    if not sep:
+        return escape(label)
+    return f'<span class="lane-kind">{escape(kind)}</span> <span class="lane-task">{escape(name)}</span>'
+
+
+def card_inner(c):
+    """A card's text, the same in the hero, its still and the scenes."""
+    from html import escape
+    return ''.join(f'<{tag} class="{cls}">{escape(c[k])}</{tag}>' for tag, cls, k in (('span', 'who', 'who'), ('span', 'verb', 'verb'), ('code', 'path', 'code'), ('span', 'sub', 'sub')) if c.get(k))
+
+
+# The home page's scenes: small stills of the same view, each one coordination
+# moment from the slice. A card is named by the first seq it cites, so a scene
+# can show only what the log holds. A row is (lane, [first seqs]) or
+# (lane, [first seqs], 'lines'), which replaces each card's note with the lines
+# its edits covered; a wire between rows is (kind, label).
+SCENES = {
+    'held': [(0, [28617]), ('held', 'Held'), (1, [29204, 29230, 29243])],
+    'message': [(1, [29178]), ('message', 'Message'), (0, [29196])],
+}
+
+
+def write_scenes(timing):
+    """Each scene's markup in index.html, between its BEGIN SCENE and END SCENE markers."""
+    from html import escape
+    by_first = {c['seq'][0]: c for c in timing['cards']}
+    labels = [l['label'] for l in timing['lanes']]
+    page = ROOT / 'index.html'
+    html = page.read_text()
+    for name, rows in SCENES.items():
+        # Time runs left to right, as in the hero: each card takes the column
+        # of its place in the log, and a wire sits in the column of the card it
+        # leads to.
+        order = sorted(s for row in rows if not isinstance(row[0], str) for s in row[1])
+        col = {s: i + 2 for i, s in enumerate(order)}
+        parts, said = [], []
+        for r, row in enumerate(rows, start=1):
+            if isinstance(row[0], str):
+                to = rows[r][1][0]
+                parts.append(f'<div class="sl-wire {row[0]}" aria-hidden="true" style="grid-row:{r};grid-column:{col[to]}"><span>{escape(row[1])}</span></div>')
+                continue
+            lane, seqs, *opt = row
+            letter = 'abcdefghij'[lane % 10]
+            cards, words = [], []
+            for s in seqs:
+                c = dict(by_first[s])
+                assert c['lane'] == lane, f'scene {name}: seq {s} is not in lane {lane}'
+                if 'lines' in opt:
+                    c['sub'] = c['rows'][0][1].split(', ', 1)[1].replace('–', ' to ')
+                # A path may break only after a slash.
+                inner = re.sub(r'(<code class="path">)(.*?)(</code>)', lambda m: m.group(1) + m.group(2).replace('/', '/<wbr>') + m.group(3), card_inner(c))
+                cards.append(f'<li class="card {c["kind"]} lane-{letter}" data-seq="{" ".join(map(str, c["seq"]))}" style="grid-row:{r};grid-column:{col[s]}"><span class="card-hit">{inner}</span></li>')
+                words.append(' '.join(x for x in (c['verb'].lower(), c.get('code'), f"({c['sub']})" if c.get('sub') else None) if x))
+            parts.append(f'<div class="sl-lane lane-{letter}"><span class="sl-name" style="grid-row:{r}"><i></i><span>{lane_label(labels[lane])}</span></span><ol class="cards">{"".join(cards)}</ol></div>')
+            said.append(f'{labels[lane]}: ' + ', then '.join(words))
+        block = (f'<div class="scene-live" role="img" data-scene="{name}" data-slot="scene-{name}" data-kind="product" style="--steps:{len(order)}" aria-label="{escape("LangSpan Live. " + ". ".join(said) + ".")}">'
+                 + ''.join(parts) + '</div>')
+        html, n = re.subn(rf'(<!-- BEGIN SCENE {name} -->).*?(<!-- END SCENE {name} -->)', lambda m: m.group(1) + block + m.group(2), html, flags=re.S)
+        assert n == 1, f'SCENE {name}: markers not found once in index.html'
     page.write_text(html)
 
 

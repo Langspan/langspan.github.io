@@ -10,17 +10,19 @@ for file in index.html protocol.html technical.html walkthrough.html 404.html ro
   cp "$file" "$out/$file"
 done
 cp -R assets "$out/assets"
+cp -R guide "$out/guide"
 # Fail if anything outside the allowlist slipped in.
-unexpected=$(cd "$out" && find . -type f ! -path './assets/*' ! -name index.html ! -name protocol.html ! -name technical.html ! -name walkthrough.html ! -name 404.html ! -name robots.txt ! -name sitemap.xml ! -name CNAME)
+unexpected=$(cd "$out" && find . -type f ! -path './assets/*' ! -path './guide/*' ! -name index.html ! -name protocol.html ! -name technical.html ! -name walkthrough.html ! -name 404.html ! -name robots.txt ! -name sitemap.xml ! -name CNAME)
 if [ -n "$unexpected" ]; then
   echo "Unexpected files in $out: $unexpected" >&2
   exit 1
 fi
 # Every local file the pages reference must be present.
 missing=0
-for page in "$out/index.html" "$out/protocol.html" "$out/technical.html" "$out/walkthrough.html" "$out/404.html"; do
+for page in "$out"/guide/*.html "$out/index.html" "$out/protocol.html" "$out/technical.html" "$out/walkthrough.html" "$out/404.html"; do
   for ref in $(grep -oE '(src|href|poster)="[^"#:]+"' "$page" | sed -E 's/^[a-z]+="//; s/"$//; s/\?.*$//; s|^/||'); do
-    if [ ! -e "$out/$ref" ]; then
+    target="$(dirname "$page")/$ref"
+    if [ ! -e "$target" ] && [ ! -e "$out/$ref" ]; then
       echo "Missing $ref (referenced by $(basename "$page"))" >&2
       missing=1
     fi

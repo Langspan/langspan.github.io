@@ -62,7 +62,7 @@
     {
       "source": "marketing/film/social-card.html, rendered at 1280x640 by marketing/scripts/social-card.mjs; no version number",
       "path": "assets/product/social-card.png",
-      "sha256": "fb5c563f6c30c274ac9955b4746bf87e3cc8b9a9d989312bdfc4fec1e56cc003"
+      "sha256": "a96607c93806a629a9a838828eb5b39fb60016cb1e96201ab165cd32760f9e31"
     },
     {
       "source": "demo-src/CoordinationDemo.tsx and CapabilityExplorer.tsx (generated from marketing/story.json; restored geometry and PR #24 copy)",
@@ -83,6 +83,16 @@
       "source": "assets/product/langspan-live-v0.2.0-1440.jpg cropped 1:1 with ffmpeg crop=380:100:1036:800 (Inspector, Refused edits)",
       "path": "assets/product/langspan-live-v0.2.0-refused.png",
       "sha256": "8fda85a2cea172f4a3c9084e33d0b701bccc4287696af6718278e99b3d38b0e5"
+    },
+    {
+      "source": "LangSpan.dev docs/evidence/value-page/value-light-390.png (sha256 2a495b246ebe9126470c33a39b7421b56873211ba73a5e8d46e56caaf744d4f8; the Value view on the repository's own data, issue #743) cropped 1:1 with ffmpeg crop=356:452:17:1440 (Delivery performance), cwebp -lossless",
+      "path": "assets/product/value-view-light.webp",
+      "sha256": "51e94ae56d9225f90aa287699d855863c125221ddb793a0e0e43d6d3667b65a4"
+    },
+    {
+      "source": "LangSpan.dev docs/evidence/value-page/value-dark-390.png (sha256 c69d38f3d1f2c8fc77f82688cac7ae782d221a168370875a561f646f44889e6a) cropped 1:1 with ffmpeg crop=356:452:17:1440 (Delivery performance), cwebp -lossless",
+      "path": "assets/product/value-view-dark.webp",
+      "sha256": "750150347883a4898d436bb63960e42a215621f958a07d55e2a1238ed70687ac"
     }
   ]
 }

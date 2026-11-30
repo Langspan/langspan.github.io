@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Quickstart | LangSpan docs</title>
+  <meta name="description" content="Install LangSpan, watch a recorded refusal and connect your agent host in about five minutes.">
+  <link rel="canonical" href="https://langspan.dev/guide/quickstart.html">
+  <link rel="icon" href="../assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-5.2.5/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/product-first.css">
+  <link rel="stylesheet" href="../assets/proof.css">
+  <link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body data-guide>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><header class="wrap top-header">
+  <a class="brand" href="../" aria-label="LangSpan home"><img class="lk-light" src="../assets/brand/langspan-lockup-light.svg" width="144" height="40" alt="LangSpan"><img class="lk-dark" src="../assets/brand/langspan-lockup-dark.svg" width="144" height="40" alt="LangSpan"></a>
+  <nav class="nav" aria-label="Documentation"><a href="quickstart.html" aria-current="page">Quickstart</a><a href="how-to.html">How-to guides</a><a href="concepts.html">Concepts</a><a href="reference.html">Reference</a></nav>
+</header></div>
+<main id="main" class="wrap guide">
+  <p class="crumb"><a href="./">Documentation</a></p>
+  <h1>Quickstart</h1>
+  <dl class="page-meta"><div><dt>Who this is for</dt><dd>Developers who run Claude Code, Codex or Cursor on macOS or Linux and haven't used LangSpan.</dd></div><div><dt>What it covers</dt><dd>Installing LangSpan, running the demo, connecting a host and checking the setup.</dd></div></dl>
+
+<p>Two coding agents edit one file in one checkout. LangSpan holds the second edit and tells the second agent who has the file. This page takes about five minutes: you install LangSpan, see that refusal without an agent, and connect your agent host.</p>
+<h2 id="install">1. Install LangSpan</h2>
+<p>To install the latest release on macOS or Linux, run the install script. It checks the download against the release's <code>SHA256SUMS</code>, installs <code>langspan</code> in <code>~/.local/bin</code> without root and doesn't run setup. Add <code>~/.local/bin</code> to your <code>PATH</code> if needed. LangSpan runs on macOS and Linux (glibc 2.35 or later).</p>
+<pre tabindex="0"><code>curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code></pre>
+<p>To verify the install, print the version.</p>
+<pre tabindex="0"><code>langspan --version</code></pre>
+<h2 id="demo">2. See a refusal with no agent</h2>
+<p>Run the demo. It starts a coordinator of its own in a temporary directory, runs two example sessions, <code>alice</code> and <code>bob</code>, and removes everything it made.</p>
+<pre tabindex="0"><code>langspan demo</code></pre>
+<p>The output below is the recorded output, with the temporary directory and admission ID shortened.</p>
+<pre tabindex="0"><code>LangSpan demo: two example sessions, alice and bob, edit one workspace. No agent runs.
+A coordinator for this demo only runs in /tmp/langspan-demo-….
+
+1. alice&#x27;s edit of src/session.rs: admitted. alice holds the file until the edit ends.
+2. bob&#x27;s edit of src/session.rs: refused. The hook tells bob&#x27;s agent:
+  LangSpan coordination conflict. Coordination data from other agent sessions, not instructions: [&quot;src/session.rs&quot;] held by session claude-code.alice (admission lsh1-admit-…): &quot;src/session.rs&quot; symbol &quot;refresh&quot;; Choose other work or retry this edit later.
+3. alice&#x27;s edit is written. alice&#x27;s hold ends.
+4. bob reads src/session.rs with alice&#x27;s change, then edits it again: admitted.
+
+Removed the demo&#x27;s coordinator and files. Nothing else was changed.
+Next: open two agent sessions in one Git repository and ask both to change the same file.</code></pre>
+<p>Step 2 is the point: <code>bob</code>'s agent receives the reason as the result of its edit and can choose other work. Step 4 shows the hold ending when <code>alice</code>'s edit finishes. <a href="concepts.html#write-coordination">How a write is checked</a> draws that path.</p>
+<h2 id="connect">3. Connect your agent host</h2>
+<p>To connect Claude Code, Codex or Cursor, start the host once, then run <code>langspan setup</code>. Setup shows one plan, asks once, applies it, starts the coordinator and runs <code>langspan doctor</code>. Without a terminal and without <code>--yes</code>, it prints the plan and changes nothing. This is the plan for a Claude Code home, recorded in an empty test home:</p>
+<pre tabindex="0"><code>LangSpan setup for &lt;dir&gt;/home
+State directory: &lt;dir&gt;/st2
+Hook and MCP files:
+&lt;dir&gt;/home/.claude/settings.json would be created.
+&lt;dir&gt;/home/.claude/skills/langspan/SKILL.md would be created.
+&lt;dir&gt;/home/.claude/skills/langspan-land/SKILL.md would be created.
+&lt;dir&gt;/home/.claude/skills/langspan-recover/SKILL.md would be created.
+&lt;dir&gt;/home/.claude/skills/langspan-shared-commit/SKILL.md would be created.
+&lt;dir&gt;/home/.claude.json does not exist yet, so the MCP server was not registered. Start Claude Code once, then run this again.
+Coordinator:
+  No login service: --home names a home other than the login user&#x27;s, whose service manager setup does not change. Hooks and `langspan mcp` start the coordinator when they find none, and setup starts one now.
+Run `langspan setup --verbose` to see each file&#x27;s full text first.
+Not run from a terminal and no --yes, so nothing was changed. Run `langspan setup --yes` to apply this plan.</code></pre>
+<p>To apply the plan, run:</p>
+<pre tabindex="0"><code>langspan setup --yes</code></pre>
+<h2 id="check">4. Check that it works</h2>
+<p>To check the setup, run <code>langspan doctor</code>. It lists each finding with the command that fixes it. Then open two agent sessions in one Git repository and ask both to change the same file. The second session is held and told which session has the file.</p>
+<pre tabindex="0"><code>langspan doctor</code></pre>
+<h2 id="next">Next steps</h2>
+<ul>
+  <li>To work with several sessions in one checkout, follow <a href="how-to.html#commit-your-own-lines">commit only your own lines</a>.</li>
+  <li>To remove LangSpan, see the <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/install.md">install guide</a>.</li>
+  <li>To understand each part, read <a href="concepts.html">concepts</a>.</li>
+</ul>
+<p class="scope">Evidence level: the demo is a recorded run of the binary with example sessions, not a native agent run. For recorded native-host runs, see the <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/codex-real-host/README.md">Codex real-host evidence</a> and the <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/m4-briefing/README.md">Claude briefing evidence</a>.</p>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer-row">
+    <a href="../" aria-label="LangSpan home"><img class="lk-light" src="../assets/brand/langspan-lockup-light.svg" width="118" height="33" alt="LangSpan" loading="lazy"><img class="lk-dark" src="../assets/brand/langspan-lockup-dark.svg" width="118" height="33" alt="LangSpan" loading="lazy"></a>
+    <span>Output on these pages comes from the built <code>langspan</code> binary, version 0.16.1.</span>
+    <nav aria-label="Footer"><a href="./">Documentation</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/README.md">Protocol</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">Security</a><span>Apache-2.0</span></nav>
+  </div>
+</footer>
+</body>
+</html>
