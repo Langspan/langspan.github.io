@@ -1,0 +1,26 @@
+{
+  "worktrees": {
+    "evidence": "docs/evidence/k1-private-decision/results.md",
+    "reproduce": "python3 benchmarks/coordination/matrix.py report OUT/pd-n2 OUT/pd-n5 --output results.md",
+    "family": "private_decision",
+    "trials": 30,
+    "rows": [
+      {"n": 2, "arm": "worktrees", "passed": "0 of 5", "tokens": "196 / 994552 / 108837 / 39311"},
+      {"n": 2, "arm": "awareness_only", "passed": "0 of 5", "tokens": "192 / 1008866 / 114623 / 45469"},
+      {"n": 2, "arm": "langspan", "passed": "5 of 5", "tokens": "190 / 1317067 / 100735 / 39550"},
+      {"n": 5, "arm": "worktrees", "passed": "0 of 5", "tokens": "480 / 2524279 / 240584 / 91615"},
+      {"n": 5, "arm": "awareness_only", "passed": "0 of 5", "tokens": "414 / 2305208 / 257363 / 101033"},
+      {"n": 5, "arm": "langspan", "passed": "5 of 5", "tokens": "504 / 3724934 / 276156 / 92822"}
+    ]
+  },
+  "oneCheckout": {
+    "evidence": "docs/evidence/k1-shared-checkout-n10/results.md",
+    "reproduce": "python3 benchmarks/coordination/matrix.py report OUT --output results.md",
+    "family": "private_decision",
+    "n": 10,
+    "rows": [
+      {"arm": "shared", "passed": "5 of 5", "tokensPerTask": 182492},
+      {"arm": "langspan_shared", "passed": "5 of 5", "tokensPerTask": 327102}
+    ]
+  }
+}

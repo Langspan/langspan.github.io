@@ -270,7 +270,7 @@
     <div class="screen">
     <div class="split">
       <div class="stack">
-        <h2 id="proof-title">With LangSpan, 10 of 10 combined builds passed.</h2>
+        <h2 id="proof-title">With LangSpan in worktrees, 10 of 10 combined builds passed.</h2>
         <p class="body-l">A clean merge isn’t always working software. In the K1 benchmark, one agent changes a function’s interface, from <code>days_left(day)</code> to <code>days_left(day, *, on)</code>, while the others write code that uses it.</p>
         <p class="body-m">Interface notices let LangSpan’s agents adapt to the change before integration, with no separate repair session.</p>
         <div class="proof-foot"><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-private-decision/README.md">Read the K1 evidence</a><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-private-decision/results.md">See every trial</a></div>
@@ -282,7 +282,8 @@
     <div class="split">
     <figure class="k1">
       <figcaption><p>LangSpan used 1.25 to 1.54 times the tokens of shared task descriptions.</p>
-      <p class="k1-limits">30 trials, Claude Code, one Mac, two and five agents. LangSpan ran in worktrees, not one checkout, and held no write.</p></figcaption>
+      <p class="k1-limits">30 trials, Claude Code, one Mac, two and five agents. LangSpan ran in worktrees, not one checkout, and held no write.</p>
+      <p>In one shared checkout at 10 sessions, the build passed in 5 of 5 with LangSpan and in 5 of 5 without it, and LangSpan used 1.79 times the tokens per accepted task.</p></figcaption>
       <table class="k1-table">
       <caption class="sr-only">K1 private_decision results, five trials per setup</caption>
       <thead><tr><th scope="col">Setup</th><th scope="col">Build passed</th><th scope="col">Tokens per trial, run and repair</th></tr></thead>
@@ -362,7 +363,7 @@
       <details><summary><h3>Do my agents have to share one checkout?</h3></summary><p>No. One checkout is the default, and worktrees still work. In one checkout, LangSpan holds overlapping edits, and one agent’s unfinished edit can break another’s build. If you give each agent its own worktree, LangSpan tells each one about the others’ work, but it doesn’t hold an edit in one worktree for another.</p></details>
       <details><summary><h3>How does LangSpan decide what lands?</h3></summary><p><code>langspan land</code> puts an agent’s own commits on top of the newest integration branch and runs the gate your repository declares on that exact tree. It pushes only if the gate passes, and never forces. <code>langspan promote</code> keeps one pull request open to your default branch, where your CI and review rules still apply.</p></details>
       <details><summary><h3>Can an agent get past a LangSpan hold?</h3></summary><p>Yes. LangSpan sees edits that an agent makes with its edit tools. An edit made another way, such as by a script, can get past it. So can an edit you approve after a hold has ended. Your agent’s own permission prompts and your review still apply.</p></details>
-      <details><summary><h3>What did the LangSpan benchmark show, and what did it cost?</h3></summary><p>In the K1 benchmark, the combined build passed before repair in 10 of 10 trials with LangSpan and in 0 of 20 without it. LangSpan used 1.25 to 1.54 times the tokens of shared task descriptions and took about 10 to 14 seconds longer per trial. It covers one task family, five trials per setup, one Mac and Claude Code. <a href="#proof">See the K1 result</a>.</p></details>
+      <details><summary><h3>What did the LangSpan benchmark show, and what did it cost?</h3></summary><p>In the K1 benchmark, each LangSpan session had its own worktree. The combined build passed before repair in 10 of 10 trials with LangSpan and in 0 of 20 without it. LangSpan used 1.25 to 1.54 times the tokens of shared task descriptions and took about 10 to 14 seconds longer per trial. In one shared checkout at 10 sessions, the build passed in 5 of 5 with LangSpan and in 5 of 5 without it, and LangSpan used 1.79 times the tokens per accepted task. It covers one task family, five trials per setup, one Mac and Claude Code. <a href="#proof">See the K1 result</a>.</p></details>
       <details><summary><h3>Does LangSpan send my code anywhere?</h3></summary><p>No. LangSpan keeps its records on your computer. If you turn on sharing, it posts a short status to your Git remote: which agents are working, on which branches and files. Your agents still send code to their AI providers, as they do today.</p></details>
       <details><summary><h3>Does LangSpan run my agents for me?</h3></summary><p>No. It doesn’t start agents, assign tasks or plan work. You start your agents as usual, choose the work and review the result.</p></details>
       <details><summary><h3>Which languages does LangSpan read for changed functions?</h3></summary><p>Rust, Python, TypeScript, JavaScript, Go, Java, C#, C, Ruby, PHP, C++ and Kotlin. LangSpan matches function names, not their full meaning, so treat each notice as a heads-up.</p></details>

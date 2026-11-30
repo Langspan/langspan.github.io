@@ -38,6 +38,8 @@ jobs:
         run: |
           npm install --no-save --ignore-scripts playwright@1.65.1 axe-core@4.10.3 puppeteer-core@24.39.0
           npx playwright install --with-deps chromium
+      - name: Hold public figures to the retained evidence
+        run: node review/claims-check.mjs
       - name: Reproduce clean-merge semantic failure and verify story source
         run: |
           node review/check-parallel-story.mjs

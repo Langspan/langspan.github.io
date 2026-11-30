@@ -32,7 +32,7 @@
 <a class="card" href="reference.html"><h2>Reference</h2><p>Every command and every MCP tool the binary lists.</p></a>
 </div>
 <h2 id="evidence">Start with the evidence</h2>
-<p>In the K1 <code>private_decision</code> run, the combined build passed before repair in 5 of 5 LangSpan trials and 0 of 5 without. LangSpan used 28% to 43% more tokens per trial. See <a href="concepts.html#evidence">what the result shows</a> and the <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-private-decision/README.md">full evidence</a>.</p>
+<p>In the K1 <code>private_decision</code> run, each LangSpan session had its own worktree. The combined build passed before repair in 5 of 5 LangSpan trials and in 0 of 5 with worktrees alone. LangSpan used 1.28 to 1.43 times the tokens of separate clones. In one shared checkout at 10 sessions, the build passed in 5 of 5 with LangSpan and in 5 of 5 without it, and LangSpan used 1.79 times the tokens per accepted task. See <a href="concepts.html#evidence">what the result shows</a> and the <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-private-decision/README.md">full evidence</a>.</p>
 <h2 id="more">More</h2>
 <ul>
 <li>The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/README.md">coordination protocol</a>, with its status stated plainly.</li>
