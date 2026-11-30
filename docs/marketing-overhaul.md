@@ -577,3 +577,25 @@ FAIL), Taste copy-lint exit 0, Taste consistency exit 0 (0 FAIL at 1440 and
 `node review/check-parallel-story.mjs`, `node marketing/scripts/social-card.mjs`
 and `sh tools/assemble-site.sh`: all passed. The changed sections were
 inspected at 1440 px and 390 px, light and dark.
+
+## Header fit just above the mobile menu — 29 November 2026
+
+Between 761 px and 785 px wide the full header (brand, four links, version
+tag and Install LangSpan) needs about 786 px, so the Install button ran up to
+24 px past the content edge. Up to 819 px the version tag now hides and the
+button keeps its place at the right edge, as it does with the mobile menu,
+which also has no version tag. The 819 px bound leaves room for a longer
+version tag. Every other width looks as before.
+
+A headless Chromium sweep from 360 px to 1600 px in 8 px steps, plus 761 px
+and the even widths from 762 px to 776 px, compared each header element's box with the
+header's and the header's `scrollWidth` with its `clientWidth`, in light and
+dark: no overflow at any width (before the change: 761 px to 784 px
+overflowed). Checks run locally on macOS with the pinned Playwright 1.65.1
+Chromium: Hallmark exit 0 (0 FAIL), Taste copy-lint exit 0, Taste consistency
+exit 0, `review/visual-rehearsal.mjs` exit 0, `node review/link-check.mjs`,
+`node review/site-check.mjs`, `node review/product-first-check.mjs`,
+`node review/check-parallel-story.mjs`, `node review/semantic-git-example.mjs`,
+the Stageshow rebuild with no diff and `sh tools/assemble-site.sh`: all
+passed. The header was inspected at 390 px, 768 px and 1024 px, light and
+dark.
