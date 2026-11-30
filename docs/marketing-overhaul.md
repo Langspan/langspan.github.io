@@ -554,6 +554,12 @@ FAIL), Taste copy-lint exit 0, Taste consistency exit 0 (0 FAIL at 1440 and
   repository needs that; a Recorded chip isn't used, because the home page
   carries no "recorded" wording (`review/product-first-check.mjs`). Provenance
   is in `assets/evidence/dashboard-captures.md`.
+- Dashboard, Live: a fuller real frame (two agents, 12 cards) replaces the one
+  whose lanes were mostly empty. No write was held in the half hour the view
+  was watched, and the Live view names a lane by its branch, so agents in one
+  checkout show as `trunk` and `trunk (2)`. A cropped version left the
+  section's first screen short enough to fail Taste's section-gaps rule; the
+  whole frame passes.
 - Install: `brew install langspan/tap/langspan` and `npm install -g langspan`
   sit in a disclosure under the install script, both checked on macOS arm64
   (29 November 2026: each installed langspan 0.18.2). Open, they would put the

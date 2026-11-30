@@ -31,14 +31,32 @@ Captured on 29 November 2026 at 23:39:51 UTC (the view reads "measured Sun
 
 ## Live: `dashboard-live-{light,dark}.webp`
 
-Captured on 29 November 2026 at 21:06:33 UTC from the same coordinator, with
-the released langspan 0.17.0 macOS arm64 binary checked against the release's
-`SHA256SUMS`: 3 agents active, 1 write held in the last 10 minutes, three
-Claude Code lanes on `trunk`.
+Captured on 30 November 2026 at 00:15:53 UTC with the same 0.18.2 dashboard
+and coordinator, light and dark within two seconds of each other.
+
+- The Live view draws only the steps that arrive while the page is open, so
+  light and dark pages were opened at 00:10:52 UTC and kept open; every five
+  minutes both were zoomed to Fit and the frame saved. This frame is the
+  fullest one whose cards still show their text; later frames held more cards
+  at a zoom too small to read.
+- Viewport 1440x900 CSS px. The image is the view's whole frame, 1392x452 CSS
+  px (2784x904 px).
+- Shows: 2 agents active, 0 writes held in the last 10 minutes, and 12 cards in
+  two Claude Code lanes, `trunk` and `trunk (2)`. The Live view names a lane
+  by its branch, so agents sharing one checkout read "trunk", "trunk (2)" and
+  so on. Lane `trunk` reads six files, then edits `src/dashboard.rs`,
+  `src/dashboard-live.js`, `src/dashboard-live-view.js` and
+  `tests/live-view-model.test.mjs`; lane `trunk (2)` edits
+  `tests/live/claude_languages.rs` and `Cargo.toml`. A card cuts a long path
+  short at its fixed width.
+- No write was held while the pages were open (00:10 to 00:41 UTC); the
+  shared checkout's agents were few while its trunk was red.
 
 ## Moments: `dashboard-moments-{light,dark}.webp`
 
-Captured on 29 November 2026 with the same 0.17.0 dashboard and coordinator:
+Captured on 29 November 2026 from the same coordinator, with the released
+langspan 0.17.0 macOS arm64 dashboard checked against the release's
+`SHA256SUMS`:
 scene 28 of 175, "Held then wrote" on `crates/langspan-core/src/lib.rs`
 (events 360214 and 360317). Scoreboard: 167 briefings delivered, 2 writes
 held, 7 changes heard before editing, 0 messages delivered.
