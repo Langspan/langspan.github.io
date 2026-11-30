@@ -31,6 +31,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Let Chrome start its sandbox
+        # Ubuntu 24.04 blocks unprivileged user namespaces, so Chrome exits
+        # before either audit can render a page. Allow them for this job only.
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Install pinned browser tools
         run: |
           npm install --prefix review --no-save --ignore-scripts playwright@1.65.1 puppeteer-core@24.39.0
