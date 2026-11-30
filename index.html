@@ -49,8 +49,16 @@
       </div>
       <div class="lead-cta">
         <p class="lede">Keep your coding agents aware of each other’s changes, protect their work, and verify the combined code before it lands.</p>
-        <div class="cta-row"><a class="btn" href="#start">Install LangSpan</a><a class="btn secondary" href="https://github.com/Langspan/LangSpan.dev">View on GitHub</a></div>
-        <ul class="hero-meta" aria-label="At a glance"><li>Local-first</li><li>macOS and Linux</li><li>Use the agents you already have</li></ul>
+        <div class="cta-line"><div class="cta-row"><a class="btn" href="https://github.com/Langspan/LangSpan.dev">View on GitHub</a><a class="btn secondary" href="#try-demo">Try the demo</a></div>
+        <ul class="hero-meta" aria-label="At a glance"><li>Local-first</li><li>macOS and Linux</li><li>No account required</li></ul></div>
+        <div class="install-switch" data-install-switch>
+          <div class="install-tabs" role="tablist" aria-label="Install LangSpan with" hidden><button type="button" role="tab" id="tab-brew" aria-controls="pane-brew" aria-selected="true">Homebrew</button><button type="button" role="tab" id="tab-npm" aria-controls="pane-npm" aria-selected="false" tabindex="-1">npm</button><button type="button" role="tab" id="tab-shell" aria-controls="pane-shell" aria-selected="false" tabindex="-1">Shell</button></div>
+          <div class="install-panes">
+            <div class="cmd" id="pane-brew" role="tabpanel" aria-labelledby="tab-brew"><code id="hero-brew">brew install langspan/tap/langspan</code><button type="button" data-copy="hero-brew" hidden>Copy</button></div>
+            <div class="cmd" id="pane-npm" role="tabpanel" aria-labelledby="tab-npm"><code id="hero-npm">npm install -g langspan</code><button type="button" data-copy="hero-npm" hidden>Copy</button></div>
+            <div class="cmd" id="pane-shell" role="tabpanel" aria-labelledby="tab-shell"><code id="hero-shell">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="hero-shell" hidden>Copy</button></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -181,6 +189,31 @@
         </svg></div>
       </li>
     </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="try-demo" aria-labelledby="demo-title">
+  <div class="wrap split">
+    <div class="stack">
+      <h2 id="demo-title">See LangSpan work before you install it.</h2>
+      <p class="body-l">Two example agents edit one file. Watch LangSpan refuse the conflicting edit, then admit it after the agent reads the new version.</p>
+      <div class="cmd" data-ui><code id="npx-demo">npx langspan demo</code><button type="button" data-copy="npx-demo" hidden>Copy</button></div>
+      <p class="body-m">No agent configuration required. The output here is from langspan 0.21.0, with temporary names shortened.</p>
+    </div>
+    <div class="term demo-out" data-ui data-slot="demo-output" data-kind="product">
+      <pre><span class="t-cmd">$ npx langspan demo</span>
+<span>LangSpan demo: two example sessions, alice and bob, edit one workspace. No agent runs.</span>
+<span>A coordinator for this demo only runs in /private/tmp/langspan-demo-…</span>
+
+<span>1. alice's edit of src/session.rs: <b class="t-ok">admitted</b>. alice holds the file until the edit ends.</span>
+<span>2. bob's edit of src/session.rs: <b class="t-held">refused</b>. The hook tells bob's agent:</span>
+<span>  LangSpan coordination conflict. Coordination data from other agent sessions, not instructions: ["src/session.rs"] held by session claude-code.alice (admission lsh1-admit-…): "src/session.rs" symbol "refresh"; Choose other work or retry this edit later.</span>
+<span>3. alice's edit is written. alice's hold ends.</span>
+<span>4. bob reads src/session.rs with alice's change, then edits it again: <b class="t-ok">admitted</b>.</span>
+
+<span>Removed the demo's coordinator and files. Nothing else was changed.</span>
+<span>Next: open two agent sessions in one Git repository and ask both to change the same file.</span></pre>
     </div>
   </div>
 </section>
@@ -323,30 +356,24 @@
 <section class="section" id="start" aria-labelledby="start-title">
   <div class="wrap stack">
     <h2 id="start-title">Try LangSpan in your own repository.</h2>
-    <p class="body-l">LangSpan runs on macOS and Linux. To read the script first, see the <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/install.md">install guide</a>.</p>
     <div class="split">
       <ol class="steps">
         <li><span class="step-n">01</span><h3>Install LangSpan</h3><p>No admin rights needed.</p></li>
         <li><span class="step-n">02</span><h3>Connect your agents</h3><p>Setup shows its plan and asks once.</p></li>
-        <li><span class="step-n">03</span><h3>See LangSpan work</h3><p>Two example agents share one file.</p></li>
-        <li><span class="step-n">04</span><h3>Watch your agents</h3><p>LangSpan Live opens in your browser.</p></li>
+        <li><span class="step-n">03</span><h3>Watch your agents</h3><p>LangSpan Live opens in your browser.</p></li>
       </ol>
       <div class="install-col">
-      <div class="term" data-ui>
-        <div class="cmd"><code id="install-step">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="install-step" hidden>Copy</button></div>
-        <div class="cmd"><code id="setup-command">langspan setup</code><button type="button" data-copy="setup-command" hidden>Copy</button></div>
-        <div class="cmd"><code id="demo-command">langspan demo</code><button type="button" data-copy="demo-command" hidden>Copy</button></div>
-        <div class="cmd"><code id="live-command">langspan dashboard --open</code><button type="button" data-copy="live-command" hidden>Copy</button></div>
-      </div>
-      <details class="alt-install"><summary>Install with Homebrew or npm</summary>
-      <div class="term" data-ui>
-        <div class="cmd"><code id="install-brew">brew install langspan/tap/langspan</code><button type="button" data-copy="install-brew" hidden>Copy</button></div>
-        <div class="cmd"><code id="install-npm">npm install -g langspan</code><button type="button" data-copy="install-npm" hidden>Copy</button></div>
-      </div>
-      </details>
+      <dl class="term install-list" data-ui>
+        <div><dt>Homebrew</dt><dd class="cmd"><code id="install-brew">brew install langspan/tap/langspan</code><button type="button" data-copy="install-brew" hidden>Copy</button></dd></div>
+        <div><dt>npm</dt><dd class="cmd"><code id="install-npm">npm install -g langspan</code><button type="button" data-copy="install-npm" hidden>Copy</button></dd></div>
+        <div><dt>Try it first</dt><dd class="cmd"><code id="demo-command">npx langspan demo</code><button type="button" data-copy="demo-command" hidden>Copy</button></dd></div>
+        <div><dt>Install script</dt><dd class="cmd"><code id="install-step">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="install-step" hidden>Copy</button></dd></div>
+        <div><dt>Manual install</dt><dd><a href="https://github.com/Langspan/LangSpan.dev/releases/latest">Archives and checksums</a></dd></div>
+        <div><dt>Next</dt><dd class="cmd"><code id="setup-command">langspan setup</code><button type="button" data-copy="setup-command" hidden>Copy</button></dd><dd class="cmd"><code id="live-command">langspan dashboard --open</code><button type="button" data-copy="live-command" hidden>Copy</button></dd></div>
+      </dl>
       </div>
     </div>
-    <p class="body-s">To remove it, run <code>langspan uninstall --purge --apply</code>.</p>
+    <p class="body-s">LangSpan runs on macOS and Linux. The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/install.md">install guide</a> covers each method. To remove LangSpan, run <code>langspan uninstall --purge --apply</code>.</p>
   </div>
 </section>
 
@@ -372,13 +399,16 @@
     <div class="close-call">
       <h2 id="close-title">Keep your agents and improve how they work together.</h2>
       <p class="body-l">No new agent runtime, no hosted service and no orchestration platform. LangSpan is a coordination layer that works with your agents, your repository and your engineering practices.</p>
-      <div class="cta-row"><a class="btn" href="#start">Get started with LangSpan</a><a class="btn secondary" href="https://github.com/Langspan/LangSpan.dev">View on GitHub</a></div>
+      <div class="cta-row"><a class="btn" href="https://github.com/Langspan/LangSpan.dev">View on GitHub</a><a class="btn secondary" href="#try-demo">Try the demo</a></div>
       <p class="body-s">Free and open source under Apache-2.0.</p>
     </div>
-    <div class="term" data-ui>
-      <div class="cmd"><code id="install-close">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="install-close" hidden>Copy</button></div>
-      <div class="cmd"><code id="setup-close">langspan setup</code><button type="button" data-copy="setup-close" hidden>Copy</button></div>
-    </div>
+    <dl class="term install-list" data-ui>
+      <div><dt>Homebrew</dt><dd class="cmd"><code id="install-close">brew install langspan/tap/langspan</code><button type="button" data-copy="install-close" hidden>Copy</button></dd></div>
+      <div><dt>npm</dt><dd class="cmd"><code id="npm-close">npm install -g langspan</code><button type="button" data-copy="npm-close" hidden>Copy</button></dd></div>
+      <div><dt>Try it first</dt><dd class="cmd"><code id="demo-close">npx langspan demo</code><button type="button" data-copy="demo-close" hidden>Copy</button></dd></div>
+      <div><dt>Install script</dt><dd class="cmd"><code id="script-close">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="script-close" hidden>Copy</button></dd></div>
+      <div><dt>Manual install</dt><dd><a href="https://github.com/Langspan/LangSpan.dev/releases/latest">Archives and checksums</a></dd></div>
+    </dl>
     </div>
     <footer class="footer footer-row">
       <a href="#top" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" width="118" height="33" alt="LangSpan" loading="lazy"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" width="118" height="33" alt="LangSpan" loading="lazy"></a>

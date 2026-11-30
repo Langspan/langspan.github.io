@@ -599,3 +599,39 @@ exit 0, `review/visual-rehearsal.mjs` exit 0, `node review/link-check.mjs`,
 the Stageshow rebuild with no diff and `sh tools/assemble-site.sh`: all
 passed. The header was inspected at 390 px, 768 px and 1024 px, light and
 dark.
+
+## Install first: Homebrew, npm and the npx demo (LangSpan.dev#858) — 29 November 2026
+
+The home page now leads with the package managers. npm's `latest` is 0.21.0
+and the Homebrew formula is on v0.21.0, so the earlier note that no formula or
+npm package is published no longer holds.
+
+- Hero: the eyebrow-free H1, the sub and the live animation are unchanged
+  (`window.LangSpanHero` and its script untouched). An install switcher
+  (Homebrew, npm, Shell; Homebrew selected) sits at the foot of the hero's
+  text column, directly above the animation. It is an ARIA tab list with
+  arrow keys, Home and End and one tab stop; its copy buttons are the page's
+  `data-copy` buttons. Without JavaScript the tabs stay hidden and all three
+  commands show. With JavaScript the three panes share one grid cell, so a
+  switch never changes the hero's height. The buttons are View on GitHub and
+  Try the demo, and the facts read Local-first, macOS and Linux, No account
+  required. To keep the animation's position, the buttons and facts share a
+  line from 1248 px up; from 1280 px the canvas sits exactly where it did.
+- A new section, `#try-demo` (the old `#demo` anchor still redirects to the
+  technical guide), after how it works: `npx langspan demo` beside its output.
+  The output is a real run of `npx -y langspan@latest demo` (langspan 0.21.0)
+  in an empty folder, exit 0; the raw capture is
+  `assets/evidence/demo-output-v0.21.0.txt`. On the page only the temporary
+  folder's suffix and the admission ID are shortened to "…"; no line was added,
+  removed or reworded, and the `$ npx langspan demo` prompt line is the
+  command that was run. The text beside it names the version.
+- Get started and the closing section list the installs in one order:
+  Homebrew, npm, the npx demo ("Try it first"), the install script, then
+  GitHub releases for a manual install and checksum verification. Nothing sits
+  in a disclosure. To stay under Hallmark's 95-word screen budget, get started
+  has three steps (the demo has its own section) and its platform line moved
+  under the commands.
+- `review/product-first-check.mjs` checks the new section order, both install
+  orders and copy buttons, the switcher's keys, its constant height and its
+  place above the animation, and the no-JavaScript fallback. The drop of the
+  closed-disclosure assertion follows the issue's acceptance (no expander).
