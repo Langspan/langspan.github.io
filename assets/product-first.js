@@ -622,6 +622,152 @@
     };
   }
 
+  /* ---------- Replays below the hero ----------
+     Each [data-replay] element replays one moment from its evidence file, or
+     draws one diagram step by step. Its clock is
+     marketing/motion/scenes/timing.json, which build-scenes.py writes onto
+     the element: step s enters at s * beat, everything holds for hold
+     seconds, then leaves together, so the last frame flows into the empty
+     first one. renderAt(t) draws any frame from t alone. A replay plays only
+     while it is on screen, has its own Pause button and, with reduced motion
+     or ?motion=static, shows its last frame still. Without JavaScript every
+     step shows. A [data-film] element is a film of a real dashboard view: its
+     picture is the film's last frame, and the film loads only when it plays. */
+  const SC = { enter: 0.28, exit: 0.16, travel: 8, threshold: 0.2 };
+  const easeEnter = bezier([0.16, 1, 0.3, 1]), easeExit = bezier([0.7, 0, 0.84, 0]);
+  const nameOf = el => {
+    const h = el.closest('.scene')?.querySelector('h3') || el.closest('article')?.querySelector('h3') || el.closest('section')?.querySelector('h2');
+    return h ? h.textContent.replace(/^\s*\d+\s*/, '').trim() : 'this view';
+  };
+  // A media control: a pause or play glyph, named by its aria-label.
+  const GLYPH = { pause: '<path d="M5 3h2.5v10H5zM10.5 3H13v10h-2.5z"/>', play: '<path d="M5 2.5v11l9-5.5z"/>' };
+  const paint = (b, playing, label) => {
+    b.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">' + GLYPH[playing ? 'pause' : 'play'] + '</svg>';
+    b.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + label);
+  };
+  const control = (root, r) => {
+    const box = document.createElement('div'), b = document.createElement('button');
+    box.className = 'replay';
+    b.type = 'button'; b.className = 'replay-toggle';
+    // In a stage of how it works, the control sits under the stage's text, so the visual keeps its size.
+    const cap = root.closest('.scene')?.querySelector('.scene-cap');
+    if (cap) cap.append(b); else { root.before(box); box.append(root, b); }
+    b.addEventListener('click', () => { r.toggle(); });
+    return b;
+  };
+  document.documentElement.classList.add('js-replay');
+  const replays = all('[data-replay]').map(root => {
+    const beat = +root.dataset.beat, hold = +root.dataset.hold, once = root.hasAttribute('data-once');
+    const steps = all('[data-step]', root).map(el => ({ el, s: +el.dataset.step }));
+    const n = Math.max(0, ...steps.map(x => x.s)) + 1;
+    const end = (n - 1) * beat + Math.max(beat, SC.enter) + hold, loop = end + SC.exit;
+    const r = { name: root.dataset.replay, root, end, loop, once, elapsed: 0, playing: !isStatic(), visible: !('IntersectionObserver' in window) };
+    r.renderAt = t => {
+      const x = once ? Math.min(Math.max(t, 0), end) : ((t % loop) + loop) % loop;
+      const out = x > end ? 1 - easeExit(clamp01((x - end) / SC.exit)) : 1;
+      for (const { el, s } of steps) {
+        const e = easeEnter(clamp01((x - s * beat) / SC.enter));
+        // A step at rest carries no inline style, so it draws exactly as the still does.
+        const o = e * out;
+        el.style.opacity = o < 1 ? o.toFixed(4) : '';
+        el.style.transform = e < 1 ? 'translateY(' + (SC.travel * (1 - e)).toFixed(2) + 'px)' : '';
+      }
+    };
+    // A replay that plays once lasts under five seconds and needs no control.
+    // Replays inside a [data-replay-controls] element share one control after it.
+    if (!once && !root.closest('[data-replay-controls]')) {
+      const label = nameOf(root);
+      r.button = control(root, r);
+      r.sync = () => paint(r.button, r.playing, label);
+      r.toggle = () => { r.playing = !r.playing; r.sync(); kick(); };
+      r.sync();
+    }
+    return r;
+  });
+  for (const group of all('[data-replay-controls]')) {
+    const members = replays.filter(r => group.contains(r.root)), b = document.createElement('button'), label = group.dataset.replayControls;
+    b.type = 'button'; b.className = 'replay-toggle replay-group';
+    const at = group.parentElement.querySelector('.setup');
+    if (at) at.append(b); else group.after(b);
+    const sync = () => paint(b, members.some(r => r.playing), label);
+    for (const r of members) r.sync = sync;
+    b.addEventListener('click', () => { const on = !members.some(r => r.playing); for (const r of members) r.playing = on; sync(); kick(); });
+    sync();
+  }
+  let scRaf = 0, scLast = 0;
+  const running = r => r.playing && r.visible && !document.hidden;
+  function scTick(now) {
+    scRaf = 0;
+    const dt = scLast ? Math.min(0.1, (now - scLast) / 1000) : 0;
+    scLast = now;
+    let any = false;
+    for (const r of replays) {
+      if (!running(r)) continue;
+      r.elapsed += dt;
+      if (r.once && r.elapsed >= r.end) { r.elapsed = r.end; r.playing = false; }
+      else if (!r.once) r.elapsed %= r.loop;
+      r.renderAt(r.elapsed);
+      any = true;
+    }
+    if (any) scRaf = requestAnimationFrame(scTick); else scLast = 0;
+  }
+  function kick() { if (!scRaf && replays.some(running)) { scLast = 0; scRaf = requestAnimationFrame(scTick); } }
+
+  const films = all('[data-film]').map(root => {
+    const img = $('img', root), label = nameOf(root);
+    const f = { root, video: null, playing: !isStatic(), visible: !('IntersectionObserver' in window) };
+    const load = () => {
+      if (f.video) return;
+      const v = f.video = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('aria-hidden', 'true');
+      v.width = img.width; v.height = img.height;
+      const theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      for (const ext of ['webm', 'mp4']) {
+        const s = document.createElement('source');
+        s.src = root.dataset.film.replace('{theme}', theme) + '.' + ext; s.type = 'video/' + ext;
+        v.append(s);
+      }
+      v.addEventListener('ended', () => { f.playing = false; f.sync(); });
+      root.append(v);
+    };
+    f.apply = () => {
+      if (f.playing && f.visible && !document.hidden) { load(); if (f.video.ended) f.video.currentTime = 0; f.video.play().catch(() => { f.playing = false; f.sync(); }); }
+      else if (f.video) f.video.pause();
+    };
+    f.button = control(root, { toggle: () => { f.playing = !f.playing; f.sync(); f.apply(); } });
+    f.sync = () => paint(f.button, f.playing, label);
+    f.sync();
+    return f;
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        const r = replays.find(x => x.root === e.target), f = films.find(x => x.root === e.target);
+        if (r) r.visible = e.isIntersecting;
+        if (f) { f.visible = e.isIntersecting; f.apply(); }
+      }
+      kick();
+    }, { threshold: SC.threshold });
+    replays.forEach(r => io.observe(r.root)); films.forEach(f => io.observe(f.root));
+  }
+  document.addEventListener('visibilitychange', () => { kick(); films.forEach(f => f.apply()); });
+  reduce.addEventListener('change', () => {
+    if (!isStatic()) return;
+    for (const r of replays) { r.playing = false; r.elapsed = r.end; r.renderAt(r.end); r.sync?.(); }
+    for (const f of films) { f.playing = false; if (f.video) { f.video.remove(); f.video = null; } f.sync(); }
+  });
+  for (const r of replays) { r.elapsed = isStatic() ? r.end : 0; r.renderAt(r.elapsed); }
+  kick();
+  // Seeks for checks and films: renderAt(name, t) draws that replay at t and stops its clock.
+  window.LangSpanScenes = {
+    names: replays.map(r => r.name),
+    renderAt: (name, t) => { const r = replays.find(x => x.name === name); r.playing = false; r.sync?.(); r.elapsed = t; r.renderAt(t); },
+    clock: name => { const r = replays.find(x => x.name === name); return { elapsed: r.elapsed, playing: r.playing, visible: r.visible, end: r.end, loop: r.loop, once: r.once }; },
+    film: i => { const f = films[i]; return { playing: f.playing, visible: f.visible, loaded: !!f.video, paused: f.video ? f.video.paused : true }; }
+  };
+
   /* ---------- Phone menu and copy buttons ---------- */
   const menu = $('.mobile-nav');
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.open = false; }));

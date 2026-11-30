@@ -93,9 +93,10 @@ export async function checkProductFirst(browser,base,out,axe){
    const body=await p.locator('main').innerText();
    assert.ok(!/pending|recording needed|coming soon|coming in the next release/i.test(body),'no placeholder wording');
    assert.equal(await p.locator('#how-it-works .scene').count(),4,'four stages: awareness, coordination, integration, delivery');
-   // Each scene is a still of the hero's view: every card cites seq numbers the clock draws.
-   const sceneCards=await p.locator('.scene-live .card').evaluateAll(cs=>cs.map(c=>({seq:c.dataset.seq,text:c.innerText})));
-   assert.ok(sceneCards.length>=6,'scenes draw '+sceneCards.length+' cards');
+   // The scenes from the hero's slice: every card cites seq numbers the clock draws.
+   // The other replays cite their own evidence files (review/scene-replay-check.mjs).
+   const sceneCards=await p.locator('.scene-live[data-source="assets/evidence/hero-slice.json"] .card').evaluateAll(cs=>cs.map(c=>({seq:c.dataset.seq,text:c.innerText})));
+   assert.ok(sceneCards.length>=6,'slice scenes draw '+sceneCards.length+' cards');
    for(const c of sceneCards){const card=timing.cards.find(t=>t.seq.join(' ')===c.seq);assert.ok(card,'scene card cites seq '+c.seq+', which no hero card draws');assert.ok(c.text.includes(card.verb),'scene card '+c.seq+' keeps its verb');}
    // Hosts match the product README.
    const hosts=await p.locator('#verified tbody tr').evaluateAll(r=>r.map(x=>x.innerText.replace(/\s+/g,' ').trim()));
@@ -113,12 +114,16 @@ export async function checkProductFirst(browser,base,out,axe){
     const BREW='brew install langspan/tap/langspan',NPM='npm install -g langspan',DEMO='npx langspan demo',SCRIPT='curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh',RELEASES='https://github.com/Langspan/LangSpan.dev/releases/latest';
     const copies=async(id,cmd)=>{await p.locator('[data-copy='+id+']').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),cmd,'copy '+id);};
     assert.equal(await p.locator('main details:not(.faq details)').count(),0,'no install command behind a disclosure');
-    for(const [sel,labels,ids] of [['#start',['Homebrew','npm','Try it first','Install script','Manual install','Next'],[['install-brew',BREW],['install-npm',NPM],['demo-command',DEMO],['install-step',SCRIPT]]],['#get-langspan',['Homebrew','npm','Try it first','Install script','Manual install'],[['install-close',BREW],['npm-close',NPM],['demo-close',DEMO],['script-close',SCRIPT]]]]){
+    for(const [sel,labels,ids] of [['#start',['Homebrew','npm','Try it first','Install script','Manual install','Next'],[['install-brew',BREW],['install-npm',NPM],['demo-command',DEMO],['install-step',SCRIPT]]],]){
      assert.deepEqual(await p.locator(sel+' .install-list dt').allInnerTexts(),labels,sel+' install order');
      for(const [id,cmd] of ids){assert.ok(await p.locator('#'+id).isVisible(),id+' shows without a click');await copies(id,cmd);}
      assert.equal(await p.locator(sel+' .install-list a[href="'+RELEASES+'"]').count(),1,sel+' links the releases for a manual install');
     }
     await copies('npx-demo',DEMO);
+    // The closing section is one call to action with no install commands (LangSpan.dev#861).
+    assert.equal(await p.locator('#get-langspan code, #get-langspan .install-list').count(),0,'the closing section repeats no install command');
+    assert.equal(await p.locator('#close-title').innerText(),'Run agents in parallel; ship together.');
+    assert.deepEqual(await p.locator('#get-langspan .cta-row a').evaluateAll(a=>a.map(x=>[x.innerText,x.getAttribute('href')])),[['Get started','#start'],['View on GitHub','https://github.com/Langspan/LangSpan.dev']],'the closing call to action');
     // The hero switcher: Homebrew first, one command at a time, arrow keys, Home and End.
     const sw=p.locator('[data-install-switch]'),tabs=sw.locator('[role=tab]');
     assert.deepEqual(await tabs.allInnerTexts(),['Homebrew','npm','Shell']);
