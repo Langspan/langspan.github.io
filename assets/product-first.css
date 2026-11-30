@@ -363,14 +363,36 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .scene-n{font-size:14px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .scene-cap p{color:var(--slate)}
 .stage-num{display:block;margin-bottom:4px;font-size:14px;font-variant-numeric:tabular-nums}
-.stage-flow-tall{display:none;max-width:320px}
-@media (max-width:600px){.stage-flow{display:none}.stage-flow-tall{display:block}}
 .stage-lead{font-size:18px;font-weight:600;color:var(--ink)}
 .stages4{gap:40px}
 .view-name{margin-top:8px}
 .compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 @media (max-width:600px){.compare{grid-template-columns:minmax(0,1fr);max-width:320px}}
 .dash-shot img{width:100%;border:1px solid var(--line);border-radius:12px}
+/* Replays below the hero (assets/product-first.js, timing in marketing/motion/scenes/timing.json). */
+.replay{display:flex;flex-direction:column;min-width:0}
+/* Each step keeps its own layer, so a seek draws the same pixels whatever played before. */
+.js-replay [data-step]{will-change:opacity,transform}
+.replay-toggle{align-self:flex-end;margin-top:8px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--slate);font-family:inherit;font-weight:600;font-size:13px;line-height:1;cursor:pointer}
+.replay-toggle:hover{background:var(--hover);color:var(--ink)}
+/* the glyph */
+.replay-toggle svg{fill:currentColor}
+.setup .replay-group{display:inline-flex;vertical-align:middle;margin:0 0 0 16px}
+.scene-cap .replay-toggle{align-self:flex-start;margin-top:4px}
+.term .replay-toggle{border-color:var(--term-line);color:var(--term-muted)}
+.term .replay-toggle:hover{background:var(--term-2);color:var(--term-text)}
+.dash-shot{display:block;position:relative}
+.dash-shot img{display:block;height:auto}
+.dash-steps{display:grid}
+.dash-steps>picture{grid-area:1/1}
+/* A film's and the Moments' control sits on its picture, so the film keeps the screen's height. */
+.replay:has(>[data-film]),.replay:has(>[data-replay=moments]){position:relative}
+.replay:has(>[data-film]) .replay-toggle,.replay:has(>[data-replay=moments]) .replay-toggle{position:absolute;right:12px;bottom:12px;margin:0;background:var(--card)}
+.dash-title{max-width:none;margin-bottom:32px}
+[data-film] video{position:absolute;inset:0;width:100%;height:100%;border:1px solid var(--line);border-radius:12px;background:var(--canvas)}
+.scene-src{font-size:13px;line-height:1.5;color:var(--muted)}
+.scene-cap .scene-src{color:var(--muted)}
+.scene-src .chip{margin-right:4px}
 
 
 /* How it works */

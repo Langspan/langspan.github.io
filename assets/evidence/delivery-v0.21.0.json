@@ -1,0 +1,92 @@
+{
+ "name": "Delivery scene and Value replay: LangSpan's own batches, promoted and released",
+ "kind": "Recorded",
+ "recorded": "Read on 30 November 2026 at 03:25 UTC with `gh pr view` and `gh release view` from the public Langspan/LangSpan.dev repository. Each batch is one pull request that carried the changes landed on the integration branch trunk to main (its title counts them); a release-please pull request then cut the release. #859 had no release yet when read.",
+ "pull_requests": [
+  {
+   "baseRefName": "main",
+   "headRefName": "milestone/4478cb00",
+   "mergeCommit": "1541da2f9c357283473e3274f136dde4c22882f3",
+   "mergedAt": "2026-11-29T23:58:22Z",
+   "number": 833,
+   "title": "feat: land 7 change(s) from trunk"
+  },
+  {
+   "baseRefName": "main",
+   "headRefName": "release-please--branches--main--components--langspan",
+   "mergeCommit": "c006651d2f7fd7ea73255a61349f0c275f68c5ae",
+   "mergedAt": "2026-11-30T00:00:25Z",
+   "number": 834,
+   "title": "chore(main): release 0.20.0"
+  },
+  {
+   "baseRefName": "main",
+   "headRefName": "milestone/eedab1a3",
+   "mergeCommit": "c54973c9e4ab1e858a88e8e36b12812466e3be77",
+   "mergedAt": "2026-11-30T01:26:18Z",
+   "number": 849,
+   "title": "feat: land 22 change(s) from trunk"
+  },
+  {
+   "baseRefName": "main",
+   "headRefName": "release-please--branches--main--components--langspan",
+   "mergeCommit": "656c3197cff3102813e8088ea08714f2e37d8fca",
+   "mergedAt": "2026-11-30T01:27:41Z",
+   "number": 850,
+   "title": "chore(main): release 0.21.0"
+  },
+  {
+   "baseRefName": "main",
+   "headRefName": "milestone/a05b730d",
+   "mergeCommit": "66c0609cff5cd24a00c1d13085fd1f405c2313b6",
+   "mergedAt": "2026-11-30T02:56:50Z",
+   "number": 859,
+   "title": "feat: land 10 change(s) from trunk"
+  }
+ ],
+ "releases": [
+  {
+   "isDraft": false,
+   "publishedAt": "2026-11-30T00:20:43Z",
+   "tagName": "v0.20.0"
+  },
+  {
+   "isDraft": false,
+   "publishedAt": "2026-11-30T01:50:28Z",
+   "tagName": "v0.21.0"
+  }
+ ],
+ "batches": [
+  {
+   "promoted": 833,
+   "changes": 7,
+   "release_pr": 834,
+   "release": "v0.20.0"
+  },
+  {
+   "promoted": 849,
+   "changes": 22,
+   "release_pr": 850,
+   "release": "v0.21.0"
+  },
+  {
+   "promoted": 859,
+   "changes": 10,
+   "release": null
+  }
+ ],
+ "value_replay": {
+  "dashboard": "langspan 0.21.0 dashboard, read-only, LANGSPAN_AUTOSTART=off",
+  "before": {
+   "origin/main": "c54973c9e4ab1e858a88e8e36b12812466e3be77",
+   "tags_through": "v0.20.0"
+  },
+  "after": {
+   "origin/main": "656c3197cff3102813e8088ea08714f2e37d8fca",
+   "tags_through": "v0.21.0"
+  },
+  "origin/trunk": "eedab1a31b00cb9e07e60d99051507e7172f9db9",
+  "measured": "2026-11-30T03:19Z",
+  "note": "Two clones of Langspan/LangSpan.dev with origin/main and the tags set to the moment before #850 and the moment after it. Both were measured at 03:19 UTC, so the 24-hour and age figures count back from then."
+ }
+}

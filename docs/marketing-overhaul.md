@@ -635,3 +635,48 @@ npm package is published no longer holds.
   orders and copy buttons, the switcher's keys, its constant height and its
   place above the animation, and the no-JavaScript fallback. The drop of the
   closed-disclosure assertion follows the issue's acceptance (no expander).
+
+## Every product visual shows a change of state (LangSpan.dev#861, #862) — 30 November 2026
+
+Below the hero, each visual that moves now replays its evidence, one step at a
+time. One clock drives them all: `marketing/motion/scenes/timing.json` (step s
+enters at s × beat with the entrance curve over 280 ms and 8 px; the replay
+holds, then every step leaves together over 160 ms with the exit curve, so the
+last frame flows into the empty first one). `marketing/scripts/build-scenes.py`
+writes the clock onto each `[data-replay]` element, and the hero is unchanged.
+
+| Section | What plays | Evidence |
+| --- | --- | --- |
+| Problem | the three diagrams, step by step, one shared control | diagrams |
+| 01 Awareness, 02 Coordination | the slice scenes, card by card | `hero-slice.json`, seqs on each card |
+| 03 Integration | `langspan land`: a pass, a failing gate that pushes nothing, then a pass after a fix | `land-gate-v0.21.0.json`, Simulated: langspan 0.21.0, two example sessions, no agent |
+| 04 Delivery | #833, #849 and #859 merged from trunk to main; v0.20.0 and v0.21.0 released; #859 waiting | `delivery-v0.21.0.json`, from GitHub |
+| Demo | the recorded `npx langspan demo` output, line by line | `demo-output-v0.21.0.txt` |
+| One checkout | both diagrams, step by step | diagrams |
+| Dashboard | Live: a six-minute time-lapse film of the real view; Moments: scenes 73 to 78 of 178; Value: just before and just after v0.21.0 | `dashboard-captures.md`, `delivery-v0.21.0.json` |
+| Proof | the K1 trials fill in once, then stay still | K1 evidence |
+
+The closing section is one call to action (LangSpan.dev#861): "Run agents in
+parallel; ship together.", "Open source. Your agents. Your repository.", Get
+started and View on GitHub, beside the Value view after v0.21.0, with no install
+commands. The problem heading reads "Starting agents is easy; shipping their
+work together is hard." Both headings use a semicolon where the issue has a
+full stop, because Taste's copy lint allows one two-fragment heading and the
+hero's H1 already spends it.
+
+Checks run on this revision:
+
+- `review/site-check.mjs`: PASS, including the new `review/scene-replay-check.mjs`
+  (clock equal to timing.json for 13 replays; cards match their evidence;
+  reduced motion and no JavaScript show every step; a replay off screen stays
+  at 0 s and plays once on screen; Pause stops the clock and Play resumes it;
+  K1 stops at its last frame; four seeks per replay redraw identical pixels;
+  the loop's last frame is empty; the film loads and plays only on screen and
+  pauses off screen) and the home-page check (slice scenes cite the slice;
+  the closing section repeats no install command).
+- `review/link-check.mjs`: PASS. `review/visual-rehearsal.mjs`: no findings.
+- Hallmark sloplint: 0 FAIL, 18 WARN. Taste copy lint: 0 FAIL. Taste
+  consistency at 1440 and 390: 0 FAIL, 41 WARN.
+- The Live film decodes at 1600×798, 30 fps, 1154 frames (180 captures at 5
+  per second, then a 3-second hold of the last frame, which is the poster); it plays once
+  per visit to the screen and holds its last frame, so it has no loop seam.

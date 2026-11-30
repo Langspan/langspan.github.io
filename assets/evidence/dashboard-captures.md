@@ -1,62 +1,61 @@
 # Dashboard captures on the home page
 
-The home page's dashboard section shows crops of LangSpan's dashboard,
-captured from real runs on the owner's Mac. Nothing was staged or edited; each
+The home page's dashboard section shows LangSpan's dashboard, captured from
+real runs on the owner's Mac. Nothing was staged or edited; each
 image is a crop of one capture at 2x, made with Playwright 1.65.1 Chromium and
 `cwebp -q 82`. No image shows a home-directory path, an email address or a
 token; each capture's page text was checked for them.
 
-## Value: `dashboard-value-{light,dark}.webp`
+## Live: `dashboard-live-replay-{light,dark}.{webm,mp4,webp}`
 
-Captured on 29 November 2026 at 23:39:51 UTC (the view reads "measured Sun
-5:39 PM"), light and dark in the same second.
+A time-lapse of the Live view, captured on 30 November 2026 from 03:12:37 to
+03:18:35 UTC.
 
-- Dashboard: langspan 0.18.2 from Homebrew (`brew install
-  langspan/tap/langspan`, binary SHA-256 `f87bff9a…1919b3`), run read-only with
+- Dashboard: langspan 0.21.0 from npm (`langspan@0.21.0`, binary SHA-256
+  `c8596093…bde2ef8`), run read-only with
   `LANGSPAN_AUTOSTART=off` against the coordinator of LangSpan's own shared
-  checkout (langspan 0.15.0, never restarted).
-- Repository: a fresh clone of Langspan/LangSpan.dev, `--root` at that clone.
-  `origin/main` was at `b2e8610` and `origin/trunk` at `5cd2c8e`. GitHub data
-  was on (`langspan.dashboardGithub=true`), read through the signed-in `gh`.
-  `langspan.dashboardLanded` named `origin/trunk`, the branch LangSpan's agents
-  land on, so the view counts what waits there for a release.
-- Viewport 800x760 CSS px, so the four figures sit two by two and every
-  release's date fits. The crop is the "Value delivered" card from its title to
-  the v0.17.0 row: 1500x1180 px.
-- Shows: 115 features and 81 fixes released in 24 hours; 2 changes waiting for
-  a release (1 feature, 1 fix; 3 not yet on the release branch), the oldest for
-  34 minutes; per release, v0.19.0 2 features and 7 fixes, v0.18.2, v0.18.1 and
-  v0.18.0 none, v0.17.0 14 and 4.
-- The view doesn't name its repository, so the text beside it on the page does.
+  checkout (langspan 0.15.0, never restarted), `--root` at a fresh clone of
+  Langspan/LangSpan.dev.
+- Light and dark pages were opened together at 1440x900 CSS px, device scale
+  1.5, and the `#live-view` element was saved every 2 seconds, 180 frames
+  each. Nothing was clicked; the view followed the newest work by itself.
+- The film plays the frames at 5 per second (ten times speed), padded at the
+  bottom with the band colour to the tallest frame (the view grows as lanes
+  join), scaled to 1600x878, with the last frame held for 3 seconds: 39
+  seconds, 30 fps, VP9 WebM and H.264 MP4. The poster is the last frame.
+- Shows: lanes `trunk` to `trunk (4)` (Claude Code) reading and editing files
+  such as `coordination/rework.py`, `hook/admit.rs` and `tests/...`; the
+  view ends at 4 agents active and 0 writes held in the last 10 minutes. The
+  page text of every frame was checked for home paths, email addresses and
+  tokens; none appear.
 
-## Live: `dashboard-live-{light,dark}.webp`
+## Moments: `dashboard-moments-{73..78}-{light,dark}.webp`
 
-Captured on 30 November 2026 at 00:15:53 UTC with the same 0.18.2 dashboard
-and coordinator, light and dark within two seconds of each other.
+Six scenes in a row, 73 to 78 of 178, from the same dashboard and
+coordinator, captured on 30 November 2026 at about 03:14 UTC by pressing Next:
+Briefed (event 372716), Briefed (372720), Heard a change (372721), Briefed
+(372724), Heard a change (372725), Briefed (372743). Each image is the
+Moments panel at device scale 1.5, cropped to 760 px wide; its Sessions line
+(the host session IDs) and its Previous and Next buttons are cut out, nothing
+else is changed. The page steps through them in order.
 
-- The Live view draws only the steps that arrive while the page is open, so
-  light and dark pages were opened at 00:10:52 UTC and kept open; every five
-  minutes both were zoomed to Fit and the frame saved. This frame is the
-  fullest one whose cards still show their text; later frames held more cards
-  at a zoom too small to read.
-- Viewport 1440x900 CSS px. The image is the view's whole frame, 1392x452 CSS
-  px (2784x904 px).
-- Shows: 2 agents active, 0 writes held in the last 10 minutes, and 12 cards in
-  two Claude Code lanes, `trunk` and `trunk (2)`. The Live view names a lane
-  by its branch, so agents sharing one checkout read "trunk", "trunk (2)" and
-  so on. Lane `trunk` reads six files, then edits `src/dashboard.rs`,
-  `src/dashboard-live.js`, `src/dashboard-live-view.js` and
-  `tests/live-view-model.test.mjs`; lane `trunk (2)` edits
-  `tests/live/claude_languages.rs` and `Cargo.toml`. A card cuts a long path
-  short at its fixed width.
-- No write was held while the pages were open (00:10 to 00:41 UTC); the
-  shared checkout's agents were few while its trunk was red.
+## Value: `dashboard-value-{before,after}-{light,dark}.webp`
 
-## Moments: `dashboard-moments-{light,dark}.webp`
+The Value view of Langspan/LangSpan.dev as the repository stood just before
+and just after v0.21.0 shipped, both measured on 30 November 2026 at 03:19
+UTC with the same 0.21.0 dashboard (read-only, `LANGSPAN_AUTOSTART=off`).
 
-Captured on 29 November 2026 from the same coordinator, with the released
-langspan 0.17.0 macOS arm64 dashboard checked against the release's
-`SHA256SUMS`:
-scene 28 of 175, "Held then wrote" on `crates/langspan-core/src/lib.rs`
-(events 360214 and 360317). Scoreboard: 167 briefings delivered, 2 writes
-held, 7 changes heard before editing, 0 messages delivered.
+- Two clones of Langspan/LangSpan.dev, with `langspan.dashboardLanded` set to
+  `origin/trunk` and `origin/trunk` at `eedab1a`. Before: `origin/main` at
+  `c54973c` (#849 merged) and tags through v0.20.0. After: `origin/main` at
+  `656c319` (#850 merged) and tags through v0.21.0. The refs and tags are the
+  repository's own; see `delivery-v0.21.0.json`.
+- Viewport 800x760 CSS px at device scale 2. Each image is the "Value
+  delivered" card from its title down through the last whole release row,
+  1504x1250 px; the after image is cut 14 px higher, at its own row edge, and
+  padded with the card colour.
+- Shows: before, 11 changes waiting for a release (6 features and 5 fixes),
+  newest release v0.20.0; after, nothing waits and v0.21.0 carries the 6
+  features and 5 fixes. Both were measured at 03:19 UTC, so the 24-hour
+  totals and the age of the oldest waiting change count back from then.
+- The view doesn't name its repository, so the text beside it does.

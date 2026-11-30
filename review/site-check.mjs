@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import {checkProductFirst} from './product-first-check.mjs';
+import {checkSceneReplays} from './scene-replay-check.mjs';
 import {checkExperience} from './experience-check.mjs';
 import {mockLatestRelease,checkLatestRelease} from './release-links-check.mjs';
 import {checkCompactNavigation} from './checklist-design-check.mjs';
@@ -14,6 +15,7 @@ const browser=await chromium.launch({headless:true});
 const errors=[],a11y=[],perf=[];
 await checkLatestRelease(browser,base);
 await checkProductFirst(browser,base,out,axe);
+await checkSceneReplays(browser,base);
 for(const width of [1440,1280,768,390,358]){
  const context=await browser.newContext({viewport:{width,height:width>768?900:844},permissions:['clipboard-read','clipboard-write']});
  const p=await context.newPage();p.on('pageerror',e=>{errors.push(width+': '+e.message);console.error('Page error',width,e.message)});p.on('console',m=>{if(m.type()==='error')console.error('Browser console',width,m.text())});

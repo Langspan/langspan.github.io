@@ -1,0 +1,25 @@
+{
+ "about": "The clock of every home-page replay below the hero. Step s of a replay enters at s * beat seconds (opacity and 8 px of travel, the entrance curve, 280 ms). Once the last step has entered (one beat, or 280 ms if the beat is shorter), the replay holds for hold seconds, then every step leaves together (the exit curve, 160 ms), so the last frame flows into the empty first frame and the loop starts again. A replay marked once plays once and stays still. build-scenes.py writes beat, hold and once onto each [data-replay] element of index.html; review/scene-replay-check.mjs checks the page against this file.",
+ "entrance_curve": [0.16, 1, 0.3, 1],
+ "entrance_ms": 280,
+ "entrance_travel_px": 8,
+ "exit_curve": [0.7, 0, 0.84, 0],
+ "exit_ms": 160,
+ "visible_threshold": 0.2,
+ "seek_samples_s": [0.5, 2.2, 3.9, 6.1],
+ "scenes": {
+  "overlap": {"beat": 0.8, "hold": 3.0, "source": "diagram"},
+  "combined": {"beat": 0.8, "hold": 3.0, "source": "diagram"},
+  "waiting": {"beat": 0.6, "hold": 3.0, "source": "diagram"},
+  "message": {"beat": 1.2, "hold": 3.5, "source": "assets/evidence/hero-slice.json"},
+  "held": {"beat": 1.2, "hold": 3.5, "source": "assets/evidence/hero-slice.json"},
+  "land": {"beat": 1.0, "hold": 4.0, "source": "assets/evidence/land-gate-v0.21.0.json"},
+  "deliver": {"beat": 1.0, "hold": 4.0, "source": "assets/evidence/delivery-v0.21.0.json"},
+  "demo": {"beat": 0.6, "hold": 5.0, "source": "assets/evidence/demo-output-v0.21.0.txt"},
+  "worktrees": {"beat": 0.8, "hold": 3.0, "source": "diagram"},
+  "checkout": {"beat": 0.8, "hold": 3.0, "source": "diagram"},
+  "moments": {"beat": 1.8, "hold": 2.5, "source": "assets/evidence/dashboard-captures.md"},
+  "value": {"beat": 2.5, "hold": 4.0, "source": "assets/evidence/delivery-v0.21.0.json"},
+  "k1": {"beat": 0.12, "hold": 0, "once": true, "source": "LangSpan.dev docs/evidence/k1-private-decision"}
+ }
+}

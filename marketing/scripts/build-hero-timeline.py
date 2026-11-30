@@ -277,7 +277,10 @@ def card_inner(c):
 # moment from the slice. A card is named by the first seq it cites, so a scene
 # can show only what the log holds. A row is (lane, [first seqs]) or
 # (lane, [first seqs], 'lines'), which replaces each card's note with the lines
-# its edits covered; a wire between rows is (kind, label).
+# its edits covered; a wire between rows is (kind, label). Each card's
+# data-step is its place in time, so the replays below the hero
+# (marketing/scripts/build-scenes.py, run after this script) bring the cards
+# in the order the log holds them.
 SCENES = {
     'held': [(0, [28617]), ('held', 'Held'), (1, [29204, 29230, 29243])],
     'message': [(1, [29178]), ('message', 'Message'), (0, [29196])],
@@ -301,7 +304,7 @@ def write_scenes(timing):
         for r, row in enumerate(rows, start=1):
             if isinstance(row[0], str):
                 to = rows[r][1][0]
-                parts.append(f'<div class="sl-wire {row[0]}" aria-hidden="true" style="grid-row:{r};grid-column:{col[to]}"><span>{escape(row[1])}</span></div>')
+                parts.append(f'<div class="sl-wire {row[0]}" aria-hidden="true" data-step="{col[to] - 2}" style="grid-row:{r};grid-column:{col[to]}"><span>{escape(row[1])}</span></div>')
                 continue
             lane, seqs, *opt = row
             letter = 'abcdefghij'[lane % 10]
@@ -313,11 +316,11 @@ def write_scenes(timing):
                     c['sub'] = c['rows'][0][1].split(', ', 1)[1].replace('–', ' to ')
                 # A path may break only after a slash.
                 inner = re.sub(r'(<code class="path">)(.*?)(</code>)', lambda m: m.group(1) + m.group(2).replace('/', '/<wbr>') + m.group(3), card_inner(c))
-                cards.append(f'<li class="card {c["kind"]} lane-{letter}" data-seq="{" ".join(map(str, c["seq"]))}" style="grid-row:{r};grid-column:{col[s]}"><span class="card-hit">{inner}</span></li>')
+                cards.append(f'<li class="card {c["kind"]} lane-{letter}" data-seq="{" ".join(map(str, c["seq"]))}" data-step="{col[s] - 2}" style="grid-row:{r};grid-column:{col[s]}"><span class="card-hit">{inner}</span></li>')
                 words.append(' '.join(x for x in (c['verb'].lower(), c.get('code'), f"({c['sub']})" if c.get('sub') else None) if x))
             parts.append(f'<div class="sl-lane lane-{letter}"><span class="sl-name" style="grid-row:{r}"><i></i><span>{lane_label(labels[lane])}</span></span><ol class="cards">{"".join(cards)}</ol></div>')
             said.append(f'{labels[lane]}: ' + ', then '.join(words))
-        block = (f'<div class="scene-live" role="img" data-scene="{name}" data-slot="scene-{name}" data-kind="product" style="--steps:{len(order)}" aria-label="{escape("LangSpan Live. " + ". ".join(said) + ".")}">'
+        block = (f'<div class="scene-live" role="img" data-ui data-scene="{name}" data-replay="{name}" data-source="assets/evidence/hero-slice.json" data-slot="scene-{name}" data-kind="product" style="--steps:{len(order)}" aria-label="{escape("LangSpan Live. " + ". ".join(said) + ".")}">'
                  + ''.join(parts) + '</div>')
         html, n = re.subn(rf'(<!-- BEGIN SCENE {name} -->).*?(<!-- END SCENE {name} -->)', lambda m: m.group(1) + block + m.group(2), html, flags=re.S)
         assert n == 1, f'SCENE {name}: markers not found once in index.html'

@@ -100,19 +100,19 @@
 
 <section class="section band" id="problem" aria-labelledby="problem-title">
   <div class="wrap stack">
-    <h2 id="problem-title">Writing code is no longer the hard part.</h2>
+    <h2 id="problem-title">Starting agents is easy; shipping their work together is hard.</h2>
     <p class="body-l">Starting another coding agent takes seconds. Getting their work to fit together is a different problem.</p>
-    <div class="stages">
+    <div class="stages" data-replay-controls="the three diagrams">
       <article>
-        <svg class="stage-art diagram" viewBox="0 0 360 140" aria-hidden="true"><g class="d-agent"><rect x="24" y="20" width="56" height="36" rx="8"/><rect x="24" y="84" width="56" height="36" rx="8"/></g><path class="d-link" d="M84 38C140 38 150 70 196 70M84 102C140 102 150 70 196 70"/><g class="d-file"><rect x="200" y="46" width="132" height="48" rx="8"/></g><text class="d-label" x="266" y="75" text-anchor="middle">the same code</text><path class="d-clash" d="M178 58l14 14M192 58l-14 14"/></svg>
+        <svg class="stage-art diagram" viewBox="0 0 360 140" aria-hidden="true" data-replay="overlap" data-beat="0.8" data-hold="3.0"><g class="d-agent"><rect x="24" y="20" width="56" height="36" rx="8"/><rect x="24" y="84" width="56" height="36" rx="8"/></g><g class="d-file"><rect x="200" y="46" width="132" height="48" rx="8"/></g><text class="d-label" x="266" y="75" text-anchor="middle">the same code</text><path class="d-link" data-step="1" d="M84 38C140 38 150 70 196 70"/><path class="d-link" data-step="2" d="M84 102C140 102 150 70 196 70"/><path class="d-clash" data-step="3" d="M178 58l14 14M192 58l-14 14"/></svg>
         <h3>Agents change the same code.</h3><p>Two agents edit the same code without knowing about each other.</p>
       </article>
       <article>
-        <svg class="stage-art diagram" viewBox="0 0 360 140" aria-hidden="true"><g class="d-agent"><rect x="24" y="20" width="56" height="36" rx="8"/><rect x="24" y="84" width="56" height="36" rx="8"/></g><path class="d-pass" d="M40 38l8 8 14-16M40 102l8 8 14-16"/><path class="d-link" d="M84 38C140 38 150 70 196 70M84 102C140 102 150 70 196 70"/><g class="d-file"><rect x="200" y="46" width="132" height="48" rx="8"/></g><text class="d-label" x="266" y="75" text-anchor="middle">combined build</text><path class="d-clash" d="M178 58l14 14M192 58l-14 14"/></svg>
+        <svg class="stage-art diagram" viewBox="0 0 360 140" aria-hidden="true" data-replay="combined" data-beat="0.8" data-hold="3.0"><g class="d-agent"><rect x="24" y="20" width="56" height="36" rx="8"/><rect x="24" y="84" width="56" height="36" rx="8"/></g><path class="d-pass" data-step="1" d="M40 38l8 8 14-16M40 102l8 8 14-16"/><path class="d-link" data-step="2" d="M84 38C140 38 150 70 196 70M84 102C140 102 150 70 196 70"/><g class="d-file" data-step="2"><rect x="200" y="46" width="132" height="48" rx="8"/></g><text class="d-label" data-step="2" x="266" y="75" text-anchor="middle">combined build</text><path class="d-clash" data-step="3" d="M178 58l14 14M192 58l-14 14"/></svg>
         <h3>Agents pass alone and fail together.</h3><p>Each one passes its own tests, and their combined code fails.</p>
       </article>
       <article>
-        <svg class="stage-art diagram" viewBox="0 0 360 140" aria-hidden="true"><g class="d-agent"><rect x="24" y="52" width="56" height="36" rx="8"/></g><path class="d-link" d="M84 70H108"/><g class="d-file"><rect x="112" y="28" width="40" height="84" rx="6"/><rect x="160" y="28" width="40" height="84" rx="6"/><rect x="208" y="28" width="40" height="84" rx="6"/></g><path class="d-link d-gap" d="M252 70H292"/><g class="d-agent"><rect x="296" y="52" width="40" height="36" rx="8"/></g><text class="d-label" x="180" y="134" text-anchor="middle">waiting</text><text class="d-label" x="316" y="134" text-anchor="middle">release</text></svg>
+        <svg class="stage-art diagram" viewBox="0 0 360 140" aria-hidden="true" data-replay="waiting" data-beat="0.6" data-hold="3.0"><g class="d-agent"><rect x="24" y="52" width="56" height="36" rx="8"/></g><path class="d-link" d="M84 70H108"/><g class="d-file"><rect data-step="1" x="112" y="28" width="40" height="84" rx="6"/><rect data-step="2" x="160" y="28" width="40" height="84" rx="6"/><rect data-step="3" x="208" y="28" width="40" height="84" rx="6"/></g><path class="d-link d-gap" d="M252 70H292"/><g class="d-agent"><rect x="296" y="52" width="40" height="36" rx="8"/></g><text class="d-label" data-step="3" x="180" y="134" text-anchor="middle">waiting</text><text class="d-label" x="316" y="134" text-anchor="middle">release</text></svg>
         <h3>Agents’ changes wait to ship.</h3><p>Changes pile up faster than you can integrate and release them.</p>
       </article>
     </div>
@@ -128,14 +128,16 @@
       <li class="scene split">
         <div class="scene-cap"><h3><span class="stage-num">01</span> Awareness</h3><p class="stage-lead">Hear from the other agents.</p>
         <p>One agent sends another a message, and LangSpan delivers it with that agent’s next prompt. You don’t pass messages between sessions.</p>
+        <p class="scene-src"><a href="assets/evidence/hero-slice.json">Events 29178 and 29196</a></p>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/recap-notes-and-messages.md">How messages work</a></div>
-        <!-- BEGIN SCENE message --><div class="scene-live" role="img" data-scene="message" data-slot="scene-message" data-kind="product" style="--steps:2" aria-label="LangSpan Live. Agent · #28 signature alerts: sent a message (to #29 renames). Agent · #29 renames: got a message (with its next prompt)."><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#28 signature alerts</span></span></span><ol class="cards"><li class="card sent lane-b" data-seq="29178" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Sent a message</span><span class="sub">to #29 renames</span></span></li></ol></div><div class="sl-wire message" aria-hidden="true" style="grid-row:2;grid-column:3"><span>Message</span></div><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:3"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#29 renames</span></span></span><ol class="cards"><li class="card got lane-a" data-seq="29196" style="grid-row:3;grid-column:3"><span class="card-hit"><span class="verb">Got a message</span><span class="sub">with its next prompt</span></span></li></ol></div></div><!-- END SCENE message -->
+        <!-- BEGIN SCENE message --><div class="scene-live" role="img" data-ui data-scene="message" data-replay="message" data-beat="1.2" data-hold="3.5" data-source="assets/evidence/hero-slice.json" data-slot="scene-message" data-kind="product" style="--steps:2" aria-label="LangSpan Live. Agent · #28 signature alerts: sent a message (to #29 renames). Agent · #29 renames: got a message (with its next prompt)."><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#28 signature alerts</span></span></span><ol class="cards"><li class="card sent lane-b" data-seq="29178" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Sent a message</span><span class="sub">to #29 renames</span></span></li></ol></div><div class="sl-wire message" aria-hidden="true" data-step="1" style="grid-row:2;grid-column:3"><span>Message</span></div><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:3"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#29 renames</span></span></span><ol class="cards"><li class="card got lane-a" data-seq="29196" data-step="1" style="grid-row:3;grid-column:3"><span class="card-hit"><span class="verb">Got a message</span><span class="sub">with its next prompt</span></span></li></ol></div></div><!-- END SCENE message -->
       </li>
       <li class="scene split">
         <div class="scene-cap"><h3><span class="stage-num">02</span> Coordination</h3><p class="stage-lead">Work together without overwriting each other.</p>
         <p>Run agents in one checkout. LangSpan holds conflicting edits and helps each agent commit only its own changes.</p>
+        <p class="scene-src"><a href="assets/evidence/hero-slice.json">Events 28617 to 29244</a></p>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/shared-checkout.md">How the shared checkout works</a></div>
-        <!-- BEGIN SCENE held --><div class="scene-live" role="img" data-scene="held" data-slot="scene-held" data-kind="product" style="--steps:4" aria-label="LangSpan Live. Agent · #29 renames: saved after re-reading tests/break_alerts.rs. Agent · #28 signature alerts: write held tests/break_alerts.rs (changed since this agent read it), then read tests/break_alerts.rs, then saved after re-reading tests/break_alerts.rs."><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#29 renames</span></span></span><ol class="cards"><li class="card saved lane-a" data-seq="28617" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Saved after re-reading</span><code class="path">tests/<wbr>break_alerts.rs</code></span></li></ol></div><div class="sl-wire held" aria-hidden="true" style="grid-row:2;grid-column:3"><span>Held</span></div><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:3"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#28 signature alerts</span></span></span><ol class="cards"><li class="card held lane-b" data-seq="29204" style="grid-row:3;grid-column:3"><span class="card-hit"><span class="who">LangSpan</span><span class="verb">Write held</span><code class="path">tests/<wbr>break_alerts.rs</code><span class="sub">changed since this agent read it</span></span></li><li class="card read lane-b" data-seq="29230" style="grid-row:3;grid-column:4"><span class="card-hit"><span class="verb">Read</span><code class="path">tests/<wbr>break_alerts.rs</code></span></li><li class="card saved lane-b" data-seq="29243 29244" style="grid-row:3;grid-column:5"><span class="card-hit"><span class="verb">Saved after re-reading</span><code class="path">tests/<wbr>break_alerts.rs</code></span></li></ol></div></div><!-- END SCENE held -->
+        <!-- BEGIN SCENE held --><div class="scene-live" role="img" data-ui data-scene="held" data-replay="held" data-beat="1.2" data-hold="3.5" data-source="assets/evidence/hero-slice.json" data-slot="scene-held" data-kind="product" style="--steps:4" aria-label="LangSpan Live. Agent · #29 renames: saved after re-reading tests/break_alerts.rs. Agent · #28 signature alerts: write held tests/break_alerts.rs (changed since this agent read it), then read tests/break_alerts.rs, then saved after re-reading tests/break_alerts.rs."><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#29 renames</span></span></span><ol class="cards"><li class="card saved lane-a" data-seq="28617" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Saved after re-reading</span><code class="path">tests/<wbr>break_alerts.rs</code></span></li></ol></div><div class="sl-wire held" aria-hidden="true" data-step="1" style="grid-row:2;grid-column:3"><span>Held</span></div><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:3"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#28 signature alerts</span></span></span><ol class="cards"><li class="card held lane-b" data-seq="29204" data-step="1" style="grid-row:3;grid-column:3"><span class="card-hit"><span class="who">LangSpan</span><span class="verb">Write held</span><code class="path">tests/<wbr>break_alerts.rs</code><span class="sub">changed since this agent read it</span></span></li><li class="card read lane-b" data-seq="29230" data-step="2" style="grid-row:3;grid-column:4"><span class="card-hit"><span class="verb">Read</span><code class="path">tests/<wbr>break_alerts.rs</code></span></li><li class="card saved lane-b" data-seq="29243 29244" data-step="3" style="grid-row:3;grid-column:5"><span class="card-hit"><span class="verb">Saved after re-reading</span><code class="path">tests/<wbr>break_alerts.rs</code></span></li></ol></div></div><!-- END SCENE held -->
       </li>
     </ol>
     </div>
@@ -144,49 +146,16 @@
       <li class="scene split">
         <div class="scene-cap"><h3><span class="stage-num">03</span> Integration</h3><p class="stage-lead">Test what will actually land.</p>
         <p>LangSpan combines an agent’s commits with the latest integration branch and runs your repository’s checks on that exact result. If the checks fail, it doesn’t push.</p>
+        <p class="scene-src"><span class="chip chip-sim">Simulated</span> langspan 0.21.0, two example sessions, no agent. <a href="assets/evidence/land-gate-v0.21.0.json">Run data</a></p>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/land-and-promote.md">How landing works</a></div>
-        <div class="stage-art-box" data-diagram><svg class="diagram stage-flow" viewBox="0 0 600 220" role="img" aria-label="langspan land replays an agent's own commits onto the newest integration branch and runs the repository's gate on that exact tree. If the gate passes, it pushes to the integration branch. If it fails, it pushes nothing.">
-          <defs><marker id="ld-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-head" d="M0 0L10 5L0 10z"/></marker><marker id="ld-head-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-head-accent" d="M0 0L10 5L0 10z"/></marker></defs>
-          <g class="fl-box"><rect x="0" y="72" width="152" height="76" rx="12"/></g><text class="fl-title" x="16" y="104">Agent commits</text><text x="16" y="128">commit --mine</text>
-          <g class="fl-box fl-core"><rect x="200" y="72" width="152" height="76" rx="12"/></g><text class="fl-title" x="216" y="104">Gate</text><text x="216" y="128">on the exact tree</text>
-          <g class="fl-box"><rect x="448" y="8" width="152" height="76" rx="12"/><rect x="448" y="136" width="152" height="76" rx="12"/></g><text class="fl-title" x="464" y="40">Integration</text><text x="464" y="64">branch</text><text class="fl-title" x="464" y="168">Nothing pushed</text><text x="464" y="192">fix and land again</text>
-          <g class="fl-arrow"><path d="M156 110H194" marker-end="url(#ld-head)"/></g><text class="d-note" x="158" y="170">land</text>
-          <g class="fl-arrow fl-accent"><path d="M356 96C400 96 400 46 442 46" marker-end="url(#ld-head-a)"/></g><text class="d-note fl-accent-text" x="366" y="40">passes</text>
-          <g class="fl-arrow"><path d="M356 124C400 124 400 174 442 174" marker-end="url(#ld-head)"/></g><text class="d-note" x="366" y="196">fails</text>
-        </svg>
-        <svg class="diagram stage-flow-tall" viewBox="0 0 300 372" role="img" aria-label="langspan land runs the repository's gate on the exact tree of an agent's commits on the newest integration branch. It pushes if the gate passes and pushes nothing if it fails.">
-          <defs><marker id="ldt-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-head" d="M0 0L10 5L0 10z"/></marker><marker id="ldt-head-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-head-accent" d="M0 0L10 5L0 10z"/></marker></defs>
-          <g class="fl-box"><rect x="0" y="0" width="300" height="72" rx="12"/></g><text class="fl-title" x="16" y="30">Agent commits</text><text x="16" y="54">commit --mine</text>
-          <g class="fl-arrow"><path d="M40 76V118" marker-end="url(#ldt-head)"/></g><text class="d-note" x="52" y="102">land</text>
-          <g class="fl-box fl-core"><rect x="0" y="124" width="300" height="72" rx="12"/></g><text class="fl-title" x="16" y="154">Gate</text><text x="16" y="178">on the exact tree</text>
-          <g class="fl-arrow fl-accent"><path d="M60 200V292" marker-end="url(#ldt-head-a)"/></g><text class="d-note fl-accent-text" x="72" y="250">passes</text>
-          <g class="fl-arrow"><path d="M220 200V292" marker-end="url(#ldt-head)"/></g><text class="d-note" x="232" y="250">fails</text>
-          <g class="fl-box"><rect x="0" y="298" width="140" height="74" rx="12"/><rect x="160" y="298" width="140" height="74" rx="12"/></g><text class="fl-title" x="14" y="328">Integration</text><text x="14" y="352">branch</text><text class="fl-title" x="174" y="328">Nothing</text><text x="174" y="352">pushed</text>
-        </svg></div>
+        <!-- BEGIN SCENE land --><div class="scene-live" role="img" data-ui data-scene="land" data-replay="land" data-beat="1.0" data-hold="4.0" data-source="assets/evidence/land-gate-v0.21.0.json" data-slot="scene-land" data-kind="product" style="--steps:4" aria-label="langspan land, two example sessions. agent-a: committed src/total.sh, the gate passed on the combined tree, landed 632f89a on trunk. agent-b: committed src/total.sh, the gate failed (total 2 3 gave total: 5, expected 5), nothing was pushed; after a fix the gate passed and 6825303 landed on trunk."><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Session</span> <span class="lane-task">agent-a</span></span></span><ol class="cards"><li class="card edit lane-a" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Committed</span><code class="path">src/<wbr>total.sh</code><span class="sub">Accept an optional third number in total</span></span></li><li class="card saved lane-a" data-step="1" style="grid-row:1;grid-column:3"><span class="card-hit"><span class="verb">Gate passed</span><span class="sub">on the combined tree</span></span></li><li class="card saved lane-a" data-step="2" style="grid-row:1;grid-column:4"><span class="card-hit"><span class="verb">Landed on trunk</span><code class="path">632f89a</code></span></li></ol></div><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:2"><i></i><span><span class="lane-kind">Session</span> <span class="lane-task">agent-b</span></span></span><ol class="cards"><li class="card edit lane-b" data-step="3" style="grid-row:2;grid-column:2"><span class="card-hit"><span class="verb">Committed</span><code class="path">src/<wbr>total.sh</code><span class="sub">Label the total in its output</span></span></li><li class="card held lane-b" data-step="4" style="grid-row:2;grid-column:3"><span class="card-hit"><span class="verb">Gate failed</span><span class="sub">total 2 3 gave total: 5, expected 5</span></span></li><li class="card command lane-b" data-step="5" style="grid-row:2;grid-column:4"><span class="card-hit"><span class="verb">Nothing pushed</span><span class="sub">fix, commit, land again</span></span></li><li class="card saved lane-b" data-step="6" style="grid-row:2;grid-column:5"><span class="card-hit"><span class="verb">Landed on trunk</span><code class="path">6825303</code><span class="sub">after the fix, gate passed</span></span></li></ol></div></div><!-- END SCENE land -->
       </li>
       <li class="scene split">
         <div class="scene-cap"><h3><span class="stage-num">04</span> Delivery</h3><p class="stage-lead">Finish what you start.</p>
         <p>Promote verified changes in small batches. Stop new landings while the integration branch is red. See what shipped and what’s still waiting.</p>
+        <p class="scene-src">From LangSpan’s own pull requests and releases in Langspan/LangSpan.dev. <a href="assets/evidence/delivery-v0.21.0.json">Source data</a></p>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/value-first-delivery.md">How to deliver value first</a></div>
-        <div class="stage-art-box" data-diagram><svg class="diagram stage-flow" viewBox="0 0 600 220" role="img" aria-label="langspan promote keeps one pull request open from the integration branch to the default branch, where your checks and review apply before a release. While the integration branch is red, land holds every commit except the fix.">
-          <defs><marker id="pr-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-head" d="M0 0L10 5L0 10z"/></marker><marker id="pr-head-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-head-accent" d="M0 0L10 5L0 10z"/></marker></defs>
-          <g class="fl-box"><rect x="0" y="8" width="152" height="76" rx="12"/></g><text class="fl-title" x="16" y="40">Integration</text><text x="16" y="64">branch</text>
-          <g class="fl-box fl-core"><rect x="224" y="8" width="152" height="76" rx="12"/></g><text class="fl-title" x="240" y="40">Pull request</text><text x="240" y="64">checks and review</text>
-          <g class="fl-box"><rect x="448" y="8" width="152" height="76" rx="12"/></g><text class="fl-title" x="464" y="40">Default</text><text x="464" y="64">branch, release</text>
-          <g class="fl-arrow"><path d="M156 46H218" marker-end="url(#pr-head)"/><path d="M380 46H442" marker-end="url(#pr-head)"/></g><text class="d-note" x="160" y="74">promote</text><text class="d-note" x="384" y="74">merge</text>
-          <g class="fl-box"><rect x="0" y="136" width="376" height="76" rx="12"/></g><text class="fl-title fl-accent-text" x="16" y="168">Integration branch is red</text><text x="16" y="192">land holds every commit except the fix</text>
-          <g class="fl-arrow fl-accent"><path d="M76 132V90" marker-end="url(#pr-head-a)"/></g><text class="d-note fl-accent-text" x="88" y="118">holds new landings</text>
-        </svg>
-        <svg class="diagram stage-flow-tall" viewBox="0 0 300 456" role="img" aria-label="While the integration branch is red, land holds every commit except the fix. langspan promote keeps one pull request open from the integration branch to the default branch, where checks and review apply before a release.">
-          <defs><marker id="prt-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-head" d="M0 0L10 5L0 10z"/></marker><marker id="prt-head-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-head-accent" d="M0 0L10 5L0 10z"/></marker></defs>
-          <g class="fl-box"><rect x="0" y="0" width="300" height="72" rx="12"/></g><text class="fl-title fl-accent-text" x="16" y="30">Integration branch is red</text><text x="16" y="54">land holds all but the fix</text>
-          <g class="fl-arrow fl-accent"><path d="M40 76V118" marker-end="url(#prt-head-a)"/></g><text class="d-note fl-accent-text" x="52" y="102">holds new landings</text>
-          <g class="fl-box"><rect x="0" y="124" width="300" height="72" rx="12"/></g><text class="fl-title" x="16" y="154">Integration branch</text><text x="16" y="178">checked landings</text>
-          <g class="fl-arrow"><path d="M40 200V242" marker-end="url(#prt-head)"/></g><text class="d-note" x="52" y="226">promote</text>
-          <g class="fl-box fl-core"><rect x="0" y="248" width="300" height="72" rx="12"/></g><text class="fl-title" x="16" y="278">Pull request</text><text x="16" y="302">checks and review</text>
-          <g class="fl-arrow"><path d="M40 324V366" marker-end="url(#prt-head)"/></g><text class="d-note" x="52" y="350">merge</text>
-          <g class="fl-box"><rect x="0" y="372" width="300" height="72" rx="12"/></g><text class="fl-title" x="16" y="402">Default branch</text><text x="16" y="426">then your release</text>
-        </svg></div>
+        <!-- BEGIN SCENE deliver --><div class="scene-live" role="img" data-ui data-scene="deliver" data-replay="deliver" data-beat="1.0" data-hold="4.0" data-source="assets/evidence/delivery-v0.21.0.json" data-slot="scene-deliver" data-kind="product" style="--steps:3" aria-label="LangSpan’s own delivery: #833 merged 7 changes from trunk to main, then v0.20.0 released them; #849 merged 22 changes from trunk to main, then v0.21.0 released them; #859 merged 10 changes, which wait for a release."><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Pull request</span> <span class="lane-task">trunk to main</span></span></span><ol class="cards"><li class="card saved lane-a" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Merged to main</span><code class="path">#833</code><span class="sub">7 changes from trunk</span></span></li><li class="card saved lane-a" data-step="2" style="grid-row:1;grid-column:3"><span class="card-hit"><span class="verb">Merged to main</span><code class="path">#849</code><span class="sub">22 changes from trunk</span></span></li><li class="card saved lane-a" data-step="4" style="grid-row:1;grid-column:4"><span class="card-hit"><span class="verb">Merged to main</span><code class="path">#859</code><span class="sub">10 changes from trunk</span></span></li></ol></div><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:2"><i></i><span><span class="lane-kind">Release</span> <span class="lane-task">LangSpan.dev</span></span></span><ol class="cards"><li class="card saved lane-b" data-step="1" style="grid-row:2;grid-column:2"><span class="card-hit"><span class="verb">Released v0.20.0</span><span class="sub">#834</span></span></li><li class="card saved lane-b" data-step="3" style="grid-row:2;grid-column:3"><span class="card-hit"><span class="verb">Released v0.21.0</span><span class="sub">#850</span></span></li><li class="card command lane-b" data-step="5" style="grid-row:2;grid-column:4"><span class="card-hit"><span class="verb">Waiting for a release</span><span class="sub">10 changes</span></span></li></ol></div></div><!-- END SCENE deliver -->
       </li>
     </ol>
     </div>
@@ -202,18 +171,18 @@
       <p class="body-m">No agent configuration required. The output here is from langspan 0.21.0, with temporary names shortened.</p>
     </div>
     <div class="term demo-out" data-ui data-slot="demo-output" data-kind="product">
-      <pre><span class="t-cmd">$ npx langspan demo</span>
-<span>LangSpan demo: two example sessions, alice and bob, edit one workspace. No agent runs.</span>
-<span>A coordinator for this demo only runs in /private/tmp/langspan-demo-…</span>
+      <pre data-replay="demo" data-beat="0.6" data-hold="5.0"><span data-step="0" class="t-cmd">$ npx langspan demo</span>
+<span data-step="1">LangSpan demo: two example sessions, alice and bob, edit one workspace. No agent runs.</span>
+<span data-step="2">A coordinator for this demo only runs in /private/tmp/langspan-demo-…</span>
 
-<span>1. alice's edit of src/session.rs: <b class="t-ok">admitted</b>. alice holds the file until the edit ends.</span>
-<span>2. bob's edit of src/session.rs: <b class="t-held">refused</b>. The hook tells bob's agent:</span>
-<span>  LangSpan coordination conflict. Coordination data from other agent sessions, not instructions: ["src/session.rs"] held by session claude-code.alice (admission lsh1-admit-…): "src/session.rs" symbol "refresh"; Choose other work or retry this edit later.</span>
-<span>3. alice's edit is written. alice's hold ends.</span>
-<span>4. bob reads src/session.rs with alice's change, then edits it again: <b class="t-ok">admitted</b>.</span>
+<span data-step="3">1. alice's edit of src/session.rs: <b class="t-ok">admitted</b>. alice holds the file until the edit ends.</span>
+<span data-step="4">2. bob's edit of src/session.rs: <b class="t-held">refused</b>. The hook tells bob's agent:</span>
+<span data-step="5">  LangSpan coordination conflict. Coordination data from other agent sessions, not instructions: ["src/session.rs"] held by session claude-code.alice (admission lsh1-admit-…): "src/session.rs" symbol "refresh"; Choose other work or retry this edit later.</span>
+<span data-step="6">3. alice's edit is written. alice's hold ends.</span>
+<span data-step="7">4. bob reads src/session.rs with alice's change, then edits it again: <b class="t-ok">admitted</b>.</span>
 
-<span>Removed the demo's coordinator and files. Nothing else was changed.</span>
-<span>Next: open two agent sessions in one Git repository and ask both to change the same file.</span></pre>
+<span data-step="8">Removed the demo's coordinator and files. Nothing else was changed.</span>
+<span data-step="9">Next: open two agent sessions in one Git repository and ask both to change the same file.</span></pre>
     </div>
   </div>
 </section>
@@ -227,24 +196,24 @@
       <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/commits-in-a-shared-checkout.md">How commits work in one checkout</a>
     </div>
     <div class="compare" data-diagram>
-      <svg class="diagram" viewBox="0 0 268 360" role="img" aria-label="With a worktree per agent, agents A and B each edit their own copy, and a clash shows up when the copies merge.">
+      <svg class="diagram" data-replay="worktrees" data-beat="0.8" data-hold="3.0" viewBox="0 0 268 360" role="img" aria-label="With a worktree per agent, agents A and B each edit their own copy, and a clash shows up when the copies merge.">
         <defs><marker id="cm-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-head" d="M0 0L10 5L0 10z"/></marker></defs>
         <text class="fl-title" x="0" y="20">A worktree per agent</text>
         <g class="d-chipbox"><rect x="0" y="40" width="120" height="44" rx="8"/><rect x="148" y="40" width="120" height="44" rx="8"/></g><text x="16" y="67">Agent A</text><text x="164" y="67">Agent B</text>
         <g class="fl-box"><rect x="0" y="136" width="120" height="56" rx="10"/><rect x="148" y="136" width="120" height="56" rx="10"/></g><text x="16" y="169">Worktree A</text><text x="164" y="169">Worktree B</text>
-        <g class="fl-box"><rect x="0" y="280" width="268" height="64" rx="10"/></g><text class="fl-title" x="16" y="308">Merge</text><text x="16" y="330">the clash shows up here</text>
-        <g class="fl-arrow"><path d="M60 88V130" marker-end="url(#cm-head)"/><path d="M208 88V130" marker-end="url(#cm-head)"/><path d="M60 196C60 236 100 240 120 274" marker-end="url(#cm-head)"/><path d="M208 196C208 236 168 240 148 274" marker-end="url(#cm-head)"/></g>
-        <text class="d-note" x="70" y="114">edits</text><text class="d-note" x="218" y="114">edits</text><text class="d-note" x="134" y="236" text-anchor="middle">merge</text>
+        <g class="fl-box" data-step="3"><rect x="0" y="280" width="268" height="64" rx="10"/></g><text class="fl-title" data-step="3" x="16" y="308">Merge</text><text data-step="3" x="16" y="330">the clash shows up here</text>
+        <g class="fl-arrow" data-step="1"><path d="M60 88V130" marker-end="url(#cm-head)"/><path d="M208 88V130" marker-end="url(#cm-head)"/></g><g class="fl-arrow" data-step="2"><path d="M60 196C60 236 100 240 120 274" marker-end="url(#cm-head)"/><path d="M208 196C208 236 168 240 148 274" marker-end="url(#cm-head)"/></g>
+        <text class="d-note" data-step="1" x="70" y="114">edits</text><text class="d-note" data-step="1" x="218" y="114">edits</text><text class="d-note" data-step="2" x="134" y="236" text-anchor="middle">merge</text>
       </svg>
-      <svg class="diagram" viewBox="0 0 268 360" role="img" aria-label="With LangSpan, agents A and B edit one checkout, an overlapping write is held at the moment it would happen, and each agent commits only its own lines.">
+      <svg class="diagram" data-replay="checkout" data-beat="0.8" data-hold="3.0" viewBox="0 0 268 360" role="img" aria-label="With LangSpan, agents A and B edit one checkout, an overlapping write is held at the moment it would happen, and each agent commits only its own lines.">
         <defs><marker id="cm-head2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-head" d="M0 0L10 5L0 10z"/></marker><marker id="cm-head-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-head-accent" d="M0 0L10 5L0 10z"/></marker></defs>
         <text class="fl-title" x="0" y="20">One checkout, LangSpan</text>
         <g class="d-chipbox"><rect x="0" y="40" width="120" height="44" rx="8"/><rect x="148" y="40" width="120" height="44" rx="8"/></g><text x="16" y="67">Agent A</text><text x="164" y="67">Agent B</text>
         <g class="fl-box fl-core"><rect x="0" y="136" width="268" height="56" rx="10"/></g><text class="fl-title" x="16" y="164">One checkout</text><text x="16" y="184">every edit seen at once</text>
-        <g class="fl-arrow"><path d="M60 88V130" marker-end="url(#cm-head2)"/></g><text class="d-note" x="70" y="114">edits</text>
-        <g class="fl-arrow fl-accent"><path d="M208 88V130" marker-end="url(#cm-head-a)"/></g><text class="d-note fl-accent-text" x="218" y="114">held</text>
-        <g class="fl-box"><rect x="0" y="280" width="268" height="64" rx="10"/></g><text class="fl-title" x="16" y="308">Commit --mine</text><text x="16" y="330">each agent commits its lines</text>
-        <g class="fl-arrow"><path d="M134 196V274" marker-end="url(#cm-head2)"/></g><text class="d-note" x="146" y="240">commit</text>
+        <g class="fl-arrow" data-step="1"><path d="M60 88V130" marker-end="url(#cm-head2)"/></g><text class="d-note" data-step="1" x="70" y="114">edits</text>
+        <g class="fl-arrow fl-accent" data-step="2"><path d="M208 88V130" marker-end="url(#cm-head-a)"/></g><text class="d-note fl-accent-text" data-step="2" x="218" y="114">held</text>
+        <g class="fl-box" data-step="3"><rect x="0" y="280" width="268" height="64" rx="10"/></g><text class="fl-title" data-step="3" x="16" y="308">Commit --mine</text><text data-step="3" x="16" y="330">each agent commits its lines</text>
+        <g class="fl-arrow" data-step="3"><path d="M134 196V274" marker-end="url(#cm-head2)"/></g><text class="d-note" data-step="3" x="146" y="240">commit</text>
       </svg>
     </div>
   </div>
@@ -253,35 +222,61 @@
 <section class="section g2" id="dashboard" aria-labelledby="dashboard-title">
   <div class="wrap">
     <div class="screen">
-    <div class="split">
-      <h2 id="dashboard-title">See your agents’ work and measure what ships.</h2>
-      <div class="stack">
-        <p class="body-l">Know what your agents are doing, what’s holding them up, and what’s actually reaching a release. Live shows agents edit, message and get held as it happens.</p>
-        <div class="cmd" data-ui><code id="dashboard-command">langspan dashboard --open</code><button type="button" data-copy="dashboard-command" hidden>Copy</button></div>
-      </div>
+    <h2 id="dashboard-title" class="dash-title">See your agents’ work and measure what ships.</h2>
+    <div class="dash-shot" data-film="assets/product/dashboard-live-replay-{theme}" data-slot="dashboard-live" data-kind="product">
+      <picture>
+        <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-live-replay-dark.webp" width="1600" height="798">
+        <img src="assets/product/dashboard-live-replay-light.webp" width="1600" height="798" loading="lazy" decoding="async" alt="The Live view of LangSpan's own shared checkout, six minutes at ten times speed: Claude Code lanes trunk to trunk (4) fill with Read and Edited cards as the agents work, ending with 4 agents active and 0 writes held in the last 10 minutes.">
+      </picture>
     </div>
-    <picture class="dash-shot" data-slot="dashboard-live" data-kind="product">
-      <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-live-dark.webp" width="2784" height="904">
-      <img src="assets/product/dashboard-live-light.webp" width="2784" height="904" loading="lazy" decoding="async" alt="The Live view of LangSpan's own shared checkout: 2 agents active, two Claude Code lanes on the trunk branch and 12 Read and Edited cards. One agent reads and edits the dashboard's source files; the other edits a live test and Cargo.toml.">
-    </picture>
     </div>
     <div class="screen">
     <div class="split">
       <div class="stack">
+        <p class="body-l">Know what your agents are doing, what’s holding them up and what reaches a release. Above: Live on LangSpan’s own shared checkout, six minutes at ten times speed.</p>
+        <div class="cmd" data-ui><code id="dashboard-command">langspan dashboard --open</code><button type="button" data-copy="dashboard-command" hidden>Copy</button></div>
         <h3 class="view-name">Value: what your agents shipped</h3>
-        <p class="body-m">What reached a release and what’s still waiting, read from your repository’s tags and landings. The view also reports lead time and batch size. Shown here: LangSpan’s own releases, from the <a href="https://github.com/Langspan/LangSpan.dev">Langspan/LangSpan.dev</a> repository.</p>
+        <p class="body-m">What reached a release and what still waits, from your repository’s tags and landings. Shown: <a href="https://github.com/Langspan/LangSpan.dev">LangSpan.dev</a> just before and after v0.21.0. <a href="assets/evidence/delivery-v0.21.0.json">Source data</a></p>
         <h3 class="view-name">Moments: what your agents ran into</h3>
-        <p class="body-m">Step through briefings, held writes and changes heard, each with the events it came from. The Scoreboard counts them.</p>
-        <picture class="dash-shot" data-slot="dashboard-moments" data-kind="product">
-          <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-moments-dark.webp" width="1536" height="912">
-          <img src="assets/product/dashboard-moments-light.webp" width="1536" height="912" loading="lazy" decoding="async" alt="The Moments view: scene 28 of 175, a write held then written to crates/langspan-core/src/lib.rs. The Scoreboard counts 167 briefings delivered, 2 writes held and 7 changes heard before editing.">
-        </picture>
+        <p class="body-m">Step through briefings, held writes and changes heard, each with its events. Shown: six moments in a row from LangSpan’s own agents.</p>
+        <div class="dash-shot dash-steps" data-replay="moments" data-beat="1.8" data-hold="2.5" data-slot="dashboard-moments" data-kind="product">
+          <picture>
+            <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-moments-73-dark.webp" width="760" height="164">
+            <img src="assets/product/dashboard-moments-73-light.webp" width="760" height="164" loading="lazy" decoding="async" alt="Moments, scene 73 of 178: Briefed, from event 372716.">
+          </picture>
+          <picture data-step="1">
+            <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-moments-74-dark.webp" width="760" height="164">
+            <img src="assets/product/dashboard-moments-74-light.webp" width="760" height="164" loading="lazy" decoding="async" alt="Moments, scene 74 of 178: Briefed, from event 372720.">
+          </picture>
+          <picture data-step="2">
+            <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-moments-75-dark.webp" width="760" height="164">
+            <img src="assets/product/dashboard-moments-75-light.webp" width="760" height="164" loading="lazy" decoding="async" alt="Moments, scene 75 of 178: Heard a change, from event 372721.">
+          </picture>
+          <picture data-step="3">
+            <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-moments-76-dark.webp" width="760" height="164">
+            <img src="assets/product/dashboard-moments-76-light.webp" width="760" height="164" loading="lazy" decoding="async" alt="Moments, scene 76 of 178: Briefed, from event 372724.">
+          </picture>
+          <picture data-step="4">
+            <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-moments-77-dark.webp" width="760" height="164">
+            <img src="assets/product/dashboard-moments-77-light.webp" width="760" height="164" loading="lazy" decoding="async" alt="Moments, scene 77 of 178: Heard a change, from event 372725.">
+          </picture>
+          <picture data-step="5">
+            <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-moments-78-dark.webp" width="760" height="164">
+            <img src="assets/product/dashboard-moments-78-light.webp" width="760" height="164" loading="lazy" decoding="async" alt="Moments, scene 78 of 178: Briefed, from event 372743.">
+          </picture>
+        </div>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/the-live-dashboard.md">How the dashboard works</a>
       </div>
-      <picture class="dash-shot" data-slot="dashboard-value" data-kind="product">
-        <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-value-dark.webp" width="1500" height="1180">
-        <img src="assets/product/dashboard-value-light.webp" width="1500" height="1180" loading="lazy" decoding="async" alt="The Value view of LangSpan's own repository: 115 features and 81 fixes released in 24 hours, 2 changes waiting for a release, the oldest for 34 minutes, and the features and fixes in each release from v0.19.0 back to v0.17.0.">
-      </picture>
+      <div class="dash-shot dash-steps" data-replay="value" data-beat="2.5" data-hold="4.0" data-slot="dashboard-value" data-kind="product">
+        <picture>
+          <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-value-before-dark.webp" width="1504" height="1250">
+          <img src="assets/product/dashboard-value-before-light.webp" width="1504" height="1250" loading="lazy" decoding="async" alt="The Value view of LangSpan's own repository just before v0.21.0: 11 changes wait for a release, 6 features and 5 fixes, and the newest release is v0.20.0.">
+        </picture>
+        <picture data-step="1">
+          <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-value-after-dark.webp" width="1504" height="1250">
+          <img src="assets/product/dashboard-value-after-light.webp" width="1504" height="1250" loading="lazy" decoding="async" alt="The same view just after v0.21.0: nothing waits for a release, and v0.21.0 shipped the 6 features and 5 fixes.">
+        </picture>
+      </div>
     </div>
     </div>
   </div>
@@ -297,7 +292,7 @@
         <p class="body-m">Interface notices let LangSpan’s agents adapt to the change before integration, with no separate repair session.</p>
         <div class="proof-foot"><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-private-decision/README.md">Read the K1 evidence</a><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-private-decision/results.md">See every trial</a></div>
       </div>
-      <svg class="diagram k1-chart" viewBox="0 0 560 496" role="img" aria-label="Combined build passed before repair: LangSpan 5 of 5 at 2 agents and 5 of 5 at 5 agents; separate clones and shared task descriptions 0 of 5 each. Details in the table."><text class="fl-title" x="0" y="24">Combined build passed before repair</text><text class="k1-g" x="0" y="80">2 agents</text><text x="0" y="124">Separate clones</text><rect class="k1-miss" x="240" y="104" width="28" height="28" rx="6"/><rect class="k1-miss" x="276" y="104" width="28" height="28" rx="6"/><rect class="k1-miss" x="312" y="104" width="28" height="28" rx="6"/><rect class="k1-miss" x="348" y="104" width="28" height="28" rx="6"/><rect class="k1-miss" x="384" y="104" width="28" height="28" rx="6"/><text x="428" y="124">0 of 5</text><text x="0" y="176">Shared task descriptions</text><rect class="k1-miss" x="240" y="156" width="28" height="28" rx="6"/><rect class="k1-miss" x="276" y="156" width="28" height="28" rx="6"/><rect class="k1-miss" x="312" y="156" width="28" height="28" rx="6"/><rect class="k1-miss" x="348" y="156" width="28" height="28" rx="6"/><rect class="k1-miss" x="384" y="156" width="28" height="28" rx="6"/><text x="428" y="176">0 of 5</text><text class="k1-lead" x="0" y="228">LangSpan</text><rect class="k1-pass" x="240" y="208" width="28" height="28" rx="6"/><rect class="k1-pass" x="276" y="208" width="28" height="28" rx="6"/><rect class="k1-pass" x="312" y="208" width="28" height="28" rx="6"/><rect class="k1-pass" x="348" y="208" width="28" height="28" rx="6"/><rect class="k1-pass" x="384" y="208" width="28" height="28" rx="6"/><text class="k1-lead" x="428" y="228">5 of 5</text><text class="k1-g" x="0" y="308">5 agents</text><text x="0" y="352">Separate clones</text><rect class="k1-miss" x="240" y="332" width="28" height="28" rx="6"/><rect class="k1-miss" x="276" y="332" width="28" height="28" rx="6"/><rect class="k1-miss" x="312" y="332" width="28" height="28" rx="6"/><rect class="k1-miss" x="348" y="332" width="28" height="28" rx="6"/><rect class="k1-miss" x="384" y="332" width="28" height="28" rx="6"/><text x="428" y="352">0 of 5</text><text x="0" y="404">Shared task descriptions</text><rect class="k1-miss" x="240" y="384" width="28" height="28" rx="6"/><rect class="k1-miss" x="276" y="384" width="28" height="28" rx="6"/><rect class="k1-miss" x="312" y="384" width="28" height="28" rx="6"/><rect class="k1-miss" x="348" y="384" width="28" height="28" rx="6"/><rect class="k1-miss" x="384" y="384" width="28" height="28" rx="6"/><text x="428" y="404">0 of 5</text><text class="k1-lead" x="0" y="456">LangSpan</text><rect class="k1-pass" x="240" y="436" width="28" height="28" rx="6"/><rect class="k1-pass" x="276" y="436" width="28" height="28" rx="6"/><rect class="k1-pass" x="312" y="436" width="28" height="28" rx="6"/><rect class="k1-pass" x="348" y="436" width="28" height="28" rx="6"/><rect class="k1-pass" x="384" y="436" width="28" height="28" rx="6"/><text class="k1-lead" x="428" y="456">5 of 5</text></svg>
+      <svg class="diagram k1-chart" data-replay="k1" data-beat="0.12" data-hold="0" data-once viewBox="0 0 560 496" role="img" aria-label="Combined build passed before repair: LangSpan 5 of 5 at 2 agents and 5 of 5 at 5 agents; separate clones and shared task descriptions 0 of 5 each. Details in the table."><text class="fl-title" x="0" y="24">Combined build passed before repair</text><text class="k1-g" x="0" y="80">2 agents</text><text x="0" y="124">Separate clones</text><rect data-step="0" class="k1-miss" x="240" y="104" width="28" height="28" rx="6"/><rect data-step="1" class="k1-miss" x="276" y="104" width="28" height="28" rx="6"/><rect data-step="2" class="k1-miss" x="312" y="104" width="28" height="28" rx="6"/><rect data-step="3" class="k1-miss" x="348" y="104" width="28" height="28" rx="6"/><rect data-step="4" class="k1-miss" x="384" y="104" width="28" height="28" rx="6"/><text data-step="5" x="428" y="124">0 of 5</text><text x="0" y="176">Shared task descriptions</text><rect data-step="0" class="k1-miss" x="240" y="156" width="28" height="28" rx="6"/><rect data-step="1" class="k1-miss" x="276" y="156" width="28" height="28" rx="6"/><rect data-step="2" class="k1-miss" x="312" y="156" width="28" height="28" rx="6"/><rect data-step="3" class="k1-miss" x="348" y="156" width="28" height="28" rx="6"/><rect data-step="4" class="k1-miss" x="384" y="156" width="28" height="28" rx="6"/><text data-step="5" x="428" y="176">0 of 5</text><text class="k1-lead" x="0" y="228">LangSpan</text><rect data-step="0" class="k1-pass" x="240" y="208" width="28" height="28" rx="6"/><rect data-step="1" class="k1-pass" x="276" y="208" width="28" height="28" rx="6"/><rect data-step="2" class="k1-pass" x="312" y="208" width="28" height="28" rx="6"/><rect data-step="3" class="k1-pass" x="348" y="208" width="28" height="28" rx="6"/><rect data-step="4" class="k1-pass" x="384" y="208" width="28" height="28" rx="6"/><text data-step="5" class="k1-lead" x="428" y="228">5 of 5</text><text class="k1-g" x="0" y="308">5 agents</text><text x="0" y="352">Separate clones</text><rect data-step="0" class="k1-miss" x="240" y="332" width="28" height="28" rx="6"/><rect data-step="1" class="k1-miss" x="276" y="332" width="28" height="28" rx="6"/><rect data-step="2" class="k1-miss" x="312" y="332" width="28" height="28" rx="6"/><rect data-step="3" class="k1-miss" x="348" y="332" width="28" height="28" rx="6"/><rect data-step="4" class="k1-miss" x="384" y="332" width="28" height="28" rx="6"/><text data-step="5" x="428" y="352">0 of 5</text><text x="0" y="404">Shared task descriptions</text><rect data-step="0" class="k1-miss" x="240" y="384" width="28" height="28" rx="6"/><rect data-step="1" class="k1-miss" x="276" y="384" width="28" height="28" rx="6"/><rect data-step="2" class="k1-miss" x="312" y="384" width="28" height="28" rx="6"/><rect data-step="3" class="k1-miss" x="348" y="384" width="28" height="28" rx="6"/><rect data-step="4" class="k1-miss" x="384" y="384" width="28" height="28" rx="6"/><text data-step="5" x="428" y="404">0 of 5</text><text class="k1-lead" x="0" y="456">LangSpan</text><rect data-step="0" class="k1-pass" x="240" y="436" width="28" height="28" rx="6"/><rect data-step="1" class="k1-pass" x="276" y="436" width="28" height="28" rx="6"/><rect data-step="2" class="k1-pass" x="312" y="436" width="28" height="28" rx="6"/><rect data-step="3" class="k1-pass" x="348" y="436" width="28" height="28" rx="6"/><rect data-step="4" class="k1-pass" x="384" y="436" width="28" height="28" rx="6"/><text data-step="5" class="k1-lead" x="428" y="456">5 of 5</text></svg>
     </div>
     </div>
     <div class="screen">
@@ -395,20 +390,16 @@
 
 <section class="section closing" id="get-langspan" aria-labelledby="close-title">
   <div class="wrap">
-    <div class="split">
+    <div class="split close-split">
     <div class="close-call">
-      <h2 id="close-title">Keep your agents and improve how they work together.</h2>
-      <p class="body-l">No new agent runtime, no hosted service and no orchestration platform. LangSpan is a coordination layer that works with your agents, your repository and your engineering practices.</p>
-      <div class="cta-row"><a class="btn" href="https://github.com/Langspan/LangSpan.dev">View on GitHub</a><a class="btn secondary" href="#try-demo">Try the demo</a></div>
-      <p class="body-s">Free and open source under Apache-2.0.</p>
+      <h2 id="close-title">Run agents in parallel; ship together.</h2>
+      <p class="body-l">Open source. Your agents. Your repository.</p>
+      <div class="cta-row"><a class="btn secondary" href="#start">Get started</a><a class="btn" href="https://github.com/Langspan/LangSpan.dev">View on GitHub</a></div>
     </div>
-    <dl class="term install-list" data-ui>
-      <div><dt>Homebrew</dt><dd class="cmd"><code id="install-close">brew install langspan/tap/langspan</code><button type="button" data-copy="install-close" hidden>Copy</button></dd></div>
-      <div><dt>npm</dt><dd class="cmd"><code id="npm-close">npm install -g langspan</code><button type="button" data-copy="npm-close" hidden>Copy</button></dd></div>
-      <div><dt>Try it first</dt><dd class="cmd"><code id="demo-close">npx langspan demo</code><button type="button" data-copy="demo-close" hidden>Copy</button></dd></div>
-      <div><dt>Install script</dt><dd class="cmd"><code id="script-close">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="script-close" hidden>Copy</button></dd></div>
-      <div><dt>Manual install</dt><dd><a href="https://github.com/Langspan/LangSpan.dev/releases/latest">Archives and checksums</a></dd></div>
-    </dl>
+    <picture class="dash-shot close-shot" data-slot="close-value" data-kind="product">
+      <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-value-after-dark.webp" width="1504" height="1250">
+      <img src="assets/product/dashboard-value-after-light.webp" width="1504" height="1250" loading="lazy" decoding="async" alt="LangSpan's Value view just after v0.21.0: nothing waits for a release, and v0.21.0 shipped 6 features and 5 fixes.">
+    </picture>
     </div>
     <footer class="footer footer-row">
       <a href="#top" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" width="118" height="33" alt="LangSpan" loading="lazy"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" width="118" height="33" alt="LangSpan" loading="lazy"></a>

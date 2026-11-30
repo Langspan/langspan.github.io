@@ -1,0 +1,253 @@
+{
+ "name": "Integration scene: langspan land, gate passing and failing",
+ "kind": "Simulated",
+ "recorded": "A controlled run of the released langspan 0.21.0 binary (npm package langspan@0.21.0, SHA-256 c85960932518975bfef3f46dfaf0d098a1a9acfb9a02f7c0eab356c0fbde2ef8) on 30 November 2026 at 03:05 to 03:08 UTC, in a temporary Git repository with a local bare remote. Two example sessions, agent-a and agent-b, were registered with `langspan session start`; no agent ran. The commits were written by hand for the run; the gate, the landings, the pushes and the outputs are the CLI's own. The temporary path is shortened to <temp>.",
+ "land_json": {
+  "version": 1,
+  "onto": "trunk",
+  "gate": [
+   "sh",
+   "scripts/land-gate.sh"
+  ]
+ },
+ "gate_script": "#!/bin/sh\nset -e\necho \"gate: checking src/total.sh\"\nsh -n src/total.sh\nout=$(sh src/total.sh 2 3)\nif [ \"$out\" != \"5\" ]; then echo \"gate: total 2 3 gave $out, expected 5\"; exit 1; fi\necho \"gate: total 2 3 = 5, pass\"\n",
+ "steps": [
+  {
+   "session": "agent-a",
+   "commit": "Accept an optional third number in total",
+   "command": "langspan land 5b49a6c --session agent-a",
+   "exit": 0,
+   "output": "Landed 632f89af04afb88fb605df948d4b59dec898d0ec on origin/trunk, on check lsh1-check-7bbdb695dfc4c8b0930f14f5fbe9cb97 for exactly its tree. Your local branches were not changed.\nLANDED 632f89af04afb88fb605df948d4b59dec898d0ec on origin/trunk: 1 commit(s), the gate passed on exactly its tree."
+  },
+  {
+   "session": "agent-b",
+   "commit": "Label the total in its output",
+   "command": "langspan land ffe282d --session agent-b",
+   "exit": 1,
+   "output": "gate: checking src/total.sh\ngate: total 2 3 gave total: 5, expected 5\nNot landed: land-gate failed (exit 1) on the combined tree 16b65a33cb6d5347613dfbd658f2e3da347d1714.\nNothing was pushed. The gate `sh scripts/land-gate.sh` did not pass on top of origin/trunk; its whole output is in <temp>/state/land-gate-example.log. Fix it here, commit with --mine and land again."
+  },
+  {
+   "session": "agent-b",
+   "commit": "Label the total only when LABEL is set",
+   "command": "langspan land ffe282d a076b81 --session agent-b",
+   "exit": 0,
+   "output": "Landed 6825303540f3c445ffeb12c2b317063ebfe325f8 on origin/trunk, on check lsh1-check-637f86fde14be1e9b85504147e196117 for exactly its tree. Your local branches were not changed.\nLANDED 6825303540f3c445ffeb12c2b317063ebfe325f8 on origin/trunk: 2 commit(s), the gate passed on exactly its tree."
+  }
+ ],
+ "trunk_after": [
+  "6825303 Label the total only when LABEL is set",
+  "b726df5 Label the total in its output",
+  "632f89a Accept an optional third number in total",
+  "4110c8b Initial project"
+ ],
+ "coordinator_events": [
+  {
+   "seq": 15,
+   "event": {
+    "type": "turn_taken",
+    "turn": {
+     "turn_id": "lsh1-land-eced3414b7f69017b3fdfb9aa04a897f",
+     "workspace_id": "example",
+     "onto": "trunk",
+     "session_id": "agent-a",
+     "taken_ms": 2357471688,
+     "expires_at_ms": 2357531688,
+     "generation": 1
+    }
+   }
+  },
+  {
+   "seq": 17,
+   "event": {
+    "type": "check_recorded",
+    "check": {
+     "check_id": "lsh1-check-7bbdb695dfc4c8b0930f14f5fbe9cb97",
+     "workspace_id": "example",
+     "name": "land-gate",
+     "command": "sh scripts/land-gate.sh",
+     "tree_oid": "1ccc38bd6aad5726d98beef2c548975b107eaa04",
+     "head_oid": "632f89af04afb88fb605df948d4b59dec898d0ec",
+     "inputs": [
+      "4110c8b62004a71b23e9841d6b2c24636f12a4c6",
+      "632f89af04afb88fb605df948d4b59dec898d0ec"
+     ],
+     "result": {
+      "type": "passed"
+     },
+     "duration_ms": 36,
+     "recorded_ms": 2357472100,
+     "generation": 1
+    }
+   }
+  },
+  {
+   "seq": 19,
+   "event": {
+    "type": "landed",
+    "landing": {
+     "landing_id": "lsh1-land-eced3414b7f69017b3fdfb9aa04a897f",
+     "workspace_id": "example",
+     "onto": "trunk",
+     "commit_oid": "632f89af04afb88fb605df948d4b59dec898d0ec",
+     "tree_oid": "1ccc38bd6aad5726d98beef2c548975b107eaa04",
+     "inputs": [
+      "4110c8b62004a71b23e9841d6b2c24636f12a4c6",
+      "632f89af04afb88fb605df948d4b59dec898d0ec"
+     ],
+     "check_id": "lsh1-check-7bbdb695dfc4c8b0930f14f5fbe9cb97"
+    }
+   }
+  },
+  {
+   "seq": 20,
+   "event": {
+    "type": "turn_released",
+    "workspace_id": "example",
+    "onto": "trunk",
+    "turn_id": "lsh1-land-eced3414b7f69017b3fdfb9aa04a897f",
+    "attempts": [
+     {
+      "target_oid": "4110c8b62004a71b23e9841d6b2c24636f12a4c6",
+      "commit_oid": "632f89af04afb88fb605df948d4b59dec898d0ec",
+      "result": {
+       "type": "landed"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "seq": 25,
+   "event": {
+    "type": "turn_taken",
+    "turn": {
+     "turn_id": "lsh1-land-54268c2fb8e33e077a9e0cb270df5889",
+     "workspace_id": "example",
+     "onto": "trunk",
+     "session_id": "agent-b",
+     "taken_ms": 2357477178,
+     "expires_at_ms": 2357537178,
+     "generation": 1
+    }
+   }
+  },
+  {
+   "seq": 27,
+   "event": {
+    "type": "check_recorded",
+    "check": {
+     "check_id": "lsh1-check-d311fff5440e0fc0cd4c8f2e66af061f",
+     "workspace_id": "example",
+     "name": "land-gate",
+     "command": "sh scripts/land-gate.sh",
+     "tree_oid": "16b65a33cb6d5347613dfbd658f2e3da347d1714",
+     "head_oid": "4f98e472e9107cab466c1a56dea942d67da9a440",
+     "inputs": [
+      "632f89af04afb88fb605df948d4b59dec898d0ec",
+      "4f98e472e9107cab466c1a56dea942d67da9a440"
+     ],
+     "result": {
+      "type": "failed",
+      "exit_code": 1
+     },
+     "duration_ms": 28,
+     "recorded_ms": 2357477576,
+     "generation": 1
+    }
+   }
+  },
+  {
+   "seq": 28,
+   "event": {
+    "type": "turn_released",
+    "workspace_id": "example",
+    "onto": "trunk",
+    "turn_id": "lsh1-land-54268c2fb8e33e077a9e0cb270df5889",
+    "attempts": [
+     {
+      "target_oid": "632f89af04afb88fb605df948d4b59dec898d0ec",
+      "commit_oid": "4f98e472e9107cab466c1a56dea942d67da9a440",
+      "result": {
+       "type": "check_failed"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "seq": 33,
+   "event": {
+    "type": "turn_taken",
+    "turn": {
+     "turn_id": "lsh1-land-377f8090d535931132c90f987e88fe62",
+     "workspace_id": "example",
+     "onto": "trunk",
+     "session_id": "agent-b",
+     "taken_ms": 2357485111,
+     "expires_at_ms": 2357545111,
+     "generation": 1
+    }
+   }
+  },
+  {
+   "seq": 35,
+   "event": {
+    "type": "check_recorded",
+    "check": {
+     "check_id": "lsh1-check-637f86fde14be1e9b85504147e196117",
+     "workspace_id": "example",
+     "name": "land-gate",
+     "command": "sh scripts/land-gate.sh",
+     "tree_oid": "a0bc077dcbf2f7c807fbe1f0258cfed71214a44f",
+     "head_oid": "6825303540f3c445ffeb12c2b317063ebfe325f8",
+     "inputs": [
+      "632f89af04afb88fb605df948d4b59dec898d0ec",
+      "6825303540f3c445ffeb12c2b317063ebfe325f8"
+     ],
+     "result": {
+      "type": "passed"
+     },
+     "duration_ms": 29,
+     "recorded_ms": 2357485330,
+     "generation": 1
+    }
+   }
+  },
+  {
+   "seq": 37,
+   "event": {
+    "type": "landed",
+    "landing": {
+     "landing_id": "lsh1-land-377f8090d535931132c90f987e88fe62",
+     "workspace_id": "example",
+     "onto": "trunk",
+     "commit_oid": "6825303540f3c445ffeb12c2b317063ebfe325f8",
+     "tree_oid": "a0bc077dcbf2f7c807fbe1f0258cfed71214a44f",
+     "inputs": [
+      "632f89af04afb88fb605df948d4b59dec898d0ec",
+      "6825303540f3c445ffeb12c2b317063ebfe325f8"
+     ],
+     "check_id": "lsh1-check-637f86fde14be1e9b85504147e196117"
+    }
+   }
+  },
+  {
+   "seq": 38,
+   "event": {
+    "type": "turn_released",
+    "workspace_id": "example",
+    "onto": "trunk",
+    "turn_id": "lsh1-land-377f8090d535931132c90f987e88fe62",
+    "attempts": [
+     {
+      "target_oid": "632f89af04afb88fb605df948d4b59dec898d0ec",
+      "commit_oid": "6825303540f3c445ffeb12c2b317063ebfe325f8",
+      "result": {
+       "type": "landed"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
