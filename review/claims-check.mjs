@@ -85,16 +85,23 @@ const allowed = new Set([
   `${evidence.oneCheckout.n} sessions`,
 ]);
 if (langspanPasses === 2) allowed.add('10 of 10');
+const worktreeMisses = evidence.worktrees.rows.filter(row => row.arm === 'worktrees' && row.passed === '0 of 5').length;
+if (worktreeMisses === 2) allowed.add('0 of 10');
 if (baselineFails === 4) allowed.add('0 of 20');
 
 const figure = /\b\d+ of \d+\b|\b\d+(?:\.\d+)? to \d+(?:\.\d+)? times\b|\b\d+(?:\.\d+)? times\b|\b\d+ (?:trials|sessions)\b|\b\d+% to \d+%/g;
 
 function regions(name, html) {
   if (name === 'index.html') {
+    const ledeAt = html.indexOf('class="lede"');
+    const lede = html.slice(ledeAt, html.indexOf('</p>', ledeAt));
+    const meta = html.match(/<meta name="description" content="([^"]*)"/)[1];
+    const how = html.slice(html.indexOf('id="how-it-works"'), html.indexOf('id="try-demo"'));
+    const checkout = html.slice(html.indexOf('id="one-checkout"'), html.indexOf('id="dashboard"'));
     const proof = html.slice(html.indexOf('id="proof"'), html.indexOf('id="verified"'));
     const faqAt = html.indexOf('What did the LangSpan benchmark show');
     const faq = html.slice(faqAt, html.indexOf('</details>', faqAt));
-    return [proof, faq];
+    return [lede, meta, how, checkout, proof, faq];
   }
   if (name === 'guide/concepts.html') {
     return [html.slice(html.indexOf('id="evidence"'), html.indexOf('id="limits"'))];
