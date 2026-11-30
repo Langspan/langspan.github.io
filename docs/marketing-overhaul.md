@@ -345,7 +345,15 @@ limit stated once in the questions, no placeholders and no dates on the page.
 - The slice is `assets/evidence/hero-slice.json`: seq 28549 to 29303,
   19:52:00 to 19:58:00 local time (UTC−6) on 25 November 2026, which is
   01:52 to 01:58 UTC on 26 November. `marketing/scripts/export-hero-slice.py`
-  exports it read-only from the coordinator log. It keeps event types, seq
+  exports it read-only from the coordinator log. The view's top bar names
+  the repository, `Langspan/LangSpan.dev`, with no branch: the two
+  shared-checkout sessions worked on a dogfood branch, and each lane's
+  detail still names its real branch (LangSpan.dev#876). A re-export from a
+  newer stretch of the shared checkout on `trunk` was searched for and not
+  taken: the closest one, seq 301645 to 301912 on 27 November, has a rename,
+  a signature notice and a held write, but the held write was retried before
+  any reread and no message passed between the two sessions, which the
+  Awareness stage shows. It keeps event types, seq
   numbers, times, tools, paths, line ranges, lane labels, the reason for a
   held write and the lane whose change held it, and which lane a message went
   to and which sent message an acknowledgement answers. It drops prompts,
@@ -657,12 +665,11 @@ writes the clock onto each `[data-replay]` element, and the hero is unchanged.
 | Proof | the K1 trials fill in once, then stay still | K1 evidence |
 
 The closing section is one call to action (LangSpan.dev#861): "Run agents in
-parallel; ship together.", "Open source. Your agents. Your repository.", Get
-started and View on GitHub, beside the Value view after v0.21.0, with no install
-commands. The problem heading reads "Starting agents is easy; shipping their
-work together is hard." Both headings use a semicolon where the issue has a
-full stop, because Taste's copy lint allows one two-fragment heading and the
-hero's H1 already spends it.
+parallel. Ship together.", "Open source. Your agents. Your repository.", Get
+started and View on GitHub, with no install commands, beside a Live view still
+of a held commit (`live-held-write.webp`, see `dashboard-captures.md`), which
+appears nowhere else on the page. The problem heading reads "Starting agents is easy, but shipping their
+work together is hard."
 
 Checks run on this revision:
 
@@ -680,3 +687,61 @@ Checks run on this revision:
 - The Live film decodes at 1600×798, 30 fps, 1154 frames (180 captures at 5
   per second, then a 3-second hold of the last frame, which is the poster); it plays once
   per visit to the screen and holds its last frame, so it has no loop seam.
+
+## Motion polish: connectors that meet their shapes, one entrance vocabulary (LangSpan.dev#876) — 30 November 2026
+
+The owner's review found the scene ideas right and the execution janky:
+lines that stop short of the boxes they join, crosses and arrowheads off
+their lines, and elements that pop in. This pass changes no content and no
+replay data.
+
+What was wrong, per scene, and the fix:
+
+- **Problem cards (overlap, combined, waiting).** Links stopped 4 units short
+  of both boxes, and the cross sat beside the join of the two links rather
+  than on it. `build-scenes.py` now draws the three diagrams from one table
+  of boxes: every link starts and ends on the outer edge of a box's stroke,
+  the two links join and run on as one line, and the cross is centred on that
+  shared line. Labels are centred on their boxes with `dominant-baseline`.
+- **One checkout (worktrees, checkout).** Arrows started 4 units below their
+  boxes and ended 6 above the next one, the boxes at x = 0 and 268 lost half
+  their stroke to the viewBox edge, and the arrows to Merge and Commit
+  appeared before the box they point at. The diagrams are now drawn from the
+  same table: an arrow's line ends inside its head and the head's point
+  touches the target's edge; the viewBox leaves one unit round the boxes; an
+  arrow and the box it leads to share a step.
+- **Awareness and Coordination (message, held).** The Held and Message wire
+  was a 12 px tick over a pill, joined to neither card. `build-hero-timeline.py`
+  now spans the wire from the column of the card above to the column of the
+  card below, and the CSS draws it down from the first card's bottom edge,
+  across through the pill, and into the second card's top edge, on whole
+  pixels; on a phone it is one vertical line between the lanes.
+- **K1 chart.** Row labels and results sat about a pixel off the centre line
+  of their squares; `build-scenes.py` now centres them on it.
+- **Every replay.** Travel was written to two decimals, so text moved by
+  fractions of a pixel. Moments and Value slid a full screenshot 8 px over
+  the one under it.
+
+One motion vocabulary, written in `marketing/motion/scenes/timing.json` and
+`assets/product-first.js`: a shape enters with opacity and 8 px of travel
+(280 ms, entrance curve), snapped to whole pixels in HTML and half units in
+SVG; a connector never travels, it draws along its length and its head fades
+in 112 ms later; shapes that a connector leads to start 112 ms after it (40
+percent of an entrance), and several shapes in one step follow 60 ms apart;
+a picture that replaces the one under it and a line of terminal output only
+fade. Beats, holds and the 160 ms exit are unchanged.
+
+Checks run on this revision:
+
+- Frame scan: every replay sought every 100 ms over its whole loop at 1440
+  and 390, light and dark (52 runs): the replay's box never changes size,
+  every travel value is snapped, and no inline style is left at rest. The
+  same scan on `main` found unsnapped travel in all 52 runs.
+- Before and after frame strips at 100 ms for the combined, held and checkout
+  scenes; a clip of each replay rendered frame by frame from `renderAt(t)` at
+  30 fps; a recording of the home page scrolling with the scenes playing.
+- `review/site-check.mjs` (with the replay check: seek parity, loop seam,
+  reduced motion, visible-only playback, Pause and no-JS) and
+  `review/link-check.mjs` pass; axe finds no violations at five widths.
+- Hallmark sloplint: 0 FAIL, 18 WARN. Taste copy lint: 0 FAIL. Taste
+  consistency at 1440 and 390: 0 FAIL, 47 WARN. Visual rehearsal passes.

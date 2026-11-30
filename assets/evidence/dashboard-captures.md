@@ -59,3 +59,13 @@ UTC with the same 0.21.0 dashboard (read-only, `LANGSPAN_AUTOSTART=off`).
   features and 5 fixes. Both were measured at 03:19 UTC, so the 24-hour
   totals and the age of the oldest waiting change count back from then.
 - The view doesn't name its repository, so the text beside it does.
+
+## Closing: `live-held-write.webp`
+
+LangSpan.dev's `docs/assets/dashboard/live/held-write.png` (the README's lead
+image), converted to WebP with `cwebp -q 85` and otherwise unchanged. It is the
+Live view from a real run of two Claude Code sessions in one temporary checkout
+on 29 November 2026 (Claude Code 2.1.332, the agents' own sign-in folder, no
+prompt answered): session B's `git add -A` is held because it would take
+session A's uncommitted edit of `src/session.rs`. The run and the test that
+made it are in LangSpan.dev's `docs/evidence/live-view-scenes/README.md`.

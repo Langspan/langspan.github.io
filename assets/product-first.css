@@ -310,6 +310,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .fl-core rect{stroke:var(--accent);stroke-width:2}
 .fl-arrow path{fill:none;stroke:currentColor;stroke-width:1.5}
 .fl-head{fill:var(--ink)}.fl-head-accent{fill:var(--accent)}
+.fl-arrow .fl-tip{fill:currentColor;stroke:none}
 .fl-accent{color:var(--accent)}.diagram .fl-accent text{fill:var(--accent);font-weight:600}
 .d-chipbox rect{fill:var(--paper);stroke:var(--line)}
 .night .fl-box rect{fill:var(--night-2);stroke:var(--night-line)}
@@ -345,7 +346,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 /* Scenes: stills of the hero's Live view, written into index.html from the
    same recorded cards by marketing/scripts/build-hero-timeline.py. */
 .scenes{list-style:none;padding:0;display:flex;flex-direction:column;gap:48px}
-.scene-live{border-radius:16px;border:1px solid var(--card-line);background-color:var(--canvas);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px;padding:20px;display:grid;grid-template-columns:minmax(80px,112px) repeat(var(--steps),minmax(0,1fr));gap:8px 12px;align-items:center;min-width:0}
+.scene-live{border-radius:16px;border:1px solid var(--card-line);background-color:var(--canvas);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px;padding:20px;display:grid;grid-template-columns:minmax(80px,112px) repeat(var(--steps),minmax(0,1fr));gap:var(--gap) var(--col-gap);align-items:center;min-width:0}
 .sl-lane,.sl-lane .cards{display:contents}
 .sl-name{grid-column:1;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;line-height:1.3;color:var(--slate)}
 .sl-name i{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid currentColor}
@@ -355,9 +356,17 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .scene-live .card,.scene-live .card.held{position:relative;width:auto;height:auto;min-height:80px;align-self:stretch}
 .scene-live .card code{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;max-width:100%;font-size:11px}
 .scene-live .card-hit{cursor:default}
-.sl-wire{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-left:12px}
-.sl-wire::before{content:"";width:2px;height:12px;margin-left:12px;background:currentColor}
-.sl-wire span{font-size:12px;font-weight:700;border:1.5px solid;border-radius:999px;padding:2px 8px;background:var(--card)}
+/* A wire joins the bottom edge of the card above to the top edge of the card below: down from the centre
+   of the first column, across, then down into the centre of the last one. --gap is the grid's row gap,
+   --col-gap its column gap, --draw (0 to 1) how much of it is drawn. */
+.scene-live{--gap:8px;--col-gap:12px}
+.sl-wire{--half:round(calc((100% - (var(--span) - 1) * var(--col-gap)) / var(--span) / 2 - 1px), 1px);position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center;
+  clip-path:inset(calc(0px - var(--gap)) -4px calc((1 - var(--draw,1)) * (100% + 2 * var(--gap)) - var(--gap)) -4px)}
+.sl-wire::before,.sl-wire::after{content:"";position:absolute;box-sizing:border-box;border:0 solid currentColor}
+.sl-wire.straight::before{left:var(--half);top:calc(0px - var(--gap));bottom:calc(0px - var(--gap));border-left-width:2px}
+.sl-wire.elbow::before{left:var(--half);right:calc(var(--half) + 14px);top:calc(0px - var(--gap));height:calc(var(--gap) + 13px);border-left-width:2px;border-bottom-width:2px;border-bottom-left-radius:8px}
+.sl-wire.elbow::after{right:var(--half);width:16px;top:11px;bottom:calc(0px - var(--gap));border-top-width:2px;border-right-width:2px;border-top-right-radius:8px}
+.sl-wire span{position:relative;z-index:1;box-sizing:border-box;height:24px;display:inline-flex;align-items:center;font-size:12px;line-height:1;font-weight:700;border:1.5px solid;border-radius:999px;padding:0 8px;background:var(--card)}
 .sl-wire.held{color:var(--held)}.sl-wire.message{color:var(--slate)}
 .scene-cap{display:flex;flex-direction:column;gap:8px}
 .scene-n{font-size:14px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -525,6 +534,10 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
   .k1-bar{width:calc(var(--v) * 45%)}
   .scene-live{padding:12px;display:flex;flex-direction:column;align-items:stretch;gap:8px}
   .sl-lane{display:flex;flex-direction:column;gap:8px}.sl-lane .cards{display:flex;flex-wrap:wrap;gap:8px}
+  /* Stacked lanes: the wire is one vertical line from the cards above to the cards below. */
+  .sl-wire{--half:23px;justify-content:flex-start;padding-left:12px}
+  .sl-wire.elbow::before{right:auto;height:auto;bottom:calc(0px - var(--gap));border-bottom-width:0;border-radius:0}
+  .sl-wire.elbow::after{display:none}
   .scene-live .card,.scene-live .card.held{flex:1 1 136px}
   .hosts thead{display:none}
   .hosts,.hosts tbody,.hosts tr,.hosts th,.hosts td{display:block}

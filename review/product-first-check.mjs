@@ -122,7 +122,7 @@ export async function checkProductFirst(browser,base,out,axe){
     await copies('npx-demo',DEMO);
     // The closing section is one call to action with no install commands (LangSpan.dev#861).
     assert.equal(await p.locator('#get-langspan code, #get-langspan .install-list').count(),0,'the closing section repeats no install command');
-    assert.equal(await p.locator('#close-title').innerText(),'Run agents in parallel; ship together.');
+    assert.equal(await p.locator('#close-title').innerText(),'Run agents in parallel. Ship together.');
     assert.deepEqual(await p.locator('#get-langspan .cta-row a').evaluateAll(a=>a.map(x=>[x.innerText,x.getAttribute('href')])),[['Get started','#start'],['View on GitHub','https://github.com/Langspan/LangSpan.dev']],'the closing call to action');
     // The hero switcher: Homebrew first, one command at a time, arrow keys, Home and End.
     const sw=p.locator('[data-install-switch]'),tabs=sw.locator('[role=tab]');

@@ -90,7 +90,7 @@ def main(src, out):
         'window': {'local_time': 'UTC-6', 'start': START.isoformat(), 'end': END.isoformat(), 'start_utc': START.astimezone(datetime.timezone.utc).isoformat(), 'end_utc': END.astimezone(datetime.timezone.utc).isoformat()},
         'seq_range': [lo, hi],
         'time': 'Event times are local wall time (UTC-6), mapped from the coordinator clock with the anchor at_ms 2006850808 = 2026-11-26T01:45:14.270Z. A message event records no time of its own; it takes the time of the event before it (time_from_previous_event).',
-        'repository': 'LangSpan.dev',
+        'repository': 'Langspan/LangSpan.dev',
         'before_window': {'lanes_working_in_previous_5_min': active_before, 'writes_held_in_previous_10_min_at': held_before},
         'lanes': {v[0]: {'agent': 'Claude Code', 'checkout': v[1], 'branch': v[2]} for v in LANES.values()},
         'kept': ['seq', 'type', 'time', 'lane label', 'paths', 'line ranges of each admitted edit', 'tool and non-success result of an observed operation', 'origin of a source observation', 'reason of a held write and the lane whose change held it', 'the lane a message went to, and which sent message an acknowledgement answers (by seq)'],

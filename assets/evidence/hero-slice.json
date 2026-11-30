@@ -13,7 +13,7 @@
   29303
  ],
  "time": "Event times are local wall time (UTC-6), mapped from the coordinator clock with the anchor at_ms 2006850808 = 2026-11-26T01:45:14.270Z. A message event records no time of its own; it takes the time of the event before it (time_from_previous_event).",
- "repository": "LangSpan.dev",
+ "repository": "Langspan/LangSpan.dev",
  "before_window": {
   "lanes_working_in_previous_5_min": [
    "Agent · #28 signature alerts",
