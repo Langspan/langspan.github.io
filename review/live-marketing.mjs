@@ -55,7 +55,9 @@ const b=await chromium.launch();try{
  for(const mode of ['light','dark']){
   const p=await b.newPage({viewport:{width:1440,height:900},colorScheme:mode,reducedMotion:'no-preference'});
   await p.goto('https://github.com/Langspan/LangSpan.dev',{waitUntil:'domcontentloaded',timeout:45000});
-  const card=p.locator('article.markdown-body img[alt^="LangSpan: in a shared checkout"]').first();
+  // The README leads with a still of the Live view (docs/assets/dashboard/live/held-write.png, 1280x640),
+  // one PNG for both themes, since the docs rewrite of LangSpan.dev#766.
+  const card=p.locator('article.markdown-body img[alt^="The Live view from a real run"]').first();
   // GitHub re-renders the README after load, which can detach the image the
   // locator first resolved to. Each step re-resolves the locator and retries
   // once if the element went away mid-action.
@@ -63,9 +65,12 @@ const b=await chromium.launch();try{
   await card.waitFor({timeout:20000});
   await settle(()=>card.scrollIntoViewIfNeeded());
   await settle(()=>card.evaluate(img=>img.decode()));
-  assert.equal(await settle(()=>card.evaluate(img=>img.naturalWidth)),1300,'GitHub-rendered '+mode+' card decoded');
-  const a=await settle(()=>card.screenshot());await p.waitForTimeout(1800);const c=await settle(()=>card.screenshot());
-  console.log('GitHub '+mode+' image decoded; timed frames '+(a.equals(c)?'identical (playback not established)':'differ (animation observed)'));
+  const img=await settle(()=>card.evaluate(i=>({complete:i.complete,w:i.naturalWidth,h:i.naturalHeight,src:i.currentSrc})));
+  assert.ok(img.complete,'GitHub-rendered '+mode+' Live view still loaded');
+  assert.match(img.src,/docs\/assets\/dashboard\/live\/held-write\.png/,'GitHub-rendered '+mode+' Live view still source');
+  assert.deepEqual([img.w,img.h],[1280,640],'GitHub-rendered '+mode+' Live view still decoded at its natural size');
+  assert.ok((await settle(()=>card.screenshot())).length>0,'GitHub-rendered '+mode+' Live view still painted');
+  console.log('PASS GitHub '+mode+' README lead image decoded at 1280x640: '+img.src);
   await p.close();
  }
 }finally{await b.close()}
