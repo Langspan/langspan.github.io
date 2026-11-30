@@ -627,6 +627,29 @@
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.open = false; }));
   document.addEventListener('pointerdown', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
+  /* ---------- Hero install switcher: tabs with arrow keys, Home and End ---------- */
+  const sw = $('[data-install-switch]');
+  if (sw) {
+    const list = $('[role=tablist]', sw), tabs = all('[role=tab]', sw);
+    const select = (tab, focus) => {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t, false));
+      t.addEventListener('keydown', e => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault(); select(tabs[(to + tabs.length) % tabs.length], true);
+      });
+    });
+    list.hidden = false;
+    select(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0], false);
+  }
   all('[data-copy]').forEach(b => {
     b.hidden = false;
     b.addEventListener('click', async () => {

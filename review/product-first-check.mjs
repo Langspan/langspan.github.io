@@ -4,7 +4,7 @@ import {mockLatestRelease} from './release-links-check.mjs';
 // Home page, revision 2 (langspan.github.io#39). The hero is LangSpan Live's
 // "Now" view flowing over a recorded slice: assets/evidence/hero-slice.json,
 // turned into a clock by marketing/scripts/build-hero-timeline.py.
-const ORDER=['top','problem','how-it-works','one-checkout','dashboard','proof','verified','start','questions','get-langspan'];
+const ORDER=['top','problem','how-it-works','try-demo','one-checkout','dashboard','proof','verified','start','questions','get-langspan'];
 const TAG='v0.16.1';
 const K1=[['Separate clones','0 of 5','228,579'],['Shared task descriptions','0 of 5','233,830'],['LangSpan','5 of 5','291,508'],['Separate clones','0 of 5','571,392'],['Shared task descriptions','0 of 5','532,804'],['LangSpan','5 of 5','818,883']];
 const fixture=JSON.parse(readFileSync(new URL('../assets/evidence/hero-slice.json',import.meta.url),'utf8'));
@@ -109,10 +109,31 @@ export async function checkProductFirst(browser,base,out,axe){
    if(colorScheme==='light'){
     await p.locator('[data-copy=setup-command]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'langspan setup');
     await p.locator('[data-copy=install-step]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh');
-    // Homebrew and npm sit in a closed disclosure under the script; the keyboard opens it.
-    assert.equal(await p.locator('#install-npm').isVisible(),false,'the other installs start closed');
-    await p.locator('.alt-install summary').focus();await p.keyboard.press('Enter');
-    for(const [id,cmd] of [['install-brew','brew install langspan/tap/langspan'],['install-npm','npm install -g langspan']]){await p.locator('[data-copy='+id+']').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),cmd);}
+    // Install order (LangSpan.dev#858): Homebrew, npm, the npx demo, the script, then releases. Nothing sits behind a disclosure.
+    const BREW='brew install langspan/tap/langspan',NPM='npm install -g langspan',DEMO='npx langspan demo',SCRIPT='curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh',RELEASES='https://github.com/Langspan/LangSpan.dev/releases/latest';
+    const copies=async(id,cmd)=>{await p.locator('[data-copy='+id+']').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),cmd,'copy '+id);};
+    assert.equal(await p.locator('main details:not(.faq details)').count(),0,'no install command behind a disclosure');
+    for(const [sel,labels,ids] of [['#start',['Homebrew','npm','Try it first','Install script','Manual install','Next'],[['install-brew',BREW],['install-npm',NPM],['demo-command',DEMO],['install-step',SCRIPT]]],['#get-langspan',['Homebrew','npm','Try it first','Install script','Manual install'],[['install-close',BREW],['npm-close',NPM],['demo-close',DEMO],['script-close',SCRIPT]]]]){
+     assert.deepEqual(await p.locator(sel+' .install-list dt').allInnerTexts(),labels,sel+' install order');
+     for(const [id,cmd] of ids){assert.ok(await p.locator('#'+id).isVisible(),id+' shows without a click');await copies(id,cmd);}
+     assert.equal(await p.locator(sel+' .install-list a[href="'+RELEASES+'"]').count(),1,sel+' links the releases for a manual install');
+    }
+    await copies('npx-demo',DEMO);
+    // The hero switcher: Homebrew first, one command at a time, arrow keys, Home and End.
+    const sw=p.locator('[data-install-switch]'),tabs=sw.locator('[role=tab]');
+    assert.deepEqual(await tabs.allInnerTexts(),['Homebrew','npm','Shell']);
+    const shown=async()=>(await sw.locator('[role=tabpanel]:visible code').allInnerTexts());
+    const selected=()=>sw.locator('[role=tab][aria-selected=true]').innerText();
+    const swHeight=(await sw.boundingBox()).height;
+    assert.equal(await selected(),'Homebrew');assert.deepEqual(await shown(),[BREW]);await copies('hero-brew',BREW);
+    await tabs.first().focus();await p.keyboard.press('ArrowRight');
+    assert.equal(await selected(),'npm');assert.deepEqual(await shown(),[NPM]);assert.equal(await p.evaluate(()=>document.activeElement.id),'tab-npm','focus follows the arrow key');await copies('hero-npm',NPM);
+    await tabs.nth(1).focus();await p.keyboard.press('End');assert.equal(await selected(),'Shell');assert.deepEqual(await shown(),[SCRIPT]);await copies('hero-shell',SCRIPT);
+    assert.equal((await sw.boundingBox()).height,swHeight,'switching keeps the switcher height, so the animation never moves');
+    await tabs.nth(2).focus();await p.keyboard.press('ArrowRight');assert.equal(await selected(),'Homebrew','arrow keys wrap');
+    await tabs.nth(2).click();assert.equal(await selected(),'Shell');await p.keyboard.press('Home');assert.equal(await selected(),'Homebrew');
+    assert.deepEqual(await tabs.evaluateAll(t=>t.map(x=>x.tabIndex)),[0,-1,-1],'one tab stop');
+    const swBox=await sw.boundingBox(),liveBox=await hero.boundingBox();assert.ok(swBox.y+swBox.height<=liveBox.y,'the switcher sits above the animation');
     if(width===1440||width===390)await checkCanvas(p,hero,width);
     await p.addScriptTag({content:axe});const report=await p.evaluate(()=>axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));
     assert.deepEqual(report.violations.map(x=>({id:x.id,nodes:x.nodes.map(n=>n.target)})),[],'homepage accessibility '+width);
@@ -129,8 +150,10 @@ export async function checkProductFirst(browser,base,out,axe){
  assert.equal(await nojs.locator('[data-pop]').isVisible(),false,'no-JS keeps the details closed');
  assert.equal(await nojs.locator('[data-camera]').isVisible(),false);
  assert.equal(await nojs.locator('[data-copy]:visible').count(),0);
+ assert.equal(await nojs.locator('[data-install-switch] [role=tablist]').isVisible(),false,'no-JS hides the tabs');
+ assert.deepEqual(await nojs.locator('[data-install-switch] code:visible').allInnerTexts(),['brew install langspan/tap/langspan','npm install -g langspan','curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh'],'no-JS shows every install command');
  await nojs.close();
- console.log('PASS home page: fixture provenance, privacy, order and pacing; five widths, light and dark; section order; hero flow, wires on screen, no overlaps, bounded cards, frame time; details popover, keyboard, drag; pause and resume; loop seam; scenes cite the slice; K1 figure; hosts; reduced motion; no-JS; automated accessibility');
+ console.log('PASS home page: fixture provenance, privacy, order and pacing; five widths, light and dark; section order; hero flow, wires on screen, no overlaps, bounded cards, frame time; details popover, keyboard, drag; pause and resume; loop seam; scenes cite the slice; K1 figure; hosts; install switcher and install order; reduced motion; no-JS; automated accessibility');
 }
 
 // Popover, keyboard, drag and focus order on the canvas.

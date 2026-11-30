@@ -123,6 +123,24 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 .hero-meta{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 0;font-size:14px;color:var(--slate)}
 .hero-meta li+li{border-left:1px solid var(--line);margin-left:12px;padding-left:12px}
 @media (max-width:600px){.hero-meta{gap:4px 16px}.hero-meta li+li{border-left:0;margin-left:0;padding-left:0}}
+/* Hero install switcher: one command per package manager, Homebrew first.
+   Without JavaScript the tabs stay hidden and every command shows. */
+.cta-line{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.install-switch{display:flex;align-items:center;gap:12px;min-width:0}
+.install-tabs{flex:none;display:flex;padding:4px;gap:4px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}
+.install-tabs button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:transparent;color:var(--slate);font-size:14px;font-weight:600;transition:background 150ms var(--ease-in)}
+.install-tabs button:hover{background:var(--hover);color:var(--ink)}
+.install-tabs button:active{transform:translateY(1px)}
+.install-tabs button[aria-selected=true]{background:var(--btn-bg);color:var(--btn-fg)}
+.install-panes{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.install-panes .cmd{padding:4px 4px 4px 16px}
+.install-panes code{word-break:break-all}
+.install-panes button{min-width:72px}
+/* With JavaScript the panes share one cell, so switching never moves the animation. */
+html:not(.no-js) .install-panes{display:grid}
+html:not(.no-js) .install-panes>.cmd{grid-area:1/1}
+html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidden}
+@media (max-width:600px){.install-switch{flex-direction:column;align-items:stretch}.install-tabs button{flex:1;padding:0 8px}}
 
 /* Hero: the LangSpan Live "Now" view replaying the recorded slice.
    Two layouts. Wide (1280 px and up): time runs left to right, and the
@@ -399,11 +417,19 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 .term{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:14px;background:var(--term-bg);border:1px solid var(--term-line);min-width:0}
 .term .cmd{border:0;padding:8px 8px 8px 12px;background:var(--term-2)}
 .install-col{display:flex;flex-direction:column;gap:12px;min-width:0}
-.alt-install summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink)}
-.alt-install summary::-webkit-details-marker{display:none}
-.alt-install summary::after{content:"";flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--chev) center/20px no-repeat;mask:var(--chev) center/20px no-repeat;transition:transform 150ms var(--ease-in)}
-.alt-install[open] summary::after{transform:rotate(180deg)}
-.alt-install .term{margin-top:8px}
+.install-list>div{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;gap:8px 12px;min-width:0}
+.install-list dt{grid-row:1/span 2;align-self:start;padding-top:16px;font-size:13px;font-weight:600;color:var(--term-muted)}
+.install-list dd{grid-column:2;margin:0;min-width:0}
+.install-list .cmd{padding:4px 4px 4px 12px}
+@media (max-width:600px){.install-list>div{grid-template-columns:minmax(0,1fr);gap:4px}.install-list dt{grid-row:auto;padding-top:0}.install-list dd{grid-column:1}}
+.install-list dd>a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--term-text);text-underline-offset:4px}
+.install-list dd>a:hover{color:var(--term-muted)}
+/* The demo's own output, as the command prints it */
+.demo-out pre{margin:0;padding:8px;color:var(--term-text);font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.demo-out .t-cmd{color:var(--term-muted)}
+.demo-out b{font-weight:600}
+.demo-out .t-ok{color:var(--night-good)}
+.demo-out .t-held{color:var(--night-coral)}
 
 /* Questions: each answer opens under its question. */
 .faq{display:flex;flex-direction:column}
@@ -413,7 +439,7 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--chev) center/24px no-repeat;mask:var(--chev) center/24px no-repeat;transition:transform 150ms var(--ease-in)}
 .faq details[open] summary::after{transform:rotate(180deg)}
-.faq,.alt-install{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+.faq{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
 .faq details:not([open])>:not(summary){display:none}
 .faq p{padding:0 0 20px;color:var(--slate);max-width:720px}
 
