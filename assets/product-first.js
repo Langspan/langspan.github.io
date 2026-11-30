@@ -656,21 +656,74 @@
     return b;
   };
   document.documentElement.classList.add('js-replay');
+  // One motion vocabulary for every replay. A shape (a card, box or label)
+  // enters with opacity and 8 px of travel. A connector (a line, link, cross,
+  // tick or wire) never travels: it draws along its length from its start,
+  // and its arrowhead fades in as the line arrives. In a step that has a
+  // connector, the shapes it leads to start LEAD later (40 percent of an
+  // entrance, the playbook's overlap), and several shapes in one step follow
+  // each other STAGGER apart. A picture that replaces the one under it
+  // (Moments, Value) and a line of terminal output only fade. Travel snaps to
+  // whole pixels in HTML and half units in SVG, so text doesn't shimmer.
+  const LEAD = 0.4 * SC.enter, STAGGER = 0.06;
+  const LINE = 'path:not(.fl-tip):not(.k1-miss):not(.k1-pass), line, polyline';
+  const kindOf = el => {
+    if (el.matches('.sl-wire')) return 'wire';
+    if (el instanceof SVGElement && (el.matches(LINE) || (el.matches('g') && el.querySelector(LINE) && !el.querySelector('rect, text')))) return 'line';
+    if (el.closest('.dash-steps, pre')) return 'fade';
+    return 'shape';
+  };
   const replays = all('[data-replay]').map(root => {
     const beat = +root.dataset.beat, hold = +root.dataset.hold, once = root.hasAttribute('data-once');
-    const steps = all('[data-step]', root).map(el => ({ el, s: +el.dataset.step }));
+    const steps = all('[data-step]', root).map(el => {
+      const kind = kindOf(el), svg = el instanceof SVGElement;
+      // A dashed line keeps its dashes, so it fades instead of drawing.
+      const paths = kind === 'line' ? (el.matches(LINE) ? [el] : all(LINE, el)).filter(p => getComputedStyle(p).strokeDasharray === 'none' && p.getTotalLength)
+        .map(p => ({ p, len: p.getTotalLength() })) : [];
+      return { el, s: +el.dataset.step, kind, svg, paths, tips: kind === 'line' ? all('.fl-tip', el) : [] };
+    });
+    // Start times: connectors at the beat, the shapes of the same step after them.
+    const hasLine = new Set(steps.filter(x => x.kind === 'line' || x.kind === 'wire').map(x => x.s));
+    const nth = {};
+    for (const x of steps) {
+      const lead = x.kind === 'line' || x.kind === 'wire' ? 0 : hasLine.has(x.s) ? LEAD : 0;
+      const i = x.kind === 'line' || x.kind === 'wire' ? 0 : (nth[x.s] = (nth[x.s] ?? -1) + 1);
+      x.start = x.s * beat + lead + i * STAGGER;
+    }
     const n = Math.max(0, ...steps.map(x => x.s)) + 1;
-    const end = (n - 1) * beat + Math.max(beat, SC.enter) + hold, loop = end + SC.exit;
+    const settled = Math.max((n - 1) * beat + Math.max(beat, SC.enter), ...steps.map(x => x.start + SC.enter + (x.tips.length ? LEAD : 0)));
+    const end = settled + hold, loop = end + SC.exit;
     const r = { name: root.dataset.replay, root, end, loop, once, elapsed: 0, playing: !isStatic(), visible: !('IntersectionObserver' in window) };
+    const snap = (v, svg) => svg ? Math.round(v * 2) / 2 : Math.round(v);
     r.renderAt = t => {
       const x = once ? Math.min(Math.max(t, 0), end) : ((t % loop) + loop) % loop;
       const out = x > end ? 1 - easeExit(clamp01((x - end) / SC.exit)) : 1;
-      for (const { el, s } of steps) {
-        const e = easeEnter(clamp01((x - s * beat) / SC.enter));
+      for (const st of steps) {
+        const { el, kind } = st;
+        const e = easeEnter(clamp01((x - st.start) / SC.enter));
         // A step at rest carries no inline style, so it draws exactly as the still does.
+        if (kind === 'line') {
+          // The line is opaque as soon as it starts, so its leading end is crisp.
+          const o = clamp01((x - st.start) / 0.05) * out;
+          el.style.opacity = o < 1 ? o.toFixed(4) : '';
+          for (const { p, len } of st.paths) {
+            p.style.strokeDasharray = e < 1 ? len.toFixed(2) + ' ' + len.toFixed(2) : '';
+            p.style.strokeDashoffset = e < 1 ? (len * (1 - e)).toFixed(2) : '';
+          }
+          const h = easeEnter(clamp01((x - st.start - LEAD) / SC.enter));
+          for (const tip of st.tips) tip.style.opacity = h < 1 ? h.toFixed(4) : '';
+          continue;
+        }
+        if (kind === 'wire') {
+          const o = clamp01((x - st.start) / 0.05) * out;
+          el.style.opacity = o < 1 ? o.toFixed(4) : '';
+          if (e < 1) el.style.setProperty('--draw', e.toFixed(4)); else el.style.removeProperty('--draw');
+          continue;
+        }
         const o = e * out;
         el.style.opacity = o < 1 ? o.toFixed(4) : '';
-        el.style.transform = e < 1 ? 'translateY(' + (SC.travel * (1 - e)).toFixed(2) + 'px)' : '';
+        const dy = kind === 'shape' ? snap(SC.travel * (1 - e), st.svg) : 0;
+        el.style.transform = dy ? 'translateY(' + dy + 'px)' : '';
       }
     };
     // A replay that plays once lasts under five seconds and needs no control.

@@ -303,8 +303,14 @@ def write_scenes(timing):
         parts, said = [], []
         for r, row in enumerate(rows, start=1):
             if isinstance(row[0], str):
-                to = rows[r][1][0]
-                parts.append(f'<div class="sl-wire {row[0]}" aria-hidden="true" data-step="{col[to] - 2}" style="grid-row:{r};grid-column:{col[to]}"><span>{escape(row[1])}</span></div>')
+                # The wire runs from the last card of the row above to the first
+                # card of the row below, spanning the columns between them.
+                to, frm = rows[r][1][0], rows[r - 2][1][-1]
+                lo, hi = col[frm], col[to]
+                assert lo <= hi, f'scene {name}: a wire runs right to left, which the scene styles do not draw'
+                shape = 'straight' if lo == hi else 'elbow'
+                parts.append(f'<div class="sl-wire {row[0]} {shape}" aria-hidden="true" data-step="{col[to] - 2}" '
+                             f'style="grid-row:{r};grid-column:{lo} / {hi + 1};--span:{hi - lo + 1}"><span>{escape(row[1])}</span></div>')
                 continue
             lane, seqs, *opt = row
             letter = 'abcdefghij'[lane % 10]
