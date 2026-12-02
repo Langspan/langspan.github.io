@@ -184,6 +184,7 @@ export async function checkProductFirst(browser,base,out,axe){
  }
  await checkMotion(browser,base);
  await checkPauseResume(browser,base);
+ await checkOnboardingAutoplay(browser,base);
  const nojs=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false});
  await nojs.goto(base+'/',{waitUntil:'domcontentloaded'});
  assert.ok(await nojs.locator('[data-static] .card').count()>=2,'no-JS shows a still of the first held moment');
@@ -358,4 +359,34 @@ async function checkPauseResume(browser,base){
  for(const el of await r.locator('.wire-label-held, .source-chip').all()){const b=await el.boundingBox();if(b&&b.x>g){await el.click();break;}}assert.ok(await r.locator('[data-pop]').isVisible(),'reduced motion stays interactive');
  assert.equal(await r.evaluate(()=>window.LangSpanHero.clock().playing),false,'reduced motion never resumes');
  await r.close();
+}
+
+// Onboarding is a motion scene, not a native player that waits for a click.
+async function checkOnboardingAutoplay(browser,base){
+ const ctx=await browser.newContext({viewport:{width:1280,height:900},colorScheme:'dark',reducedMotion:'no-preference'});
+ const page=await ctx.newPage();
+ await mockLatestRelease(page,TAG);
+ await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+ const video=page.locator('#onboarding video');
+ const control=page.locator('#onboarding [data-setup-toggle]');
+ await video.scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>{
+   const v=document.querySelector('#onboarding video');
+   return v && !v.paused && v.currentTime>0.1;
+ },null,{timeout:15000});
+ assert.equal(await video.evaluate(v=>v.muted&&v.playsInline&&v.loop),true,'muted inline loop');
+ assert.equal(await control.getAttribute('aria-label'),'Pause setup walkthrough');
+ await control.click();
+ assert.ok(await video.evaluate(v=>v.paused),'user pause stops the video');
+ await page.evaluate(()=>window.scrollTo(0,0));
+ await page.waitForTimeout(200);
+ await video.scrollIntoViewIfNeeded();
+ await page.waitForTimeout(350);
+ assert.ok(await video.evaluate(v=>v.paused),'scrolling does not override a user pause');
+ await control.click();
+ await page.waitForFunction(()=>!document.querySelector('#onboarding video').paused,null,{timeout:5000});
+ await page.evaluate(()=>window.scrollTo(0,0));
+ await page.waitForTimeout(350);
+ assert.ok(await video.evaluate(v=>v.paused),'video pauses offscreen');
+ await ctx.close();
 }
