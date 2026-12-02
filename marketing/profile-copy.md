@@ -57,7 +57,7 @@ trusted-publisher settings, MFA, or owners for a marketing rewrite.
 
 Keep the personal identity independent of an employer's branding.
 
-Bio: AI engineering leader building products that ship. Creator of LangSpan, the shipping layer for AI coding agents.
+Bio: AI engineering leader. I write about what’s worth building, how teams actually ship it, and the messy part in between. Building @LangSpanHQ.
 Website: https://jon-lange.github.io/
 
 Pinned-post draft: use the X draft in [social-copy.md](social-copy.md).
