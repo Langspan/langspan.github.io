@@ -607,7 +607,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 @media (min-width:1024px) and (min-height:860px){
   .hero{height:100svh;min-height:100svh}
   .hero .live-band{padding:16px 16px 0}
-  .hero .live-canvas{height:448px;--row-top:44px;--row-h:130px}
+  .hero .live-canvas{height:448px;--row-top:56px;--row-h:122px}
 }
 /* Keep the setup film on the same page grid without increasing its section height. */
 @media (min-width:1024px){
