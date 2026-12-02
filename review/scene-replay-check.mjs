@@ -10,6 +10,8 @@ const land=JSON.parse(read('assets/evidence/land-gate-v0.21.0.json'));
 const delivery=JSON.parse(read('assets/evidence/delivery-v0.35.0.json'));
 
 function checkEvidence(){
+ const filmRenderer=read('marketing/scripts/render-dashboard-story.py');
+ assert.doesNotMatch(filmRenderer,/\b(?:19|20)\d{2}\b/,'recording dates stay in evidence, never in homepage film labels');
  for(const [name,doc] of [['land',land],['delivery',delivery]]){
   const text=JSON.stringify(doc);
   for(const banned of [/\/Users\//,/\/Volumes\//,/\/home\//,/\/private\/tmp/,/claude-code\.[0-9a-f]{8}/,/ghp_|github_pat_/])
