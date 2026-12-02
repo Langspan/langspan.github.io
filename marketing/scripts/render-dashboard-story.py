@@ -210,7 +210,8 @@ def frame(root, t, w, h, mobile, captures, clips, brand):
         shot=captures['after' if after else 'before']
         if mobile:
             # Focus on the authentic waiting/release rows, not a tiny full screenshot.
-            crop=(0,355,845,1010)
+            # Frame the complete waiting/release column; never clip the adjacent card.
+            crop=(0,355,752,940)
         else:
             crop=(0,375,1504,845)
         photo(im,shot,(x+8,y+8,pw-16,ph-82),False,crop)
