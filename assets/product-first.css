@@ -609,6 +609,32 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
   .hero .live-band{padding:16px 16px 0}
   .hero .live-canvas{height:448px;--row-top:44px;--row-h:130px}
 }
+/* Keep the setup film on the same page grid without increasing its section height. */
+@media (min-width:1024px){
+  #onboarding .setup-film{max-width:1080px}
+}
+/* Editorial film alongside the explanation: a full-size scene, one screen. */
+@media (min-width:1024px) and (min-height:720px){
+  #dashboard > .wrap > .screen:first-child{
+    display:grid;
+    grid-template-columns:280px minmax(0,1fr);
+    grid-template-rows:auto auto;
+    align-content:center;
+    align-items:start;
+    gap:16px 32px;
+  }
+  #dashboard .screen:first-child .dash-title{
+    grid-column:1;grid-row:1;font-size:42px;line-height:1.12;
+    max-width:9ch;margin:0;
+  }
+  #dashboard .screen:first-child .dash-story-intro{
+    grid-column:1;grid-row:2;max-width:29ch;margin:0;
+  }
+  #dashboard .screen:first-child .dash-story-wrap{
+    grid-column:2;grid-row:1 / span 2;align-self:center;
+    max-width:none;margin:0;
+  }
+}
 /* Evidence links on the dark proof surface must reach WCAG AA contrast. */
 .night .k1-limits a{color:var(--night-coral);text-underline-offset:3px}
 .night .k1-limits a:hover{color:var(--night-text)}
