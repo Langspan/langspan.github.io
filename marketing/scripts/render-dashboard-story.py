@@ -162,7 +162,7 @@ def frame(root, t, w, h, mobile, captures, clips, brand):
             # Remove the empty lower half of the real Live capture.
             crop=(0,40,1600,560)
         photo(im,shot,(x+8,y+8,pw-16,ph-58),False,crop)
-        label(d,x+20,y+ph-41,'Live dashboard  ·  30 Nov 2026  ·  10× source replay',17 if mobile else 19,SLATE)
+        label(d,x+20,y+ph-41,'Live dashboard  ·  10× source replay',17 if mobile else 19,SLATE)
     elif i==1:
         shot=captures['held']
         # Crop to the edit and held path; this is a different real run.
@@ -215,7 +215,7 @@ def frame(root, t, w, h, mobile, captures, clips, brand):
             crop=(0,375,1504,845)
         photo(im,shot,(x+8,y+8,pw-16,ph-82),False,crop)
         label(d,x+20,y+ph-69, 'AFTER  ·  v0.21.0' if after else 'BEFORE  ·  11 waiting',19 if mobile else 22,GREEN if after else CORAL,True)
-        label(d,x+20,y+ph-36,'Two authentic release snapshots  ·  30 Nov 2026',16 if mobile else 19,SLATE)
+        label(d,x+20,y+ph-36,'Two authentic release snapshots  ·  separate real run',16 if mobile else 19,SLATE)
 
     # Bottom text and progress: each segment names a distinct piece of evidence.
     bottom=h-88 if mobile else h-67
