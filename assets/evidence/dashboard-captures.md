@@ -69,3 +69,34 @@ on 29 November 2026 (Claude Code 2.1.332, the agents' own sign-in folder, no
 prompt answered): session B's `git add -A` is held because it would take
 session A's uncommitted edit of `src/session.rs`. The run and the test that
 made it are in LangSpan.dev's `docs/evidence/live-view-scenes/README.md`.
+
+## Edited shipping story: `dashboard-story-{desktop,mobile}.{webm,mp4,webp}`
+
+**21 seconds at 24 fps.** Rendered from repository-owned evidence, not a new
+uninterrupted agent session. The film permanently says
+**“Edited from separate real runs”** and
+**“A documented shipping path, not one continuous session.”** Each segment is
+a different recorded event or historical snapshot:
+
+| Cut | Time in film | Actual source | What may be claimed |
+| --- | --- | --- | --- |
+| Agents working | 0–5.5 s | The first 5.5 seconds of the archived Live film from source time 10 s: `dashboard-live-replay-dark.webm`, recorded 30 Nov 2026 | Concurrent reads and edits in LangSpan's own shared checkout. The original capture is already 10× real time. |
+| Held write | 5.5–10.5 s | `live-held-write.webp`, from the **separate** two-Claude-session run of 29 Nov 2026 | A commit that would take another session's uncommitted edit was held. This is **not** shown as being caused by the first clip. |
+| Checks and release | 10.5–15 s | [LangSpan.dev PR #1034](https://github.com/Langspan/LangSpan.dev/pull/1034/checks) and [v0.35.0](https://github.com/Langspan/LangSpan.dev/releases/tag/v0.35.0) | Eleven changes merged, all four GitHub workflows passed, and v0.35.0 was published. These facts come from an editorial proof card, **not** an invented dashboard capture or the held-write run. |
+| Before/after delivery | 15–21 s | `dashboard-value-before-dark.webp` and `dashboard-value-after-dark.webp`, separately taken on 30 Nov 2026 (details above) | Eleven changes waiting before v0.21.0 and none waiting afterward, with six features and five fixes in the released version. These are two authentic snapshots, **not** time-lapse footage of the transition. |
+
+The visual never claims that the first, second, third and fourth cuts are one
+feature or one continuous workflow. The title describes the *product responsibility*
+to coordinate and verify before delivery, not an observed causal chain in this film.
+
+**Rendering:** `python3 marketing/scripts/render-dashboard-story.py`. The
+script uses Pillow/CairoSVG and FFmpeg, copies pixels from the listed real assets,
+and adds editorial titles and source labels outside the captures. It does not
+generate fictitious agent actions, alter dashboard numbers, or recolor captured
+product states. The 1280×720 desktop and 720×900 phone versions share one
+21-second clock and have matching WebM/MP4 encodes and static WebP posters.
+
+The render action [finished successfully](https://github.com/Langspan/langspan.github.io/actions/runs/46956662267).
+The automated renderer verifies that each video reports a duration of
+21.000 seconds and produces nonempty WebM, MP4 and WebP outputs. Source-only
+tests do **not** replace a visual check of the film on actual browsers/devices.
