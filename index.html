@@ -313,7 +313,7 @@
           </tbody>
         </table>
         <p class="k1-limits">A pass required all ten assignments and the Python fixture’s full test suite to pass together. Token counts include repair work. The benchmark ended at local integration. It did not measure hosted CI, deployment or user outcomes.</p>
-        <p class="k1-limits">The logs show a successful push from every agent in all five plain Git trials and three of the five LangSpan trials in a shared checkout. <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-shared-checkout-n10/results.md">Inspect the trial records</a> or <a href="https://github.com/Langspan/LangSpan.dev/blob/7a7a57da9cd5355f417e7c9781c5eb6b0a5ea299/benchmarks/coordination/oracle.py#L354-L375">see the acceptance checks</a>. <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-shared-checkout-n10/README.md">Read the four-arm comparison</a>.</p>
+        <p class="k1-limits">The logs show a successful push from every agent in all five plain Git trials and three of the five LangSpan trials in a shared checkout. <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-shared-checkout-n10/results.md">Trial records</a> or <a href="https://github.com/Langspan/LangSpan.dev/blob/7a7a57da9cd5355f417e7c9781c5eb6b0a5ea299/benchmarks/coordination/oracle.py#L354-L375">check acceptance</a>. <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-shared-checkout-n10/README.md">Four-arm results</a>.</p>
       </div>
     </details>
   </div>
@@ -327,10 +327,10 @@
         <caption class="sr-only">How well LangSpan is tested with each agent, and how each one connects</caption>
         <thead><tr><th scope="col">Agent</th><th scope="col">What the agent can do</th><th scope="col">Setup</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Claude Code</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-rework/README.md">Retry a stale edit</a></td><td>Setup adds the hooks.</td></tr>
-          <tr><th scope="row">Codex</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/codex-real-host/README.md#results">Commit only its own edits</a></td><td>Setup adds the hooks. Approve them in <code>/hooks</code>.</td></tr>
-          <tr><th scope="row">Antigravity CLI</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/antigravity-whole-file-write/README.md">Catch a stale overwrite</a></td><td><code>langspan setup --hosts antigravity</code></td></tr>
-          <tr><th scope="row">Cursor CLI</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/cursor-12-refusal/README.md">Retry a held edit</a></td><td>Trust the workspace. Setup adds hooks and MCP.</td></tr>
+          <tr><th scope="row">Claude Code</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-rework/README.md">Retry stale edits</a></td><td>Setup adds the hooks.</td></tr>
+          <tr><th scope="row">Codex</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/codex-real-host/README.md#results">Commit own edits</a></td><td>Setup adds the hooks. Approve them in <code>/hooks</code>.</td></tr>
+          <tr><th scope="row">Antigravity CLI</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/antigravity-whole-file-write/README.md">Hold stale writes</a></td><td><code>langspan setup --hosts antigravity</code></td></tr>
+          <tr><th scope="row">Cursor CLI</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/cursor-12-refusal/README.md">Retry held edits</a></td><td>Trust the workspace. Setup adds hooks and MCP.</td></tr>
           <tr><th scope="row">Other agents</th><td>Read workspace status</td><td>Connect through MCP.</td></tr>
         </tbody>
       </table>
