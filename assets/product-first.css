@@ -137,6 +137,7 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 .install-panes{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .install-panes .cmd{padding:4px 4px 4px 16px}
 .install-panes code{word-break:normal;overflow-wrap:normal;white-space:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.install-panes code:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 .install-panes button{min-width:72px}
 /* With JavaScript the panes share one cell, so switching never moves the animation. */
 html:not(.no-js) .install-panes{display:grid}
