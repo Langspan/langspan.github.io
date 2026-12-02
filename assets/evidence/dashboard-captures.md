@@ -91,7 +91,12 @@ to coordinate and verify before delivery, not an observed causal chain in this f
 
 **Rendering:** `python3 marketing/scripts/render-dashboard-story.py`. The
 script uses Pillow/CairoSVG and FFmpeg, copies pixels from the listed real assets,
-and adds editorial titles and source labels outside the captures. It does not
+and adds editorial titles and source labels outside the captures. Recording
+dates stay in this evidence file, not in the film's editorial captions.
+For the before/after segment, the mobile cut crops each original snapshot to
+its complete waiting-and-release column (`x=0..752`, `y=355..940`), avoiding
+truncated text from the neighboring dashboard card. The desktop cut keeps the
+full-width release comparison. It does not
 generate fictitious agent actions, alter dashboard numbers, or recolor captured
 product states. The 1280×720 desktop and 720×900 phone versions share one
 21-second clock and have matching WebM/MP4 encodes and static WebP posters.
