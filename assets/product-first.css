@@ -371,8 +371,6 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .scene-cap{display:flex;flex-direction:column;gap:8px}
 .scene-n{font-size:14px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .scene-cap p{color:var(--slate)}
-.stage-num{display:block;margin-bottom:4px;font-size:14px;font-variant-numeric:tabular-nums}
-.stage-lead{font-size:18px;font-weight:600;color:var(--ink)}
 .stages4{gap:40px}
 .view-name{margin-top:8px}
 .compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -401,7 +399,6 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 [data-film] video{position:absolute;inset:0;width:100%;height:100%;border:1px solid var(--line);border-radius:12px;background:var(--canvas)}
 .scene-src{font-size:13px;line-height:1.5;color:var(--muted)}
 .scene-cap .scene-src{color:var(--muted)}
-.scene-src .chip{margin-right:4px}
 
 
 /* How it works */
@@ -445,11 +442,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .hosts tbody th{font-weight:600;white-space:nowrap}
 .hosts td:last-child{color:var(--slate)}
 
-/* Get started: the steps beside the commands, in one terminal */
-.steps{list-style:none;padding:0;display:flex;flex-direction:column;gap:24px}
-.steps li{display:flex;flex-direction:column;gap:4px}
-.steps p{color:var(--slate)}
-.step-n{font-size:14px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+/* Install commands */
 .term{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:14px;background:var(--term-bg);border:1px solid var(--term-line);min-width:0}
 .term .cmd{border:0;padding:8px 8px 8px 12px;background:var(--term-2)}
 .install-col{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -466,23 +459,22 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .ship-receipt a,.setup-film figcaption a,.story-links a{color:inherit;text-underline-offset:.18em}
 .onboarding{position:relative}
 .old-setup-anchor{position:absolute;top:0}
-.setup-wrap{max-width:1056px;display:grid;gap:18px}
+.setup-wrap{max-width:1056px;display:grid;gap:16px}
 .setup-intro{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:32px}
 .setup-intro h2{max-width:17ch}
 .setup-film{margin:0;min-width:0}
-.setup-film video{display:block;width:100%;height:auto;aspect-ratio:1488/670;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#151513}
+.setup-film video{display:block;width:100%;height:auto;aspect-ratio:1488/670;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:var(--night)}
 .setup-film[data-complete] video{background:var(--canvas)}
-.setup-film figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;color:var(--slate);font-size:14px}
-.setup-film figcaption .chip{margin-right:6px}
-.setup-links{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+.setup-film figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:12px;color:var(--slate);font-size:14px}
+.setup-links{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
 .setup-links button{padding:0;color:inherit;background:transparent;border:0;text-decoration:underline;text-underline-offset:.18em}
 .setup-transcript{border-top:1px solid var(--line);font-size:15px;color:var(--slate)}
 .setup-transcript summary{width:fit-content;padding:12px 0;min-height:44px;cursor:pointer;color:var(--ink);font-weight:600}
 .setup-transcript ol{padding-left:1.5em;max-width:75ch}
-.setup-transcript li+li{margin-top:6px}
+.setup-transcript li+li{margin-top:8px}
 .checkout-story{border-left:2px solid var(--accent);padding-left:16px;display:grid;gap:8px}
 .checkout-story p{color:var(--slate);font-size:16px}
-.checkout-story .story-links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.checkout-story .story-links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
 @media (max-width:760px){.setup-intro{display:block}.setup-intro p{margin-top:12px}.setup-wrap{gap:16px}}
 
 /* Questions: each answer opens under its question. */

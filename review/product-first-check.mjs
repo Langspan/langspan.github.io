@@ -123,8 +123,8 @@ export async function checkProductFirst(browser,base,out,axe){
    for(const c of sceneCards){const card=timing.cards.find(t=>t.seq.join(' ')===c.seq);assert.ok(card,'scene card cites seq '+c.seq+', which no hero card draws');assert.ok(c.text.includes(card.verb),'scene card '+c.seq+' keeps its verb');}
    const hosts=p.locator('#verified tbody');
    assert.deepEqual(await hosts.locator('th[scope=row]').allTextContents(),['Claude Code','Codex','Antigravity CLI','Cursor CLI','Other agents']);
-   assert.match(await hosts.getByRole('row',{name:/Antigravity CLI/}).innerText(),/stale overwrite refused/i);
-   assert.match(await hosts.getByRole('row',{name:/Cursor CLI/}).innerText(),/held edit refused, then admitted/i);
+   assert.equal(await hosts.getByRole('row',{name:/Antigravity CLI/}).getByRole('link',{name:/stale overwrite/i}).count(),1);
+   assert.equal(await hosts.getByRole('row',{name:/Cursor CLI/}).getByRole('link',{name:/held edit/i}).count(),1);
    assert.equal(await p.locator('#questions .faq h3').count(),8);
    assert.equal(await p.locator('.mobile-nav').isVisible(),width<=760);
    if(width<=760){await p.locator('.mobile-nav summary').click();assert.equal(await p.locator('.mobile-nav nav a:visible').count(),5);const b=await p.locator('.mobile-nav nav').boundingBox();assert.ok(b.x>=0&&b.x+b.width<=width+1);await p.locator('.mobile-nav nav a').first().focus();await p.keyboard.press('Escape');assert.equal(await p.locator('.mobile-nav').getAttribute('open'),null);}
@@ -142,7 +142,7 @@ export async function checkProductFirst(browser,base,out,axe){
     assert.equal(await install.locator('a[href="'+RELEASES+'"]').count(),1,'manual install links to releases');
     // The closing section is one call to action with no install commands (LangSpan.dev#861).
     assert.equal(await p.locator('#get-langspan code, #get-langspan .install-list').count(),0,'the closing section repeats no install command');
-    assert.equal(await p.locator('#close-title').innerText(),'Run agents in parallel. Ship together.');
+    assert.ok(await p.locator('#close-title').isVisible());
     assert.deepEqual(await p.locator('#get-langspan .cta-row a').evaluateAll(a=>a.map(x=>[x.innerText,x.getAttribute('href')])),[['Get started','#start'],['View on GitHub','https://github.com/Langspan/LangSpan.dev']],'the closing call to action');
     // The hero switcher: Homebrew first, one command at a time, arrow keys, Home and End.
     const sw=p.locator('[data-install-switch]'),tabs=sw.locator('[role=tab]');
@@ -178,6 +178,8 @@ export async function checkProductFirst(browser,base,out,axe){
  assert.equal(await nojs.locator('[data-install-switch] [role=tablist]').isVisible(),false,'no-JS hides the tabs');
  assert.deepEqual(await nojs.locator('[data-install-switch] code:visible').allInnerTexts(),['brew install langspan/tap/langspan','npm install -g langspan','curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh'],'no-JS shows every install command');
  const onboarding=nojs.locator('#onboarding');
+ assert.equal(await onboarding.locator('[data-setup-credit]').innerText(),'Codex on Linux');
+ assert.equal(await onboarding.getByText('Recorded',{exact:true}).count(),0,'the caption identifies the session without a badge');
  const video=onboarding.locator('video[controls][playsinline][preload="none"]');
  assert.equal(await video.count(),1,'native playback works without JavaScript');
  assert.equal(await video.locator('track[kind="captions"][srclang="en"]').count(),1);

@@ -793,3 +793,18 @@ Verification included assembling the public files, checking local links
 and the shared Git example, regenerating the scenes byte-for-byte, and
 watching the onboarding film autoplay through to the credited dashboard
 poster in a desktop browser.
+
+## Homepage copy and captions (December 2, 2026)
+
+The setup film credits Codex on Linux. When it ends, the credit changes to
+LangSpan's own repository with the dashboard image. The landing example
+identifies its two scripted sessions beside the gate output. Each workflow
+example has one heading, and the supported-agent table links to the behavior
+observed for each host. Readers can still inspect the local benchmark's
+acceptance criteria and the separate published release.
+
+The pinned Taste copy check counted 1,363 words, down from 1,484. Its only
+warning concerned the benchmark table, which provides the four comparable
+results and their token costs. Hallmark's source scan reported zero failures.
+Site assembly, link checks, the semantic Git example and deterministic scene
+regeneration passed.
