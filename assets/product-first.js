@@ -793,8 +793,12 @@
       sync();
     };
     const update = () => {
-      // Scrolling or a hidden tab pauses playback; a viewer pause sticks.
-      if (!visible || document.hidden || isStatic() || viewerPaused) {
+      // Safari requires muted inline video to opt into autoplay. Set that
+      // only when this view is visible and motion is allowed.
+      const shouldPlay = visible && !document.hidden && !isStatic() && !viewerPaused;
+      setupVideo.autoplay = shouldPlay;
+      setupVideo.preload = visible ? 'auto' : 'metadata';
+      if (!shouldPlay) {
         pauseForPage();
         return;
       }
