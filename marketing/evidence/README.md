@@ -33,7 +33,7 @@ Requires Python 3.10+ and GitHub API access. No third-party Python packages:
 python3 marketing/scripts/collect-delivery-evidence.py --check marketing/evidence/dogfood-2026-12-02.json
 ```
 
-Set \`GITHUB_TOKEN\` when needed for API rate limits. The script only reads public GitHub metadata and prints an independently recomputed timing summary. It checks the pinned study's historical counts and quantiles without silently changing them. If GitHub metadata changes, inspect and explain the discrepancy rather than rewriting the report unnoticed.
+Set `GITHUB_TOKEN` when needed for API rate limits. The script only reads public GitHub metadata and prints an independently recomputed timing summary. It checks the pinned study's historical counts and quantiles without silently changing them. If GitHub metadata changes, inspect and explain the discrepancy rather than rewriting the report unnoticed.
 
 CI counts are recorded from the prior completed-run analysis. Failed *push*-triggered Rust-check run counts were rechecked independently against the Actions API. The Python tool does **not** claim to recalculate the completed-run denominator; adding that audit is a separate step because Actions includes multiple workflow types, schedules, cancellations and reruns.
 

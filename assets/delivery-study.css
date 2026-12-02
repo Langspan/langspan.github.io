@@ -58,6 +58,6 @@
 .study-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-top:40px}
 .study-footer nav{display:flex;flex-wrap:wrap;gap:14px}
 .study-footer a{font-size:14px}
-.study-main .nav-cta{margin-left:auto}
+.nav-cta{margin-left:auto}
 @media(max-width:880px){.study-home-grid{grid-template-columns:1fr}.study-metrics{grid-template-columns:1fr 1fr}.study-findings{grid-template-columns:1fr}}
 @media(max-width:600px){.study-main{padding-top:calc(var(--nav-h) + 34px)}.study-hero{padding-bottom:40px}.study-block{padding:45px 0}.study-metrics{grid-template-columns:1fr}.study-compare{grid-template-columns:1fr}.study-home-bars{padding:20px}.study-home .golink{min-height:44px;display:inline-flex;align-items:center}}
