@@ -34,11 +34,30 @@ Website: https://jon-lange.github.io/
 Personal profile repository description: AI products and systems that help teams ship. Building LangSpan, the shipping layer for AI coding agents.
 Portfolio repository description: Personal portfolio: LangSpan, independent AI products, engineering and writing.
 
+## npm package pages and publisher profile
+
+**Package metadata, not account bio:** The published package descriptions come from
+`LangSpan.dev/packaging/npm/package.json` and
+`LangSpan.dev/clients/typescript/package.json`. The release workflow stages and
+publishes them on a versioned tag. Changes on `trunk` are not retroactively
+applied to existing npm versions.
+
+- `langspan` description: “LangSpan: the shipping layer for AI coding agents. Installs the verified native CLI for macOS and Linux.”
+- `langspan` homepage: https://langspan.dev/
+- `@langspan/client` description: “Typed TypeScript client for LangSpan, the shipping layer for AI coding agents.”
+- Keep versioned package READMEs accurate: installation and API limits still matter.
+
+The npm publisher's account settings are a separate identity. For a personal
+publisher, keep the account identity linked to its owner and personal website,
+not artificially renamed as the product. If npm supports a homepage setting,
+use the appropriate personal or organization website. Do not alter credentials,
+trusted-publisher settings, MFA, or owners for a marketing rewrite.
+
 ## X personal profile
 
 Keep the personal identity independent of an employer's branding.
 
-Bio: AI products, engineering and teams that ship. Building LangSpan, the shipping layer for AI coding agents.
+Bio: AI engineering leader building products that ship. Creator of LangSpan, the shipping layer for AI coding agents.
 Website: https://jon-lange.github.io/
 
 Pinned-post draft: use the X draft in [social-copy.md](social-copy.md).
