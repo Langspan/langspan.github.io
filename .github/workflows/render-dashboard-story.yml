@@ -1,0 +1,69 @@
+name: Render dashboard shipping film (temporary)
+on:
+  push:
+    branches: [film/dashboard-shipping-story]
+    paths:
+      - .github/workflows/render-dashboard-story.yml
+      - marketing/scripts/render-dashboard-story.py
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    if: github.repository == 'Langspan/langspan.github.io'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Install film renderer
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 -m venv "$RUNNER_TEMP/langspan-film"
+          "$RUNNER_TEMP/langspan-film/bin/pip" install --disable-pip-version-check --no-cache-dir Pillow==11.3.0 CairoSVG==2.7.1
+      - name: Refuse recording dates in rendered homepage labels
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          source = Path('marketing/scripts/render-dashboard-story.py').read_text()
+          assert not re.search(r'\\b(?:19|20)\\d{2}\\b', source), 'Date found in renderer captions'
+          assert 'EDITED FROM SEPARATE REAL RUNS' in source
+          assert 'Two authentic release snapshots' in source
+          PY
+      - name: Render two real-evidence cuts
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/langspan-film/bin/python" marketing/scripts/render-dashboard-story.py
+          for size in desktop mobile; do
+            for ext in webm mp4 webp; do
+              test -s "assets/product/dashboard-story-$size.$ext"
+            done
+            ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 "assets/product/dashboard-story-$size.webm"
+          done
+          ls -lh assets/product/dashboard-story-*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: langspan-dashboard-story
+          path: assets/product/dashboard-story-*
+          retention-days: 7
+      - name: Commit generated video on this working branch
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = film/dashboard-shipping-story
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/product/dashboard-story-*
+          if ! git diff --cached --quiet; then
+            git commit -m 'Render 21-second dashboard shipping evidence film'
+            git fetch origin film/dashboard-shipping-story
+            git rebase origin/film/dashboard-shipping-story
+            git push origin HEAD:refs/heads/film/dashboard-shipping-story
+          fi
