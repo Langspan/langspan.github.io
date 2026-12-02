@@ -114,6 +114,7 @@ h3{font-size:22px;line-height:1.25;letter-spacing:-.01em}
 .hero{padding:calc(var(--nav-h) + 24px) 0 48px}
 .hero-text{display:flex;flex-direction:column;gap:24px}
 .lead-text{min-width:0}
+.shipping-category{margin:0 0 14px;color:var(--slate);font-size:14px;font-weight:600;line-height:1.4;letter-spacing:.015em}
 h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 #hero-title span{display:block;text-wrap:balance}
 .hero-line{font-size:24px;font-weight:600;letter-spacing:-.01em}
