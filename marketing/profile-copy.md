@@ -8,11 +8,14 @@ repositories, X or LinkedIn fields.
 
 ## LangSpan repositories
 
+The strings below are proposed **GitHub About/settings** values. Changing these Markdown drafts does not update GitHub repository descriptions or the organization bio. The GitHub admin settings must be saved separately.
+
 | Surface | Description | Website |
 | --- | --- | --- |
-| Langspan/LangSpan.dev | Open-source coordination for parallel coding agents across sessions, worktrees and machines. | https://langspan.dev/ |
-| Langspan/langspan.github.io | LangSpan product website: parallel agentic development, interactive workflows, research and evidence. | https://langspan.dev/ |
-| Langspan/.github | LangSpan organization profile and canonical project links. | https://langspan.dev/ |
+| Langspan/LangSpan.dev | The shipping layer for AI coding agents. Coordinate edits and test combined changes before landing. | https://langspan.dev/ |
+| Langspan/langspan.github.io | Product website for LangSpan: the shipping layer for AI coding agents, demos and evidence. | https://langspan.dev/ |
+| Langspan/.github | LangSpan organization profile, releases and project links. | https://langspan.dev/ |
+| Langspan/homebrew-tap | Homebrew installer for LangSpan, the shipping layer for AI coding agents. | https://langspan.dev/ |
 
 Suggested core topics: ai-agents, coding-agents, agent-coordination,
 multi-agent, git, worktrees, claude-code, codex, mcp, rust, local-first.
@@ -20,22 +23,22 @@ Check current topics before editing; preserve relevant existing tags.
 
 ## GitHub organization
 
-Description: The open-source coordination layer for parallel agentic development.
+Description: The shipping layer for AI coding agents. Get their combined changes ready to release.
 Website: https://langspan.dev/
 Feature the core repository and product website. Keep the organization logo.
 
 ## Personal GitHub
 
-Bio: AI product and engineering leader. Building LangSpan, the open-source coordination layer for parallel coding agents.
+Bio: AI product and engineering leader. Building LangSpan, the shipping layer for AI coding agents.
 Website: https://jon-lange.github.io/
-Personal profile repository description: AI products and systems that help teams ship. Building LangSpan for parallel agentic development.
+Personal profile repository description: AI products and systems that help teams ship. Building LangSpan, the shipping layer for AI coding agents.
 Portfolio repository description: Personal portfolio: LangSpan, independent AI products, engineering and writing.
 
 ## X personal profile
 
 Keep the personal identity independent of an employer's branding.
 
-Bio: AI products, engineering and teams that ship. Building LangSpan, open-source coordination for parallel coding agents.
+Bio: AI products, engineering and teams that ship. Building LangSpan, the shipping layer for AI coding agents.
 Website: https://jon-lange.github.io/
 
 Pinned-post draft: use the X draft in [social-copy.md](social-copy.md).
@@ -46,8 +49,8 @@ Do not post it without approval.
 Keep the current professional headline and employment experience. Add LangSpan
 as an independent Featured project with https://langspan.dev/ as the link.
 
-Title: LangSpan — Run agents in parallel. Build as a team.
-Description: An open-source coordination layer for parallel agentic development. Connect existing coding-agent sessions across worktrees and machines; coordinate supported local edits and verify combined changes.
+Title: LangSpan — The shipping layer for AI coding agents
+Description: Coding agents can finish tasks without delivering a working feature. LangSpan coordinates their changes and verifies the combined code before landing. Keep existing agents, Git and CI.
 
 Use the [LinkedIn draft](social-copy.md#linkedin) for a project update only
 when posting is approved. Do not conflate independent work with an employer.
