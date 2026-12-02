@@ -397,8 +397,22 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 /* A film's and the Moments' control sits on its picture, so the film keeps the screen's height. */
 .replay:has(>[data-film]),.replay:has(>[data-replay=moments]){position:relative}
 .replay:has(>[data-film]) .replay-toggle,.replay:has(>[data-replay=moments]) .replay-toggle{position:absolute;right:12px;bottom:12px;margin:0;background:var(--card)}
-.dash-title{max-width:none;margin-bottom:32px}
-[data-film] video{position:absolute;inset:0;width:100%;height:100%;border:1px solid var(--line);border-radius:12px;background:var(--canvas)}
+.dash-title{max-width:none;margin-bottom:20px}
+.dash-story-intro{color:var(--slate);font-size:17px;line-height:1.6;max-width:72ch;margin:0 0 24px}
+.dash-story-wrap{margin:0;max-width:1280px}
+.dash-story picture,.dash-story picture img{display:block;width:100%;height:auto;max-width:100%}
+.dash-story{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--night)}
+.dash-story img{aspect-ratio:16/9;object-fit:cover}
+.dash-story-sources{margin:10px 0 0;color:var(--slate);font-size:13px;line-height:1.6}
+.dash-story-sources a{color:inherit;text-underline-offset:.18em}
+.dash-story-wrap .replay{position:relative;display:block}
+.dash-story-wrap .replay-toggle{z-index:2}
+[data-film] video{position:absolute;inset:0;width:100%;height:100%;border:1px solid var(--line);border-radius:12px;background:var(--canvas);object-fit:contain}
+@media (max-width:760px){
+  .dash-story img{aspect-ratio:4/5;object-fit:cover}
+  .dash-story-intro{font-size:16px}
+  .dash-story-sources{font-size:12px}
+}
 .scene-src{font-size:13px;line-height:1.5;color:var(--muted)}
 .scene-cap .scene-src{color:var(--muted)}
 
