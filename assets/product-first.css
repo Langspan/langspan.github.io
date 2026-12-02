@@ -456,11 +456,26 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .install-list dd>a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--term-text);text-underline-offset:4px}
 .install-list dd>a:hover{color:var(--term-muted)}
 /* The demo's own output, as the command prints it */
-.demo-out pre{margin:0;padding:8px;color:var(--term-text);font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.demo-out .t-cmd{color:var(--term-muted)}
-.demo-out b{font-weight:600}
-.demo-out .t-ok{color:var(--night-good)}
-.demo-out .t-held{color:var(--night-coral)}
+/* A first-run recording visitors can play, seek or read at their own pace. */
+.ship-receipt{font-size:14px;line-height:1.5;color:var(--slate)}
+.ship-receipt a,.setup-film figcaption a,.story-links a{color:inherit;text-underline-offset:.18em}
+.onboarding{position:relative}
+.old-setup-anchor{position:absolute;top:0}
+.setup-wrap{max-width:1056px;display:grid;gap:18px}
+.setup-intro{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:32px}
+.setup-intro h2{max-width:17ch}
+.setup-film{margin:0;min-width:0}
+.setup-film video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#151513}
+.setup-film figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;color:var(--slate);font-size:14px}
+.setup-film figcaption .chip{margin-right:6px}
+.setup-transcript{border-top:1px solid var(--line);font-size:15px;color:var(--slate)}
+.setup-transcript summary{width:fit-content;padding:12px 0;min-height:44px;cursor:pointer;color:var(--ink);font-weight:600}
+.setup-transcript ol{padding-left:1.5em;max-width:75ch}
+.setup-transcript li+li{margin-top:6px}
+.checkout-story{border-left:2px solid var(--accent);padding-left:16px;display:grid;gap:8px}
+.checkout-story p{color:var(--slate);font-size:16px}
+.checkout-story .story-links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+@media (max-width:760px){.setup-intro{display:block}.setup-intro p{margin-top:12px}.setup-wrap{gap:16px}}
 
 /* Questions: each answer opens under its question. */
 .faq{display:flex;flex-direction:column}
@@ -549,3 +564,8 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 }
 @media (max-width:370px){.brand img{width:104px}.nav-cta{padding:0 12px}.mobile-nav>summary{padding:0 12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* At phone widths, the notice labels must scale alongside the five trial columns. */
+.notice-chart .k1-g,.notice-chart .k1-lead,.notice-chart .fl-title{font-size:20px}
+#proof .k1-table tr{border-bottom:1px solid var(--night-line)}
+#proof .k1-table td{font-variant-numeric:tabular-nums}

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 const api='https://api.github.com/repos/Langspan/LangSpan.dev/releases/latest';
 const base='https://github.com/Langspan/LangSpan.dev/releases';
 const targets=["aarch64-apple-darwin","x86_64-apple-darwin","x86_64-unknown-linux-gnu","aarch64-unknown-linux-gnu"];
-// The version each page shows before the API answers, and when it fails.
+// The technical guide keeps a pinned set of platform archives when the API is unavailable.
 const FALLBACK='v0.16.1';
 function fixture(tag){
  return {tag_name:tag,draft:false,prerelease:false,published_at:'2026-11-26T14:06:24Z',
@@ -10,6 +10,10 @@ function fixture(tag){
 }
 export async function mockLatestRelease(page,tag='v0.2.0'){
  await page.route(api,route=>route.fulfill({json:fixture(tag),headers:{'access-control-allow-origin':'*'}}));
+}
+async function assertHomeFallback(page){
+ assert.deepEqual(await page.locator('[data-release-version]').allTextContents(),['Releases']);
+ assert.equal(await page.locator('[data-release-tag-link]').getAttribute('href'),base+'/latest');
 }
 async function assertVersion(page,tag,downloads){
  const versions=await page.locator('[data-release-version]').allTextContents(),numbers=await page.locator('[data-release-number]').allTextContents();
@@ -37,7 +41,8 @@ export async function checkLatestRelease(browser,site){
   await page.route(api,route=>change?route.fulfill({json:change(fixture(future)),headers:{'access-control-allow-origin':'*'}}):route.fulfill({status:403,headers:{'access-control-allow-origin':'*'},body:'rate limited'}));
   for(const [path,downloads] of [['/?motion=static',false],['/technical.html?motion=static',true]]){
    await page.goto(site+path,{waitUntil:'networkidle'});
-   await assertVersion(page,expected,downloads);
+   if(!downloads&&expected===FALLBACK)await assertHomeFallback(page);
+   else await assertVersion(page,expected,downloads);
    assert.equal(await page.locator('html').getAttribute('data-release-state'),expected===future?'ready':'fallback',label+' '+path);
   }
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,label);
@@ -45,7 +50,7 @@ export async function checkLatestRelease(browser,site){
  }
  const page=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
  await page.goto(site+'/',{waitUntil:'domcontentloaded'});
- await assertVersion(page,FALLBACK,false);
+ await assertHomeFallback(page);
  await page.goto(site+'/technical.html',{waitUntil:'domcontentloaded'});
  await assertVersion(page,FALLBACK,true);
  await page.close();

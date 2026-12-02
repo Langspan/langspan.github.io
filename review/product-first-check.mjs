@@ -4,9 +4,14 @@ import {mockLatestRelease} from './release-links-check.mjs';
 // Home page, revision 2 (langspan.github.io#39). The hero is LangSpan Live's
 // "Now" view flowing over a recorded slice: assets/evidence/hero-slice.json,
 // turned into a clock by marketing/scripts/build-hero-timeline.py.
-const ORDER=['top','problem','how-it-works','try-demo','one-checkout','dashboard','proof','verified','start','questions','get-langspan'];
+const ORDER=['top','problem','how-it-works','onboarding','one-checkout','dashboard','proof','verified','start','questions','get-langspan'];
 const TAG='v0.16.1';
-const K1=[['Separate clones','0 of 5','228,579'],['Shared task descriptions','0 of 5','233,830'],['LangSpan','5 of 5','291,508'],['Separate clones','0 of 5','571,392'],['Shared task descriptions','0 of 5','532,804'],['LangSpan','5 of 5','818,883']];
+const K1=[
+ ['Separate worktrees','0 of 5','95,975'],
+ ['Worktrees + LangSpan','4 of 5','225,106'],
+ ['One checkout','5 of 5','182,492'],
+ ['One checkout + LangSpan','5 of 5','327,102']
+];
 const fixture=JSON.parse(readFileSync(new URL('../assets/evidence/hero-slice.json',import.meta.url),'utf8'));
 const timing=JSON.parse(readFileSync(new URL('../marketing/motion/hero-loop/timing.json',import.meta.url),'utf8'));
 const bySeq=new Map(fixture.events.map(e=>[e.seq,e]));
@@ -61,6 +66,11 @@ export async function checkProductFirst(browser,base,out,axe){
    await p.goto(base+'/?motion=static',{waitUntil:'networkidle'});
    assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Run agents in parallel. Ship together.');
    assert.deepEqual(await p.locator('main > section').evaluateAll(s=>s.map(x=>x.id)),ORDER);
+   const heroActions=p.locator('#top .cta-row a');
+   assert.deepEqual(await heroActions.evaluateAll(links=>links.map(link=>[link.textContent.trim(),link.getAttribute('href')])),[['Install LangSpan','#start'],['Watch setup','#onboarding']]);
+   assert.equal(await p.locator('#onboarding #try-demo').count(),1,'the old homepage demo bookmark points to onboarding');
+   assert.equal(await p.locator('#top a[href="https://github.com/Langspan/LangSpan.dev/pull/1029"]').count(),1);
+   assert.equal(await p.locator('#top a[href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.33.0"]').count(),1);
    assert.equal(await overflow(p),false,'overflow '+width+' '+colorScheme);
    assert.deepEqual(await smallText(p),[],'text under 11 px at '+width+' '+colorScheme);
    assert.equal(await p.locator('[data-release-version]').first().textContent(),TAG);
@@ -84,12 +94,16 @@ export async function checkProductFirst(browser,base,out,axe){
    assert.equal(await tools.count(),5);
    if(width<1280)for(const b of await tools.all()){const r=await b.boundingBox();assert.ok(r.width>=44&&r.height>=44,'camera control at least 44 px');}
    assert.equal(await hero.locator('[data-hero-play]').textContent(),'Play');
-   // The page carries no dates and no Recorded or replay wording.
-   const visible=await p.locator('body').innerText();
+   // Keep dated filler and replay labels out of the live scenes; the onboarding film has its own provenance.
+   const visible=(await p.locator('main > section:not(#onboarding)').allInnerTexts()).join(' ');
    assert.ok(!/\b20\d\d\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d|\bas of\b|recorded|replay/i.test(visible.replace(/arXiv \d{4}\.\d+/g,'').replace(/\blines \d+(?:(?:–| to )\d+)?(?:, \d+(?:(?:–| to )\d+)?)*/g,'')),'no dates, as-of, recorded or replay wording');
-   // The K1 result, as published in LangSpan.dev docs/evidence/k1-private-decision/README.md.
-   assert.deepEqual(await p.locator('#proof tbody tr:not(.k1-n)').evaluateAll(r=>r.map(x=>[...x.children].map(c=>c.innerText.replace(/\s+/g,' ').trim().replace(/^(Build passed|Tokens per trial) /,'')))),K1,'K1 figure matches its evidence');
-   assert.equal(await p.locator('#proof a[href$="k1-private-decision/README.md"]').count(),1,'K1 figure links its evidence');
+   // Independently published trials cover the interface notices and the cost of the ten-agent setups.
+   const proof=p.locator('#proof');
+   assert.match(await proof.locator('h2').innerText(),/25 of 25/);
+   assert.equal(await proof.locator('[data-replay=k1] rect.k1-pass').count(),25,'one square per agent who received the notice');
+   assert.equal(await proof.locator('a[href$="k1-told-first-calls/README.md"]').count(),1);
+   assert.deepEqual(await proof.locator('tbody tr:not(.k1-n)').evaluateAll(rows=>rows.map(row=>[...row.children].map(cell=>cell.textContent.trim()))),K1);
+   assert.equal(await proof.locator('a[href$="k1-shared-checkout-n10/README.md"]').count(),1);
    const body=await p.locator('main').innerText();
    assert.ok(!/pending|recording needed|coming soon|coming in the next release/i.test(body),'no placeholder wording');
    assert.equal(await p.locator('#how-it-works .scene').count(),4,'four stages: awareness, coordination, integration, delivery');
@@ -98,28 +112,25 @@ export async function checkProductFirst(browser,base,out,axe){
    const sceneCards=await p.locator('.scene-live[data-source="assets/evidence/hero-slice.json"] .card').evaluateAll(cs=>cs.map(c=>({seq:c.dataset.seq,text:c.innerText})));
    assert.ok(sceneCards.length>=6,'slice scenes draw '+sceneCards.length+' cards');
    for(const c of sceneCards){const card=timing.cards.find(t=>t.seq.join(' ')===c.seq);assert.ok(card,'scene card cites seq '+c.seq+', which no hero card draws');assert.ok(c.text.includes(card.verb),'scene card '+c.seq+' keeps its verb');}
-   // Hosts match the product README.
-   const hosts=await p.locator('#verified tbody tr').evaluateAll(r=>r.map(x=>x.innerText.replace(/\s+/g,' ').trim()));
-   assert.deepEqual(hosts.map(h=>h.split(' ').slice(0,2).join(' ')),['Claude Code','Codex Tested','Antigravity Tested','Cursor Built','Other agents']);
-   assert.match(hosts[0],/^Claude Code Tested on real sessions/);
-   assert.match(hosts[2],/Tested on a real session \(Antigravity CLI 1\.5\.14\)/);
-   assert.match(hosts[3],/not yet tested on a real session/);
+   const hosts=p.locator('#verified tbody');
+   assert.deepEqual(await hosts.locator('th[scope=row]').allTextContents(),['Claude Code','Codex','Antigravity CLI','Cursor CLI','Other agents']);
+   assert.match(await hosts.getByRole('row',{name:/Antigravity CLI/}).innerText(),/stale overwrite refused/i);
+   assert.match(await hosts.getByRole('row',{name:/Cursor CLI/}).innerText(),/held edit refused, then admitted/i);
    assert.equal(await p.locator('#questions .faq h3').count(),8);
    assert.equal(await p.locator('.mobile-nav').isVisible(),width<=760);
    if(width<=760){await p.locator('.mobile-nav summary').click();assert.equal(await p.locator('.mobile-nav nav a:visible').count(),5);const b=await p.locator('.mobile-nav nav').boundingBox();assert.ok(b.x>=0&&b.x+b.width<=width+1);await p.locator('.mobile-nav nav a').first().focus();await p.keyboard.press('Escape');assert.equal(await p.locator('.mobile-nav').getAttribute('open'),null);}
    if(colorScheme==='light'){
     await p.locator('[data-copy=setup-command]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'langspan setup');
     await p.locator('[data-copy=install-step]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh');
-    // Install order (LangSpan.dev#858): Homebrew, npm, the npx demo, the script, then releases. Nothing sits behind a disclosure.
-    const BREW='brew install langspan/tap/langspan',NPM='npm install -g langspan',DEMO='npx langspan demo',SCRIPT='curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh',RELEASES='https://github.com/Langspan/LangSpan.dev/releases/latest';
+    // The install choices are visible without opening a disclosure.
+    const BREW='brew install langspan/tap/langspan',NPM='npm install -g langspan',SCRIPT='curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh',RELEASES='https://github.com/Langspan/LangSpan.dev/releases/latest';
     const copies=async(id,cmd)=>{await p.locator('[data-copy='+id+']').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),cmd,'copy '+id);};
-    assert.equal(await p.locator('main details:not(.faq details)').count(),0,'no install command behind a disclosure');
-    for(const [sel,labels,ids] of [['#start',['Homebrew','npm','Try it first','Install script','Manual install','Next'],[['install-brew',BREW],['install-npm',NPM],['demo-command',DEMO],['install-step',SCRIPT]]],]){
-     assert.deepEqual(await p.locator(sel+' .install-list dt').allInnerTexts(),labels,sel+' install order');
-     for(const [id,cmd] of ids){assert.ok(await p.locator('#'+id).isVisible(),id+' shows without a click');await copies(id,cmd);}
-     assert.equal(await p.locator(sel+' .install-list a[href="'+RELEASES+'"]').count(),1,sel+' links the releases for a manual install');
+    const install=p.locator('#start .install-list');
+    assert.deepEqual(await install.locator('dt').allInnerTexts(),['Homebrew','npm','Install script','Manual install','Next'],'install order');
+    for(const [id,cmd] of [['install-brew',BREW],['install-npm',NPM],['install-step',SCRIPT]]){
+     assert.ok(await install.locator('#'+id).isVisible(),id+' shows without a click');await copies(id,cmd);
     }
-    await copies('npx-demo',DEMO);
+    assert.equal(await install.locator('a[href="'+RELEASES+'"]').count(),1,'manual install links to releases');
     // The closing section is one call to action with no install commands (LangSpan.dev#861).
     assert.equal(await p.locator('#get-langspan code, #get-langspan .install-list').count(),0,'the closing section repeats no install command');
     assert.equal(await p.locator('#close-title').innerText(),'Run agents in parallel. Ship together.');
@@ -157,8 +168,21 @@ export async function checkProductFirst(browser,base,out,axe){
  assert.equal(await nojs.locator('[data-copy]:visible').count(),0);
  assert.equal(await nojs.locator('[data-install-switch] [role=tablist]').isVisible(),false,'no-JS hides the tabs');
  assert.deepEqual(await nojs.locator('[data-install-switch] code:visible').allInnerTexts(),['brew install langspan/tap/langspan','npm install -g langspan','curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh'],'no-JS shows every install command');
+ const onboarding=nojs.locator('#onboarding');
+ const video=onboarding.locator('video[controls][playsinline][preload="none"]');
+ assert.equal(await video.count(),1,'native playback works without JavaScript');
+ assert.equal(await video.locator('track[kind="captions"][srclang="en"]').count(),1);
+ assert.equal(await video.getAttribute('poster'),'assets/product/onboarding-poster.webp');
+ assert.deepEqual(await video.locator('source').evaluateAll(sources=>sources.map(source=>source.type)),['video/webm','video/mp4']);
+ assert.ok(await video.evaluate(el=>el.paused&&!el.autoplay),'setup plays on request');
+ const transcript=onboarding.locator('details');
+ await transcript.locator('summary').click();
+ assert.match(await transcript.innerText(),/Codex/i,'the text alternative explains the setup');
+ await video.evaluate(el=>el.play());
+ await nojs.waitForFunction(()=>document.querySelector('#onboarding video').currentTime>0,null,{timeout:10000});
+ await video.evaluate(el=>el.pause());
  await nojs.close();
- console.log('PASS home page: fixture provenance, privacy, order and pacing; five widths, light and dark; section order; hero flow, wires on screen, no overlaps, bounded cards, frame time; details popover, keyboard, drag; pause and resume; loop seam; scenes cite the slice; K1 figure; hosts; install switcher and install order; reduced motion; no-JS; automated accessibility');
+ console.log('PASS home page: fixture provenance, privacy, order and pacing; five widths, light and dark; section order; hero flow, wires on screen, no overlaps, bounded cards, frame time; details popover, keyboard, drag; pause and resume; loop seam; scenes cite the slice; K1 figure; hosts; install switcher and install order; native onboarding film and transcript; reduced motion; no-JS; automated accessibility');
 }
 
 // Popover, keyboard, drag and focus order on the canvas.

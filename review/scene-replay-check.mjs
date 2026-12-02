@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const timing=JSON.parse(read('marketing/motion/scenes/timing.json'));
 const land=JSON.parse(read('assets/evidence/land-gate-v0.21.0.json'));
-const delivery=JSON.parse(read('assets/evidence/delivery-v0.21.0.json'));
+const delivery=JSON.parse(read('assets/evidence/delivery-v0.35.0.json'));
 
 function checkEvidence(){
  for(const [name,doc] of [['land',land],['delivery',delivery]]){

@@ -1,0 +1,24 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.760
+LangSpan detects Codex.
+
+00:00:02.760 --> 00:00:05.240
+Review three files for hooks, MCP, and instructions.
+
+00:00:05.240 --> 00:00:10.240
+The user approves. LangSpan saves the settings
+and checks the coordinator connection.
+
+00:00:10.240 --> 00:00:12.760
+Hook and MCP checks remain unchecked on this host.
+
+00:00:12.760 --> 00:00:16.960
+The release branch is stable. The user confirms
+develop and the repository’s landing check.
+
+00:00:16.960 --> 00:00:19.840
+LangSpan saves the policy and offers to open the dashboard.
+
+00:00:19.840 --> 00:00:23.120
+The local dashboard responds with HTTP 200.

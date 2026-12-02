@@ -745,3 +745,27 @@ Checks run on this revision:
   `review/link-check.mjs` pass; axe finds no violations at five widths.
 - Hallmark sloplint: 0 FAIL, 18 WARN. Taste copy lint: 0 FAIL. Taste
   consistency at 1440 and 390: 0 FAIL, 47 WARN. Visual rehearsal passes.
+
+## Homepage delivery evidence and first-run film (December 2, 2026)
+
+The hero keeps the real three-session replay. A separate release link points
+to [the 38-change promotion](https://github.com/Langspan/LangSpan.dev/pull/1029)
+and [v0.33.0](https://github.com/Langspan/LangSpan.dev/releases/tag/v0.33.0).
+The delivery scene draws its three batches from
+[`delivery-v0.35.0.json`](../assets/evidence/delivery-v0.35.0.json).
+The older dashboard captures retain the v0.21.0 data they show. The proof
+section distinguishes notice timing from the four-arm ten-agent build comparison.
+
+The setup film records the Linux first-run flow from
+[the filmed revision](https://github.com/Langspan/LangSpan.dev/commit/e5ce56cd8d102d5ad34b36d34a1bc07a4e1c82fc).
+The terminal used a test home. The native player starts on request, has a
+poster from the first question, and supports captions and full screen. The
+nearby text walkthrough also works without JavaScript. Both encodings are
+silent, 1488 × 670 at 25 fps for 578 frames (23.12 seconds).
+[Caption timings](../assets/product/onboarding.en.vtt) follow the recording,
+including the unchecked hook and MCP checks and the final dashboard HTTP
+response. The caption links to the setup instructions for the released CLI.
+
+Checks run for this revision included public-site assembly, link validation,
+the semantic Git example, scene regeneration, and playback of the full WebM in
+the desktop browser. The original demo bookmark now opens the setup section.
