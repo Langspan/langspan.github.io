@@ -25,17 +25,18 @@
   <link rel="icon" href="assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-5.2.5/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/product-first.css">
+<link rel="stylesheet" href="assets/delivery-study.css">
   <script src="assets/product-first.js" defer></script>
   <script src="assets/latest-release.js" defer></script>
 </head>
 <body data-product-first>
 <header class="nav"><div class="wrap top-header"><a class="skip" href="#main">Skip to content</a>
   <a class="brand" href="#top" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" width="144" height="40" alt="LangSpan"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" width="144" height="40" alt="LangSpan"></a>
-  <nav class="nav-links" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#proof">Evidence</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav>
+  <nav class="nav-links" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#proof">Evidence</a><a href="case-study.html">Case study</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav>
   <a class="version" data-release-tag-link href="https://github.com/Langspan/LangSpan.dev/releases/latest" aria-label="Latest LangSpan release"><span data-release-version>Releases</span></a>
   <a class="btn nav-cta" href="#start"><span class="wide-only">Install LangSpan</span><span class="narrow-only">Install</span></a>
   <details class="mobile-nav"><summary>Menu</summary>
-    <nav aria-label="Explore LangSpan"><a href="#how-it-works">How it works</a><a href="#proof">Evidence</a><a href="#start">Get started</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav></details>
+    <nav aria-label="Explore LangSpan"><a href="#how-it-works">How it works</a><a href="#proof">Evidence</a><a href="case-study.html">Case study</a><a href="#start">Get started</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav></details>
 </div></header>
 
 <main id="main">
@@ -319,6 +320,26 @@
   </div>
 </section>
 
+<section class="section study-home" id="field-notes" aria-labelledby="field-notes-title">
+  <div class="wrap study-home-grid">
+    <div>
+      <p class="study-kicker">Built with LangSpan · field notes 01</p>
+      <h2 id="field-notes-title">We built LangSpan with LangSpan. Then measured the release path.</h2>
+      <p class="body-l">Across eight days, we published 53 GitHub releases. Our median merge-to-next-published-release interval fell from 172 to 80 minutes as the pipeline evolved.</p>
+      <p class="body-m">We changed release automation and batching, too. That shorter interval is an observation—not proof LangSpan caused it. The report includes failures, counterexamples and the full method.</p>
+      <a class="golink" href="case-study.html">Read the dogfooding case study and data</a>
+    </div>
+    <div class="study-home-bars" aria-label="Observed median merge-to-release interval">
+      <h3>Median merge → next published release</h3>
+      <div class="study-bar-label"><span>Nov 25–28</span><strong>172.3 min</strong></div>
+      <div class="study-track"><div class="study-fill"></div></div>
+      <div class="study-bar-label"><span>Nov 29–Dec 2</span><strong>79.7 min</strong></div>
+      <div class="study-track"><div class="study-fill study-fill-later"></div></div>
+      <p class="note">Observed over changing workflows, not a causal LangSpan speedup. GitHub releases are not production deployments.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section band" id="verified" aria-labelledby="hosts-title">
   <div class="wrap split">
     <div class="stack">
@@ -397,7 +418,7 @@
     </div>
     <footer class="footer footer-row">
       <a href="#top" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" width="118" height="33" alt="LangSpan" loading="lazy"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" width="118" height="33" alt="LangSpan" loading="lazy"></a>
-      <nav aria-label="Footer"><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/reference-overview.md#current-availability">Test records</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">Security</a><a href="protocol.html">Protocol</a><a href="technical.html">Technical guide</a><span>Apache-2.0</span></nav>
+      <nav aria-label="Footer"><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/reference-overview.md#current-availability">Test records</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">Security</a><a href="protocol.html">Protocol</a><a href="technical.html">Technical guide</a><a href="case-study.html">Case study</a><span>Apache-2.0</span></nav>
     </footer>
   </div>
   <p class="sr-only" role="status" data-copy-status></p>

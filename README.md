@@ -13,3 +13,7 @@ LangSpan coordinates agents and subagents, catches conflicting edits early, and 
 This is the source for [langspan.dev](https://langspan.dev/). The product, downloads, source code and quickstart live in [Langspan/LangSpan.dev](https://github.com/Langspan/LangSpan.dev). LangSpan complements existing coding agents, Git and CI; it does not deploy production software.
 
 [Documentation](https://langspan.dev/guide/) · [Visit the product site](https://langspan.dev/) · [Get LangSpan](https://github.com/Langspan/LangSpan.dev/releases/latest) · [Website maintenance](docs/website-maintenance.md)
+
+## Dogfooding delivery study
+
+[Building LangSpan with LangSpan](https://langspan.dev/case-study.html) is the public observational report. The [frozen evidence record](marketing/evidence/dogfood-2026-12-02.json), [method and limits](marketing/evidence/README.md) and [reproducible collector](marketing/scripts/collect-delivery-evidence.py) live in this repository. The observed shorter merge-to-release interval does not establish a LangSpan-specific improvement or production ROI.

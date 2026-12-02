@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "study_id": "langspan-dogfood-2026-11-25-to-12-02",
+  "title": "Building LangSpan with LangSpan",
+  "status": "observational; not causal evidence",
+  "repository": "Langspan/LangSpan.dev",
+  "snapshot_cutoff_utc": "2026-12-02T21:28:42Z",
+  "date_basis": "UTC calendar dates",
+  "sample": {
+    "window_start_utc": "2026-11-25T00:00:00Z",
+    "window_end_utc": "2026-12-02T21:28:42Z",
+    "published_releases": 53,
+    "first_release": "v0.1.0",
+    "latest_release": "v0.39.0",
+    "earliest_release_published_utc": "2026-11-25T23:31:23Z",
+    "latest_release_published_utc": "2026-12-02T21:28:42Z"
+  },
+  "timing_method": {
+    "base_branch": "main",
+    "unit": "merged pull request",
+    "select_release": "first published non-draft GitHub release with created_at strictly after pull_request.merged_at",
+    "elapsed": "release.published_at minus pull_request.merged_at, minutes",
+    "p90": "nearest-rank (ceil(0.9 * n))",
+    "cohort_boundary": "PR merged_at UTC calendar date",
+    "caveat": "A timestamp match does not prove the PR's content is included in that release; this is not commit-to-production lead time."
+  },
+  "cohorts": [
+    {
+      "id": "early",
+      "merged_utc_from": "2026-11-25T00:00:00Z",
+      "merged_utc_through": "2026-11-28T23:59:59Z",
+      "merged_prs_main": 338,
+      "prs_with_subsequent_release": 338,
+      "published_releases_in_window": 17,
+      "median_merge_to_release_minutes": 172.3,
+      "p90_merge_to_release_minutes": 535.5,
+      "rust_checks_main_push_completed": 294,
+      "rust_checks_main_push_failed": 44
+    },
+    {
+      "id": "later",
+      "merged_utc_from": "2026-11-29T00:00:00Z",
+      "merged_utc_through": "2026-12-02T21:28:42Z",
+      "merged_prs_main": 104,
+      "prs_with_subsequent_release": 103,
+      "published_releases_in_window": 36,
+      "median_merge_to_release_minutes": 79.7,
+      "p90_merge_to_release_minutes": 234.8,
+      "rust_checks_main_push_completed": 104,
+      "rust_checks_main_push_failed": 25
+    }
+  ],
+  "calculated": {
+    "observed_median_interval_reduction_pct": 53.7,
+    "interpretation": "Shorter observational interval across a changing workflow, not attributable savings or improved production delivery."
+  },
+  "ci_provenance": "The completed main-branch Rust-check run denominators are from the initial GitHub Actions review (cancelled runs excluded); failed push-run numerators were separately rechecked on 2026-12-02. CI outcomes are not production incidents.",
+  "promotion_message_counts": {
+    "reported_batches": 38,
+    "reported_changes": 342,
+    "verification": "Previously reported from promotion commit messages; not independently re-counted in this package; not feature counts."
+  },
+  "example": {
+    "promotion_pr": 1058,
+    "promotion_opened_utc": "2026-12-02T20:44:59Z",
+    "promotion_merged_utc": "2026-12-02T21:03:38Z",
+    "release_pr": 1059,
+    "release_pr_merged_utc": "2026-12-02T21:13:03Z",
+    "tag": "v0.39.0",
+    "published_utc": "2026-12-02T21:28:42Z",
+    "reported_batched_changes": 26
+  },
+  "confounders": [
+    {
+      "date": "2026-11-30",
+      "evidence": "https://github.com/Langspan/LangSpan.dev/pull/950",
+      "change": "Release PR auto-merge after checks"
+    },
+    {
+      "date": "2026-11-29 to 2026-12-02",
+      "change": "Transition to batched trunk-to-main promotions"
+    },
+    {
+      "date": "2026-11-25 to 2026-12-02",
+      "change": "CI, reviews, gates, agent workflow and release automation changed"
+    }
+  ],
+  "benchmark_counterexample": {
+    "n_agents": 10,
+    "trial_count_per_arm": 5,
+    "shared_checkout_without_langspan_passed": 5,
+    "shared_checkout_with_langspan_passed": 5,
+    "langspan_tokens_per_accepted_task_multiplier": 1.79,
+    "evidence": "https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-shared-checkout-n10/README.md",
+    "scope": "Controlled local interface-change task; no production deployment measured."
+  },
+  "evidence_links": [
+    "https://api.github.com/repos/Langspan/LangSpan.dev/releases?per_page=100",
+    "https://github.com/Langspan/LangSpan.dev/pull/1058",
+    "https://github.com/Langspan/LangSpan.dev/pull/1059",
+    "https://github.com/Langspan/LangSpan.dev/releases/tag/v0.39.0",
+    "https://github.com/Langspan/LangSpan.dev/pull/950",
+    "https://github.com/Langspan/LangSpan.dev/actions/workflows/check.yml"
+  ],
+  "claims_not_supported": [
+    "54% faster because of LangSpan",
+    "54% faster production deployment",
+    "reduced engineering spend",
+    "fewer production incidents",
+    "higher customer-value delivery yield"
+  ]
+}
