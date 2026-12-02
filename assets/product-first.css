@@ -399,7 +399,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .replay:has(>[data-film]) .replay-toggle,.replay:has(>[data-replay=moments]) .replay-toggle{position:absolute;right:12px;bottom:12px;margin:0;background:var(--card)}
 .dash-title{max-width:none;margin-bottom:20px}
 .dash-story-intro{color:var(--slate);font-size:17px;line-height:1.6;max-width:72ch;margin:0 0 24px}
-.dash-story-wrap{margin:0;max-width:1280px}
+.dash-story-wrap{margin:0 auto;max-width:950px}
 .dash-story picture,.dash-story picture img{display:block;width:100%;height:auto;max-width:100%}
 .dash-story{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--night)}
 .dash-story img{aspect-ratio:16/9;object-fit:cover}
@@ -430,8 +430,11 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .k1{display:flex;flex-direction:column;gap:16px}
 #proof .proof-worktrees{align-self:center}
 #proof .notice-chart{width:100%;max-width:440px;height:auto}
-.proof-comparison{margin-top:8px;border-top:1px solid var(--night-line);color:var(--night-text)}
-.proof-comparison summary{width:fit-content;min-height:44px;padding:12px 0;cursor:pointer;font-weight:600}
+.proof-comparison{margin-top:16px;color:var(--night-text)}
+.proof-comparison summary{list-style:none;display:flex;align-items:center;gap:12px;width:fit-content;min-height:44px;padding:12px 0;cursor:pointer;font-weight:600}
+.proof-comparison summary::-webkit-details-marker{display:none}
+.proof-comparison summary::after{content:'+';font-size:20px;color:var(--night-coral)}
+.proof-comparison[open] summary::after{content:'−'}
 .proof-comparison .k1{max-width:840px}
 .k1-table{width:100%;border-collapse:collapse;font-size:15px}
 .k1-table thead th{font-size:13px;font-weight:600;color:var(--night-muted);text-align:left;padding:0 12px 8px 0}
@@ -475,7 +478,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .ship-receipt a,.setup-film figcaption a,.story-links a{color:inherit;text-underline-offset:.18em}
 .onboarding{position:relative}
 .old-setup-anchor{position:absolute;top:0}
-.setup-wrap{max-width:1056px;display:grid;gap:16px}
+.setup-wrap{max-width:none;display:grid;gap:20px}
 .setup-intro{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:32px}
 .setup-intro h2{max-width:17ch}
 .setup-film{margin:0;min-width:0}
@@ -484,11 +487,14 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .setup-film figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:12px;color:var(--slate);font-size:14px}
 .setup-links{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
 .setup-links button{padding:0;color:inherit;background:transparent;border:0;text-decoration:underline;text-underline-offset:.18em}
-.setup-transcript{border-top:1px solid var(--line);font-size:15px;color:var(--slate)}
-.setup-transcript summary{width:fit-content;padding:12px 0;min-height:44px;cursor:pointer;color:var(--ink);font-weight:600}
+.setup-transcript{font-size:15px;color:var(--slate)}
+.setup-transcript summary{list-style:none;display:flex;align-items:center;gap:12px;width:fit-content;padding:12px 0;min-height:44px;cursor:pointer;color:var(--ink);font-weight:600}
+.setup-transcript summary::-webkit-details-marker{display:none}
+.setup-transcript summary::after{content:'+';color:var(--accent);font-size:20px}
+.setup-transcript[open] summary::after{content:'−'}
 .setup-transcript ol{padding-left:1.5em;max-width:75ch}
 .setup-transcript li+li{margin-top:8px}
-.checkout-story{border-left:2px solid var(--accent);padding-left:16px;display:grid;gap:8px}
+.checkout-story{display:grid;gap:8px;min-width:0}
 .checkout-story p{color:var(--slate);font-size:16px}
 .checkout-story .story-links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
 @media (max-width:760px){.setup-intro{display:block}.setup-intro p{margin-top:12px}.setup-wrap{gap:16px}}
@@ -517,7 +523,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 /* Desktop sections fill at least one screen. The hero can grow when its
    headline and interactive canvas need more room. */
 @media (min-width:1024px) and (min-height:720px){
-  .hero{min-height:100svh;padding:calc(var(--nav-h) + 24px) 0 0}
+  .hero{min-height:100svh;padding:calc(var(--nav-h) + 16px) 0 0}
   main>.section{min-height:calc(var(--h,1) * 100svh);padding:var(--padt) 0 var(--padb);display:flex;flex-direction:column;justify-content:center}
   main>.g2{justify-content:flex-start}
   .g2 .screen{min-height:calc(100svh - var(--padt) - var(--padb) - 1px)}
@@ -552,7 +558,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 }
 @media (max-width:600px){
   .wrap{width:calc(100% - 32px)}
-  .section{padding:48px 0;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+  .section{padding:56px 0;display:flex;flex-direction:column;justify-content:flex-start}
   .hero{padding:calc(var(--nav-h) + 16px) 0 40px}
   h1{font-size:44px}h2{font-size:32px}h3{font-size:20px}
   .lede,.body-l{font-size:16px}
@@ -584,21 +590,35 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
    The previous five-column headline filled seven lines at 1408px, pushing
    most of the live demo below the first screen. Keep the copy and visual in
    the same editorial rhythm instead of shrinking text into a sidebar. */
-.hero .lead-row{display:grid;grid-template-columns:minmax(0,1fr);row-gap:20px}
+.hero .lead-row{display:grid;grid-template-columns:minmax(0,1fr);row-gap:12px}
 .hero .lead-row>.lead-text,.hero .lead-row>.lead-cta{grid-column:1/-1}
-.hero #hero-title{font-size:clamp(40px,4.1vw,54px);line-height:1.035;letter-spacing:-.04em;max-width:none}
-.hero .shipping-category{margin-bottom:12px}
-.hero .lead-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:6px 36px;align-items:start}
+.hero #hero-title{font-size:clamp(40px,3.75vw,50px);line-height:1.035;letter-spacing:-.04em;max-width:none}
+.hero .shipping-category{margin-bottom:8px}
+.hero .lead-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:8px 24px;align-items:start}
 .hero .lead-cta .lede{grid-column:1;grid-row:1/span 2;max-width:53ch;line-height:1.5}
 .hero .lead-cta .install-switch{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;gap:8px}
 .hero .lead-cta .install-tabs{align-self:flex-start}
 .hero .lead-cta .install-panes{width:100%}
 .hero .lead-cta .ship-receipt{grid-column:2;grid-row:2;margin:0}
-.hero .hero-text{gap:20px}
+.hero .hero-text{gap:12px}
 
-/* Keep the recorded Live view at its 520px layout height: three
-   agent lanes need this space. The hero grows in normal document flow,
-   rather than clipping the third lane to force everything above the fold. */
+/* Three full agent lanes fit in the first desktop viewport. Keep row
+   measurements together so the bottom lane is visible, not cropped. */
+@media (min-width:1024px) and (min-height:860px){
+  .hero{height:100svh;min-height:100svh}
+  .hero .live-band{padding:16px 16px 0}
+  .hero .live-canvas{height:448px;--row-top:44px;--row-h:130px}
+}
+/* Evidence links on the dark proof surface must reach WCAG AA contrast. */
+.night .k1-limits a{color:var(--night-coral);text-underline-offset:3px}
+.night .k1-limits a:hover{color:var(--night-text)}
+/* Phone links outside prose have a full touch target. */
+@media (max-width:760px){
+  a.golink,.scene-src a,.setup-links a,.story-links a,.hosts td a{
+    display:inline-flex;align-items:center;min-height:44px
+  }
+  .brand{min-height:44px;display:inline-flex;align-items:center}
+}
 /* In the setup film, autoplay is silent and Pause/Play belongs to the page.
    Native controls remain available if JavaScript is disabled. */
 .setup-film [data-setup-toggle]{min-height:44px;padding:0 4px;background:transparent;border:0;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
