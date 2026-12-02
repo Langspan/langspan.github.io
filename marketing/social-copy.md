@@ -4,7 +4,7 @@
 
 ### Profile
 
-Suggested bio (112 characters): “AI engineering leader building products that ship. Creator of LangSpan, the shipping layer for AI coding agents.”
+Suggested bio (112 characters): “AI engineering leader. I write about what’s worth building, how teams actually ship it, and the messy part in between. Building @LangSpanHQ.”
 
 Keep the personal website as the profile link. Pin the product introduction, but don't present the personal account as a LangSpan corporate account.
 
