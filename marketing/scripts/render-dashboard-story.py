@@ -169,24 +169,40 @@ def frame(root, t, w, h, mobile, captures, clips, brand):
         label(d,x+20,y+ph-48,'2 Claude Code sessions  ·  separate real run',16 if mobile else 19,SLATE)
         label(d,x+20,y+ph-24,'A commit that included another session’s edit was held.',15 if mobile else 18,GREEN)
     elif i==2:
-        # This is editorial release evidence, never presented as a dashboard capture.
-        d.rounded_rectangle((x+18,y+18,x+pw-18,y+ph-74),radius=12,fill='#252522',outline='#45443d')
-        count=3
-        tile_gap=12
-        tile_w=(pw-64-tile_gap*(count-1))//count if not mobile else pw-52
-        tiles=[('11','changes merged'),('4 / 4','workflows passed'),('v0.35.0','published release')]
+        # Editorial re-telling of one real PR, not a fabricated dashboard screen.
+        # The three recorded outcomes appear in their actual delivery order:
+        # CI checks pass, changes merge, then the release is published.
+        d.rounded_rectangle((x+16,y+16,x+pw-16,y+ph-78),radius=12,fill='#252522',outline='#45443d')
+        tiles=[('4 / 4','CI workflows passed'),('11','changes merged'),('v0.35.0','release published')]
+        elapsed=t-start
         if mobile:
-            positions=[(x+26,y+30+j*round((ph-132)/3)) for j in range(3)]
+            cw=pw-54; ch=106; cx=x+27
+            start_y=y+47
+            for j,(metric,detail) in enumerate(tiles):
+                yy=start_y+j*131
+                shown=elapsed>=j*1.15
+                bg='#312f29' if shown else '#242421'
+                stroke='#749d80' if shown else '#45443f'
+                d.rounded_rectangle((cx,yy,cx+cw,yy+ch),radius=10,fill=bg,outline=stroke,width=2)
+                label(d,cx+18,yy+17,metric,31,GREEN if shown else MUTED,True)
+                label(d,cx+210,yy+34,detail,19,INK if shown else MUTED)
+                if j<2:
+                    label(d,cx+cw//2-10,yy+110,'↓',19,GREEN if shown else MUTED,True)
         else:
-            positions=[(x+26+j*(tile_w+tile_gap),y+70) for j in range(3)]
-        for j,((n,detail),(xx,yy)) in enumerate(zip(tiles,positions)):
-            th=round((ph-148)/3)-8 if mobile else ph-178
-            d.rounded_rectangle((xx,yy,xx+tile_w,yy+th),radius=10,fill='#302e29',outline='#56534a')
-            fs=34 if mobile else (42 if j<2 else 38)
-            label(d,xx+16,yy+15,n,fs,GREEN if j>0 else INK,True)
-            label(d,xx+16,yy+65,detail,17 if mobile else 20,SLATE)
-        label(d,x+20,y+ph-51,'PR #1034  ·  separately recorded delivery',17 if mobile else 19,SLATE)
-        label(d,x+20,y+ph-27,'github.com/Langspan/LangSpan.dev/pull/1034',14 if mobile else 18,MUTED)
+            gap=23;cw=(pw-54-gap*2)//3;ch=185;cy=y+96
+            for j,(metric,detail) in enumerate(tiles):
+                xx=x+27+j*(cw+gap)
+                shown=elapsed>=j*1.15
+                bg='#312f29' if shown else '#242421'
+                stroke='#749d80' if shown else '#45443f'
+                d.rounded_rectangle((xx,cy,xx+cw,cy+ch),radius=12,fill=bg,outline=stroke,width=2)
+                fs=46 if j<2 else 38
+                label(d,xx+25,cy+37,metric,fs,GREEN if shown else MUTED,True)
+                label(d,xx+25,cy+112,detail,20,INK if shown else MUTED)
+                if j<2:
+                    label(d,xx+cw+3,cy+69,'→',23,GREEN,True)
+        label(d,x+20,y+ph-54,'Verified in PR #1034  ·  separate real release',17 if mobile else 19,SLATE)
+        label(d,x+20,y+ph-29,'github.com/Langspan/LangSpan.dev/pull/1034',14 if mobile else 18,MUTED)
     else:
         after=t>=18
         shot=captures['after' if after else 'before']
