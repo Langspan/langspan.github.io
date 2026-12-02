@@ -2,6 +2,22 @@
 
 ## X
 
+### Profile
+
+Suggested bio (112 characters): “AI engineering leader building products that ship. Creator of LangSpan, the shipping layer for AI coding agents.”
+
+Keep the personal website as the profile link. Pin the product introduction, but don't present the personal account as a LangSpan corporate account.
+
+### Pinned post
+
+AI coding agents can finish every task while the feature still isn't ready to ship.
+
+I'm building LangSpan to close that gap: shared context, conflict protection, and checks on the combined code before it lands.
+
+Open source: https://langspan.dev/
+
+### Other posts
+
 Your AI agents can all say “done” while the feature still fails when their work comes together.
 
 LangSpan is the shipping layer for AI coding agents. It helps agents coordinate their edits and tests the combined code before landing.
