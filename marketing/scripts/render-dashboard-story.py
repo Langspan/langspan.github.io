@@ -158,13 +158,15 @@ def frame(root, t, w, h, mobile, captures, clips, brand):
         shot=Image.open(clips[idx]).convert('RGB') if clips else captures['live_poster']
         if mobile:
             crop=(0,0,1050,min(shot.height,780))
-        else: crop=None
+        else:
+            # Remove the empty lower half of the real Live capture.
+            crop=(0,40,1600,560)
         photo(im,shot,(x+8,y+8,pw-16,ph-58),False,crop)
         label(d,x+20,y+ph-41,'Live dashboard  ·  30 Nov 2026  ·  10× source replay',17 if mobile else 19,SLATE)
     elif i==1:
         shot=captures['held']
         # Crop to the edit and held path; this is a different real run.
-        crop=(228,223,1228,616) if mobile else (0,124,1280,630)
+        crop=(480,205,1090,605) if mobile else (0,200,1280,600)
         photo(im,shot,(x+8,y+8,pw-16,ph-62),False,crop)
         label(d,x+20,y+ph-48,'2 Claude Code sessions  ·  separate real run',16 if mobile else 19,SLATE)
         label(d,x+20,y+ph-24,'A commit that included another session’s edit was held.',15 if mobile else 18,GREEN)
@@ -208,9 +210,9 @@ def frame(root, t, w, h, mobile, captures, clips, brand):
         shot=captures['after' if after else 'before']
         if mobile:
             # Focus on the authentic waiting/release rows, not a tiny full screenshot.
-            crop=(0,300,1504,1015)
+            crop=(0,355,845,1010)
         else:
-            crop=(0,340,1504,1100)
+            crop=(0,375,1504,845)
         photo(im,shot,(x+8,y+8,pw-16,ph-82),False,crop)
         label(d,x+20,y+ph-69, 'AFTER  ·  v0.21.0' if after else 'BEFORE  ·  11 waiting',19 if mobile else 22,GREEN if after else CORAL,True)
         label(d,x+20,y+ph-36,'Two authentic release snapshots  ·  30 Nov 2026',16 if mobile else 19,SLATE)
