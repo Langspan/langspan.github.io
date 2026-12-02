@@ -566,6 +566,48 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 @media (max-width:370px){.brand img{width:104px}.nav-cta{padding:0 12px}.mobile-nav>summary{padding:0 12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
+/* The approved two-sentence headline needs the full page width.
+   The previous five-column headline filled seven lines at 1408px, pushing
+   most of the live demo below the first screen. Keep the copy and visual in
+   the same editorial rhythm instead of shrinking text into a sidebar. */
+.hero .lead-row{display:grid;grid-template-columns:minmax(0,1fr);row-gap:20px}
+.hero .lead-row>.lead-text,.hero .lead-row>.lead-cta{grid-column:1/-1}
+.hero #hero-title{font-size:clamp(40px,4.1vw,54px);line-height:1.035;letter-spacing:-.04em;max-width:none}
+.hero .shipping-category{margin-bottom:12px}
+.hero .lead-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:6px 36px;align-items:start}
+.hero .lead-cta .lede{grid-column:1;grid-row:1/span 2;max-width:53ch;line-height:1.5}
+.hero .lead-cta .install-switch{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.hero .lead-cta .install-tabs{align-self:flex-start}
+.hero .lead-cta .install-panes{width:100%}
+.hero .lead-cta .ship-receipt{grid-column:2;grid-row:2;margin:0}
+.hero .hero-text{gap:20px}
+
+/* Keep the recorded Live view at its 520px layout height: three
+   agent lanes need this space. The hero grows in normal document flow,
+   rather than clipping the third lane to force everything above the fold. */
+/* In the setup film, autoplay is silent and Pause/Play belongs to the page.
+   Native controls remain available if JavaScript is disabled. */
+.setup-film [data-setup-toggle]{min-height:44px;padding:0 4px;background:transparent;border:0;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.setup-film [data-setup-toggle]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.setup-film video{overflow:hidden}
+
+@media (max-width:900px){
+  .hero .lead-cta{display:flex;flex-direction:column;gap:16px}
+  .hero .lead-cta .install-switch{width:100%}
+  .hero .lead-cta .lede{max-width:65ch}
+  .hero .lead-cta .ship-receipt{margin:0}
+  .hero #hero-title{font-size:clamp(38px,5.1vw,50px)}
+}
+@media (max-width:600px){
+  .hero .lead-row{row-gap:16px}
+  .hero .hero-text{gap:16px}
+  .hero #hero-title{font-size:clamp(34px,9vw,42px);line-height:1.08}
+  .hero .shipping-category{margin-bottom:10px;font-size:13px}
+  .hero .lead-cta .lede{font-size:16px;line-height:1.5}
+  .hero .lead-cta .install-switch{gap:8px}
+  .setup-film figcaption{align-items:flex-start}
+}
+
 /* At phone widths, the notice labels must scale alongside the five trial columns. */
 .notice-chart .k1-g,.notice-chart .k1-lead,.notice-chart .fl-title{font-size:20px}
 #proof .k1-table tr{border-bottom:1px solid var(--night-line)}

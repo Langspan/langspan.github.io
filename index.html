@@ -165,10 +165,10 @@
   <div class="wrap setup-wrap">
     <div class="setup-intro">
       <h2 id="onboarding-title">Set up your agents</h2>
-      <p class="body-l">In this preview, LangSpan finds Codex and shows which files it will change. You choose the branches for testing and release.</p>
+      <p class="body-l">Watch the first-run setup: LangSpan finds Codex, previews the files it will change, and lets you choose the integration and release branches.</p>
     </div>
-    <figure class="setup-film" data-slot="onboarding-film" data-kind="product" data-dashboard-image="assets/product/dashboard-live-replay-{theme}.webp">
-      <video controls muted playsinline preload="none" width="1488" height="670"
+    <figure class="setup-film" data-slot="onboarding-film" data-kind="product">
+      <video controls muted playsinline loop preload="metadata" width="1488" height="670"
         poster="assets/product/onboarding-poster.webp" aria-label="First-run setup with Codex on Linux" aria-describedby="setup-film-caption">
         <source src="assets/product/onboarding.webm" type="video/webm">
         <source src="assets/product/onboarding.mp4" type="video/mp4">
@@ -176,11 +176,10 @@
         <a href="assets/product/onboarding.mp4">Download the setup recording</a>
       </video>
       <figcaption id="setup-film-caption">
-        <span data-setup-credit>Codex on Linux</span>
-        <span data-dashboard-credit hidden>LangSpan Live on our own repository</span>
+        <span data-setup-credit>Codex on Linux · first-run walkthrough</span>
         <span class="setup-links">
+          <button type="button" data-setup-toggle hidden aria-label="Pause setup walkthrough">Pause setup</button>
           <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/usage/set-up-in-one-command.md">Setup guide</a>
-          <button type="button" data-replay-setup hidden>Replay setup</button>
           <a href="#dashboard">Explore dashboard</a>
         </span>
       </figcaption>

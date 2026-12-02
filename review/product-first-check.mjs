@@ -64,7 +64,20 @@ export async function checkProductFirst(browser,base,out,axe){
    p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
    await mockLatestRelease(p,TAG);
    await p.goto(base+'/?motion=static',{waitUntil:'networkidle'});
-   assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Split the work across agents. Ship it in one piece.');
+   assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Your agents write code faster. Get working software to customers sooner.');
+   assert.equal(await p.locator('.shipping-category').innerText(),'The shipping layer for AI coding agents');
+   // Regression: desktop copy must use the page width, not the five-column
+   // slot that wrapped the approved hero into seven lines on iPad.
+   const h1box=await p.locator('#hero-title').boundingBox();
+   if(width>=1024){
+     assert.ok(h1box.width>width*.72,'hero headline uses full width at '+width);
+     assert.ok(h1box.height<210,'hero headline must not push the demo out of view at '+width);
+   }
+   const onboardFilm=p.locator('#onboarding video');
+   assert.ok(await onboardFilm.evaluate(v=>v.paused),'reduced motion never autoplays onboarding');
+   assert.equal(await onboardFilm.evaluate(v=>v.controls),false,'JavaScript uses a clean video surface');
+   assert.equal(await onboardFilm.evaluate(v=>v.loop),true,'onboarding loops automatically when playing');
+   assert.ok(await p.locator('[data-setup-toggle]').isVisible(),'film has a pause/play control');
    assert.deepEqual(await p.locator('main > section').evaluateAll(s=>s.map(x=>x.id)),ORDER);
    assert.equal(await p.locator('#top .btn').count(),0,'the install switcher is the only primary hero action');
    assert.equal(await p.locator('#onboarding #try-demo').count(),1,'the old homepage demo bookmark points to onboarding');
@@ -171,6 +184,7 @@ export async function checkProductFirst(browser,base,out,axe){
  }
  await checkMotion(browser,base);
  await checkPauseResume(browser,base);
+ await checkOnboardingAutoplay(browser,base);
  const nojs=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false});
  await nojs.goto(base+'/',{waitUntil:'domcontentloaded'});
  assert.ok(await nojs.locator('[data-static] .card').count()>=2,'no-JS shows a still of the first held moment');
@@ -180,10 +194,11 @@ export async function checkProductFirst(browser,base,out,axe){
  assert.equal(await nojs.locator('[data-install-switch] [role=tablist]').isVisible(),false,'no-JS hides the tabs');
  assert.deepEqual(await nojs.locator('[data-install-switch] code:visible').allInnerTexts(),['brew install langspan/tap/langspan','npm install -g langspan','curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh'],'no-JS shows every install command');
  const onboarding=nojs.locator('#onboarding');
- assert.equal(await onboarding.locator('[data-setup-credit]').innerText(),'Codex on Linux');
+ assert.equal(await onboarding.locator('[data-setup-credit]').innerText(),'Codex on Linux · first-run walkthrough');
  assert.equal(await onboarding.getByText('Recorded',{exact:true}).count(),0,'the caption identifies the session without a badge');
- const video=onboarding.locator('video[controls][playsinline][preload="none"]');
+ const video=onboarding.locator('video[controls][playsinline][preload="metadata"]');
  assert.equal(await video.count(),1,'native playback works without JavaScript');
+ assert.equal(await onboarding.locator('[data-setup-toggle]:visible').count(),0,'no-JS leaves only native controls');
  assert.equal(await video.locator('track[kind="captions"][srclang="en"]').count(),1);
  assert.equal(await video.getAttribute('poster'),'assets/product/onboarding-poster.webp');
  assert.deepEqual(await video.locator('source').evaluateAll(sources=>sources.map(source=>source.type)),['video/webm','video/mp4']);
@@ -344,4 +359,34 @@ async function checkPauseResume(browser,base){
  for(const el of await r.locator('.wire-label-held, .source-chip').all()){const b=await el.boundingBox();if(b&&b.x>g){await el.click();break;}}assert.ok(await r.locator('[data-pop]').isVisible(),'reduced motion stays interactive');
  assert.equal(await r.evaluate(()=>window.LangSpanHero.clock().playing),false,'reduced motion never resumes');
  await r.close();
+}
+
+// Onboarding is a motion scene, not a native player that waits for a click.
+async function checkOnboardingAutoplay(browser,base){
+ const ctx=await browser.newContext({viewport:{width:1280,height:900},colorScheme:'dark',reducedMotion:'no-preference'});
+ const page=await ctx.newPage();
+ await mockLatestRelease(page,TAG);
+ await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+ const video=page.locator('#onboarding video');
+ const control=page.locator('#onboarding [data-setup-toggle]');
+ await video.scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>{
+   const v=document.querySelector('#onboarding video');
+   return v && !v.paused && v.currentTime>0.1;
+ },null,{timeout:15000});
+ assert.equal(await video.evaluate(v=>v.muted&&v.playsInline&&v.loop),true,'muted inline loop');
+ assert.equal(await control.getAttribute('aria-label'),'Pause setup walkthrough');
+ await control.click();
+ assert.ok(await video.evaluate(v=>v.paused),'user pause stops the video');
+ await page.evaluate(()=>window.scrollTo(0,0));
+ await page.waitForTimeout(200);
+ await video.scrollIntoViewIfNeeded();
+ await page.waitForTimeout(350);
+ assert.ok(await video.evaluate(v=>v.paused),'scrolling does not override a user pause');
+ await control.click();
+ await page.waitForFunction(()=>!document.querySelector('#onboarding video').paused,null,{timeout:5000});
+ await page.evaluate(()=>window.scrollTo(0,0));
+ await page.waitForTimeout(350);
+ assert.ok(await video.evaluate(v=>v.paused),'video pauses offscreen');
+ await ctx.close();
 }
