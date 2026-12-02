@@ -663,14 +663,14 @@
   // connector, the shapes it leads to start LEAD later (40 percent of an
   // entrance, the playbook's overlap), and several shapes in one step follow
   // each other STAGGER apart. A picture that replaces the one under it
-  // (Moments, Value) and a line of terminal output only fade. Travel snaps to
+  // (Moments, Value) only fades. Travel snaps to
   // whole pixels in HTML and half units in SVG, so text doesn't shimmer.
   const LEAD = 0.4 * SC.enter, STAGGER = 0.06;
   const LINE = 'path:not(.fl-tip):not(.k1-miss):not(.k1-pass), line, polyline';
   const kindOf = el => {
     if (el.matches('.sl-wire')) return 'wire';
     if (el instanceof SVGElement && (el.matches(LINE) || (el.matches('g') && el.querySelector(LINE) && !el.querySelector('rect, text')))) return 'line';
-    if (el.closest('.dash-steps, pre')) return 'fade';
+    if (el.closest('.dash-steps')) return 'fade';
     return 'shape';
   };
   const replays = all('[data-replay]').map(root => {

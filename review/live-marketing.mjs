@@ -8,9 +8,9 @@ const origin='https://langspan.dev';
 const manifest=JSON.parse(readFileSync('marketing/published-assets.json','utf8'));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 let html='';
-for(let i=0;i<30;i++){try{const r=await fetch(origin+'/?verify=marketing-v1',{cache:'no-store'});html=await r.text();if(r.ok&&html.includes('data-hero-loop')&&html.includes('data-gutter')&&html.includes('data-release-version'))break;}catch{}await new Promise(r=>setTimeout(r,3000));}
-assert.ok(html.includes('data-hero-loop')&&html.includes('data-gutter')&&html.includes('data-release-version'),'home page revision 2 not yet deployed');
-for(const path of ['assets/latest-release.js','assets/product-first.js','assets/product-first.css','assets/evidence/hero-slice.json','assets/product/langspan-live-v0.2.0.html','technical.html','walkthrough.html']){const r=await fetch(origin+'/'+path,{cache:'no-store'});assert.ok(r.ok,path);assert.equal(hash(Buffer.from(await r.arrayBuffer())),hash(readFileSync(path)),path+' served hash');}
+for(let i=0;i<30;i++){try{const r=await fetch(origin+'/?verify=marketing-v1',{cache:'no-store'});html=await r.text();if(r.ok&&html.includes('data-hero-loop')&&html.includes('id="onboarding"')&&html.includes('data-release-version'))break;}catch{}await new Promise(r=>setTimeout(r,3000));}
+assert.ok(html.includes('data-hero-loop')&&html.includes('id="onboarding"')&&html.includes('data-release-version'),'homepage with onboarding film not yet deployed');
+for(const path of ['assets/latest-release.js','assets/product-first.js','assets/product-first.css','assets/evidence/hero-slice.json','assets/evidence/delivery-v0.35.0.json','assets/product/onboarding-poster.webp','assets/product/onboarding.webm','assets/product/onboarding.mp4','assets/product/onboarding.en.vtt','assets/product/langspan-live-v0.2.0.html','technical.html','walkthrough.html']){const r=await fetch(origin+'/'+path,{cache:'no-store'});assert.ok(r.ok,path);assert.equal(hash(Buffer.from(await r.arrayBuffer())),hash(readFileSync(path)),path+' served hash');}
 for(const f of manifest.files){const r=await fetch(origin+'/'+f.path);assert.ok(r.ok,f.path+' HTTP '+r.status);const data=Buffer.from(await r.arrayBuffer());assert.equal(hash(data),f.sha256,f.path+' served hash');}
 const b=await chromium.launch();try{
  const page=await b.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
@@ -18,7 +18,12 @@ const b=await chromium.launch();try{
  assert.ok(await page.locator('[data-product-first]').isVisible());
  assert.ok(await page.locator('[data-hero-loop] .card.held').first().isVisible(),'reduced motion shows the first held moment');
  assert.equal(await page.evaluate(()=>window.LangSpanHero.timing.cards.length),JSON.parse(readFileSync('marketing/motion/hero-loop/timing.json','utf8')).cards.length);
- assert.match(await page.locator('[data-release-version]').first().textContent(),/^v\d+\.\d+\.\d+$/);
+ const release=await page.locator('[data-release-tag-link]').evaluate(link=>({label:link.textContent.trim(),url:link.href}));
+ if(release.label==='Releases')assert.equal(release.url,'https://github.com/Langspan/LangSpan.dev/releases/latest');
+ else {
+  assert.match(release.label,/^v\d+\.\d+\.\d+$/);
+  assert.equal(release.url,'https://github.com/Langspan/LangSpan.dev/releases/tag/'+release.label);
+ }
  console.log('PASS live home page: recorded hero replay, inspector and release version');
  await page.goto(origin+'/technical.html#film',{waitUntil:'domcontentloaded'});
  const film=page.locator('.launch-film');await film.locator('summary').click();const v=film.locator('video');

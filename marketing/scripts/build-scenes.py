@@ -6,10 +6,9 @@ it names. Run it after build-hero-timeline.py, which writes the message and
 held scenes from the hero's slice. This script:
 
 - writes the Integration scene (land) from assets/evidence/land-gate-v0.21.0.json
-  and the Delivery scene (deliver) from assets/evidence/delivery-v0.21.0.json,
+  and the Delivery scene (deliver) from assets/evidence/delivery-v0.35.0.json,
   between their BEGIN SCENE and END SCENE markers;
-- numbers the steps of the demo output (one per line) and of the K1 figure
-  (one per trial column, then the result);
+- numbers the steps of the K1 figure (one per trial column, then the result);
 - writes data-beat, data-hold and data-once onto every [data-replay] element.
 
 Every card's text comes from its evidence file, so a scene can show only what
@@ -73,7 +72,7 @@ def land_scene():
 
 
 def deliver_scene():
-    src = 'assets/evidence/delivery-v0.21.0.json'
+    src = TIMING['scenes']['deliver']['source']
     d = json.loads((ROOT / src).read_text())
     prs = {p['number']: p for p in d['pull_requests']}
     merged, released, said = [], [], []
@@ -294,17 +293,6 @@ def diagrams(html):
     return html
 
 
-def number_demo(html):
-    """One step per output line of the demo terminal."""
-    def per_pre(m):
-        n = iter(range(1000))
-        body = re.sub(r'<span(?: data-step="\d+")?(?= class="t-cmd"|>)', lambda s: f'<span data-step="{next(n)}"', m.group(2))
-        return m.group(1) + body + m.group(3)
-    html, k = re.subn(r'(<pre data-replay="demo"[^>]*>)(.*?)(</pre>)', per_pre, html, flags=re.S)
-    assert k == 1, 'demo: <pre data-replay="demo"> not found once'
-    return html
-
-
 def number_k1(html):
     """K1: the trials fill column by column in every row, then each result shows."""
     def per_svg(m):
@@ -351,7 +339,7 @@ def main():
     for name, block in (('land', land_scene()), ('deliver', deliver_scene())):
         html, n = re.subn(rf'(<!-- BEGIN SCENE {name} -->).*?(<!-- END SCENE {name} -->)', lambda m: m.group(1) + block + m.group(2), html, flags=re.S)
         assert n == 1, f'SCENE {name}: markers not found once in index.html'
-    html = clock(number_k1(number_demo(diagrams(html))))
+    html = clock(number_k1(diagrams(html)))
     page.write_text(html)
     print('replays:', ', '.join(TIMING['scenes']))
 

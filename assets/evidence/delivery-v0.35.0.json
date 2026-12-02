@@ -1,0 +1,101 @@
+{
+  "name": "Three consecutive LangSpan releases",
+  "kind": "Recorded",
+  "recorded": "GitHub's public pull-request and release records, retrieved December 2, 2026. Each promotion title counts the commits moved from trunk to main. Each release links its promotion in the release notes.",
+  "pull_requests": [
+    {
+      "number": 1029,
+      "title": "feat: land 38 change(s) from trunk",
+      "headRefName": "promote/df614815affb",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-02T01:03:52Z",
+      "mergeCommit": "ab0f8bc07028d4e7b7ea6fe19ccbd7f0dad22372",
+      "url": "https://github.com/Langspan/LangSpan.dev/pull/1029"
+    },
+    {
+      "number": 1030,
+      "title": "chore(main): release 0.33.0",
+      "headRefName": "release-please--branches--main--components--langspan",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-02T01:14:53Z",
+      "mergeCommit": "3a3951601b906767f4930027de47f3a00f044789",
+      "url": "https://github.com/Langspan/LangSpan.dev/pull/1030"
+    },
+    {
+      "number": 1031,
+      "title": "feat: land 3 change(s) from trunk",
+      "headRefName": "promote/17689c48ec2c",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-02T01:53:04Z",
+      "mergeCommit": "2ea4dea936ecca7b08c0f3662c81c07dce9c35e4",
+      "url": "https://github.com/Langspan/LangSpan.dev/pull/1031"
+    },
+    {
+      "number": 1032,
+      "title": "chore(main): release 0.34.0",
+      "headRefName": "release-please--branches--main--components--langspan",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-02T02:02:14Z",
+      "mergeCommit": "118a01e9eafbb0b343331a621ba283064d2201b9",
+      "url": "https://github.com/Langspan/LangSpan.dev/pull/1032"
+    },
+    {
+      "number": 1034,
+      "title": "feat: land 11 change(s) from trunk",
+      "headRefName": "promote/20350cdde8ca",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-02T05:31:01Z",
+      "mergeCommit": "00e6fc151441c7580681f12540213ef238aa90c7",
+      "url": "https://github.com/Langspan/LangSpan.dev/pull/1034"
+    },
+    {
+      "number": 1035,
+      "title": "chore(main): release 0.35.0",
+      "headRefName": "release-please--branches--main--components--langspan",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-02T05:39:27Z",
+      "mergeCommit": "02d1447fe9fa331f88bfa57d214bbf7352c3cf03",
+      "url": "https://github.com/Langspan/LangSpan.dev/pull/1035"
+    }
+  ],
+  "releases": [
+    {
+      "tagName": "v0.33.0",
+      "isDraft": false,
+      "publishedAt": "2026-12-02T01:30:41Z",
+      "url": "https://github.com/Langspan/LangSpan.dev/releases/tag/v0.33.0"
+    },
+    {
+      "tagName": "v0.34.0",
+      "isDraft": false,
+      "publishedAt": "2026-12-02T02:22:35Z",
+      "url": "https://github.com/Langspan/LangSpan.dev/releases/tag/v0.34.0"
+    },
+    {
+      "tagName": "v0.35.0",
+      "isDraft": false,
+      "publishedAt": "2026-12-02T05:54:25Z",
+      "url": "https://github.com/Langspan/LangSpan.dev/releases/tag/v0.35.0"
+    }
+  ],
+  "batches": [
+    {
+      "promoted": 1029,
+      "changes": 38,
+      "release_pr": 1030,
+      "release": "v0.33.0"
+    },
+    {
+      "promoted": 1031,
+      "changes": 3,
+      "release_pr": 1032,
+      "release": "v0.34.0"
+    },
+    {
+      "promoted": 1034,
+      "changes": 11,
+      "release_pr": 1035,
+      "release": "v0.35.0"
+    }
+  ]
+}
