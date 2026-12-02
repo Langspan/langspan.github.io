@@ -89,7 +89,11 @@ export async function checkSceneReplays(browser,base){
  const k=await clock('k1');assert.equal(k.playing,false);assert.equal(k.elapsed,k.end,'K1 plays once and stays at its last frame');
  // The film plays while on screen and pauses when scrolled away.
  await p.locator('[data-film]').scrollIntoViewIfNeeded();await p.waitForTimeout(1500);
- let f=await p.evaluate(()=>window.LangSpanScenes.film(0));assert.ok(f.loaded&&!f.paused,'the Live film plays on screen');
+ let f=await p.evaluate(()=>window.LangSpanScenes.film(0));assert.ok(f.loaded&&!f.paused,'shipping story plays in view');
+ const video=p.locator('#dashboard [data-film] video');
+ assert.ok(await video.evaluate(v=>v.loop&&v.muted&&v.playsInline),'film loops silently inline');
+ assert.match(await video.locator('source[type="video/webm"]').getAttribute('src'),/dashboard-story-desktop\\.webm$/);
+ await p.waitForFunction(()=>Math.abs(document.querySelector('#dashboard [data-film] video').duration-21)<.1);
  await p.locator('#proof').scrollIntoViewIfNeeded();await p.waitForTimeout(400);
  f=await p.evaluate(()=>window.LangSpanScenes.film(0));assert.ok(f.paused,'the Live film pauses off screen');
  await p.close();
@@ -97,9 +101,24 @@ export async function checkSceneReplays(browser,base){
  // Without JavaScript every step shows and no control appears.
  const nojs=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false});
  await nojs.goto(base+'/',{waitUntil:'domcontentloaded'});
+ assert.equal(await nojs.locator('#dashboard [data-film] video').count(),0,'no JavaScript: use honest recorded poster');
+ assert.match(await nojs.locator('.dash-story img').getAttribute('alt'),/separate real events/i);
  assert.equal(await nojs.locator('.replay-toggle').count(),0);
  assert.equal(await nojs.locator('[data-step]').evaluateAll(els=>els.filter(e=>+getComputedStyle(e).opacity<0.999).length),0,'no-JS shows every step');
  await nojs.close();
+ // A phone gets its own portrait cut, not a miniature desktop film.
+ const phone=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'});
+ await phone.goto(base+'/',{waitUntil:'domcontentloaded'});
+ await phone.locator('#dashboard [data-film]').scrollIntoViewIfNeeded();
+ await phone.waitForFunction(()=>{
+   const v=document.querySelector('#dashboard [data-film] video');
+   return v && !v.paused && v.currentTime>0.1;
+ },null,{timeout:15000});
+ assert.match(await phone.locator('#dashboard [data-film] video source[type="video/webm"]').getAttribute('src'),/dashboard-story-mobile\\.webm$/);
+ await phone.locator('#proof').scrollIntoViewIfNeeded();
+ await phone.waitForTimeout(350);
+ assert.ok(await phone.locator('#dashboard [data-film] video').evaluate(v=>v.paused),'mobile video pauses offscreen');
+ await phone.close();
  assert.deepEqual(errors,[],'replay page errors');
  console.log('PASS replays: clock equals timing.json for '+names.length+' replays; cards match their evidence; scripted example identified; reduced motion and no-JS show the last frame; plays only on screen; Pause and Play; K1 plays once; seek parity at '+timing.seek_samples_s.join(', ')+' s; loop seam; the film loads and plays only on screen');
 }
