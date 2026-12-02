@@ -830,3 +830,8 @@ metadata checks, the semantic Git example, and the story consistency check
 passed. The source design and copy audits reported zero failures. The copy
 audit still flags the benchmark table, which preserves the trial results
 and their token costs.
+
+On shorter laptop windows the hero grows to fit its timeline. At 1280 × 720
+users can scroll to all of the activity cards. At 1440 × 1100 the hero
+still fits one screen. The browser check now verifies that the timeline
+fits within the hero and starts its drag from visible status text.

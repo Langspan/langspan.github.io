@@ -499,11 +499,10 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .footer-row nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
 .footer-row a{display:inline-flex;align-items:center;min-height:44px}
 
-/* One section per screen on desktop screens tall enough to hold one: the hero
-   fills the first screen under the 72px header, and every later section is one
-   screen tall, or two (.g2). Shorter or narrower screens keep the natural flow. */
+/* Desktop sections fill at least one screen. The hero can grow when its
+   headline and interactive canvas need more room. */
 @media (min-width:1024px) and (min-height:720px){
-  .hero{height:100svh;padding:calc(var(--nav-h) + 24px) 0 0;overflow:clip}
+  .hero{min-height:100svh;padding:calc(var(--nav-h) + 24px) 0 0}
   main>.section{min-height:calc(var(--h,1) * 100svh);padding:var(--padt) 0 var(--padb);display:flex;flex-direction:column;justify-content:center}
   main>.g2{justify-content:flex-start}
   .g2 .screen{min-height:calc(100svh - var(--padt) - var(--padb) - 1px)}

@@ -75,6 +75,8 @@ export async function checkProductFirst(browser,base,out,axe){
    assert.equal(await p.locator('[data-release-version]').first().textContent(),TAG);
    // Hero: reduced motion starts paused on the first held moment, in the flow.
    const hero=p.locator('[data-hero-loop]');
+   const graphBox=await hero.boundingBox(),heroBox=await p.locator('#top').boundingBox();
+   assert.ok(graphBox.y+graphBox.height<=heroBox.y+heroBox.height+1,'the entire graph stays inside the hero at '+width);
    assert.deepEqual(await p.evaluate(()=>{const c=window.LangSpanHero.clock();return [c.playing,c.elapsed];}),[false,timing.final_s]);
    assert.equal((await hero.locator('.live-agents').textContent()).trim(),'3 agents');
    assert.equal(await hero.locator('.lane-name').count(),timing.lanes.length,'one lane name per lane in the fixture');
@@ -235,7 +237,7 @@ async function checkCanvas(p,hero,width){
  assert.equal(await hero.locator('[data-cam=follow]').getAttribute('aria-pressed'),'false');
  await p.keyboard.press('l');assert.equal(await hero.locator('[data-cam=follow]').getAttribute('aria-pressed'),'true','L follows');
  assert.equal((await p.evaluate(()=>window.LangSpanHero.camera())).s,1,'following returns to full size');
- // The hero can crop the bottom of the canvas. Start the drag on its visible status text.
+ // Start on visible status text so the gesture reaches the canvas at every viewport size.
  const status=canvas.locator('[data-status-agents]');
  await status.hover();
  const b=await status.boundingBox();
