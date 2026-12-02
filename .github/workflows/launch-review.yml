@@ -9,6 +9,7 @@ on:
       - 'marketing/story.json'
       - 'marketing/parallel-story.json'
       - 'review/**'
+      - 'assets/product/dashboard-story-*'
       - '.github/workflows/launch-review.yml'
   workflow_dispatch:
 permissions:
@@ -26,6 +27,8 @@ jobs:
           node-version: '22'
       - name: Check anchors, version text, hosts and the social card
         run: node review/link-check.mjs
+      - name: Decode and verify committed dashboard film
+        run: node review/dashboard-film-check.mjs
       - name: Verify generated Stageshow bundle
         working-directory: demo-src
         run: |
