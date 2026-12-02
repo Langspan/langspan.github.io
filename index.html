@@ -6,22 +6,22 @@
   <meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
-  <title>LangSpan: open-source coordination and integration for coding agents</title>
-  <meta name="description" content="Keep each coding agent’s edits in its own commit, test the combined changes, and see which changes reached a release.">
+  <title>LangSpan | Continuous integration for coding agents</title>
+  <meta name="description" content="LangSpan catches stale edits as coding agents work, tests their changes together before they land, and shows which fixes reached a release.">
   <link rel="canonical" href="https://langspan.dev/">
-  <meta property="og:title" content="LangSpan: run agents in parallel, ship together">
-  <meta property="og:description" content="Keep each coding agent’s edits in its own commit, test the combined changes, and see which changes reached a release.">
+  <meta property="og:title" content="LangSpan — Split the work across agents. Ship it in one piece.">
+  <meta property="og:description" content="LangSpan catches stale edits as coding agents work, tests their changes together before they land, and shows which fixes reached a release.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://langspan.dev/">
-  <meta property="og:image" content="https://langspan.dev/assets/product/social-card.png">
+  <meta property="og:image" content="https://langspan.dev/assets/product/social-card.png?v=e7ee12d9">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="LangSpan. Run agents in parallel. Ship together. Recorded output of the langspan demo command: alice's edit of src/session.rs is admitted; bob's edit of the same file is refused; alice's edit is written and her hold ends; bob reads the file again and his edit is admitted.">
+  <meta property="og:image:alt" content="LangSpan. Split the work across agents. Ship it in one piece. PR #1034 merged 11 changes to main. All four GitHub workflows passed.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LangSpan: run agents in parallel, ship together">
-  <meta name="twitter:description" content="Keep each coding agent’s edits in its own commit, test the combined changes, and see which changes reached a release.">
-  <meta name="twitter:image" content="https://langspan.dev/assets/product/social-card.png">
-  <meta name="twitter:image:alt" content="LangSpan. Run agents in parallel. Ship together. Recorded output of the langspan demo command: alice's edit of src/session.rs is admitted; bob's edit of the same file is refused; alice's edit is written and her hold ends; bob reads the file again and his edit is admitted.">
+  <meta name="twitter:title" content="LangSpan — Split the work across agents. Ship it in one piece.">
+  <meta name="twitter:description" content="LangSpan catches stale edits as coding agents work, tests their changes together before they land, and shows which fixes reached a release.">
+  <meta name="twitter:image" content="https://langspan.dev/assets/product/social-card.png?v=e7ee12d9">
+  <meta name="twitter:image:alt" content="LangSpan. Split the work across agents. Ship it in one piece. PR #1034 merged 11 changes to main. All four GitHub workflows passed.">
   <link rel="icon" href="assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-5.2.5/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/product-first.css">
@@ -44,10 +44,10 @@
   <div class="hero-text">
     <div class="lead-row split">
       <div class="lead-text">
-        <h1 id="hero-title">Run agents in parallel. Ship together.</h1>
+        <h1 id="hero-title"><span>Split the work across agents.</span> <span>Ship it in one piece.</span></h1>
       </div>
       <div class="lead-cta">
-        <p class="lede">Two agents can edit one file and commit their own lines. LangSpan tests their combined work and shows what shipped.</p>
+        <p class="lede">LangSpan catches stale edits while your coding agents work, runs your tests on their changes together, and shows you what shipped.</p>
         <div class="install-switch" data-install-switch>
           <div class="install-tabs" role="tablist" aria-label="Install LangSpan with" hidden><button type="button" role="tab" id="tab-brew" aria-controls="pane-brew" aria-selected="true">Homebrew</button><button type="button" role="tab" id="tab-npm" aria-controls="pane-npm" aria-selected="false" tabindex="-1">npm</button><button type="button" role="tab" id="tab-shell" aria-controls="pane-shell" aria-selected="false" tabindex="-1">Shell</button></div>
           <div class="install-panes">
@@ -98,19 +98,19 @@
 
 <section class="section band" id="problem" aria-labelledby="problem-title">
   <div class="wrap stack">
-    <h2 id="problem-title">What happens between “done” and shipped?</h2>
+    <h2 id="problem-title">Three agents said “done.” What actually shipped?</h2>
     <div class="stages" data-replay-controls="the three diagrams">
       <article>
         <svg class="stage-art diagram" viewBox="0 0 360 140" aria-hidden="true" data-replay="overlap" data-beat="0.8" data-hold="3.0"><g class="d-agent"><rect x="24" y="20" width="56" height="36" rx="8"/><rect x="24" y="84" width="56" height="36" rx="8"/></g><g class="d-file"><rect x="200" y="46" width="132" height="48" rx="8"/></g><text class="d-label" x="266" y="70" dominant-baseline="central" text-anchor="middle">the same code</text><path class="d-link" data-step="1" d="M82 38C129 38 152.5 70 176 70H198.25"/><path class="d-link" data-step="2" d="M82 102C129 102 152.5 70 176 70H198.25"/><path class="d-clash" data-step="3" d="M181.12 64l12 12M193.12 64l-12 12"/></svg>
-        <h3>One edit can undo another.</h3><p>A teammate saves a change after an agent reads the file. The agent writes its older copy back.</p>
+        <h3>One edit can undo another.</h3><p>One agent fixes a bug. Another saves a copy of the file it read before the fix.</p>
       </article>
       <article>
         <svg class="stage-art diagram" viewBox="0 0 360 140" aria-hidden="true" data-replay="combined" data-beat="0.8" data-hold="3.0"><g class="d-agent"><rect x="24" y="20" width="56" height="36" rx="8"/><rect x="24" y="84" width="56" height="36" rx="8"/></g><path class="d-pass" data-step="1" d="M41 38l8 8 14-16M41 102l8 8 14-16"/><path class="d-link" data-step="2" d="M82 38C129 38 152.5 70 176 70H198.25M82 102C129 102 152.5 70 176 70H198.25"/><g class="d-file" data-step="2"><rect x="200" y="46" width="132" height="48" rx="8"/></g><text class="d-label" data-step="2" x="266" y="70" dominant-baseline="central" text-anchor="middle">combined build</text><path class="d-clash" data-step="3" d="M181.12 64l12 12M193.12 64l-12 12"/></svg>
-        <h3>Two green branches can break together.</h3><p>One agent changes a function’s arguments. The other still calls the old version.</p>
+        <h3>Two green branches can break together.</h3><p>One agent adds a required argument. Another still calls the old signature. Each branch passes its own tests.</p>
       </article>
       <article>
         <svg class="stage-art diagram" viewBox="0 0 360 140" aria-hidden="true" data-replay="waiting" data-beat="0.6" data-hold="3.0"><g class="d-agent"><rect x="24" y="52" width="56" height="36" rx="8"/></g><path class="d-link" d="M82 70H110.25"/><g class="d-file"><rect data-step="1" x="112" y="28" width="40" height="84" rx="6"/><rect data-step="2" x="160" y="28" width="40" height="84" rx="6"/><rect data-step="3" x="208" y="28" width="40" height="84" rx="6"/></g><path class="d-link d-gap" d="M249.75 70H294"/><g class="d-agent"><rect x="296" y="52" width="40" height="36" rx="8"/></g><text class="d-label" data-step="3" x="180" y="134" text-anchor="middle">waiting</text><text class="d-label" x="316" y="134" text-anchor="middle">release</text></svg>
-        <h3>Finished work can sit on trunk.</h3><p>Both agents report success. Which fixes are in the version your users can install?</p>
+        <h3>Finished work can sit on trunk.</h3><p>The fix merged yesterday. Is it in the version your users can install today?</p>
       </article>
     </div>
   </div>
@@ -122,15 +122,15 @@
     <h2 id="how-title">How LangSpan works.</h2>
     <ol class="scenes stages4">
       <li class="scene split">
-        <div class="scene-cap"><h3>Messages between agents</h3>
-        <p>An agent can send a message straight to a teammate. LangSpan delivers it with the recipient’s next prompt.</p>
+        <div class="scene-cap"><h3>Tell a teammate what changed</h3>
+        <p>The agent working on signature alerts sent a message to the agent handling renames. It arrived with that agent’s next prompt.</p>
         <p class="scene-src"><a href="assets/evidence/hero-slice.json">Message log</a></p>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/recap-notes-and-messages.md">How messages work</a></div>
         <!-- BEGIN SCENE message --><div class="scene-live" role="img" data-ui data-scene="message" data-replay="message" data-beat="1.2" data-hold="3.5" data-source="assets/evidence/hero-slice.json" data-slot="scene-message" data-kind="product" style="--steps:2" aria-label="LangSpan Live. Agent · #28 signature alerts: sent a message (to #29 renames). Agent · #29 renames: got a message (with its next prompt)."><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#28 signature alerts</span></span></span><ol class="cards"><li class="card sent lane-b" data-seq="29178" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Sent a message</span><span class="sub">to #29 renames</span></span></li></ol></div><div class="sl-wire message elbow" aria-hidden="true" data-step="1" style="grid-row:2;grid-column:2 / 4;--span:2"><span>Message</span></div><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:3"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#29 renames</span></span></span><ol class="cards"><li class="card got lane-a" data-seq="29196" data-step="1" style="grid-row:3;grid-column:3"><span class="card-hit"><span class="verb">Got a message</span><span class="sub">with its next prompt</span></span></li></ol></div></div><!-- END SCENE message -->
       </li>
       <li class="scene split">
-        <div class="scene-cap"><h3>Conflicting edits</h3>
-        <p>Here, LangSpan held an edit because another agent had changed the file. The first agent reread the file and saved its change.</p>
+        <div class="scene-cap"><h3>Catch a stale edit</h3>
+        <p>Both agents edited the same test. LangSpan held the second write until the agent reread its teammate’s changes.</p>
         <p class="scene-src"><a href="assets/evidence/hero-slice.json">Edit log</a></p>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/shared-checkout.md">How the shared checkout works</a></div>
         <!-- BEGIN SCENE held --><div class="scene-live" role="img" data-ui data-scene="held" data-replay="held" data-beat="1.2" data-hold="3.5" data-source="assets/evidence/hero-slice.json" data-slot="scene-held" data-kind="product" style="--steps:4" aria-label="LangSpan Live. Agent · #29 renames: saved after re-reading tests/break_alerts.rs. Agent · #28 signature alerts: write held tests/break_alerts.rs (changed since this agent read it), then read tests/break_alerts.rs, then saved after re-reading tests/break_alerts.rs."><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#29 renames</span></span></span><ol class="cards"><li class="card saved lane-a" data-seq="28617" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Saved after re-reading</span><code class="path">tests/<wbr>break_alerts.rs</code></span></li></ol></div><div class="sl-wire held elbow" aria-hidden="true" data-step="1" style="grid-row:2;grid-column:2 / 4;--span:2"><span>Held</span></div><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:3"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#28 signature alerts</span></span></span><ol class="cards"><li class="card held lane-b" data-seq="29204" data-step="1" style="grid-row:3;grid-column:3"><span class="card-hit"><span class="who">LangSpan</span><span class="verb">Write held</span><code class="path">tests/<wbr>break_alerts.rs</code><span class="sub">changed since this agent read it</span></span></li><li class="card read lane-b" data-seq="29230" data-step="2" style="grid-row:3;grid-column:4"><span class="card-hit"><span class="verb">Read</span><code class="path">tests/<wbr>break_alerts.rs</code></span></li><li class="card saved lane-b" data-seq="29243 29244" data-step="3" style="grid-row:3;grid-column:5"><span class="card-hit"><span class="verb">Saved after re-reading</span><code class="path">tests/<wbr>break_alerts.rs</code></span></li></ol></div></div><!-- END SCENE held -->
@@ -140,14 +140,14 @@
     <div class="screen">
     <ol class="scenes stages4" start="3">
       <li class="scene split">
-        <div class="scene-cap"><h3>Checks on the combined code</h3>
-        <p><code>langspan land</code> runs your checks on the agent’s commits combined with the latest integration branch. It pushes that code only if the checks pass.</p>
+        <div class="scene-cap"><h3>Test the changes together</h3>
+        <p>The first agent’s change passed. The second broke a test when the two changes ran together. <code>langspan land</code> held it off trunk until the fix passed.</p>
         <p class="scene-src">Two scripted sessions used LangSpan 0.21.0. <a href="assets/evidence/land-gate-v0.21.0.json">Gate output</a></p>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/land-and-promote.md">How landing works</a></div>
         <!-- BEGIN SCENE land --><div class="scene-live" role="img" data-ui data-scene="land" data-replay="land" data-beat="1.0" data-hold="4.0" data-source="assets/evidence/land-gate-v0.21.0.json" data-slot="scene-land" data-kind="product" style="--steps:4" aria-label="langspan land, two example sessions. agent-a: committed src/total.sh, the gate passed on the combined tree, landed 632f89a on trunk. agent-b: committed src/total.sh, the gate failed (total 2 3 gave total: 5, expected 5), nothing was pushed; after a fix the gate passed and 6825303 landed on trunk."><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Session</span> <span class="lane-task">agent-a</span></span></span><ol class="cards"><li class="card edit lane-a" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Committed</span><code class="path">src/<wbr>total.sh</code><span class="sub">Accept an optional third number in total</span></span></li><li class="card saved lane-a" data-step="1" style="grid-row:1;grid-column:3"><span class="card-hit"><span class="verb">Gate passed</span><span class="sub">on the combined tree</span></span></li><li class="card saved lane-a" data-step="2" style="grid-row:1;grid-column:4"><span class="card-hit"><span class="verb">Landed on trunk</span><code class="path">632f89a</code></span></li></ol></div><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:2"><i></i><span><span class="lane-kind">Session</span> <span class="lane-task">agent-b</span></span></span><ol class="cards"><li class="card edit lane-b" data-step="3" style="grid-row:2;grid-column:2"><span class="card-hit"><span class="verb">Committed</span><code class="path">src/<wbr>total.sh</code><span class="sub">Label the total in its output</span></span></li><li class="card held lane-b" data-step="4" style="grid-row:2;grid-column:3"><span class="card-hit"><span class="verb">Gate failed</span><span class="sub">total 2 3 gave total: 5, expected 5</span></span></li><li class="card command lane-b" data-step="5" style="grid-row:2;grid-column:4"><span class="card-hit"><span class="verb">Nothing pushed</span><span class="sub">fix, commit, land again</span></span></li><li class="card saved lane-b" data-step="6" style="grid-row:2;grid-column:5"><span class="card-hit"><span class="verb">Landed on trunk</span><code class="path">6825303</code><span class="sub">after the fix, gate passed</span></span></li></ol></div></div><!-- END SCENE land -->
       </li>
       <li class="scene split">
-        <div class="scene-cap"><h3>Releases from trunk</h3>
+        <div class="scene-cap"><h3>See which changes reached a release</h3>
         <p>LangSpan opened three pull requests to move work from <code>trunk</code> to <code>main</code>. Each passed our GitHub checks and shipped in its own release.</p>
         <p class="scene-src"><a href="assets/evidence/delivery-v0.35.0.json">Pull requests and release tags</a></p>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.35.0">Read the v0.35.0 release notes</a></div>
@@ -371,8 +371,8 @@
       <details><summary><h3>Can an agent get past a LangSpan hold?</h3></summary><p>Yes. LangSpan sees edits that an agent makes with its edit tools. An edit made another way, such as by a script, can get past it. So can an edit you approve after a hold has ended. Your agent’s own permission prompts and your review still apply.</p></details>
       <details><summary><h3>Do I need LangSpan if my agents use one checkout?</h3></summary><p>A plain checkout may be enough. In the ten-agent interface-change trials, it delivered all ten behaviors to the test repository’s main branch every time. When edits overlap, LangSpan can catch a write based on an old read and help each agent commit just its own changes. See <a href="#proof">what happened when two agents edited one file</a> and <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-shared-checkout-n10/README.md">how the ten-agent trials compared</a>.</p></details>
       <details><summary><h3>Does LangSpan send my code anywhere?</h3></summary><p>No. LangSpan keeps its records on your computer. If you turn on sharing, it posts a short status to your Git remote: which agents are working, on which branches and files. Your agents still send code to their AI providers, as they do today.</p></details>
-      <details><summary><h3>Does LangSpan run my agents for me?</h3></summary><p>No. It doesn’t start agents, assign tasks or plan work. You start your agents as usual, choose the work and review the result.</p></details>
-      <details><summary><h3>Which languages does LangSpan read for changed functions?</h3></summary><p>Rust, Python, TypeScript, JavaScript, Go, Java, C#, C, Ruby, PHP, C++ and Kotlin. LangSpan matches function names, not their full meaning, so treat each notice as a heads-up.</p></details>
+      <details><summary><h3>Does this work with Claude Code and its subagents?</h3></summary><p>Yes. When Claude delegates, LangSpan tracks which files each subagent reads and edits. If one tries to overwrite a change its sibling just made, LangSpan can ask it to reread the file. Their edits belong to the parent session when it commits. See <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.38.0/docs/adr/0026-commit-guard-and-commit-mine.md">how LangSpan attributes commits</a>.</p></details>
+      <details><summary><h3>Which languages does LangSpan read for changed functions?</h3></summary><p>Rust, Python, TypeScript, JavaScript, Go, Java, C#, C, Ruby, PHP, C++, Kotlin and Swift. LangSpan matches function names, not their full meaning, so treat each notice as a heads-up.</p></details>
       <details><summary><h3>What does LangSpan cost?</h3></summary><p>Nothing. LangSpan is open source under the Apache-2.0 license. There’s no account and no hosted service.</p></details>
     </div>
   </div>
@@ -382,8 +382,8 @@
   <div class="wrap">
     <div class="split">
     <div class="close-call">
-      <h2 id="close-title">Try it with two agents.</h2>
-      <p class="body-l">Start them in the same checkout. Open Live to see what each agent is editing.</p>
+      <h2 id="close-title">Try one feature with two agents.</h2>
+      <p class="body-l">Ask one agent to change a function and another to update its caller. Open Live to follow both edits, then land them with your tests.</p>
       <div class="cta-row"><a class="btn secondary" href="#start">Get started</a><a class="btn" href="https://github.com/Langspan/LangSpan.dev">View on GitHub</a></div>
     </div>
     <picture class="dash-shot close-shot" data-slot="close-live" data-kind="product">

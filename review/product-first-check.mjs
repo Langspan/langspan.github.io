@@ -64,7 +64,7 @@ export async function checkProductFirst(browser,base,out,axe){
    p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
    await mockLatestRelease(p,TAG);
    await p.goto(base+'/?motion=static',{waitUntil:'networkidle'});
-   assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Run agents in parallel. Ship together.');
+   assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Split the work across agents. Ship it in one piece.');
    assert.deepEqual(await p.locator('main > section').evaluateAll(s=>s.map(x=>x.id)),ORDER);
    assert.equal(await p.locator('#top .btn').count(),0,'the install switcher is the only primary hero action');
    assert.equal(await p.locator('#onboarding #try-demo').count(),1,'the old homepage demo bookmark points to onboarding');
@@ -235,9 +235,11 @@ async function checkCanvas(p,hero,width){
  assert.equal(await hero.locator('[data-cam=follow]').getAttribute('aria-pressed'),'false');
  await p.keyboard.press('l');assert.equal(await hero.locator('[data-cam=follow]').getAttribute('aria-pressed'),'true','L follows');
  assert.equal((await p.evaluate(()=>window.LangSpanHero.camera())).s,1,'following returns to full size');
- // Drag pans.
- const c=await canvas.boundingBox(),from={x:c.x+c.width-12,y:c.y+c.height-12};
- await p.mouse.move(from.x,from.y);await p.mouse.down();await p.mouse.move(from.x-60,from.y-10,{steps:4});await p.mouse.up();
+ // The hero can crop the bottom of the canvas. Start the drag on its visible status text.
+ const status=canvas.locator('[data-status-agents]');
+ await status.hover();
+ const b=await status.boundingBox();
+ await p.mouse.down();await p.mouse.move(b.x+b.width/2+60,b.y+b.height/2+10,{steps:4});await p.mouse.up();
  assert.equal(await hero.locator('[data-cam=follow]').getAttribute('aria-pressed'),'false','drag leaves the flow');
  await hero.locator('[data-cam=follow]').click();
 }

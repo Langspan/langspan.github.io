@@ -115,6 +115,7 @@ h3{font-size:22px;line-height:1.25;letter-spacing:-.01em}
 .hero-text{display:flex;flex-direction:column;gap:24px}
 .lead-text{min-width:0}
 h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
+#hero-title span{display:block;text-wrap:balance}
 .hero-line{font-size:24px;font-weight:600;letter-spacing:-.01em}
 .lede{font-size:18px;color:var(--slate);max-width:640px}
 .lead-cta{display:flex;flex-direction:column;gap:12px;min-width:0}

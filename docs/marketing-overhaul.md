@@ -808,3 +808,25 @@ warning concerned the benchmark table, which provides the four comparable
 results and their token costs. Hallmark's source scan reported zero failures.
 Site assembly, link checks, the semantic Git example and deterministic scene
 regeneration passed.
+
+## Homepage and share card, 2 December 2026
+
+The homepage now opens with “Split the work across agents. Ship it in one
+piece.” The examples follow a feature through a stale edit, a test on the
+combined changes, and a release. The FAQ explains how a single Claude Code
+session and its subagents share commit ownership.
+
+The 1280 × 640 share image uses the same headline and the receipt from
+[PR #1034](https://github.com/Langspan/LangSpan.dev/pull/1034). The batch
+merged 11 changes to main and passed four GitHub workflows. Its image URL
+includes the first eight characters of the PNG’s SHA-256 so shared links can
+pick up the new artwork.
+
+At 1440 and 390 pixels, the headline wraps at the sentence boundary and the
+install selector shows the correct command for each method. The onboarding
+film plays muted in view and keeps its poster in static-motion mode. Two
+renders of the card produced the same PNG. Site assembly, link and share
+metadata checks, the semantic Git example, and the story consistency check
+passed. The source design and copy audits reported zero failures. The copy
+audit still flags the benchmark table, which preserves the trial results
+and their token costs.

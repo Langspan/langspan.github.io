@@ -15,7 +15,15 @@ const page=await browser.newPage({viewport:{width:1280,height:640},deviceScaleFa
 await page.goto(pathToFileURL(source).href);
 await page.evaluate(()=>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode())]));
 assert.doesNotMatch(await page.evaluate(()=>document.body.innerText),/\d+\.\d+/,'the card must not show a version number');
-const fits=await page.evaluate(()=>[...document.querySelectorAll('h1,code,.chip,img,.panel')].every(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=1280&&r.bottom<=640;}));
+const fits = await page.evaluate(() => {
+  const content = document.createRange();
+  content.selectNodeContents(document.querySelector('main'));
+  return [...content.getClientRects()].every(rect =>
+    rect.left >= 0 && rect.top >= 0 &&
+    rect.right <= document.documentElement.clientWidth &&
+    rect.bottom <= document.documentElement.clientHeight
+  );
+});
 assert.ok(fits,'an element of the card falls outside 1280 x 640');
 await page.screenshot({path:out});
 await browser.close();

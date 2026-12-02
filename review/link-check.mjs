@@ -10,7 +10,7 @@
 //    assets/latest-release.js keeps it current.
 // 4. Hosts: no public page names Gemini CLI.
 // 5. Social card: og:image and twitter:image name the same file, and the
-//    declared width and height match the PNG.
+//    declared dimensions match the PNG and both previews describe it.
 import {readFileSync,readdirSync,statSync} from 'node:fs';
 import {join} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
@@ -50,13 +50,17 @@ for(const md of markdown)for(const [,path,id] of read(md).matchAll(/https:\/\/la
   if(!pages.includes(target))fail(`${md}: langspan.dev/${path||''}#${id} points to a page that does not exist`);
   else if(!resolves(target,id))fail(`${md}: langspan.dev/${path||''}#${id} has no such id`);
 }
-for(const p of ['index.html','technical.html']){
+for(const p of ['index.html','technical.html','protocol.html']){
   const html=read(p),meta=n=>html.match(new RegExp(`<meta (?:property|name)="${n}" content="([^"]*)"`))?.[1];
   const og=meta('og:image'),tw=meta('twitter:image');
   if(!og||og!==tw){fail(`${p}: og:image and twitter:image must name the same card`);continue;}
-  const png=readFileSync(join(root,og.replace('https://langspan.dev/','')));
+  const card=new URL(og);
+  if(card.origin!=='https://langspan.dev'){fail(`${p}: social image must be hosted on langspan.dev`);continue;}
+  const png=readFileSync(join(root,card.pathname));
   if(String(png.readUInt32BE(16))!==meta('og:image:width')||String(png.readUInt32BE(20))!==meta('og:image:height'))fail(`${p}: og:image width and height do not match ${og}`);
-  if(/\bv?\d+\.\d+\.\d+\b/.test(meta('og:image:alt')||''))fail(`${p}: og:image:alt names a version; the card has none`);
+  const alt=meta('og:image:alt');
+  if(/\bv?\d+\.\d+\.\d+\b/.test(alt||''))fail(`${p}: og:image:alt names a version; the card has none`);
+  if(!alt?.trim()||alt!==meta('twitter:image:alt'))fail(`${p}: both share previews must describe the image with the same alt text`);
 }
 if(failures.length){console.error(failures.join('\n'));console.error(`FAIL link and trust check: ${failures.length} problem(s)`);process.exit(1);}
 console.log(`PASS link and trust check: ${pages.length} pages, ${markdown.length} Markdown files, ${forwarded.size} forwarded anchors`);
