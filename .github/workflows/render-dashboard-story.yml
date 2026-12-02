@@ -21,8 +21,10 @@ jobs:
       - name: Install film renderer
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
           python3 -m venv "$RUNNER_TEMP/langspan-film"
           "$RUNNER_TEMP/langspan-film/bin/pip" install --disable-pip-version-check --no-cache-dir Pillow==11.3.0 CairoSVG==2.7.1
       - name: Render two real-evidence cuts
@@ -50,5 +52,7 @@ jobs:
           git add assets/product/dashboard-story-*
           if ! git diff --cached --quiet; then
             git commit -m 'Render 21-second dashboard shipping evidence film'
+            git fetch origin film/dashboard-shipping-story
+            git rebase origin/film/dashboard-shipping-story
             git push origin HEAD:refs/heads/film/dashboard-shipping-story
           fi
