@@ -35,6 +35,12 @@ The former “Your agents. On the same page.” remains a memorable historical p
 
 Do not assert LangSpan is the only tool with these features or that any named competitor lacks them. Test competitor-specific claims from current product documentation.
 
+## Competitive and economic context
+
+The category is contested: [Cork](https://corkcli.com/blog/coordinate-ai-coding-agents-across-team) already advertises agent coordination, semantic notices, held writes, a tested push path and work/cost recap. We must not imply those are exclusive to LangSpan or compare unrelated benchmarks. Our potential moat is **verified delivery outcomes and attributable, privacy-conscious evidence**, neither of which is yet a proven customer benefit. See [competitive evidence and business scenario](competitive-positioning.md).
+
+In buyer discovery, an explicitly hypothetical 100-engineer model (2.5 hours/week of repair, 20% reduction, 48 weeks, $170/hour) yields **2,400 engineering hours or $408,000 in theoretical capacity value**. These are assumptions, not observed LangSpan savings, and recovered hours are not cash savings.
+
 ## Claim rules for campaigns
 
 **Say:** observed shorter merge-to-release interval; 53 published GitHub releases in the frozen period; held-write recordings; product checks exact integrated trees; our outcomes are being measured.

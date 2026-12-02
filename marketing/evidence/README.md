@@ -62,3 +62,7 @@ Run matched tasks with fixed automation in plain checkouts, worktrees and LangSp
 - [2025 DORA report](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report), [DORA metrics](https://dora.dev/guides/dora-metrics/), and [SPACE paper](https://doi.org/10.1145/3454122.3454124)
 
 No claim here is an independently established time saving, production improvement, sales outcome or customer ROI.
+
+## Competitive and enterprise context
+
+The [market research note](../competitive-positioning.md) compares published claims cautiously with the closest documented competitor, Cork, and spells out the difference between a hypothetical capacity model and observed LangSpan value. The field study and cost experiments already have [issue #934](https://github.com/Langspan/LangSpan.dev/issues/934) and [issue #935](https://github.com/Langspan/LangSpan.dev/issues/935).
