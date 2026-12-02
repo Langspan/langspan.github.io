@@ -582,12 +582,9 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .hero .lead-cta .ship-receipt{grid-column:2;grid-row:2;margin:0}
 .hero .hero-text{gap:20px}
 
-/* Size the live canvas to the space remaining on laptop-height viewports.
-   The graph remains in document flow: if the screen is too short, scroll rather
-   than masking the demo or cutting off controls. */
-@media (min-width:1024px) and (min-height:720px){
-  .hero .live-canvas{height:clamp(320px,calc(100svh - 470px),520px)}
-}
+/* Keep the recorded Live view at its 520px layout height: three
+   agent lanes need this space. The hero grows in normal document flow,
+   rather than clipping the third lane to force everything above the fold. */
 /* In the setup film, autoplay is silent and Pause/Play belongs to the page.
    Native controls remain available if JavaScript is disabled. */
 .setup-film [data-setup-toggle]{min-height:44px;padding:0 4px;background:transparent;border:0;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
