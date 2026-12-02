@@ -766,70 +766,69 @@
   }
   function kick() { if (!scRaf && replays.some(running)) { scLast = 0; scRaf = requestAnimationFrame(scTick); } }
 
-  // The first-run recording keeps its native controls, captions and replay.
-  // A pause for scrolling or a hidden tab can resume. A viewer's pause sticks.
+  // Onboarding is a muted, in-view loop like the other product films.
+  // Without JavaScript, visitors retain the native video controls.
+  // With JavaScript, show a named Pause/Play button and respect reduced motion.
   const setupFilm = $('.setup-film');
   if (setupFilm) {
     const setupVideo = $('video', setupFilm);
-    const setupPoster = setupVideo.poster;
-    const darkTheme = matchMedia('(prefers-color-scheme: dark)');
-    const replayButton = $('[data-replay-setup]', setupFilm);
-    let visible = false;
+    const toggle = $('[data-setup-toggle]', setupFilm);
+    let visible = !('IntersectionObserver' in window);
     let viewerPaused = false;
-    let pagePauses = 0;
-    function pauseForPage() {
-      if (setupVideo.paused) return;
-      pagePauses++;
-      setupVideo.pause();
-    }
-    function updatePlayback() {
-      if (!visible || document.hidden) {
+
+    setupVideo.controls = false;
+    setupVideo.muted = true;
+    setupVideo.playsInline = true;
+    setupVideo.loop = true;
+    toggle.hidden = false;
+
+    const sync = () => {
+      const playing = !setupVideo.paused;
+      toggle.textContent = playing ? 'Pause setup' : 'Play setup';
+      toggle.setAttribute('aria-label', playing ? 'Pause setup walkthrough' : 'Play setup walkthrough');
+      toggle.setAttribute('aria-pressed', String(playing));
+    };
+    const pauseForPage = () => {
+      if (!setupVideo.paused) setupVideo.pause();
+      sync();
+    };
+    const update = () => {
+      // Scrolling or a hidden tab pauses playback; a viewer pause sticks.
+      if (!visible || document.hidden || isStatic() || viewerPaused) {
         pauseForPage();
-      } else if (!isStatic() && !viewerPaused && setupVideo.paused && !setupFilm.hasAttribute('data-complete')) {
-        // Browsers that block autoplay still offer the native Play control.
-        setupVideo.play().catch(() => {});
+        return;
       }
-    }
-    setupVideo.addEventListener('pause', () => {
-      if (pagePauses) pagePauses--;
-      else if (!setupVideo.ended) viewerPaused = true;
+      if (!setupVideo.paused) { sync(); return; }
+      setupVideo.play().then(sync).catch(() => {
+        // Mobile power-saving modes may reject autoplay. Keep manual Play.
+        sync();
+      });
+    };
+
+    toggle.addEventListener('click', () => {
+      if (!setupVideo.paused) {
+        viewerPaused = true;
+        setupVideo.pause();
+      } else {
+        viewerPaused = false;
+        // An explicit gesture may play with reduced motion, but the video
+        // never auto-resumes while reduced motion remains enabled.
+        setupVideo.play().catch(sync);
+      }
+      sync();
     });
-    const dashboardPoster = () => setupFilm.dataset.dashboardImage.replace('{theme}', darkTheme.matches ? 'dark' : 'light');
-    function showEndFrame(complete) {
-      setupFilm.toggleAttribute('data-complete', complete);
-      setupVideo.poster = complete ? dashboardPoster() : setupPoster;
-      $('[data-setup-credit]', setupFilm).hidden = complete;
-      $('[data-dashboard-credit]', setupFilm).hidden = !complete;
-      replayButton.hidden = !complete;
-    }
-    setupVideo.addEventListener('ended', () => {
-      showEndFrame(true);
-      // Reset the native player to display the dashboard poster. Replay, captions
-      // and full-screen controls remain available without moving the page.
-      setupVideo.load();
-    });
-    setupVideo.addEventListener('play', () => {
-      viewerPaused = false;
-      if (setupFilm.hasAttribute('data-complete')) showEndFrame(false);
-    });
-    replayButton.addEventListener('click', () => {
-      setupVideo.focus({ preventScroll: true });
-      setupVideo.play().catch(() => {});
-    });
-    darkTheme.addEventListener('change', () => {
-      if (setupFilm.hasAttribute('data-complete')) setupVideo.poster = dashboardPoster();
-    });
+    setupVideo.addEventListener('play', sync);
+    setupVideo.addEventListener('pause', sync);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(entries => {
         visible = entries[entries.length - 1].intersectionRatio >= SC.threshold;
-        updatePlayback();
-      }, { threshold: SC.threshold }).observe(setupVideo);
+        update();
+      }, { threshold: [0, SC.threshold] }).observe(setupVideo);
     }
-    document.addEventListener('visibilitychange', updatePlayback);
-    reduce.addEventListener('change', () => {
-      if (isStatic()) pauseForPage();
-      else updatePlayback();
-    });
+    document.addEventListener('visibilitychange', update);
+    reduce.addEventListener('change', update);
+    sync();
+    update();
   }
 
   const films = all('[data-film]').map(root => {
