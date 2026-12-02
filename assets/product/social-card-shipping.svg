@@ -14,6 +14,8 @@
  </style>
 </defs>
 <rect width="1280" height="640" fill="url(#paper)"/>
+<!-- Fit important content inside GitHub repository Open Graph 40pt safe margin. -->
+<g transform="translate(96 48) scale(0.85)">
 <path d="M0 628C200 590 400 606 570 561C765 506 923 565 1280 480V640H0Z" fill="#dbe3d9" opacity=".45"/>
 <path d="M430 640C625 543 820 609 988 565C1130 526 1226 526 1280 529V640Z" fill="#c9d6c8" opacity=".22"/>
 <svg x="42" y="44" width="340" height="95" viewBox="0 0 288 80">
@@ -51,4 +53,5 @@
 <text class="name" x="1098" y="333" font-size="24">Release</text>
 <text x="1021" y="408" style="font:italic 22px Georgia,serif;fill:#41433f">Multiple agents.</text>
 <text x="1021" y="440" style="font:italic 22px Georgia,serif;fill:#41433f">One checked release.</text>
+</g>
 </svg>
