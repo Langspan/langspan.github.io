@@ -92,7 +92,7 @@ export async function checkSceneReplays(browser,base){
  let f=await p.evaluate(()=>window.LangSpanScenes.film(0));assert.ok(f.loaded&&!f.paused,'shipping story plays in view');
  const video=p.locator('#dashboard [data-film] video');
  assert.ok(await video.evaluate(v=>v.loop&&v.muted&&v.playsInline),'film loops silently inline');
- assert.match(await video.locator('source[type="video/webm"]').getAttribute('src'),/dashboard-story-desktop\\.webm$/);
+ assert.ok((await video.locator('source[type="video/webm"]').getAttribute('src')).endsWith('dashboard-story-desktop.webm'),'desktop asset selected');
  await p.waitForFunction(()=>Math.abs(document.querySelector('#dashboard [data-film] video').duration-21)<.1);
  await p.locator('#proof').scrollIntoViewIfNeeded();await p.waitForTimeout(400);
  f=await p.evaluate(()=>window.LangSpanScenes.film(0));assert.ok(f.paused,'the Live film pauses off screen');
@@ -114,7 +114,7 @@ export async function checkSceneReplays(browser,base){
    const v=document.querySelector('#dashboard [data-film] video');
    return v && !v.paused && v.currentTime>0.1;
  },null,{timeout:15000});
- assert.match(await phone.locator('#dashboard [data-film] video source[type="video/webm"]').getAttribute('src'),/dashboard-story-mobile\\.webm$/);
+ assert.ok((await phone.locator('#dashboard [data-film] video source[type="video/webm"]').getAttribute('src')).endsWith('dashboard-story-mobile.webm'),'portrait asset selected');
  await phone.locator('#proof').scrollIntoViewIfNeeded();
  await phone.waitForTimeout(350);
  assert.ok(await phone.locator('#dashboard [data-film] video').evaluate(v=>v.paused),'mobile video pauses offscreen');
