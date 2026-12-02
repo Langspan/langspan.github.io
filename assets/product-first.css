@@ -475,7 +475,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 /* The demo's own output, as the command prints it */
 /* A first-run recording visitors can play, seek or read at their own pace. */
 .ship-receipt{font-size:14px;line-height:1.5;color:var(--slate)}
-.ship-receipt a,.setup-film figcaption a,.story-links a{color:inherit;text-underline-offset:.18em}
+.ship-receipt a,.setup-film-controls a,.story-links a{color:inherit;text-underline-offset:.18em}
 .onboarding{position:relative}
 .old-setup-anchor{position:absolute;top:0}
 .setup-wrap{max-width:none;display:grid;gap:20px}
@@ -484,7 +484,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .setup-film{margin:0;min-width:0}
 .setup-film video{display:block;width:100%;height:auto;aspect-ratio:1488/670;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:var(--night)}
 .setup-film[data-complete] video{background:var(--canvas)}
-.setup-film figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:12px;color:var(--slate);font-size:14px}
+.setup-film-controls{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:12px;color:var(--slate);font-size:14px}
 .setup-links{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
 .setup-links button{padding:0;color:inherit;background:transparent;border:0;text-decoration:underline;text-underline-offset:.18em}
 .setup-transcript{font-size:15px;color:var(--slate)}
@@ -639,7 +639,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
   .hero .shipping-category{margin-bottom:10px;font-size:13px}
   .hero .lead-cta .lede{font-size:16px;line-height:1.5}
   .hero .lead-cta .install-switch{gap:8px}
-  .setup-film figcaption{align-items:flex-start}
+  .setup-film-controls{align-items:flex-start}
 }
 
 /* At phone widths, the notice labels must scale alongside the five trial columns. */
