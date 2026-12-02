@@ -109,8 +109,11 @@ export async function checkProductFirst(browser,base,out,axe){
    if(width<1280)for(const b of await tools.all()){const r=await b.boundingBox();assert.ok(r.width>=44&&r.height>=44,'camera control at least 44 px');}
    assert.equal(await hero.locator('[data-hero-play]').textContent(),'Play');
    // Keep dated filler and replay labels out of the live scenes; the onboarding film has its own provenance.
-   const visible=(await p.locator('main > section:not(#onboarding)').allInnerTexts()).join(' ');
-   assert.ok(!/\b20\d\d\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d|\bas of\b|recorded|replay/i.test(visible.replace(/arXiv \d{4}\.\d+/g,'').replace(/\blines \d+(?:(?:–| to )\d+)?(?:, \d+(?:(?:–| to )\d+)?)*/g,'')),'no dates, as-of, recorded or replay wording');
+   const visible=(await p.locator('main > section:not(#onboarding):not(#dashboard)').allInnerTexts()).join(' ');
+   const dashboardEvidence=await p.locator('#dashboard').innerText();
+   assert.match(dashboardEvidence,/separate captures, not one continuous agent session/i,'edited film distinguishes its real source runs');
+   assert.match(dashboardEvidence,/Source evidence:/,'source links are visible beside the film');
+   assert.ok(!/\b20\d\d\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d|\bas of\b|recorded|replay/i.test(visible.replace(/arXiv \d{4}\.\d+/g,'').replace(/\blines \d+(?:(?:–| to )\d+)?(?:, \d+(?:(?:–| to )\d+)?)*/g,'')),'no decorative as-of/recorded labels outside provenance-backed film');
    // Independently published trials cover the interface notices and the cost of the ten-agent setups.
    const proof=p.locator('#proof');
    assert.match(await proof.locator('a[href$="k1-rework/README.md"]').innerText(),/nine held writes/i);

@@ -842,15 +842,20 @@
       if (f.video) return;
       const v = f.video = document.createElement('video');
       v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.loop = root.hasAttribute('data-film-loop');
       v.setAttribute('aria-hidden', 'true');
       v.width = img.width; v.height = img.height;
+      v.poster = img.currentSrc || img.src;
       const theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      const small = matchMedia('(max-width: 760px)').matches;
+      const basename = small && root.dataset.filmMobile
+        ? root.dataset.filmMobile : root.dataset.film.replace('{theme}', theme);
       for (const ext of ['webm', 'mp4']) {
         const s = document.createElement('source');
-        s.src = root.dataset.film.replace('{theme}', theme) + '.' + ext; s.type = 'video/' + ext;
+        s.src = basename + '.' + ext; s.type = 'video/' + ext;
         v.append(s);
       }
-      v.addEventListener('ended', () => { f.playing = false; f.sync(); });
+      if (!v.loop) v.addEventListener('ended', () => { f.playing = false; f.sync(); });
       root.append(v);
     };
     f.apply = () => {
@@ -860,6 +865,14 @@
     f.button = control(root, { toggle: () => { f.playing = !f.playing; f.sync(); f.apply(); } });
     f.sync = () => paint(f.button, f.playing, label);
     f.sync();
+    if (root.dataset.filmMobile) {
+      const screen = matchMedia('(max-width: 760px)');
+      screen.addEventListener('change', () => {
+        if (f.video) f.video.remove();
+        f.video = null;
+        f.apply();
+      });
+    }
     return f;
   });
 
