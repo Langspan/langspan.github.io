@@ -34,7 +34,7 @@ jobs:
           from pathlib import Path
           import re
           source = Path('marketing/scripts/render-dashboard-story.py').read_text()
-          assert not re.search(r'\\b(?:19|20)\\d{2}\\b', source), 'Date found in renderer captions'
+          assert not re.search(r'\b(?:19|20)\d{2}\b', source), 'Date found in renderer captions'
           assert 'EDITED FROM SEPARATE REAL RUNS' in source
           assert 'Two authentic release snapshots' in source
           PY
