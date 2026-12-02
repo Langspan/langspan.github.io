@@ -131,7 +131,7 @@
         <!-- BEGIN SCENE message --><div class="scene-live" role="img" data-ui data-scene="message" data-replay="message" data-beat="1.2" data-hold="3.5" data-source="assets/evidence/hero-slice.json" data-slot="scene-message" data-kind="product" style="--steps:2" aria-label="LangSpan Live. Agent · #28 signature alerts: sent a message (to #29 renames). Agent · #29 renames: got a message (with its next prompt)."><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#28 signature alerts</span></span></span><ol class="cards"><li class="card sent lane-b" data-seq="29178" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Sent a message</span><span class="sub">to #29 renames</span></span></li></ol></div><div class="sl-wire message elbow" aria-hidden="true" data-step="1" style="grid-row:2;grid-column:2 / 4;--span:2"><span>Message</span></div><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:3"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#29 renames</span></span></span><ol class="cards"><li class="card got lane-a" data-seq="29196" data-step="1" style="grid-row:3;grid-column:3"><span class="card-hit"><span class="verb">Got a message</span><span class="sub">with its next prompt</span></span></li></ol></div></div><!-- END SCENE message -->
       </li>
       <li class="scene split">
-        <div class="scene-cap"><h3>Catch a stale edit</h3>
+        <div class="scene-cap"><h3>Hold a stale file edit</h3>
         <p>Both agents edited the same test. LangSpan held the second write until the agent reread its teammate’s changes.</p>
         <p class="scene-src"><a href="assets/evidence/hero-slice.json">Edit log</a></p>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/shared-checkout.md">How the shared checkout works</a></div>
@@ -142,14 +142,14 @@
     <div class="screen">
     <ol class="scenes stages4" start="3">
       <li class="scene split">
-        <div class="scene-cap"><h3>Test the changes together</h3>
+        <div class="scene-cap"><h3>Check the combined tree</h3>
         <p>The first agent’s change passed. The second broke a test when the two changes ran together. <code>langspan land</code> held it off trunk until the fix passed.</p>
         <p class="scene-src">Two scripted sessions used LangSpan 0.21.0. <a href="assets/evidence/land-gate-v0.21.0.json">Gate output</a></p>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/land-and-promote.md">How landing works</a></div>
         <!-- BEGIN SCENE land --><div class="scene-live" role="img" data-ui data-scene="land" data-replay="land" data-beat="1.0" data-hold="4.0" data-source="assets/evidence/land-gate-v0.21.0.json" data-slot="scene-land" data-kind="product" style="--steps:4" aria-label="langspan land, two example sessions. agent-a: committed src/total.sh, the gate passed on the combined tree, landed 632f89a on trunk. agent-b: committed src/total.sh, the gate failed (total 2 3 gave total: 5, expected 5), nothing was pushed; after a fix the gate passed and 6825303 landed on trunk."><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Session</span> <span class="lane-task">agent-a</span></span></span><ol class="cards"><li class="card edit lane-a" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Committed</span><code class="path">src/<wbr>total.sh</code><span class="sub">Accept an optional third number in total</span></span></li><li class="card saved lane-a" data-step="1" style="grid-row:1;grid-column:3"><span class="card-hit"><span class="verb">Gate passed</span><span class="sub">on the combined tree</span></span></li><li class="card saved lane-a" data-step="2" style="grid-row:1;grid-column:4"><span class="card-hit"><span class="verb">Landed on trunk</span><code class="path">632f89a</code></span></li></ol></div><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:2"><i></i><span><span class="lane-kind">Session</span> <span class="lane-task">agent-b</span></span></span><ol class="cards"><li class="card edit lane-b" data-step="3" style="grid-row:2;grid-column:2"><span class="card-hit"><span class="verb">Committed</span><code class="path">src/<wbr>total.sh</code><span class="sub">Label the total in its output</span></span></li><li class="card held lane-b" data-step="4" style="grid-row:2;grid-column:3"><span class="card-hit"><span class="verb">Gate failed</span><span class="sub">total 2 3 gave total: 5, expected 5</span></span></li><li class="card command lane-b" data-step="5" style="grid-row:2;grid-column:4"><span class="card-hit"><span class="verb">Nothing pushed</span><span class="sub">fix, commit, land again</span></span></li><li class="card saved lane-b" data-step="6" style="grid-row:2;grid-column:5"><span class="card-hit"><span class="verb">Landed on trunk</span><code class="path">6825303</code><span class="sub">after the fix, gate passed</span></span></li></ol></div></div><!-- END SCENE land -->
       </li>
       <li class="scene split">
-        <div class="scene-cap"><h3>See which changes reached a release</h3>
+        <div class="scene-cap"><h3>Track merged changes to a release</h3>
         <p>LangSpan opened three pull requests to move work from <code>trunk</code> to <code>main</code>. Each passed our GitHub checks and shipped in its own release.</p>
         <p class="scene-src"><a href="assets/evidence/delivery-v0.35.0.json">Pull requests and release tags</a></p>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.35.0">Read the v0.35.0 release notes</a></div>
@@ -175,14 +175,14 @@
         <track kind="captions" src="assets/product/onboarding.en.vtt" srclang="en" label="English">
         <a href="assets/product/onboarding.mp4">Download the setup recording</a>
       </video>
-      <figcaption id="setup-film-caption">
+      <div class="setup-film-controls" id="setup-film-caption" role="group" aria-label="Walkthrough playback and resources">
         <span data-setup-credit>Codex on Linux · first-run walkthrough</span>
         <span class="setup-links">
           <button type="button" data-setup-toggle hidden aria-label="Pause setup walkthrough">Pause setup</button>
           <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/usage/set-up-in-one-command.md">Setup guide</a>
           <a href="#dashboard">Explore dashboard</a>
         </span>
-      </figcaption>
+      </div>
     </figure>
     <details class="setup-transcript">
       <summary>Read the walkthrough</summary>
@@ -208,7 +208,7 @@
           <img src="assets/product/dashboard-story-desktop.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Edited film from separate real events: coding agents working, a held commit in a different session, PR 1034 passing four GitHub workflows and releasing v0.35.0, then two Value snapshots showing eleven changes waiting and later shipped in v0.21.0.">
         </picture>
       </div>
-      <figcaption class="dash-story-sources">Source evidence: <a href="assets/evidence/dashboard-captures.md">dashboard captures</a>, <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/live-view-scenes/README.md">held commit</a>, <a href="https://github.com/Langspan/LangSpan.dev/pull/1034/checks">CI and release</a>, and <a href="assets/evidence/delivery-v0.21.0.json">Value snapshots</a>.</figcaption>
+      <nav class="dash-story-sources" aria-label="Sources for the shipping story">Source evidence: <a href="assets/evidence/dashboard-captures.md">dashboard captures</a>, <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/live-view-scenes/README.md">held commit</a>, <a href="https://github.com/Langspan/LangSpan.dev/pull/1034/checks">CI and release</a>, and <a href="assets/evidence/delivery-v0.21.0.json">Value snapshots</a>.</nav>
     </figure>
     </div>
     <div class="screen">
