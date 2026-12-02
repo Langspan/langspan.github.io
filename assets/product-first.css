@@ -415,6 +415,11 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .k1-miss{fill:none;stroke:var(--night-muted);stroke-width:1.5}
 .k1-pass{fill:var(--night-good)}
 .k1{display:flex;flex-direction:column;gap:16px}
+#proof .proof-worktrees{align-self:center}
+#proof .notice-chart{width:100%;max-width:440px;height:auto}
+.proof-comparison{margin-top:8px;border-top:1px solid var(--night-line);color:var(--night-text)}
+.proof-comparison summary{width:fit-content;min-height:44px;padding:12px 0;cursor:pointer;font-weight:600}
+.proof-comparison .k1{max-width:840px}
 .k1-table{width:100%;border-collapse:collapse;font-size:15px}
 .k1-table thead th{font-size:13px;font-weight:600;color:var(--night-muted);text-align:left;padding:0 12px 8px 0}
 .k1-n th{font-size:13px;font-weight:700;color:var(--night-text);text-align:left;padding:16px 0 8px}
@@ -465,9 +470,12 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .setup-intro{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:32px}
 .setup-intro h2{max-width:17ch}
 .setup-film{margin:0;min-width:0}
-.setup-film video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#151513}
+.setup-film video{display:block;width:100%;height:auto;aspect-ratio:1488/670;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#151513}
+.setup-film[data-complete] video{background:var(--canvas)}
 .setup-film figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px;color:var(--slate);font-size:14px}
 .setup-film figcaption .chip{margin-right:6px}
+.setup-links{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+.setup-links button{padding:0;color:inherit;background:transparent;border:0;text-decoration:underline;text-underline-offset:.18em}
 .setup-transcript{border-top:1px solid var(--line);font-size:15px;color:var(--slate)}
 .setup-transcript summary{width:fit-content;padding:12px 0;min-height:44px;cursor:pointer;color:var(--ink);font-weight:600}
 .setup-transcript ol{padding-left:1.5em;max-width:75ch}

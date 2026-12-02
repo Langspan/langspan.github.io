@@ -766,6 +766,72 @@
   }
   function kick() { if (!scRaf && replays.some(running)) { scLast = 0; scRaf = requestAnimationFrame(scTick); } }
 
+  // The first-run recording keeps its native controls, captions and replay.
+  // A pause for scrolling or a hidden tab can resume. A viewer's pause sticks.
+  const setupFilm = $('.setup-film');
+  if (setupFilm) {
+    const setupVideo = $('video', setupFilm);
+    const setupPoster = setupVideo.poster;
+    const darkTheme = matchMedia('(prefers-color-scheme: dark)');
+    const replayButton = $('[data-replay-setup]', setupFilm);
+    let visible = false;
+    let viewerPaused = false;
+    let pagePauses = 0;
+    function pauseForPage() {
+      if (setupVideo.paused) return;
+      pagePauses++;
+      setupVideo.pause();
+    }
+    function updatePlayback() {
+      if (!visible || document.hidden) {
+        pauseForPage();
+      } else if (!isStatic() && !viewerPaused && setupVideo.paused && !setupFilm.hasAttribute('data-complete')) {
+        // Browsers that block autoplay still offer the native Play control.
+        setupVideo.play().catch(() => {});
+      }
+    }
+    setupVideo.addEventListener('pause', () => {
+      if (pagePauses) pagePauses--;
+      else if (!setupVideo.ended) viewerPaused = true;
+    });
+    const dashboardPoster = () => setupFilm.dataset.dashboardImage.replace('{theme}', darkTheme.matches ? 'dark' : 'light');
+    function showEndFrame(complete) {
+      setupFilm.toggleAttribute('data-complete', complete);
+      setupVideo.poster = complete ? dashboardPoster() : setupPoster;
+      $('[data-setup-credit]', setupFilm).hidden = complete;
+      $('[data-dashboard-credit]', setupFilm).hidden = !complete;
+      replayButton.hidden = !complete;
+    }
+    setupVideo.addEventListener('ended', () => {
+      showEndFrame(true);
+      // Reset the native player to display the dashboard poster. Replay, captions
+      // and full-screen controls remain available without moving the page.
+      setupVideo.load();
+    });
+    setupVideo.addEventListener('play', () => {
+      viewerPaused = false;
+      if (setupFilm.hasAttribute('data-complete')) showEndFrame(false);
+    });
+    replayButton.addEventListener('click', () => {
+      setupVideo.focus({ preventScroll: true });
+      setupVideo.play().catch(() => {});
+    });
+    darkTheme.addEventListener('change', () => {
+      if (setupFilm.hasAttribute('data-complete')) setupVideo.poster = dashboardPoster();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        visible = entries[entries.length - 1].intersectionRatio >= SC.threshold;
+        updatePlayback();
+      }, { threshold: SC.threshold }).observe(setupVideo);
+    }
+    document.addEventListener('visibilitychange', updatePlayback);
+    reduce.addEventListener('change', () => {
+      if (isStatic()) pauseForPage();
+      else updatePlayback();
+    });
+  }
+
   const films = all('[data-film]').map(root => {
     const img = $('img', root), label = nameOf(root);
     const f = { root, video: null, playing: !isStatic(), visible: !('IntersectionObserver' in window) };

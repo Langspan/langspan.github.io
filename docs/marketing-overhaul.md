@@ -769,3 +769,27 @@ response. The caption links to the setup instructions for the released CLI.
 Checks run for this revision included public-site assembly, link validation,
 the semantic Git example, scene regeneration, and playback of the full WebM in
 the desktop browser. The original demo bookmark now opens the setup section.
+
+## What passed and what shipped (December 2, 2026)
+
+The hero now pairs the three install choices with an example of a published
+batch. The setup film plays muted when it enters view. Scroll away to pause,
+or use the player’s Pause control to keep it paused. At the end the dashboard
+poster shows LangSpan's own repository, with controls to explore the dashboard
+or replay setup. These are two captures. The filmed first-run session ends at
+the local dashboard's HTTP response. The dashboard section follows immediately.
+
+The ten-agent comparison reports checks run on code fetched from the test
+repository’s local `main`. The four-arm table includes token costs and links
+to the original [trial rows](https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-shared-checkout-n10/results.md)
+and [grading code](https://github.com/Langspan/LangSpan.dev/blob/7a7a57da9cd5355f417e7c9781c5eb6b0a5ea299/benchmarks/coordination/oracle.py#L354-L375).
+The plain shared checkout and the LangSpan shared checkout both passed every
+trial of the private interface-change task. The separate delivery example
+links the [sender identity incident](https://github.com/Langspan/LangSpan.dev/issues/1013)
+to [four successful promotion workflows](https://github.com/Langspan/LangSpan.dev/pull/1034/checks),
+the merged batch, the published release and the [installation checks](https://github.com/Langspan/LangSpan.dev/actions/runs/46818709798).
+
+Verification included assembling the public files, checking local links
+and the shared Git example, regenerating the scenes byte-for-byte, and
+watching the onboarding film autoplay through to the credited dashboard
+poster in a desktop browser.

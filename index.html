@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <title>LangSpan: open-source coordination and integration for coding agents</title>
-  <meta name="description" content="Coordinate the coding agents you already use. Catch interface changes while agents work, test their changes together, and ship through your GitHub checks.">
+  <meta name="description" content="Keep each coding agent’s edits in its own commit, test the combined changes, and see which changes reached a release.">
   <link rel="canonical" href="https://langspan.dev/">
   <meta property="og:title" content="LangSpan: run agents in parallel, ship together">
-  <meta property="og:description" content="Coordinate the coding agents you already use, test their work together, and ship it through your GitHub checks.">
+  <meta property="og:description" content="Keep each coding agent’s edits in its own commit, test the combined changes, and see which changes reached a release.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://langspan.dev/">
   <meta property="og:image" content="https://langspan.dev/assets/product/social-card.png">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="LangSpan. Run agents in parallel. Ship together. Recorded output of the langspan demo command: alice's edit of src/session.rs is admitted; bob's edit of the same file is refused; alice's edit is written and her hold ends; bob reads the file again and his edit is admitted.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LangSpan: run agents in parallel, ship together">
-  <meta name="twitter:description" content="Coordinate the coding agents you already use, test their work together, and ship it through your GitHub checks.">
+  <meta name="twitter:description" content="Keep each coding agent’s edits in its own commit, test the combined changes, and see which changes reached a release.">
   <meta name="twitter:image" content="https://langspan.dev/assets/product/social-card.png">
   <meta name="twitter:image:alt" content="LangSpan. Run agents in parallel. Ship together. Recorded output of the langspan demo command: alice's edit of src/session.rs is admitted; bob's edit of the same file is refused; alice's edit is written and her hold ends; bob reads the file again and his edit is admitted.">
   <link rel="icon" href="assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
@@ -48,8 +48,7 @@
         <h1 id="hero-title">Run agents in parallel. Ship together.</h1>
       </div>
       <div class="lead-cta">
-        <p class="lede">LangSpan warns your coding agents when a teammate changes an interface they use. Test their changes together, then promote the passing work to your release branch.</p>
-        <div class="cta-row"><a class="btn" href="#start">Install LangSpan</a><a class="btn secondary" href="#onboarding">Watch setup</a></div>
+        <p class="lede">Two coding agents can edit the same file and commit their own changes. LangSpan runs your checks on their combined work and shows you which changes made it into a release.</p>
         <div class="install-switch" data-install-switch>
           <div class="install-tabs" role="tablist" aria-label="Install LangSpan with" hidden><button type="button" role="tab" id="tab-brew" aria-controls="pane-brew" aria-selected="true">Homebrew</button><button type="button" role="tab" id="tab-npm" aria-controls="pane-npm" aria-selected="false" tabindex="-1">npm</button><button type="button" role="tab" id="tab-shell" aria-controls="pane-shell" aria-selected="false" tabindex="-1">Shell</button></div>
           <div class="install-panes">
@@ -100,23 +99,21 @@
 
 <section class="section band" id="problem" aria-labelledby="problem-title">
   <div class="wrap stack">
-    <h2 id="problem-title">Starting agents is easy, but shipping their work together is hard.</h2>
-    <p class="body-l">Starting another coding agent takes seconds. Getting their work to fit together is a different problem.</p>
+    <h2 id="problem-title">What happens between “done” and shipped?</h2>
     <div class="stages" data-replay-controls="the three diagrams">
       <article>
         <svg class="stage-art diagram" viewBox="0 0 360 140" aria-hidden="true" data-replay="overlap" data-beat="0.8" data-hold="3.0"><g class="d-agent"><rect x="24" y="20" width="56" height="36" rx="8"/><rect x="24" y="84" width="56" height="36" rx="8"/></g><g class="d-file"><rect x="200" y="46" width="132" height="48" rx="8"/></g><text class="d-label" x="266" y="70" dominant-baseline="central" text-anchor="middle">the same code</text><path class="d-link" data-step="1" d="M82 38C129 38 152.5 70 176 70H198.25"/><path class="d-link" data-step="2" d="M82 102C129 102 152.5 70 176 70H198.25"/><path class="d-clash" data-step="3" d="M181.12 64l12 12M193.12 64l-12 12"/></svg>
-        <h3>Agents change the same code.</h3><p>Two agents edit the same code without knowing about each other.</p>
+        <h3>One edit can undo another.</h3><p>An agent reads a file. A teammate changes it before the first agent writes.</p>
       </article>
       <article>
         <svg class="stage-art diagram" viewBox="0 0 360 140" aria-hidden="true" data-replay="combined" data-beat="0.8" data-hold="3.0"><g class="d-agent"><rect x="24" y="20" width="56" height="36" rx="8"/><rect x="24" y="84" width="56" height="36" rx="8"/></g><path class="d-pass" data-step="1" d="M41 38l8 8 14-16M41 102l8 8 14-16"/><path class="d-link" data-step="2" d="M82 38C129 38 152.5 70 176 70H198.25M82 102C129 102 152.5 70 176 70H198.25"/><g class="d-file" data-step="2"><rect x="200" y="46" width="132" height="48" rx="8"/></g><text class="d-label" data-step="2" x="266" y="70" dominant-baseline="central" text-anchor="middle">combined build</text><path class="d-clash" data-step="3" d="M181.12 64l12 12M193.12 64l-12 12"/></svg>
-        <h3>Agents pass alone and fail together.</h3><p>Each one passes its own tests, and their combined code fails.</p>
+        <h3>Two green branches can break together.</h3><p>One agent changes a function’s arguments. The other still calls the old version.</p>
       </article>
       <article>
         <svg class="stage-art diagram" viewBox="0 0 360 140" aria-hidden="true" data-replay="waiting" data-beat="0.6" data-hold="3.0"><g class="d-agent"><rect x="24" y="52" width="56" height="36" rx="8"/></g><path class="d-link" d="M82 70H110.25"/><g class="d-file"><rect data-step="1" x="112" y="28" width="40" height="84" rx="6"/><rect data-step="2" x="160" y="28" width="40" height="84" rx="6"/><rect data-step="3" x="208" y="28" width="40" height="84" rx="6"/></g><path class="d-link d-gap" d="M249.75 70H294"/><g class="d-agent"><rect x="296" y="52" width="40" height="36" rx="8"/></g><text class="d-label" data-step="3" x="180" y="134" text-anchor="middle">waiting</text><text class="d-label" x="316" y="134" text-anchor="middle">release</text></svg>
-        <h3>Agents’ changes wait to ship.</h3><p>Changes pile up faster than you can integrate and release them.</p>
+        <h3>Finished work waits for a release.</h3><p>Both agents report success. You still have to find out which changes reached a release.</p>
       </article>
     </div>
-    <p class="setup">More agents should mean more software delivered, not more work for you.</p>
   </div>
 </section>
 
@@ -169,7 +166,7 @@
       <h2 id="onboarding-title">Set up the agents you already use.</h2>
       <p class="body-l">Preview the new setup flow. LangSpan finds Codex, shows the files it will change, and lets you choose how work gets to your release branch.</p>
     </div>
-    <figure class="setup-film" data-slot="onboarding-film" data-kind="product">
+    <figure class="setup-film" data-slot="onboarding-film" data-kind="product" data-dashboard-image="assets/product/dashboard-live-replay-{theme}.webp">
       <video controls muted playsinline preload="none" width="1488" height="670"
         poster="assets/product/onboarding-poster.webp" aria-label="First-run setup with Codex on Linux" aria-describedby="setup-film-caption">
         <source src="assets/product/onboarding.webm" type="video/webm">
@@ -178,8 +175,12 @@
         <a href="assets/product/onboarding.mp4">Download the setup recording</a>
       </video>
       <figcaption id="setup-film-caption">
-        <span><span class="chip chip-rec">Recorded</span> Codex on Linux · 23 seconds · Silent</span>
-        <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/usage/set-up-in-one-command.md">Setup in the released CLI</a>
+        <span><span class="chip chip-rec">Recorded</span> <span data-setup-credit>Codex on Linux · 23 seconds · Silent</span><span data-dashboard-credit hidden>LangSpan Live · LangSpan’s own repository</span></span>
+        <span class="setup-links">
+          <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/usage/set-up-in-one-command.md">Setup in the released CLI</a>
+          <button type="button" data-replay-setup hidden>Replay setup</button>
+          <a href="#dashboard">Explore dashboard</a>
+        </span>
       </figcaption>
     </figure>
     <details class="setup-transcript">
@@ -194,30 +195,10 @@
   </div>
 </section>
 
-<section class="section" id="one-checkout" aria-labelledby="checkout-title">
-  <div class="wrap split">
-    <div class="stack">
-      <h2 id="checkout-title">Many agents in one checkout.</h2>
-      <p class="body-l">You don’t need a separate worktree for every agent. With LangSpan, agents share one working copy and see each other’s changes as they happen, and each one commits only its own lines.</p>
-      <p class="body-m">You can also give each agent its own worktree.</p>
-      <div class="checkout-story">
-        <h3>How we ship LangSpan with LangSpan</h3>
-        <p>Codex, Cursor, and Antigravity shared one checkout while we built LangSpan. A handoff exposed a bug that credited a message to the wrong agent. The fix shipped in an 11-change batch.</p>
-        <p class="story-links"><a href="https://github.com/Langspan/LangSpan.dev/issues/1013">Read the incident</a><a href="https://github.com/Langspan/LangSpan.dev/pull/1034">See the merged fix</a><a href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.35.0">Read the v0.35.0 release</a></p>
-      </div>
-      <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/commits-in-a-shared-checkout.md">How commits work in one checkout</a>
-    </div>
-    <div class="compare" data-diagram>
-      <svg class="diagram" data-replay="worktrees" data-beat="0.8" data-hold="3.0" viewBox="-1 0 270 360" role="img" aria-label="With a worktree per agent, agents A and B each edit their own copy, and a clash shows up when the copies merge."><text class="fl-title" x="0" y="20">A worktree per agent</text><g class="d-chipbox"><rect x="0" y="40" width="120" height="44" rx="8"/><rect x="148" y="40" width="120" height="44" rx="8"/></g><text x="16" y="62" dominant-baseline="central">Agent A</text><text x="164" y="62" dominant-baseline="central">Agent B</text><g class="fl-box"><rect x="0" y="136" width="120" height="56" rx="10"/><rect x="148" y="136" width="120" height="56" rx="10"/></g><text x="16" y="164" dominant-baseline="central">Worktree A</text><text x="164" y="164" dominant-baseline="central">Worktree B</text><g class="fl-box" data-step="2"><rect x="0" y="280" width="268" height="64" rx="10"/></g><text class="fl-title" data-step="2" x="16" y="302" dominant-baseline="central">Merge</text><text data-step="2" x="16" y="324" dominant-baseline="central">the clash shows up here</text><g class="fl-arrow" data-step="1"><path d="M60 84.5L60 128.25"/><path class="fl-tip" d="M60 135.25L56 127.25L64 127.25z"/><path d="M208 84.5L208 128.25"/><path class="fl-tip" d="M208 135.25L204 127.25L212 127.25z"/></g><g class="fl-arrow" data-step="2"><path d="M60 192.75C60 232.75 100 243.25 116.6 273.13"/><path class="fl-tip" d="M120 279.25L112.62 274.2L119.61 270.31z"/><path d="M208 192.75C208 232.75 168 243.25 151.4 273.13"/><path class="fl-tip" d="M148 279.25L148.39 270.31L155.38 274.2z"/></g><text class="d-note" data-step="1" x="70" y="109.88" dominant-baseline="central">edits</text><text class="d-note" data-step="1" x="218" y="109.88" dominant-baseline="central">edits</text><text class="d-note" data-step="2" x="134" y="236" dominant-baseline="central" text-anchor="middle">merge</text></svg>
-      <svg class="diagram" data-replay="checkout" data-beat="0.8" data-hold="3.0" viewBox="-1 0 270 360" role="img" aria-label="With LangSpan, agents A and B edit one checkout, an overlapping write is held at the moment it would happen, and each agent commits only its own lines."><text class="fl-title" x="0" y="20">One checkout, LangSpan</text><g class="d-chipbox"><rect x="0" y="40" width="120" height="44" rx="8"/><rect x="148" y="40" width="120" height="44" rx="8"/></g><text x="16" y="62" dominant-baseline="central">Agent A</text><text x="164" y="62" dominant-baseline="central">Agent B</text><g class="fl-box fl-core"><rect x="0" y="136" width="268" height="56" rx="10"/></g><text class="fl-title" x="16" y="154" dominant-baseline="central">One checkout</text><text x="16" y="176" dominant-baseline="central">every edit seen at once</text><g class="fl-arrow" data-step="1"><path d="M60 84.5L60 128"/><path class="fl-tip" d="M60 135L56 127L64 127z"/></g><text class="d-note" data-step="1" x="70" y="109.75" dominant-baseline="central">edits</text><g class="fl-arrow fl-accent" data-step="2"><path d="M208 84.5L208 128"/><path class="fl-tip" d="M208 135L204 127L212 127z"/></g><text class="d-note fl-accent-text" data-step="2" x="218" y="109.75" dominant-baseline="central">held</text><g class="fl-arrow" data-step="3"><path d="M134 193L134 272.25"/><path class="fl-tip" d="M134 279.25L130 271.25L138 271.25z"/></g><text class="d-note" data-step="3" x="144" y="236.12" dominant-baseline="central">commit</text><g class="fl-box" data-step="3"><rect x="0" y="280" width="268" height="64" rx="10"/></g><text class="fl-title" data-step="3" x="16" y="302" dominant-baseline="central">Commit --mine</text><text data-step="3" x="16" y="324" dominant-baseline="central">each agent commits its lines</text></svg>
-    </div>
-  </div>
-</section>
-
 <section class="section g2" id="dashboard" aria-labelledby="dashboard-title">
   <div class="wrap">
     <div class="screen">
-    <h2 id="dashboard-title" class="dash-title">See your agents’ work and measure what ships.</h2>
+    <h2 id="dashboard-title" class="dash-title">See what’s held up and what shipped.</h2>
     <div class="dash-shot" data-film="assets/product/dashboard-live-replay-{theme}" data-slot="dashboard-live" data-kind="product">
       <picture>
         <source media="(prefers-color-scheme:dark)" srcset="assets/product/dashboard-live-replay-dark.webp" width="1600" height="798">
@@ -228,7 +209,7 @@
     <div class="screen">
     <div class="split">
       <div class="stack">
-        <p class="body-l">Know what your agents are doing, what’s holding them up and what reaches a release. Above: Live on LangSpan’s own shared checkout, six minutes at ten times speed.</p>
+        <p class="body-l">Watch six minutes of work on LangSpan’s own repository at ten times speed. Open Live in your checkout to see which agent is waiting and why.</p>
         <div class="cmd" data-ui><code id="dashboard-command">langspan dashboard --open</code><button type="button" data-copy="dashboard-command" hidden>Copy</button></div>
         <h3 class="view-name">Value: what your agents shipped</h3>
         <p class="body-m">What reached a release and what still waits, from your repository’s tags and landings. This recording shows <a href="https://github.com/Langspan/LangSpan.dev">LangSpan.dev</a> before and after v0.21.0. <a href="assets/evidence/delivery-v0.21.0.json">Source data</a></p>
@@ -277,42 +258,59 @@
   </div>
 </section>
 
-<section class="section night g2" id="proof" aria-labelledby="proof-title">
-  <div class="wrap">
-    <div class="screen">
-      <div class="split">
-        <div class="stack">
-          <h2 id="proof-title">25 of 25 agents heard about the change before writing.</h2>
-          <p class="body-l">One Claude Code agent changed a function. The others were writing code that called it. Across ten completed trials, every caller got the new signature before its first relevant write.</p>
-          <p class="body-m">Seven heard through a briefing. For the other 18, LangSpan stopped an edit and explained what changed. One agent still used the old call, then fixed it.</p>
-          <div class="proof-foot"><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-told-first-calls/README.md">Read the trial results</a><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-told-first-calls/live-claude.txt">See what the agent received</a></div>
-        </div>
+<section class="section" id="one-checkout" aria-labelledby="checkout-title">
+  <div class="wrap split">
+    <div class="stack">
+      <h2 id="checkout-title">Whose changes go in this commit?</h2>
+      <p class="body-l">Two agents can change different functions in the same file. With <code>langspan commit --mine</code>, each can commit its own lines and leave the other’s edits in place.</p>
+      <div class="checkout-story">
+        <h3>From a failed handoff to a published fix</h3>
+        <p>On our own shared Mac, LangSpan mistook a Codex message to Cursor for one from Antigravity and refused to send it. The fix passed all four GitHub workflows in an 11-change batch, merged to main, and shipped in v0.35.0. The release checks then installed it on macOS and Linux.</p>
+        <p class="story-links"><a href="https://github.com/Langspan/LangSpan.dev/issues/1013">Read the incident</a><a href="https://github.com/Langspan/LangSpan.dev/pull/1034/checks">See the CI results</a><a href="https://github.com/Langspan/LangSpan.dev/pull/1034">See the merged fix</a><a href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.35.0">Read the v0.35.0 release</a><a href="https://github.com/Langspan/LangSpan.dev/actions/runs/46818709798">See the install checks</a></p>
+      </div>
+      <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/commits-in-a-shared-checkout.md">How commits work in one checkout</a>
+    </div>
+    <div class="compare" data-diagram>
+      <svg class="diagram" data-replay="worktrees" data-beat="0.8" data-hold="3.0" viewBox="-1 0 270 360" role="img" aria-label="With a worktree per agent, agents A and B each edit their own copy, and a clash shows up when the copies merge."><text class="fl-title" x="0" y="20">A worktree per agent</text><g class="d-chipbox"><rect x="0" y="40" width="120" height="44" rx="8"/><rect x="148" y="40" width="120" height="44" rx="8"/></g><text x="16" y="62" dominant-baseline="central">Agent A</text><text x="164" y="62" dominant-baseline="central">Agent B</text><g class="fl-box"><rect x="0" y="136" width="120" height="56" rx="10"/><rect x="148" y="136" width="120" height="56" rx="10"/></g><text x="16" y="164" dominant-baseline="central">Worktree A</text><text x="164" y="164" dominant-baseline="central">Worktree B</text><g class="fl-box" data-step="2"><rect x="0" y="280" width="268" height="64" rx="10"/></g><text class="fl-title" data-step="2" x="16" y="302" dominant-baseline="central">Merge</text><text data-step="2" x="16" y="324" dominant-baseline="central">the clash shows up here</text><g class="fl-arrow" data-step="1"><path d="M60 84.5L60 128.25"/><path class="fl-tip" d="M60 135.25L56 127.25L64 127.25z"/><path d="M208 84.5L208 128.25"/><path class="fl-tip" d="M208 135.25L204 127.25L212 127.25z"/></g><g class="fl-arrow" data-step="2"><path d="M60 192.75C60 232.75 100 243.25 116.6 273.13"/><path class="fl-tip" d="M120 279.25L112.62 274.2L119.61 270.31z"/><path d="M208 192.75C208 232.75 168 243.25 151.4 273.13"/><path class="fl-tip" d="M148 279.25L148.39 270.31L155.38 274.2z"/></g><text class="d-note" data-step="1" x="70" y="109.88" dominant-baseline="central">edits</text><text class="d-note" data-step="1" x="218" y="109.88" dominant-baseline="central">edits</text><text class="d-note" data-step="2" x="134" y="236" dominant-baseline="central" text-anchor="middle">merge</text></svg>
+      <svg class="diagram" data-replay="checkout" data-beat="0.8" data-hold="3.0" viewBox="-1 0 270 360" role="img" aria-label="With LangSpan, agents A and B edit one checkout, an overlapping write is held at the moment it would happen, and each agent commits only its own lines."><text class="fl-title" x="0" y="20">One checkout, LangSpan</text><g class="d-chipbox"><rect x="0" y="40" width="120" height="44" rx="8"/><rect x="148" y="40" width="120" height="44" rx="8"/></g><text x="16" y="62" dominant-baseline="central">Agent A</text><text x="164" y="62" dominant-baseline="central">Agent B</text><g class="fl-box fl-core"><rect x="0" y="136" width="268" height="56" rx="10"/></g><text class="fl-title" x="16" y="154" dominant-baseline="central">One checkout</text><text x="16" y="176" dominant-baseline="central">every edit seen at once</text><g class="fl-arrow" data-step="1"><path d="M60 84.5L60 128"/><path class="fl-tip" d="M60 135L56 127L64 127z"/></g><text class="d-note" data-step="1" x="70" y="109.75" dominant-baseline="central">edits</text><g class="fl-arrow fl-accent" data-step="2"><path d="M208 84.5L208 128"/><path class="fl-tip" d="M208 135L204 127L212 127z"/></g><text class="d-note fl-accent-text" data-step="2" x="218" y="109.75" dominant-baseline="central">held</text><g class="fl-arrow" data-step="3"><path d="M134 193L134 272.25"/><path class="fl-tip" d="M134 279.25L130 271.25L138 271.25z"/></g><text class="d-note" data-step="3" x="144" y="236.12" dominant-baseline="central">commit</text><g class="fl-box" data-step="3"><rect x="0" y="280" width="268" height="64" rx="10"/></g><text class="fl-title" data-step="3" x="16" y="302" dominant-baseline="central">Commit --mine</text><text data-step="3" x="16" y="324" dominant-baseline="central">each agent commits its lines</text></svg>
+    </div>
+  </div>
+</section>
+
+<section class="section night" id="proof" aria-labelledby="proof-title">
+  <div class="wrap stack">
+    <div class="split">
+      <div class="stack">
+        <h2 id="proof-title">Catch a stale edit before it overwrites a teammate’s work.</h2>
+        <p class="body-l">One checkout is LangSpan’s default. Your agents see the same files, but one can still edit from a copy it read before another agent saved.</p>
+        <p class="body-m">In ten trials, two Claude Code agents edited different functions in <code>shelf/labels.py</code>. LangSpan held nine writes based on an older read. Each time, LangSpan later accepted a new write to that file from the same agent.</p>
+        <div class="proof-foot"><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-rework/README.md">See the nine held writes</a></div>
+      </div>
+      <div class="stack proof-worktrees">
+        <h3>Using separate worktrees?</h3>
+        <p class="body-m">An agent can change a function while its callers are being written in other worktrees. In ten trials, <strong>25 of 25</strong> dependent sessions heard about the new signature before their first relevant write.</p>
         <svg class="diagram k1-chart notice-chart" data-replay="k1" data-beat="0.12" data-hold="0" data-once viewBox="0 0 560 394" role="img" aria-label="Every dependent agent received notice before its first relevant write. Five of five in two-agent trials and twenty of twenty in five-agent trials. Each square is one dependent agent."><text class="fl-title" x="0" y="28">Who heard before writing?</text><text class="k1-g" x="0" y="114" dominant-baseline="central">With 2 agents</text><rect data-step="0" class="k1-pass" x="190" y="100" width="28" height="28" rx="6"/><rect data-step="1" class="k1-pass" x="234" y="100" width="28" height="28" rx="6"/><rect data-step="2" class="k1-pass" x="278" y="100" width="28" height="28" rx="6"/><rect data-step="3" class="k1-pass" x="322" y="100" width="28" height="28" rx="6"/><rect data-step="4" class="k1-pass" x="366" y="100" width="28" height="28" rx="6"/><text data-step="5" class="k1-lead" x="428" y="114" dominant-baseline="central">5 of 5</text><text class="k1-g" x="0" y="239" dominant-baseline="central">With 5 agents</text><rect data-step="0" class="k1-pass" x="190" y="225" width="28" height="28" rx="6"/><rect data-step="1" class="k1-pass" x="234" y="225" width="28" height="28" rx="6"/><rect data-step="2" class="k1-pass" x="278" y="225" width="28" height="28" rx="6"/><rect data-step="3" class="k1-pass" x="322" y="225" width="28" height="28" rx="6"/><rect data-step="4" class="k1-pass" x="366" y="225" width="28" height="28" rx="6"/><text data-step="5" class="k1-lead" x="428" y="239" dominant-baseline="central">20 of 20</text><rect data-step="0" class="k1-pass" x="190" y="266" width="28" height="28" rx="6"/><rect data-step="1" class="k1-pass" x="234" y="266" width="28" height="28" rx="6"/><rect data-step="2" class="k1-pass" x="278" y="266" width="28" height="28" rx="6"/><rect data-step="3" class="k1-pass" x="322" y="266" width="28" height="28" rx="6"/><rect data-step="4" class="k1-pass" x="366" y="266" width="28" height="28" rx="6"/><rect data-step="0" class="k1-pass" x="190" y="307" width="28" height="28" rx="6"/><rect data-step="1" class="k1-pass" x="234" y="307" width="28" height="28" rx="6"/><rect data-step="2" class="k1-pass" x="278" y="307" width="28" height="28" rx="6"/><rect data-step="3" class="k1-pass" x="322" y="307" width="28" height="28" rx="6"/><rect data-step="4" class="k1-pass" x="366" y="307" width="28" height="28" rx="6"/><rect data-step="0" class="k1-pass" x="190" y="348" width="28" height="28" rx="6"/><rect data-step="1" class="k1-pass" x="234" y="348" width="28" height="28" rx="6"/><rect data-step="2" class="k1-pass" x="278" y="348" width="28" height="28" rx="6"/><rect data-step="3" class="k1-pass" x="322" y="348" width="28" height="28" rx="6"/><rect data-step="4" class="k1-pass" x="366" y="348" width="28" height="28" rx="6"/></svg>
+        <div class="proof-foot"><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-told-first-calls/README.md">Read the interface-change trials</a><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-told-first-calls/live-claude.txt">See the notice an agent received</a></div>
       </div>
     </div>
-    <div class="screen">
-      <div class="split">
-        <div class="stack">
-          <h3>What changes when ten agents share a checkout?</h3>
-          <p class="body-l">We ran the same interface-change task five times per setup on one Mac. In separate worktrees, four of five combined builds passed with LangSpan and zero passed without it.</p>
-          <p class="body-m">In one checkout, both groups passed all five builds. The group using LangSpan spent 1.79 times as many tokens per accepted task.</p>
-          <div class="proof-foot"><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-shared-checkout-n10/README.md">Read the ten-agent comparison</a></div>
-        </div>
-        <figure class="k1">
-          <figcaption>Ten Claude Code agents per trial. Tokens include repair work.</figcaption>
-          <table class="k1-table">
-            <caption class="sr-only">Combined builds passing before repair and tokens per accepted task on the private-decision benchmark</caption>
-            <thead><tr><th scope="col">Setup</th><th scope="col">Builds passed</th><th scope="col">Tokens per accepted task</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Separate worktrees</th><td data-label="Builds passed">0 of 5</td><td data-label="Tokens per accepted task">95,975</td></tr>
-              <tr><th scope="row">Worktrees + LangSpan</th><td data-label="Builds passed">4 of 5</td><td data-label="Tokens per accepted task">225,106</td></tr>
-              <tr><th scope="row">One checkout</th><td data-label="Builds passed">5 of 5</td><td data-label="Tokens per accepted task">182,492</td></tr>
-              <tr><th scope="row">One checkout + LangSpan</th><td data-label="Builds passed">5 of 5</td><td data-label="Tokens per accepted task">327,102</td></tr>
-            </tbody>
-          </table>
-        </figure>
+    <details class="proof-comparison" id="benchmark-details">
+      <summary>Compare test results and token costs for ten agents</summary>
+      <div class="k1">
+        <p class="body-m">One Claude Code agent changed a function signature while nine wrote code that called it. On one Mac, both shared-checkout setups delivered all ten requested behaviors to the test repository’s <code>main</code> branch in all five trials. Neither needed repair. LangSpan used 1.79 times as many tokens per accepted task.</p>
+        <table class="k1-table">
+          <caption class="sr-only">Combined builds passing before repair and tokens per accepted task on the private-decision benchmark</caption>
+          <thead><tr><th scope="col">Setup</th><th scope="col">Local checks passed before repair</th><th scope="col">Tokens per accepted task</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Separate worktrees</th><td data-label="Local checks passed before repair">0 of 5</td><td data-label="Tokens per accepted task">95,975</td></tr>
+            <tr><th scope="row">Worktrees + LangSpan</th><td data-label="Local checks passed before repair">4 of 5</td><td data-label="Tokens per accepted task">225,106</td></tr>
+            <tr><th scope="row">One checkout</th><td data-label="Local checks passed before repair">5 of 5</td><td data-label="Tokens per accepted task">182,492</td></tr>
+            <tr><th scope="row">One checkout + LangSpan</th><td data-label="Local checks passed before repair">5 of 5</td><td data-label="Tokens per accepted task">327,102</td></tr>
+          </tbody>
+        </table>
+        <p class="k1-limits">A pass required all ten assignments and the Python fixture’s full test suite to pass together. Token counts include repair work. The benchmark ended at local integration. It did not measure hosted CI, deployment or user outcomes.</p>
+        <p class="k1-limits">The log recorded a successful push from every agent in five plain-checkout trials and three LangSpan shared-checkout trials. <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-shared-checkout-n10/results.md">Inspect the trial records</a> or <a href="https://github.com/Langspan/LangSpan.dev/blob/7a7a57da9cd5355f417e7c9781c5eb6b0a5ea299/benchmarks/coordination/oracle.py#L354-L375">see the acceptance checks</a>. <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-shared-checkout-n10/README.md">Read the four-arm comparison</a>.</p>
       </div>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -373,7 +371,7 @@
       <details><summary><h3>Do my agents have to share one checkout?</h3></summary><p>No. One checkout is the default, and worktrees still work. In one checkout, LangSpan holds overlapping edits, and one agent’s unfinished edit can break another’s build. If you give each agent its own worktree, LangSpan tells each one about the others’ work, but it doesn’t hold an edit in one worktree for another.</p></details>
       <details><summary><h3>How does LangSpan decide what lands?</h3></summary><p><code>langspan land</code> puts an agent’s own commits on top of the newest integration branch and runs the gate your repository declares on that exact tree. It pushes only if the gate passes, and never forces. <code>langspan promote</code> keeps one pull request open to your default branch, where your CI and review rules still apply.</p></details>
       <details><summary><h3>Can an agent get past a LangSpan hold?</h3></summary><p>Yes. LangSpan sees edits that an agent makes with its edit tools. An edit made another way, such as by a script, can get past it. So can an edit you approve after a hold has ended. Your agent’s own permission prompts and your review still apply.</p></details>
-      <details><summary><h3>What did the LangSpan benchmark show, and what did it cost?</h3></summary><p>On one interface-change task, all 25 dependent Claude Code sessions received notice before their first relevant write. In a separate ten-agent shared-checkout test, both groups passed all five trials before repair. LangSpan used 1.79 times the tokens per accepted task in that comparison. <a href="#proof">See the setups, results, and costs</a>.</p></details>
+      <details><summary><h3>Do I need LangSpan if my agents use one checkout?</h3></summary><p>A plain checkout may be enough. In the ten-agent interface-change trials, it delivered all ten behaviors to the test repository’s main branch every time. When edits overlap, LangSpan can catch a write based on an old read and help each agent commit just its own changes. See <a href="#proof">what happened when two agents edited one file</a> and <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-shared-checkout-n10/README.md">how the ten-agent trials compared</a>.</p></details>
       <details><summary><h3>Does LangSpan send my code anywhere?</h3></summary><p>No. LangSpan keeps its records on your computer. If you turn on sharing, it posts a short status to your Git remote: which agents are working, on which branches and files. Your agents still send code to their AI providers, as they do today.</p></details>
       <details><summary><h3>Does LangSpan run my agents for me?</h3></summary><p>No. It doesn’t start agents, assign tasks or plan work. You start your agents as usual, choose the work and review the result.</p></details>
       <details><summary><h3>Which languages does LangSpan read for changed functions?</h3></summary><p>Rust, Python, TypeScript, JavaScript, Go, Java, C#, C, Ruby, PHP, C++ and Kotlin. LangSpan matches function names, not their full meaning, so treat each notice as a heads-up.</p></details>

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {checkSetupFilm} from './setup-film-check.mjs';
 // The replays below the hero (LangSpan.dev#862): their clock is
 // marketing/motion/scenes/timing.json, written onto the page by
 // marketing/scripts/build-scenes.py, and each cites an evidence file.
@@ -21,6 +22,7 @@ function checkEvidence(){
 
 export async function checkSceneReplays(browser,base){
  checkEvidence();
+ await checkSetupFilm(browser,base);
  const names=Object.keys(timing.scenes);
  // Markup: one element per replay, carrying the clock of timing.json.
  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});

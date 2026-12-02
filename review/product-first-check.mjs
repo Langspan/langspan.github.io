@@ -4,7 +4,7 @@ import {mockLatestRelease} from './release-links-check.mjs';
 // Home page, revision 2 (langspan.github.io#39). The hero is LangSpan Live's
 // "Now" view flowing over a recorded slice: assets/evidence/hero-slice.json,
 // turned into a clock by marketing/scripts/build-hero-timeline.py.
-const ORDER=['top','problem','how-it-works','onboarding','one-checkout','dashboard','proof','verified','start','questions','get-langspan'];
+const ORDER=['top','problem','how-it-works','onboarding','dashboard','one-checkout','proof','verified','start','questions','get-langspan'];
 const TAG='v0.16.1';
 const K1=[
  ['Separate worktrees','0 of 5','95,975'],
@@ -66,8 +66,7 @@ export async function checkProductFirst(browser,base,out,axe){
    await p.goto(base+'/?motion=static',{waitUntil:'networkidle'});
    assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Run agents in parallel. Ship together.');
    assert.deepEqual(await p.locator('main > section').evaluateAll(s=>s.map(x=>x.id)),ORDER);
-   const heroActions=p.locator('#top .cta-row a');
-   assert.deepEqual(await heroActions.evaluateAll(links=>links.map(link=>[link.textContent.trim(),link.getAttribute('href')])),[['Install LangSpan','#start'],['Watch setup','#onboarding']]);
+   assert.equal(await p.locator('#top .btn').count(),0,'the install switcher is the only primary hero action');
    assert.equal(await p.locator('#onboarding #try-demo').count(),1,'the old homepage demo bookmark points to onboarding');
    assert.equal(await p.locator('#top a[href="https://github.com/Langspan/LangSpan.dev/pull/1029"]').count(),1);
    assert.equal(await p.locator('#top a[href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.33.0"]').count(),1);
@@ -99,10 +98,20 @@ export async function checkProductFirst(browser,base,out,axe){
    assert.ok(!/\b20\d\d\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d|\bas of\b|recorded|replay/i.test(visible.replace(/arXiv \d{4}\.\d+/g,'').replace(/\blines \d+(?:(?:–| to )\d+)?(?:, \d+(?:(?:–| to )\d+)?)*/g,'')),'no dates, as-of, recorded or replay wording');
    // Independently published trials cover the interface notices and the cost of the ten-agent setups.
    const proof=p.locator('#proof');
-   assert.match(await proof.locator('h2').innerText(),/25 of 25/);
+   assert.match(await proof.locator('a[href$="k1-rework/README.md"]').innerText(),/nine held writes/i);
+   assert.match(await proof.locator('.proof-worktrees').innerText(),/25 of 25/);
    assert.equal(await proof.locator('[data-replay=k1] rect.k1-pass').count(),25,'one square per agent who received the notice');
    assert.equal(await proof.locator('a[href$="k1-told-first-calls/README.md"]').count(),1);
-   assert.deepEqual(await proof.locator('tbody tr:not(.k1-n)').evaluateAll(rows=>rows.map(row=>[...row.children].map(cell=>cell.textContent.trim()))),K1);
+   const comparison=proof.locator('#benchmark-details');
+   assert.equal(await comparison.evaluate(el=>el.open),false,'raw comparison starts collapsed');
+   await comparison.locator('summary').press('Enter');
+   assert.equal(await comparison.locator('table').isVisible(),true,'keyboard opens the full cost comparison');
+   assert.match(await comparison.innerText(),/all ten requested behaviors/);
+   assert.match(await comparison.innerText(),/Python fixture’s full test suite/);
+   assert.match(await comparison.innerText(),/hosted CI, deployment or user outcomes/);
+   assert.equal(await comparison.locator('a[href$="k1-shared-checkout-n10/results.md"]').count(),1);
+   assert.deepEqual(await comparison.locator('tbody tr').evaluateAll(rows=>rows.map(row=>[...row.children].map(cell=>cell.textContent.trim()))),K1);
+   await comparison.locator('summary').press('Enter');
    assert.equal(await proof.locator('a[href$="k1-shared-checkout-n10/README.md"]').count(),1);
    const body=await p.locator('main').innerText();
    assert.ok(!/pending|recording needed|coming soon|coming in the next release/i.test(body),'no placeholder wording');
@@ -174,7 +183,7 @@ export async function checkProductFirst(browser,base,out,axe){
  assert.equal(await video.locator('track[kind="captions"][srclang="en"]').count(),1);
  assert.equal(await video.getAttribute('poster'),'assets/product/onboarding-poster.webp');
  assert.deepEqual(await video.locator('source').evaluateAll(sources=>sources.map(source=>source.type)),['video/webm','video/mp4']);
- assert.ok(await video.evaluate(el=>el.paused&&!el.autoplay),'setup plays on request');
+ assert.ok(await video.evaluate(el=>el.paused&&!el.autoplay),'with JavaScript disabled the native film waits for Play');
  const transcript=onboarding.locator('details');
  await transcript.locator('summary').click();
  assert.match(await transcript.innerText(),/Codex/i,'the text alternative explains the setup');
