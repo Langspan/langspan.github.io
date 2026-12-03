@@ -103,7 +103,7 @@ export async function checkSceneReplays(browser,base){
  const nojs=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false});
  await nojs.goto(base+'/',{waitUntil:'domcontentloaded'});
  assert.equal(await nojs.locator('#dashboard video').count(),0,'the dashboard section loads no film');
- assert.match(await nojs.locator('.ship-held img').getAttribute('alt'),/commit held/i);
+ assert.match(await nojs.locator('.ship-held img').getAttribute('alt'),/Write held/);
  assert.equal(await nojs.locator('.replay-toggle').count(),0);
  assert.equal(await nojs.locator('[data-step]').evaluateAll(els=>els.filter(e=>+getComputedStyle(e).opacity<0.999).length),0,'no-JS shows every step');
  await nojs.close();

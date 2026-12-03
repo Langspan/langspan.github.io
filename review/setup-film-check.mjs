@@ -77,7 +77,7 @@ export async function checkSetupFilm(browser, base) {
       }
 
       assert.equal(await film.getByRole('button', {name: /Replay setup/}).count(), 0);
-      assert.equal(await film.getByRole('link', {name: 'Explore dashboard'}).getAttribute('href'), '#dashboard');
+      assert.equal(await film.getByRole('link', {name: 'See LangSpan Live'}).getAttribute('href'), '#dashboard');
       assert.equal(await video.locator('track[kind="captions"][srclang="en"]').count(), 1);
     } finally {
       await page.close();

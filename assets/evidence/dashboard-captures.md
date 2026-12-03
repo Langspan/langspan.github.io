@@ -60,15 +60,46 @@ UTC with the same 0.21.0 dashboard (read-only, `LANGSPAN_AUTOSTART=off`).
   totals and the age of the oldest waiting change count back from then.
 - The view doesn't name its repository, so the text beside it does.
 
-## Closing: `live-held-write.webp`
+## Held: two Claude Code sessions in LangSpan Live
 
-LangSpan.dev's `docs/assets/dashboard/live/held-write.png` (the README's lead
-image), converted to WebP with `cwebp -q 85` and otherwise unchanged. It is the
-Live view from a real run of two Claude Code sessions in one temporary checkout
-on 29 November 2026 (Claude Code 2.1.332, the agents' own sign-in folder, no
-prompt answered): session B's `git add -A` is held because it would take
-session A's uncommitted edit of `src/session.rs`. The run and the test that
-made it are in LangSpan.dev's `docs/evidence/live-view-scenes/README.md`.
+`live-held-edit.webp` (the Held step) and `live-lanes-held.webp` (the closing
+image) are one frame, 23.5 s into a VHS recording of the tape `real.tape`
+(with `three-pane.sh` and `stream.py`, in langspan.github.io#63) on December 3, 2026 (macOS arm64,
+VHS with Menlo 17 px at 1920 × 1080). The Held image is the top 1920 × 960 of
+the frame; the closing image is LangSpan Live's pane alone (1160 × 580 from
+x 745). Both are scaled to 1280 × 640 and converted with `cwebp -q 90`.
+
+The run: `three-pane.sh --real` made a new Git checkout and coordinator in a
+temporary directory, installed LangSpan's Claude Code hooks for that checkout
+only, and started two real, headless Claude Code 2.1.335 sessions together
+(`claude -p`, edits accepted, Read and Edit only), each asked to change
+`retry()` in `src/retry.rs` after reading the file. Each left pane shows its
+session's own stream, one line per step (`stream.py` reformats it and adds
+nothing); the right pane is `langspan live`, built from LangSpan.dev after
+v0.44.0. The outcome was not scripted: one session saved first; LangSpan held
+the other's edit because the file had changed since it read it ("LangSpan
+stale source. These files changed after this session last read them"); that
+session read the file again and saved. Both changes are in the final file.
+No model output other than the sessions' own appears in the frame.
+
+The earlier Held and closing image, `live-held-write.webp` (the web Live view
+of a held commit, 29 November 2026; LangSpan.dev's
+`docs/evidence/live-view-scenes/README.md`), was retired from the page on
+December 3, 2026.
+
+## Setup walkthrough: `onboarding.{webm,mp4}`, poster and captions
+
+A VHS recording (1488 × 670, 25 fps, 26.8 s) of bare `langspan`, built from
+LangSpan.dev after v0.44.0, in a throwaway home on macOS arm64 on December 3,
+2026: a Claude Code folder and a new Git checkout, and a stand-in `launchctl`
+on `PATH` that starts the coordinator for that home, so nothing was
+registered with launchd. Setup detects Claude Code, lists the files, applies
+them and starts the coordinator. Sixteen seconds in, one Claude Code
+`SessionStart` event is sent through the hook command setup installed, as a
+fresh session would; the check shows Observed. No Claude Code session ran,
+so the MCP briefing stays Waiting. The recording continues and opens
+LangSpan Live. The poster is the frame at 6 s; the captions are timed to the
+recording's screen changes. It replaces the Codex on Linux walkthrough.
 
 ## Held, passed, shipped: the `ship` replay
 
@@ -80,7 +111,7 @@ scene `ship`: beat 2.4 s, hold 4.0 s), labelled **Recorded** on each moment:
 
 | Step | Source | What may be claimed |
 | --- | --- | --- |
-| Held | `live-held-write.webp` (above), the separate two-Claude-session run | A commit that would take another session's uncommitted edit was held. |
+| Held | `live-held-edit.webp` (above), the separate two-Claude-session run | A session's edit was held because the file changed after it read it; it read the file again and saved. |
 | Passed | GitHub's checks for [PR #1034](https://github.com/Langspan/LangSpan.dev/pull/1034/checks), frozen in `ship-v0.35.0.json` | 22 jobs across five workflows passed and none failed; three report jobs were skipped. Eight finished after the merge, all before publication. |
 | Shipped | [v0.35.0](https://github.com/Langspan/LangSpan.dev/releases/tag/v0.35.0), frozen in `ship-v0.35.0.json` | Published with #1034's 11 changes, 18 minutes after its last check passed. |
 

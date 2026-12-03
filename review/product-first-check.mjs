@@ -211,7 +211,7 @@ export async function checkProductFirst(browser,base,out,axe){
  assert.equal(await nojs.locator('[data-install-switch] [role=tablist]').isVisible(),false,'no-JS hides the tabs');
  assert.deepEqual(await nojs.locator('[data-install-switch] code:visible').allInnerTexts(),['brew install langspan/tap/langspan','npm install -g langspan','curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh'],'no-JS shows every install command');
  const onboarding=nojs.locator('#onboarding');
- assert.equal(await onboarding.locator('[data-setup-credit]').innerText(),'Codex on Linux · first-run walkthrough');
+ assert.equal(await onboarding.locator('[data-setup-credit]').innerText(),'Claude Code on macOS · first-run walkthrough');
  assert.equal(await onboarding.getByText('Recorded',{exact:true}).count(),0,'the caption identifies the session without a badge');
  const video=onboarding.locator('video[controls][playsinline][preload="metadata"]');
  assert.equal(await video.count(),1,'native playback works without JavaScript');
@@ -222,7 +222,7 @@ export async function checkProductFirst(browser,base,out,axe){
  assert.ok(await video.evaluate(el=>el.paused&&!el.autoplay),'with JavaScript disabled the native film waits for Play');
  const transcript=onboarding.locator('details');
  await transcript.locator('summary').click();
- assert.match(await transcript.innerText(),/Codex/i,'the text alternative explains the setup');
+ assert.match(await transcript.innerText(),/Claude Code[\s\S]*LangSpan Live/,'the text alternative explains the setup');
  await video.evaluate(el=>el.play());
  await nojs.waitForFunction(()=>document.querySelector('#onboarding video').currentTime>0,null,{timeout:10000});
  await video.evaluate(el=>el.pause());
