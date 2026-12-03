@@ -1,0 +1,190 @@
+{
+ "name": "One held commit, then one promotion's checks and release",
+ "kind": "Recorded",
+ "recorded": "The held commit is live-held-write.webp, a separate two-Claude-session run documented in assets/evidence/dashboard-captures.md. The checks and release are GitHub's public records for pull request #1034 and release v0.35.0, retrieved December 3, 2026. They are separate runs, not one continuous session.",
+ "held": {
+  "capture": "assets/product/live-held-write.webp",
+  "provenance": "assets/evidence/dashboard-captures.md#closing-live-held-writewebp"
+ },
+ "pull_request": {
+  "number": 1034,
+  "title": "feat: land 11 change(s) from trunk",
+  "url": "https://github.com/Langspan/LangSpan.dev/pull/1034",
+  "head": "20350cdde8ca301a39deccdaa7f68756a6159672",
+  "merged_at": "2026-12-02T05:31:01Z",
+  "merge_commit": "00e6fc151441c7580681f12540213ef238aa90c7"
+ },
+ "checks": [
+  {
+   "workflow": "CLA",
+   "job": "CLA signatures",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:19:40Z"
+  },
+  {
+   "workflow": "Content",
+   "job": "Content",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:19:42Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "Linux build",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:24:56Z"
+  },
+  {
+   "workflow": "TypeScript client",
+   "job": "TypeScript client tests",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:20:56Z"
+  },
+  {
+   "workflow": "Windows",
+   "job": "langspan-windows on Windows",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:36:34Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "Linux lint",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:20:35Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "macOS build",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:27:49Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "Workflows",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:19:37Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "Linux tests 1",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:27:46Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "Linux tests 2",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:28:32Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "Linux tests 3",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:29:34Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "Linux tests 4",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:29:30Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "Linux tests 5",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:29:21Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "Linux tests 6",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:28:00Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "macOS tests 1",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:32:48Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "macOS tests 2",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:32:51Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "macOS tests 3",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:31:15Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "macOS tests 4",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:31:52Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "macOS tests 5",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:32:25Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "macOS tests 6",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:33:02Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "Linux",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:29:43Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "macOS",
+   "conclusion": "success",
+   "completed_at": "2026-12-02T05:33:14Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "Flaky test report",
+   "conclusion": "skipped",
+   "completed_at": "2026-12-02T05:33:14Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "Nightly failure report",
+   "conclusion": "skipped",
+   "completed_at": "2026-12-02T05:33:14Z"
+  },
+  {
+   "workflow": "Rust checks",
+   "job": "main-red ${{ matrix.platform }}",
+   "conclusion": "skipped",
+   "completed_at": "2026-12-02T05:33:14Z"
+  }
+ ],
+ "release": {
+  "tag": "v0.35.0",
+  "published_at": "2026-12-02T05:54:25Z",
+  "url": "https://github.com/Langspan/LangSpan.dev/releases/tag/v0.35.0"
+ },
+ "summary": {
+  "jobs_passed": 22,
+  "jobs_skipped": 3,
+  "jobs_failed": 0,
+  "workflows_passed": [
+   "CLA",
+   "Content",
+   "Rust checks",
+   "TypeScript client",
+   "Windows"
+  ],
+  "last_check_completed_at": "2026-12-02T05:36:34Z",
+  "all_passed_before_publication": true,
+  "jobs_completed_after_merge": 8,
+  "changes": 11
+ }
+}

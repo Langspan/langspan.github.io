@@ -15,7 +15,6 @@ on:
       - 'marketing/scripts/*audit-local-coordination.py'
       - 'marketing/research-manuscript.md'
       - 'review/**'
-      - 'assets/product/dashboard-story-*'
       - '.github/workflows/launch-review.yml'
   workflow_dispatch:
 permissions:
@@ -49,13 +48,6 @@ jobs:
         run: node review/case-study-evidence-check.mjs
       - name: Check anchors, version text, hosts and the social card
         run: node review/link-check.mjs
-      - name: Decode and verify committed dashboard film
-        run: |
-          if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          node review/dashboard-film-check.mjs
       - name: Verify generated Stageshow bundle
         working-directory: demo-src
         run: |

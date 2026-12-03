@@ -65,7 +65,7 @@ export async function checkProductFirst(browser,base,out,axe){
    await mockLatestRelease(p,TAG);
    await p.goto(base+'/?motion=static',{waitUntil:'networkidle'});
    assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Your agents write code faster. Get working software to customers sooner.');
-   assert.equal(await p.locator('.shipping-category').innerText(),'The shipping layer for AI coding agents');
+   assert.equal(await p.locator('#top .lede .shipping-category').innerText(),'LangSpan is the shipping layer for AI coding agents.');
    // Regression: desktop copy must use the page width, not the five-column
    // slot that wrapped the approved hero into seven lines on iPad.
    const h1box=await p.locator('#hero-title').boundingBox();
@@ -178,17 +178,17 @@ export async function checkProductFirst(browser,base,out,axe){
     assert.deepEqual(await p.locator('#get-langspan .cta-row a').evaluateAll(a=>a.map(x=>[x.innerText,x.getAttribute('href')])),[['Get started','#start'],['View on GitHub','https://github.com/Langspan/LangSpan.dev']],'the closing call to action');
     // The hero switcher: Homebrew first, one command at a time, arrow keys, Home and End.
     const sw=p.locator('[data-install-switch]'),tabs=sw.locator('[role=tab]');
-    assert.deepEqual(await tabs.allInnerTexts(),['Homebrew','npm','Shell']);
+    assert.deepEqual(await tabs.allInnerTexts(),['Homebrew','npm','Install script']);
     const shown=async()=>(await sw.locator('[role=tabpanel]:visible code').allInnerTexts());
     const selected=()=>sw.locator('[role=tab][aria-selected=true]').innerText();
     const swHeight=(await sw.boundingBox()).height;
     assert.equal(await selected(),'Homebrew');assert.deepEqual(await shown(),[BREW]);await copies('hero-brew',BREW);
     await tabs.first().focus();await p.keyboard.press('ArrowRight');
     assert.equal(await selected(),'npm');assert.deepEqual(await shown(),[NPM]);assert.equal(await p.evaluate(()=>document.activeElement.id),'tab-npm','focus follows the arrow key');await copies('hero-npm',NPM);
-    await tabs.nth(1).focus();await p.keyboard.press('End');assert.equal(await selected(),'Shell');assert.deepEqual(await shown(),[SCRIPT]);await copies('hero-shell',SCRIPT);
+    await tabs.nth(1).focus();await p.keyboard.press('End');assert.equal(await selected(),'Install script');assert.deepEqual(await shown(),[SCRIPT]);await copies('hero-shell',SCRIPT);
     assert.equal((await sw.boundingBox()).height,swHeight,'switching keeps the switcher height, so the animation never moves');
     await tabs.nth(2).focus();await p.keyboard.press('ArrowRight');assert.equal(await selected(),'Homebrew','arrow keys wrap');
-    await tabs.nth(2).click();assert.equal(await selected(),'Shell');await p.keyboard.press('Home');assert.equal(await selected(),'Homebrew');
+    await tabs.nth(2).click();assert.equal(await selected(),'Install script');await p.keyboard.press('Home');assert.equal(await selected(),'Homebrew');
     assert.deepEqual(await tabs.evaluateAll(t=>t.map(x=>x.tabIndex)),[0,-1,-1],'one tab stop');
     const swBox=await sw.boundingBox(),liveBox=await hero.boundingBox();assert.ok(swBox.y+swBox.height<=liveBox.y,'the switcher sits above the animation');
     if(width===1440||width===390)await checkCanvas(p,hero,width);

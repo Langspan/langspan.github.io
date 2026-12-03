@@ -114,7 +114,9 @@ h3{font-size:22px;line-height:1.25;letter-spacing:-.01em}
 .hero{padding:calc(var(--nav-h) + 24px) 0 48px}
 .hero-text{display:flex;flex-direction:column;gap:24px}
 .lead-text{min-width:0}
-.shipping-category{margin:0 0 14px;color:var(--slate);font-size:14px;font-weight:600;line-height:1.4;letter-spacing:.015em}
+.shipping-category{color:var(--ink);font-weight:600}
+.install-next{font-size:14px;line-height:1.5;color:var(--slate);margin:0}
+.install-next code{font-size:13px;color:var(--ink)}
 h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 #hero-title span{display:block;text-wrap:balance}
 .hero-line{font-size:24px;font-weight:600;letter-spacing:-.01em}
@@ -161,7 +163,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .live-tools button{white-space:nowrap;font-size:15px;font-weight:600;min-width:44px;height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink)}
 .live-tools button:hover{background:var(--hover)}
 .live-tools .live-pause{min-width:60px}
-.live-tools button[aria-pressed=true]{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.live-tools button[aria-pressed=true]{background:var(--pill);color:var(--ink);border-color:var(--ink)}
 .live-main{position:relative}
 /* The canvas. Each breakpoint (and the phone cut) sets these sizes; the hero
    script reads them, so cards, rows and the flow speed stay in one place.
@@ -259,6 +261,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .lane-name::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;border:2px solid var(--lane-a)}
 .lane-name.lane-b::before{border-color:var(--lane-b)}.lane-name.lane-c::before{border-color:var(--lane-c)}
 .lane-name .short{display:none}
+.lane-name{min-height:26px}
 .lane-name::after{content:"";position:absolute;right:-6px;top:calc(var(--card-h) * var(--s,1) / 2 - 5px);width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:2px solid var(--lane-a);background:var(--canvas)}
 .lane-name.lane-b::after{border-color:var(--lane-b)}.lane-name.lane-c::after{border-color:var(--lane-c)}
 .lane-name[aria-expanded=true]{text-decoration:underline}
@@ -297,6 +300,9 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
   .live-repo,.live-sep{display:none}
   .live-bar{padding:8px 12px;font-size:12px}
   .live-static .cards{transform:scale(.62);transform-origin:0 0}
+  html.no-js .gutter{--s:.62}
+  .live-tools{gap:6px}.live-tools button{padding:0 12px}
+  .install-panes code{white-space:normal;overflow-wrap:anywhere}
 }
 /* Splits: twelve columns, 24px apart; text in the left five, its visual in the right seven. */
 .split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px;align-items:start}
@@ -357,7 +363,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .lane-kind{font-weight:500;color:var(--muted)}
 .sl-lane.lane-a .sl-name i{color:var(--lane-a)}.sl-lane.lane-b .sl-name i{color:var(--lane-b)}.sl-lane.lane-c .sl-name i{color:var(--lane-c)}
 .scene-live .card,.scene-live .card.held{position:relative;width:auto;height:auto;min-height:80px;align-self:stretch}
-.scene-live .card code{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;max-width:100%;font-size:11px}
+.scene-live .card code{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;max-width:100%;font-size:11px}
 .scene-live .card-hit{cursor:default}
 /* A wire joins the bottom edge of the card above to the top edge of the card below: down from the centre
    of the first column, across, then down into the centre of the last one. --gap is the grid's row gap,
@@ -408,6 +414,36 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .dash-story-sources a{color:inherit;text-underline-offset:.18em}
 .dash-story-wrap .replay{position:relative;display:block}
 .dash-story-wrap .replay-toggle{z-index:2}
+/* Held, passed, shipped: three recorded moments on the scene clock (timing.json "ship"). */
+.ship-story .replay{display:flex}
+.ship-rail{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ship-step{display:grid;gap:2px;padding-top:10px;border-top:2px solid var(--line)}
+.ship-step b{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
+.ship-step b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--held)}
+.ship-step.is-passed b::before{background:var(--rec-fg)}
+.ship-step.is-shipped b::before{background:var(--slate)}
+.ship-step span{font-size:13px;line-height:1.4;color:var(--slate)}
+.ship-stage{display:grid}
+.ship-stage>.ship-panel{grid-area:1/1;min-width:0;display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--raised)}
+.ship-held{justify-content:center}
+.ship-held img{display:block;width:100%;height:auto;border-radius:8px}
+.ship-tag{margin:0;font-size:13px;font-weight:600;color:var(--slate)}
+.ship-passed,.ship-shipped{justify-content:center;padding:clamp(20px,4vw,48px)!important}
+.ship-big{margin:0;font-size:clamp(48px,6vw,80px);font-weight:700;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ship-big span{font-size:18px;font-weight:500;letter-spacing:0;color:var(--slate)}
+.ship-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;max-width:420px}
+.ship-list li{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.ship-list i{width:10px;height:10px;border-radius:50%;background:var(--rec-fg);flex:none}
+.ship-list b{margin-left:auto;font-weight:500;color:var(--slate);font-variant-numeric:tabular-nums}
+.ship-note,.ship-lead{margin:0;font-size:15px;line-height:1.5;color:var(--slate);max-width:44ch}
+.ship-lead{font-size:18px}
+@media (max-width:760px){
+  .ship-step span{display:none}
+  .ship-stage>.ship-panel{padding:12px}
+  .ship-shot{position:relative;overflow:hidden;aspect-ratio:520/270;border-radius:8px}
+  .ship-shot img{position:absolute;max-width:none;width:246.2%;left:-90.4%;top:-107.4%;border-radius:0}
+  .ship-big span{font-size:15px}
+}
 [data-film] video{position:absolute;inset:0;width:100%;height:100%;border:1px solid var(--line);border-radius:12px;background:var(--canvas);object-fit:contain}
 @media (max-width:760px){
   .dash-story img{aspect-ratio:4/5;object-fit:cover}
@@ -587,13 +623,13 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .hero .lead-row{display:grid;grid-template-columns:minmax(0,1fr);row-gap:12px}
 .hero .lead-row>.lead-text,.hero .lead-row>.lead-cta{grid-column:1/-1}
 .hero #hero-title{font-size:clamp(40px,3.75vw,50px);line-height:1.035;letter-spacing:-.04em;max-width:none}
-.hero .shipping-category{margin-bottom:8px}
-.hero .lead-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:8px 24px;align-items:start}
-.hero .lead-cta .lede{grid-column:1;grid-row:1/span 2;max-width:53ch;line-height:1.5}
+.hero .lead-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px 24px;align-items:start}
+.hero .lead-cta .lede{grid-column:1;grid-row:1/span 3;max-width:53ch;line-height:1.5}
 .hero .lead-cta .install-switch{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;gap:8px}
 .hero .lead-cta .install-tabs{align-self:flex-start}
 .hero .lead-cta .install-panes{width:100%}
-.hero .lead-cta .ship-receipt{grid-column:2;grid-row:2;margin:0}
+.hero .lead-cta .install-next{grid-column:2;grid-row:2}
+.hero .lead-cta .ship-receipt{grid-column:2;grid-row:3;margin:0}
 .hero .hero-text{gap:12px}
 
 /* Three full agent lanes fit in the first desktop viewport. Keep row
