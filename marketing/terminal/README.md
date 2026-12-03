@@ -1,4 +1,4 @@
-# Three-pane terminal recording
+# Terminal recordings
 
 Two agent sessions on the left and `langspan live` on the right, in tmux,
 against a new coordinator and Git checkout in a temporary directory.
@@ -12,7 +12,25 @@ sessions instead, with hooks installed in the temporary checkout only; that
 run uses the owner's Claude sign-in and usage, and its outcome is not
 scripted.
 
-## Clock
+## Real run
+
+`real.tape` records `three-pane.sh --real`: two real, headless Claude Code
+sessions (`claude -p`, edits accepted, Read and Edit only) started together
+in the temporary checkout, each asked to change `retry()` in
+`src/retry.rs` after reading the file, with `langspan live` beside them.
+`stream.py` shows each session's own stream one line per step and adds
+nothing. The outcome isn't scripted. On December 3, 2026 one session saved
+first, LangSpan held the other's edit because the file had changed since it
+read it, and that session read it again and saved; the homepage's Held and
+closing images are a frame of that recording (provenance in
+`assets/evidence/dashboard-captures.md`). It uses the owner's Claude sign-in
+and usage.
+
+```sh
+LANGSPAN=/path/to/langspan vhs marketing/terminal/real.tape
+```
+
+## Clock of the scripted run
 
 Seconds from the agents' start (4 s after launch; the tape shows from 4 s):
 

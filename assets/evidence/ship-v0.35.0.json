@@ -1,10 +1,10 @@
 {
- "name": "One held commit, then one promotion's checks and release",
+ "name": "One held edit, then one promotion's checks and release",
  "kind": "Recorded",
- "recorded": "The held commit is live-held-write.webp, a separate two-Claude-session run documented in assets/evidence/dashboard-captures.md. The checks and release are GitHub's public records for pull request #1034 and release v0.35.0, retrieved December 3, 2026. They are separate runs, not one continuous session.",
+ "recorded": "The held edit is live-held-edit.webp, a separate run of two Claude Code sessions with LangSpan Live, documented in assets/evidence/dashboard-captures.md. The checks and release are GitHub's public records for pull request #1034 and release v0.35.0, retrieved December 3, 2026. They are separate runs, not one continuous session.",
  "held": {
-  "capture": "assets/product/live-held-write.webp",
-  "provenance": "assets/evidence/dashboard-captures.md#closing-live-held-writewebp"
+  "capture": "assets/product/live-held-edit.webp",
+  "provenance": "assets/evidence/dashboard-captures.md#held-two-claude-code-sessions-in-langspan-live"
  },
  "pull_request": {
   "number": 1034,

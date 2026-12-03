@@ -15,7 +15,23 @@ mode=${1:-}
 base=$(mktemp -d /tmp/lsdemo.XXXXXX)
 state=$base/s work=$base/api
 mkdir -m 700 "$state" && mkdir -p "$work/src"
-printf 'fn retry() {\n    attempt();\n}\n' > "$work/src/retry.rs"
+cat > "$work/src/retry.rs" <<'RS'
+use std::thread::sleep;
+use std::time::Duration;
+
+/// Calls `attempt` until it succeeds, at most `tries` times.
+fn retry<T, E>(tries: u32, mut attempt: impl FnMut() -> Result<T, E>) -> Result<T, E> {
+    let mut last = attempt();
+    for _ in 1..tries {
+        if last.is_ok() {
+            break;
+        }
+        sleep(Duration::from_millis(100));
+        last = attempt();
+    }
+    last
+}
+RS
 printf 'mod retry;\n' > "$work/src/lib.rs"
 printf '# api\n' > "$work/README.md"
 git -C "$work" init -q -b main
@@ -28,10 +44,16 @@ echo $! > "$base/daemon.pid"
 for _ in $(seq 50); do "$langspan" --state-dir "$state" status > /dev/null 2>&1 && break; sleep 0.2; done
 
 if [ "$mode" = --real ]; then
-  # Hooks for this checkout only, in its own .claude/settings.json.
+  # Hooks for this checkout only, in its own .claude/settings.local.json.
   "$langspan" --state-dir "$state" hooks install claude-code --workspace api --root "$work" --apply > /dev/null
-  left="cd '$work' && claude 'Add exponential backoff to retry() in src/retry.rs'"
-  right="cd '$work' && claude 'Make retry() in src/retry.rs public and document it'"
+  # Two headless sessions start together once Live is up; each pane shows
+  # its own session's stream, one line per step.
+  agent() {
+    printf "clear; sleep 4; cd '%s' && claude -p '%s' --permission-mode acceptEdits --allowedTools Read Edit --output-format stream-json --verbose 2>/dev/null | python3 '%s/stream.py' %s; sleep 3600" \
+      "$work" "$2" "$here" "$1"
+  }
+  left=$(agent backoff "In src/retry.rs, replace the fixed 100 ms sleep in retry() with exponential backoff that doubles from 100 ms. Read the file first, then make one edit. Do not run anything else.")
+  right=$(agent public "In src/retry.rs, make retry() public and extend its doc comment with one sentence saying it sleeps between tries. Read the file first, then make one edit. Do not run anything else.")
 else
   start=$(( $(date +%s) + 4 ))
   env="LANGSPAN='$langspan' STATE='$state' WORK='$work' START=$start"
