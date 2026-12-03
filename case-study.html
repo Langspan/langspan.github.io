@@ -22,7 +22,7 @@
     <a class="skip" href="#main">Skip to content</a>
     <a class="brand" href="./" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" width="144" height="40" alt="LangSpan"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" width="144" height="40" alt="LangSpan"></a>
     <nav class="nav-links" aria-label="Main navigation"><a href="./#how-it-works">How it works</a><a href="./#proof">Evidence</a><a href="case-study.html" aria-current="page">Case study</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav>
-    <details class="mobile-nav"><summary>Explore LangSpan</summary><nav aria-label="Explore LangSpan"><a href="./#how-it-works">How it works</a><a href="./#proof">Evidence</a><a href="case-study.html" aria-current="page">Case study</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav></details>
+    <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Explore LangSpan"><a href="./#how-it-works">How it works</a><a href="./#proof">Evidence</a><a href="case-study.html" aria-current="page">Case study</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav></details>
     <a class="btn nav-cta" href="./#start">Install LangSpan</a>
   </div></header>
   <main id="main" class="study-main">
@@ -85,6 +85,19 @@
           <div class="study-compare-line later"><span></span></div>
         </div>
         <p class="study-small">The windows contain 17 and 36 releases, respectively. <strong>More frequent releases can shorten this waiting-time proxy on their own.</strong> Many PRs map to the same release, so PR intervals are not independent observations. Trunk-to-main promotions changed the PR counting unit. One release PR had no later created release before the cutoff. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/README.md">Read the complete method and definition</a>.</p>
+      </section>
+      <section class="study-block" aria-labelledby="ancestry-title">
+        <p class="study-kicker">Exploratory analysis</p>
+        <h2 id="ancestry-title">When did a published tag first contain each merge?</h2>
+        <p>The original measure picked the next release by its creation time. For this follow-up, we walked the Git history of each published tag. All 442 merges appeared in tagged source by the cutoff. The two methods assigned different releases to 61 PRs, including one the timestamp rule missed.</p>
+        <div class="study-compare" aria-label="Time from merge to publication of the first containing tag">
+          <div class="study-compare-item"><span>November 25–28 · 338 PRs</span><strong>159.3 min</strong><span>Median · 514.2 minutes at p90</span></div>
+          <div class="study-compare-item later"><span>November 29–December 2 · 104 PRs</span><strong>30.4 min</strong><span>Median · 174.6 minutes at p90</span></div>
+        </div>
+        <p>Release PR #1059 shows why the definition matters. GitHub created its release record one second before the merge and published it about 16 minutes later. The timestamp rule skipped it. The published v0.39.0 tag contains the merge.</p>
+        <h3>How much could the release schedule explain?</h3>
+        <p>We placed a hypothetical merge at every whole minute and applied the original timestamp rule to the actual release schedule. The median wait fell from <strong>224.8 to 112.0 minutes</strong>. A more frequent release schedule can produce a decline of this size even with uniform merge timing. We cannot isolate the effect of coordination from these two periods.</p>
+        <p class="study-small">Ancestry verifies inclusion in tagged source. Confirming binary contents or production deployment requires additional evidence. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/dogfood-2026-12-02-ancestry-v1.json">Inspect the PR-to-tag assignments</a>.</p>
       </section>
       <section class="study-block" aria-labelledby="release-title">
         <p class="study-kicker">One traceable example</p>

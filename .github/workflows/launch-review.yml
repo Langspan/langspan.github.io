@@ -10,6 +10,8 @@ on:
       - 'marketing/parallel-story.json'
       - 'marketing/evidence/**'
       - 'marketing/scripts/audit-dogfood-evidence.mjs'
+      - 'marketing/scripts/verify-release-ancestry.py'
+      - 'marketing/research-manuscript.md'
       - 'review/**'
       - 'assets/product/dashboard-story-*'
       - '.github/workflows/launch-review.yml'
@@ -29,6 +31,10 @@ jobs:
           node-version: '22'
       - name: Verify frozen dogfooding PR, release and CI evidence
         run: node marketing/scripts/audit-dogfood-evidence.mjs
+      - name: Verify public merge identities, tag ancestry and release cadence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 marketing/scripts/verify-release-ancestry.py
       - name: Check anchors, version text, hosts and the social card
         run: node review/link-check.mjs
       - name: Decode and verify committed dashboard film

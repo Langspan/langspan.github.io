@@ -109,7 +109,10 @@ export async function checkProductFirst(browser,base,out,axe){
    if(width<1280)for(const b of await tools.all()){const r=await b.boundingBox();assert.ok(r.width>=44&&r.height>=44,'camera control at least 44 px');}
    assert.equal(await hero.locator('[data-hero-play]').textContent(),'Play');
    // Keep dated filler and replay labels out of the live scenes; the onboarding film has its own provenance.
-   const visible=(await p.locator('main > section:not(#onboarding):not(#dashboard)').allInnerTexts()).join(' ');
+   const cohorts=await p.locator('#field-notes .study-bar-label > span').allInnerTexts();
+   assert.deepEqual(cohorts,['Nov 25–28','Nov 29–Dec 2'],'chart labels identify the two measured cohorts');
+   // Remove each verified chart label once. A repeated date elsewhere still fails.
+   const visible=cohorts.reduce((text,date)=>text.replace(date,''),(await p.locator('main > section:not(#onboarding):not(#dashboard)').allInnerTexts()).join(' '));
    const dashboardEvidence=await p.locator('#dashboard').innerText();
    assert.match(dashboardEvidence,/separate captures, not one continuous agent session/i,'edited film distinguishes its real source runs');
    assert.match(dashboardEvidence,/Source evidence:/,'source links are visible beside the film');
