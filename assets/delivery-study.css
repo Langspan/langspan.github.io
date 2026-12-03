@@ -61,3 +61,16 @@
 .nav-cta{margin-left:auto}
 @media(max-width:880px){.study-home-grid{grid-template-columns:1fr}.study-metrics{grid-template-columns:1fr 1fr}.study-findings{grid-template-columns:1fr}}
 @media(max-width:600px){.study-main{padding-top:calc(var(--nav-h) + 34px)}.study-hero{padding-bottom:40px}.study-block{padding:45px 0}.study-metrics{grid-template-columns:1fr}.study-compare{grid-template-columns:1fr}.study-home-bars{padding:20px}.study-home .golink{min-height:44px;display:inline-flex;align-items:center}}
+
+/* Daily evidence table is intentionally scrollable on narrow screens. */
+.study-daily{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.study-daily summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:16px;font-weight:650;color:var(--ink)}
+.study-daily summary:focus-visible,.study-table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.study-table-scroll{overflow-x:auto;max-width:100%;margin-top:16px}
+.study-daily table{border-collapse:collapse;width:100%;min-width:660px;font-variant-numeric:tabular-nums}
+.study-daily caption{text-align:left;font-size:13px;color:var(--muted);padding:0 0 12px}
+.study-daily th,.study-daily td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-size:14px}
+.study-daily th:first-child{text-align:left}
+.study-daily thead th{font-weight:700;color:var(--ink)}
+.study-daily tbody th,.study-daily tbody td{font-weight:400;color:var(--slate)}
+.study-daily .study-small{margin-top:14px}
