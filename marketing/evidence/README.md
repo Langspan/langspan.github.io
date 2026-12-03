@@ -25,6 +25,12 @@ The public report is [Building LangSpan with LangSpan](../../case-study.html). T
 
 **Limit of the proxy:** matching the next release by time does *not* prove a PR was in that release's Git ancestry or binary artifacts. Release Please automation, changing batch sizes, CI and review behavior all changed. The 17-versus-36 release counts are important: **more frequent release opportunities alone can shorten waiting time**, regardless of LangSpan. Multiple PRs can map to the same subsequent release, so the 338 and 103 matched PR durations are clustered and should not be treated as independent trials. This is **not** DORA change lead time (commit to running in production), a user-facing feature count, or a causal experiment.
 
+## Exploratory extensions
+
+The [release ancestry ledger](dogfood-2026-12-02-ancestry-v1.json) assigns each merge to the earliest published tag containing its commit. The [ancestry verifier](../scripts/verify-release-ancestry.py) checks the public repository and recomputes both cohort summaries. Run `python3 marketing/scripts/verify-release-ancestry.py` from the website checkout with Git and an authenticated GitHub CLI. It reads public pull requests and fetches release tag history into a temporary directory. The original ledger keeps its timestamp-based assignments.
+
+The [local coordination audit](local-coordination-methods.md) describes the separate coordinator snapshot, the historical clock migration, and the identifiers available for linking a landing to a check and a Git revision. Its [public results](dogfood-2026-12-02-local-v1.json) contain aggregate counts.
+
 ## Reproduce and extend
 
 **Offline verification (no token, no network, Node.js 18+):**

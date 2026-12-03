@@ -80,7 +80,13 @@ For the last row we placed one hypothetical merge at each whole UTC minute from 
 
 ### Coverage of the local event history
 
-A separate audit used a copy of the active coordinator’s event database. An archived checkpoint documents a migration that assigned older events a common recording time on November 28. In the audited copy, 270,253 rows share that timestamp. The earliest recorded timestamp therefore cannot establish when observation began. Dating earlier work requires corroboration from Git or another independently timed source.
+A separate audit used a copy of the active coordinator’s event database. An archived checkpoint documents a migration that assigned older events a common recording time on November 28. In the audited copy, 270,253 rows share that timestamp. The earliest recorded timestamp therefore cannot establish when observation began. Dating earlier work requires corroboration from Git or another independently timed source. The [store migration](https://github.com/Langspan/LangSpan.dev/blob/f6e794c3022e1c31ff858b95f05dcc28cbad48b9/src/store.rs) shows how one upgrade time was applied to existing rows. The [local audit method and aggregate results](evidence/local-coordination-methods.md) give the eligibility rules for joins to Git.
+
+### Joining coordination events to verified work
+
+After excluding the shared migration timestamp and restricting the audit to the study repository, 50 landing records each matched one earlier passing check in the same workspace on the same Git tree. In 49 cases the ordered input commits also matched. All 50 landing commits existed locally. None was an ancestor of a published tag by cutoff. For nine of the 49 fully matched landings, an identical full source tree occurred in the history of a published tag. None of the 50 landing trees equaled a tag-tip tree. A whole-tree comparison can miss individual changes that survive alongside later edits. Tracing those changes requires a link across promotion.
+
+Of 105 settlements linked to an earlier refused write, 77 recorded an admitted retry, 27 recorded that the session moved on, and one recorded that it stopped. The other 57 of 162 refused writes lack a unique settlement link, so their outcomes remain unknown. Of 112 failed checks, 107 listed input commits. Only one had a later passing check in the same workspace with the same command and ordered inputs. The tree was unchanged on that rerun. Measuring repairs or abandoned work requires an identifier that follows the attempted task across changed inputs and promotion. These counts establish observable transitions and the limits of the join.
 
 ### A traceable release
 
@@ -96,7 +102,7 @@ A separate controlled, local 10-agent task found that both a plain shared checko
 - **Selection and censoring:** The study begins near the project's first published release, excludes a late unmatched PR, and observes only merged PRs—not all started or abandoned work.
 - **Construct validity:** Releases are publications, not deployments; merge-to-next-release is not DORA change lead time or release ancestry; PRs, promotions, and change counts do not measure accepted capabilities.
 - **Dependence:** Many PRs share the same subsequent release and CI gate. The two cohorts contain nonexchangeable mixes of individual PRs, batch promotions and release automation.
-- **Data durability:** Public GitHub event timestamps and statuses are retrievable, but run attempts can change after reruns. Freeze the full CI row ledger and relevant commit-to-tag ancestry for a submission-grade dataset.
+- **Data durability:** Public GitHub event timestamps and statuses are retrievable, but run attempts can change after reruns. The ancestry extension freezes the merge and tag commits. Retaining CI run IDs and rerun attempts remains necessary to reconstruct the check history.
 - **Observer bias and generalizability:** LangSpan's maintainer produced the tool and the study. Eight days in one repository cannot establish effects for other companies, teams or repositories.
 
 ## Prospective study design

@@ -11,6 +11,7 @@ on:
       - 'marketing/evidence/**'
       - 'marketing/scripts/audit-dogfood-evidence.mjs'
       - 'marketing/scripts/verify-release-ancestry.py'
+      - 'marketing/scripts/*audit-local-coordination.py'
       - 'marketing/research-manuscript.md'
       - 'review/**'
       - 'assets/product/dashboard-story-*'
@@ -31,6 +32,8 @@ jobs:
           node-version: '22'
       - name: Verify frozen dogfooding PR, release and CI evidence
         run: node marketing/scripts/audit-dogfood-evidence.mjs
+      - name: Test private event aggregation with a synthetic snapshot
+        run: python3 marketing/scripts/test-audit-local-coordination.py
       - name: Verify public merge identities, tag ancestry and release cadence
         env:
           GH_TOKEN: ${{ github.token }}
