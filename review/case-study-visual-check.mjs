@@ -16,7 +16,7 @@ try {
    await p.goto(base+'/case-study.html',{waitUntil:'networkidle'});
    assert.deepEqual(errors,[],'no page errors');
    assert.equal(await p.locator('h1').count(),1);
-   assert.ok(await p.getByRole('heading',{name:'53 releases. What actually made it through?'}).isVisible());
+   assert.ok(await p.getByRole('heading',{name:'50 agent changes. Can we follow them into a release?'}).isVisible());
    const bounds = await p.evaluate(() => {
      const scrollWidth=document.documentElement.scrollWidth, viewport=innerWidth;
      const offending=[...document.body.querySelectorAll('*')].map(el=>{
@@ -28,12 +28,13 @@ try {
    assert.ok(bounds.scrollWidth<=bounds.viewport+2,'no page overflow '+width+'/'+colorScheme+' '+JSON.stringify(bounds));
    assert.equal(await p.locator('#trace-evidence .study-trace-step').count(),4);
    assert.equal(await p.locator('#delivery-signals .case-ci-legend li').count(),4);
-   assert.equal(await p.locator('.case-time-rows .study-time-item').count(),3);
+   assert.equal(await p.locator('.case-time-chart .study-time-item').count(),3);
    assert.equal(await p.locator('[data-receipt-event]').count(),4);
    assert.equal(await p.locator('[data-receipt-replay]').isVisible(),false,'reduced motion disables auto playback');
    assert.equal(await p.locator('[data-receipt]').getAttribute('data-playing'),'false');
-   const bars=await p.locator('.case-trace-meter,.case-time-meter,.case-ci-strip').evaluateAll(els=>
+   const bars=await p.locator('.case-trace-meter,.case-time-range,.case-ci-strip,.case-hold-bar').evaluateAll(els=>
      els.map(el=>{const b=el.getBoundingClientRect(),pa=el.parentElement.getBoundingClientRect();return {width:b.width,fit:b.left>=pa.left-1&&b.right<=pa.right+1};}));
+   assert.equal(bars.length,8,'every data mark measured');
    assert.ok(bars.every(b=>b.width>0&&b.fit),'data marks stay in figure');
    await p.addScriptTag({content:axe});
    for(const sel of ['#case-receipt','#trace-evidence','#delivery-signals']){

@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
-  <title>53 releases. What actually made it through? — LangSpan</title>
+  <title>Can we follow an agent’s change into a release? — LangSpan</title>
   <meta name="description" content="We built LangSpan with parallel coding agents. Then traced their changes through local checks, Git promotions and published releases. Here's what the evidence says.">
   <link rel="canonical" href="https://langspan.dev/case-study.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="53 releases. What actually made it through? — LangSpan">
+  <meta property="og:title" content="Can we follow an agent’s change into a release? — LangSpan">
   <meta property="og:description" content="A candid look at the work between a coding agent saying done and a verified release.">
   <meta property="og:url" content="https://langspan.dev/case-study.html">
   <meta property="og:image" content="https://langspan.dev/assets/product/social-card.png?v=e7ee12d9">
@@ -32,7 +32,7 @@
     <section class="case-intro" aria-labelledby="case-title">
       <div class="wrap">
         <p class="case-eyebrow">LangSpan field report <span aria-hidden="true">/</span> November 25 – December 2, 2026</p>
-        <h1 id="case-title">53 releases.<br><span>What actually</span><br>made it through?</h1>
+        <h1 id="case-title">50 agent changes. <br><span>Can we follow them</span> <br>into a release?</h1>
         <div class="case-intro-bottom">
           <p>We built LangSpan with multiple coding agents working in parallel. Then we followed their changes from local checks into published releases. Not how many agents said “done.” What happened to the code afterward.</p>
           <a class="case-textlink" href="#case-receipt">Follow one release <span aria-hidden="true">↘</span></a>
@@ -76,18 +76,22 @@
         <div class="case-narrative">
           <p class="case-eyebrow">02 / What happens after a hold</p>
           <h2 id="hold-title">The homepage shows a held write. Here's what came next.</h2>
-          <p>A hold is only useful if an agent can recover and keep working. In our coordinator record, 77 refused writes had a matched settlement saying the retry was admitted.</p>
-          <p>That recovery took a median of 6.5 seconds between the recorded refusal and settlement. It tells us the interaction can resolve quickly. It doesn't tell us how many bugs were prevented.</p>
+          <p>A hold is only useful if an agent can recover and keep working. Our coordinator recorded 162 refused writes. For 77 of them, a matched settlement says the retry was admitted.</p>
+          <p>Among those 77, the median gap between refusal and admitted retry was 6.5 seconds. When a hold resolves, it can resolve quickly. That doesn't tell us how many bugs were prevented, and 57 refusals have no matched outcome at all.</p>
         </div>
         <figure class="case-hold-visual" aria-label="Recorded coordinator outcomes after held writes">
           <div class="case-hold-surface">
-            <div class="case-hold-header"><span class="case-smallmono">RECORDED · coordinator events</span><span class="case-smallmono">77 matched retries</span></div>
+            <div class="case-hold-header"><span class="case-smallmono">Recorded coordinator events</span><span class="case-smallmono">162 refused writes</span></div>
+            <div class="case-hold-outcomes">
+              <div class="case-hold-bar" role="img" aria-label="Of 162 refused writes: 77 retried and admitted, 27 moved on, 1 stopped, 57 with no matched settlement."><span class="is-admitted" style="flex:77"></span><span class="is-moved" style="flex:27"></span><span class="is-stopped" style="flex:1"></span><span class="is-unknown" style="flex:57"></span></div>
+              <ul class="case-hold-key" aria-hidden="true"><li><i class="is-admitted"></i>Retry admitted <b>77</b></li><li><i class="is-moved"></i>Moved on <b>27</b></li><li><i class="is-stopped"></i>Stopped <b>1</b></li><li><i class="is-unknown"></i>No matched outcome <b>57</b></li></ul>
+            </div>
             <div class="case-hold-sequence">
               <div class="case-hold-event"><span class="case-hold-icon">!</span><div><strong>Write refused</strong><small>Overlapping or stale edit</small></div></div>
-              <div class="case-hold-bridge"><span>6.5 sec median</span></div>
+              <div class="case-hold-bridge"><span>6.5 s median · 30 s p90 · 77 admitted retries</span></div>
               <div class="case-hold-event accepted"><span class="case-hold-icon">✓</span><div><strong>Retry admitted</strong><small>Session could continue</small></div></div>
             </div>
-            <p class="case-hold-foot">Of 105 matched settlements, 77 retried and were admitted; 27 moved on and one stopped. Another 57 refusals have no unique settlement in this snapshot.</p>
+            <p class="case-hold-foot">The 6.5-second timing covers only the 77 admitted retries. Of 105 matched settlements, 27 moved on and one stopped; another 57 refusals have no unique settlement in this snapshot.</p>
           </div>
           <figcaption>Real recorded outcomes, not a demonstration of defects avoided. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/local-coordination-methods.md">How we matched the events</a></figcaption>
         </figure>
@@ -98,22 +102,22 @@
       <div class="wrap">
         <div class="case-section-heading">
           <p class="case-eyebrow">03 / Following the code</p>
-          <h2 id="trace-evidence-title">Four checks. The same 50 landings.</h2>
+          <h2 id="trace-evidence-title">Three tests. The same 50 landings.</h2>
           <p>Squash merges change commit IDs. So we checked something harder: whether the exact files from a landed change could be found in the promoted code and the published source tag.</p>
         </div>
         <figure class="case-trace-chart" aria-labelledby="trace-caption">
-          <figcaption id="trace-caption"><strong>A source trail we can audit.</strong><span>Each row adds a stricter match. This is evidence coverage—not a feature success rate.</span></figcaption>
+          <figcaption id="trace-caption"><strong>Evidence coverage, not delivery yield.</strong><span>Each row applies a stricter test to the same 50 landings. A shorter bar means we couldn't prove the link, not that the work failed.</span></figcaption>
           <ol class="case-trace-rows">
-            <li class="study-trace-step" data-trace="landings" data-count="50"><span class="case-trace-row-index">01</span><div class="case-trace-label"><strong>50</strong><span>Local landings recorded</span></div><div class="case-trace-meter" aria-hidden="true"><span style="width:100%"></span></div><span class="case-trace-mark">All</span></li>
-            <li class="study-trace-step" data-trace="promotions" data-count="44"><span class="case-trace-row-index">02</span><div class="case-trace-label"><strong>44</strong><span>Named in a promotion that reached a tag</span></div><div class="case-trace-meter" aria-hidden="true"><span style="width:88%"></span></div><span class="case-trace-mark">88%</span></li>
-            <li class="study-trace-step" data-trace="paths" data-count="40"><span class="case-trace-row-index">03</span><div class="case-trace-label"><strong>40</strong><span>All touched files matched at promotion and tag</span></div><div class="case-trace-meter" aria-hidden="true"><span style="width:80%"></span></div><span class="case-trace-mark">80%</span></li>
-            <li class="study-trace-step" data-trace="check-paths" data-count="39"><span class="case-trace-row-index">04</span><div class="case-trace-label"><strong>39</strong><span>Also matched an earlier passing local check</span></div><div class="case-trace-meter" aria-hidden="true"><span style="width:78%"></span></div><span class="case-trace-mark">78%</span></li>
+            <li class="study-trace-step" data-trace="landings" data-count="50"><span class="case-trace-row-index">01</span><div class="case-trace-label"><strong>50</strong><span>Local landings recorded</span></div><div class="case-trace-meter" aria-hidden="true"><span style="width:100%"></span></div><span class="case-trace-mark">Starting set</span></li>
+            <li class="study-trace-step" data-trace="promotions" data-count="44"><span class="case-trace-row-index">02</span><div class="case-trace-label"><strong>44</strong><span>Named in a promotion that reached a tag</span></div><div class="case-trace-meter" aria-hidden="true"><span style="width:88%"></span></div><span class="case-trace-mark">6 with no promotion link</span></li>
+            <li class="study-trace-step" data-trace="paths" data-count="40"><span class="case-trace-row-index">03</span><div class="case-trace-label"><strong>40</strong><span>All touched files matched at promotion and tag</span></div><div class="case-trace-meter" aria-hidden="true"><span style="width:80%"></span></div><span class="case-trace-mark">4 with a file edited again</span></li>
+            <li class="study-trace-step" data-trace="check-paths" data-count="39"><span class="case-trace-row-index">04</span><div class="case-trace-label"><strong>39</strong><span>Also matched an earlier passing local check</span></div><div class="case-trace-meter" aria-hidden="true"><span style="width:78%"></span></div><span class="case-trace-mark">1 with different check inputs</span></li>
           </ol>
         </figure>
         <div class="case-insight">
-          <span class="case-insight-label">The lesson</span>
-          <p>We could follow most recorded landings into a named promotion. Where the trail broke, it wasn't necessarily lost work. Some changes reached main another way, some files were edited again, and one landing happened after the last promotion we observed.</p>
-          <a href="https://github.com/Langspan/langspan.github.io/blob/research/study-two-delivery-evidence/marketing/evidence/study-two/exception-methods.md">See all 11 exceptions <span aria-hidden="true">↗</span></a>
+          <span class="case-insight-label">Where the trail broke</span>
+          <p>A break isn't necessarily lost work. Of the six with no promotion link, two reached main through an ordinary pull request, one landed after the last promotion we observed, and three have incomplete provenance. In four partial matches a file changed again before promotion; in one, the check ran on different inputs.</p>
+          <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/exception-methods.md">See all 11 exceptions <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -131,7 +135,7 @@
           <ul class="case-ci-legend">
             <li data-ci-status="success" data-count="9"><span class="case-ci-legend-dot case-ci-pass"></span><span>Passed</span><b>9</b></li>
             <li data-ci-status="failure" data-count="2"><span class="case-ci-legend-dot case-ci-fail"></span><span>Failed</span><b>2</b></li>
-            <li data-ci-status="unfinished" data-count="6"><span class="case-ci-legend-dot case-ci-running"></span><span>Still running</span><b>6</b></li>
+            <li data-ci-status="unfinished" data-count="6"><span class="case-ci-legend-dot case-ci-running"></span><span>Unfinished</span><b>6</b></li>
             <li data-ci-status="cancelled" data-count="1"><span class="case-ci-legend-dot case-ci-cancel"></span><span>Cancelled</span><b>1</b></li>
           </ul>
           <p>All six unfinished checks passed later. The cancelled check passed on a subsequent attempt. This doesn't show production failures. It shows why “published” and “verified at publication” are different answers.</p>
@@ -146,15 +150,17 @@
           <h2 id="time-title">The code passed its local check. It still had a journey ahead.</h2>
           <p>There were 55 minutes, at the median, between a linked local landing and its promotion into main. The full interval to published source was 107 minutes.</p>
           <p>The numbers don't tell us how much time LangSpan saved. They do tell us which parts of delivery are worth instrumenting, improving and watching.</p>
-          <p class="case-sidefact">Among 46 acquired queued integration turns, the median wait for the turn was <strong>13.7 minutes</strong>. That's an actual queue measurement—not a guess at agent productivity.</p>
+          <p class="case-sidefact">Waiting for the integration turn is a separate, measured queue. For the 14 linked landings that queued, the median wait was <strong>8.4 minutes</strong> (p90 22.6). Across all 46 queued turns in the window it was 13.7 minutes.</p>
         </div>
         <figure class="case-time-chart" aria-labelledby="time-caption">
-          <figcaption id="time-caption"><strong>Elapsed time, by stage</strong><span>Different samples; windows overlap and should not be added</span></figcaption>
+          <figcaption id="time-caption"><strong>Time after a landing record</strong><span>44 linked landings. Both intervals start at the landing, so they overlap and can't be added.</span></figcaption>
           <ol class="case-time-rows">
-            <li class="study-time-item" data-timing="check" data-minutes="11.4"><div><span>Local passing check</span><strong>11.4 <small>min</small></strong></div><div class="case-time-meter"><span style="width:10.7%"></span></div><small>49 exact-checked landings</small></li>
-            <li class="study-time-item" data-timing="land-to-promotion" data-minutes="55.3"><div><span>Landing → promotion</span><strong>55.3 <small>min</small></strong></div><div class="case-time-meter"><span style="width:51.8%"></span></div><small>44 linked landings</small></li>
-            <li class="study-time-item" data-timing="land-to-tag" data-minutes="106.7"><div><span>Landing → GitHub release</span><strong>106.7 <small>min</small></strong></div><div class="case-time-meter"><span style="width:100%"></span></div><small>44 linked landings</small></li>
+            <li class="study-time-item" data-timing="land-to-promotion" data-minutes="55.3" data-p90="160.2"><div><span>Merged to main by promotion</span><strong>55.3 <small>min median</small></strong></div><div class="case-time-range" aria-hidden="true"><span class="case-time-median" style="width:23.0%"></span><span class="case-time-spread" style="left:23.0%;width:43.8%"></span></div><small>p90 160.2 min</small></li>
+            <li class="study-time-item" data-timing="land-to-tag" data-minutes="106.7" data-p90="234.4"><div><span>Published in a GitHub release</span><strong>106.7 <small>min median</small></strong></div><div class="case-time-range" aria-hidden="true"><span class="case-time-median" style="width:44.5%"></span><span class="case-time-spread" style="left:44.5%;width:53.2%"></span></div><small>p90 234.4 min</small></li>
           </ol>
+          <div class="case-time-axis" aria-hidden="true"><span>0</span><span>1 h</span><span>2 h</span><span>3 h</span><span>4 h</span></div>
+          <p class="study-time-item case-time-before" data-timing="check" data-minutes="11.4">Before the landing record: the passing local check itself ran a median of <strong>11.4 min</strong> (p90 22.3, 49 exact-checked landings).</p>
+          <p class="case-time-key"><span class="case-time-median"></span>Median <span class="case-time-spread"></span>Median to p90</p>
         </figure>
       </div>
     </section>
@@ -164,7 +170,7 @@
         <div><p class="case-eyebrow">06 / The claim we're not making</p><h2 id="honesty-title">Did LangSpan make us ship faster?</h2></div>
         <div class="case-honesty-copy">
           <p class="case-honesty-answer">We don't know yet.</p>
-          <p>Our observed merge-to-next-release median was 54% shorter in the later four days. But we also more than doubled release frequency, automated release PR merges, and changed batching and CI. Those things affect the clock too.</p>
+          <p>Our observed merge-to-next-release median was 54% shorter in the later four days. But we also more than doubled release frequency, automated release PR merges, and changed batching and CI. Those things affect the clock too, so this is not evidence of a LangSpan speedup.</p>
           <p>And in one controlled 10-agent task, LangSpan and a plain shared checkout both passed five of five combined builds. LangSpan used 1.79 times as many tokens per accepted task. We're keeping that result in the story.</p>
           <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/research-manuscript.md">Read the study and its limitations <span aria-hidden="true">↗</span></a>
         </div>
@@ -181,7 +187,7 @@
           <div><span>02</span><h3>Prove the release</h3><p>Keep the checked source, rewritten commits, release revision and acceptance result connected.</p></div>
           <div><span>03</span><h3>Count the real cost</h3><p>Include human repair and review time, AI usage, and CI—not just tokens per generated change.</p></div>
         </div>
-        <div class="case-next-links"><a class="btn" href="https://github.com/Langspan/LangSpan.dev/issues/934">Help test it with your team</a><a href="./#how-it-works">See how LangSpan works <span aria-hidden="true">↗</span></a></div>
+        <div class="case-next-links"><a class="btn" href="https://github.com/Langspan/LangSpan.dev/issues/934">Join the measurement pilot <span class="case-btn-note">GitHub issue #934</span> <span aria-hidden="true">↗</span></a><a href="./#start">Install LangSpan <span aria-hidden="true">→</span></a></div>
       </div>
     </section>
 
@@ -194,10 +200,10 @@
             <p><strong>Local evidence:</strong> a frozen, private coordinator snapshot with 50 post-migration landings. The public figures are anonymized aggregates. Older event timestamps were overwritten in a migration, so this analysis does not pretend to measure an earlier local baseline.</p>
             <p><strong>Different denominators:</strong> 50 landings for trace coverage; 49 exact checked landings for check duration; 44 linked landings for downstream elapsed time; 18 distinct release revisions for CI at publication; 46 acquired queued turns for median queue wait. We don't add overlapping intervals or call these 50 independent features.</p>
             <p><strong>Missing evidence:</strong> unique attempted tasks, task-level independent acceptance tests, complete human time, token billing, artifact provenance and an untreated comparison. Without them we can't estimate accepted tasks per dollar or a LangSpan-specific speedup.</p>
-            <p><strong>Research sources:</strong> <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/README.md">Study one methodology</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/research/study-two-delivery-evidence/marketing/evidence/study-two/README.md">Landing trace</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/research/study-two-delivery-evidence/marketing/evidence/study-two/trace-timing.md">Timing and release checks</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/research/study-two-delivery-evidence/marketing/evidence/study-two/exception-methods.md">Eleven exceptions</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/research/study-two-delivery-evidence/marketing/evidence/study-two/cost-and-acceptance.md">Next-study protocol</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/research-manuscript.md">Working manuscript</a>.</p>
+            <p><strong>Research sources:</strong> <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/README.md">Study one methodology</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/README.md">Landing trace</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/trace-timing.md">Timing and release checks</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/exception-methods.md">Eleven exceptions</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/cost-and-acceptance.md">Next-study protocol</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/research-manuscript.md">Working manuscript</a>.</p>
           </div>
         </details>
-        <div class="case-back"><a href="./">Back to LangSpan <span aria-hidden="true">↗</span></a><span>Frozen snapshot: December 2, 2026, 21:28:42 UTC</span></div>
+        <div class="case-back"><a href="./"><span aria-hidden="true">←</span> Back to LangSpan</a><span>Frozen snapshot: December 2, 2026, 21:28:42 UTC</span></div>
         <footer class="study-footer"><a href="./" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" alt="LangSpan" width="118" height="33"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" alt="LangSpan" width="118" height="33"></a><nav aria-label="Footer"><a href="./">Product</a><a href="./#start">Install</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a></nav></footer>
       </div>
     </section>

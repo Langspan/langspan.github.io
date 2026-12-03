@@ -30,12 +30,18 @@ assert.deepEqual(statuses, {
 });
 assert.equal(Object.values(statuses).reduce((a,b)=>a+b,0),ci.exact_tip_runs);
 const oneDecimal = n => Number((n/60).toFixed(1));
-assert.deepEqual(counts(/<li class="study-time-item" data-timing="([^"]+)" data-minutes="([^"]+)">/g),{
+assert.deepEqual(counts(/class="study-time-item[^"]*" data-timing="([^"]+)" data-minutes="([^"]+)"/g),{
   check: oneDecimal(timing.timing_seconds.passed_check_duration_per_exact_landing.median_s),
   'land-to-promotion': oneDecimal(timing.timing_seconds.land_record_to_promotion_merge_per_linked_landing.median_s),
   'land-to-tag': oneDecimal(timing.timing_seconds.land_record_to_publication_per_linked_landing.median_s)
 });
-assert.match(html,new RegExp(delivery.sample.published_releases+' releases'));
+assert.deepEqual(counts(/data-timing="([^"]+)" data-minutes="[^"]+" data-p90="([^"]+)"/g),{
+  'land-to-promotion': oneDecimal(timing.timing_seconds.land_record_to_promotion_merge_per_linked_landing.p90_s),
+  'land-to-tag': oneDecimal(timing.timing_seconds.land_record_to_publication_per_linked_landing.p90_s)
+});
+assert.ok(html.includes('p90 '+oneDecimal(timing.timing_seconds.passed_check_duration_per_exact_landing.p90_s)+','),'check p90');
+assert.match(html,new RegExp(records.counts.landings+' agent changes'));
+assert.match(html,new RegExp(delivery.sample.published_releases+' GitHub releases'));
 assert.match(html,new RegExp(''+delivery.example.reported_batched_changes+' reported changes'));
 const example = delivery.example;
 for(const date of [example.promotion_opened_utc,example.promotion_merged_utc,example.release_pr_merged_utc,example.published_utc])
@@ -46,6 +52,10 @@ for(const n of [outcomes.retried_admitted,outcomes.moved_on,outcomes.stopped])
 assert.equal(oneDecimal(timing.timing_seconds.refusal_record_to_retried_admitted_settlement_record.median_s * 60),6.5);
 assert.ok(html.includes('6.5 seconds'));
 assert.ok(html.includes('13.7 minutes'));
+assert.ok(html.includes('<strong>'+(turns.linked_landings_with_explicit_queue_join_to_take.median_ms/60000).toFixed(1)+' minutes</strong>'),'linked queue wait');
+assert.ok(html.includes(turns.linked_landings_with_explicit_queue_join_to_take.n+' linked landings that queued'));
+assert.ok(html.includes(timing.timing_seconds.refusal_record_to_retried_admitted_settlement_record.n+' admitted retries'));
+assert.ok(!/blob\/research\//.test(html),'evidence links must not pin a research branch');
 assert.equal((turns.all_explicit_queue_join_to_take.median_ms/60000).toFixed(1),'13.7');
 assert.ok(html.includes('54% shorter'));
 assert.equal(Math.round(delivery.calculated.observed_median_interval_reduction_pct),54);
@@ -59,7 +69,8 @@ assert.deepEqual(codeClock.beatsMs,clock.beats_ms);
 assert.equal(matches(/data-receipt-event="\d+"/g).length,clock.events.length);
 for(const id of ['case-receipt','trace-evidence','delivery-signals'])
   assert.equal(matches(new RegExp('id="'+id+'"','g')).length,1,id+' duplicated');
-for(const phrase of ['This is evidence coverage','not a feature success rate','We don\'t know yet',
+for(const phrase of ['Evidence coverage, not delivery yield','not that the work failed','We don\'t know yet',
+  'overlap and can\'t be added','not evidence of a LangSpan speedup',
   'different answers','not a customer benchmark'])
   assert.ok(html.toLowerCase().includes(phrase.toLowerCase()),'missing claim boundary: '+phrase);
 console.log('PASS case-study story: public receipt, local refusals, source trace, CI at publication, elapsed time, counterevidence and motion clock');
