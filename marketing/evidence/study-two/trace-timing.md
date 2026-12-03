@@ -108,7 +108,7 @@ cannot measure delay caused by coordination.
 
 The 198 recorded checks include 17 with empty input lists. The other 181
 records formed 161 distinct groups defined by workspace, check name,
-command, ordered input commits and tree. Seven groups repeated. The 20
+recorded command text, ordered input commits and tree. The check records do not carry a full argument-vector digest, so equality here is limited to the stored fields. Seven groups repeated. The 20
 records after the first in those groups reported 1,452.082 seconds of
 combined check duration. That is elapsed check time counted per record;
 overlap, deliberate retries and useful confirmation can all contribute.

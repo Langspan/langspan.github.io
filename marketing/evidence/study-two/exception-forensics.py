@@ -225,6 +225,15 @@ def examine(h, ms, row, check, all_prs, tags, ordinary):
         case["linked"] = {name: path_state(delta,h.tree(commit)) for name,commit in [
             ("source_head",linked["head"]), ("main_parent",h.parents(linked["merge"])[0]),
             ("merge",linked["merge"]), ("first_containing_release",linked["tag"])]}
+        head_tree, merge_tree, tag_tree = (h.tree(linked[k]) for k in ("head","merge","tag"))
+        case["linked"]["paths_changed_from_source_head_to_merge"] = sum(
+            head_tree.get(path) != merge_tree.get(path) for path,*_ in delta)
+        case["linked"]["paths_changed_from_merge_to_first_release"] = sum(
+            merge_tree.get(path) != tag_tree.get(path) for path,*_ in delta)
+        case["linked"]["paths_losing_exact_landing_state_at_first_release"] = sum(
+            merge_tree.get(path) == after and tag_tree.get(path) != after for path,_,after in map(images,delta))
+        case["linked"]["paths_regaining_exact_landing_state_at_first_release"] = sum(
+            merge_tree.get(path) != after and tag_tree.get(path) == after for path,_,after in map(images,delta))
         case["linked"].update(descendant_edits(h,row,linked))
         case["linked"]["divergent_path_replay"] = diverging_paths(h,oid,linked)
     elif eligible:

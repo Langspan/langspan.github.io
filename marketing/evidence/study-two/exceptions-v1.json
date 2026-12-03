@@ -412,6 +412,10 @@
           "first_containing_release": {
             "exact_after": 2
           },
+          "paths_changed_from_source_head_to_merge": 0,
+          "paths_changed_from_merge_to_first_release": 0,
+          "paths_losing_exact_landing_state_at_first_release": 0,
+          "paths_regaining_exact_landing_state_at_first_release": 0,
           "divergent_paths_touched_by_listed_descendants": 0,
           "divergent_paths_with_direct_landing_to_merge_transition_in_listed_descendant": 0,
           "divergent_path_replay": {}
@@ -487,6 +491,10 @@
             "different_blob_at_path": 2,
             "exact_after": 4
           },
+          "paths_changed_from_source_head_to_merge": 0,
+          "paths_changed_from_merge_to_first_release": 2,
+          "paths_losing_exact_landing_state_at_first_release": 0,
+          "paths_regaining_exact_landing_state_at_first_release": 0,
           "divergent_paths_touched_by_listed_descendants": 0,
           "divergent_paths_with_direct_landing_to_merge_transition_in_listed_descendant": 0,
           "divergent_path_replay": {
@@ -564,6 +572,10 @@
             "different_blob_at_path": 2,
             "exact_after": 5
           },
+          "paths_changed_from_source_head_to_merge": 0,
+          "paths_changed_from_merge_to_first_release": 2,
+          "paths_losing_exact_landing_state_at_first_release": 0,
+          "paths_regaining_exact_landing_state_at_first_release": 0,
           "divergent_paths_touched_by_listed_descendants": 0,
           "divergent_paths_with_direct_landing_to_merge_transition_in_listed_descendant": 0,
           "divergent_path_replay": {
@@ -644,6 +656,10 @@
             "different_blob_at_path": 1,
             "exact_after": 11
           },
+          "paths_changed_from_source_head_to_merge": 0,
+          "paths_changed_from_merge_to_first_release": 0,
+          "paths_losing_exact_landing_state_at_first_release": 0,
+          "paths_regaining_exact_landing_state_at_first_release": 0,
           "divergent_paths_touched_by_listed_descendants": 1,
           "divergent_paths_with_direct_landing_to_merge_transition_in_listed_descendant": 1,
           "divergent_path_replay": {
@@ -717,6 +733,10 @@
             "different_blob_at_path": 1,
             "exact_after": 4
           },
+          "paths_changed_from_source_head_to_merge": 0,
+          "paths_changed_from_merge_to_first_release": 0,
+          "paths_losing_exact_landing_state_at_first_release": 0,
+          "paths_regaining_exact_landing_state_at_first_release": 0,
           "divergent_paths_touched_by_listed_descendants": 1,
           "divergent_paths_with_direct_landing_to_merge_transition_in_listed_descendant": 1,
           "divergent_path_replay": {
