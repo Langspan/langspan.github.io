@@ -1,0 +1,5051 @@
+{
+  "schema_version": "1.0",
+  "study_id": "langspan-dogfood-2026-11-25-to-12-02",
+  "snapshot_cutoff_utc": "2026-12-02T21:28:42Z",
+  "repository": "Langspan/LangSpan.dev",
+  "provenance": {
+    "pull_requests": "GitHub /search/issues queries for merged base:main PRs in UTC windows, 100 results per page",
+    "releases": "GitHub /releases?per_page=100, non-draft, published no later than cutoff",
+    "promotions": "GitHub /commits?sha=main&per_page=100, first four pages, commit subjects beginning 'land N change(s) from trunk'",
+    "cautions": "Public GitHub metadata; next-release matching does not prove release ancestry; promotion counts are commit-message claims, not distinct features; PR observations are clustered by release"
+  },
+  "summary": {
+    "expected": {
+      "early": 338,
+      "later": 104
+    },
+    "counts": {
+      "merged_prs": 442,
+      "releases": 53,
+      "promotions": 38,
+      "reported_promotion_changes": 342
+    },
+    "cohorts": {
+      "early": {
+        "n": 338,
+        "unmatched": [],
+        "median": 172.3,
+        "p90": 535.5
+      },
+      "later": {
+        "n": 103,
+        "unmatched": [
+          1059
+        ],
+        "median": 79.7,
+        "p90": 234.8
+      }
+    },
+    "perDay": {
+      "2026-11-25": {
+        "releases": 1,
+        "promotions": 0,
+        "reported_promotion_changes": 0
+      },
+      "2026-11-26": {
+        "releases": 1,
+        "promotions": 0,
+        "reported_promotion_changes": 0
+      },
+      "2026-11-27": {
+        "releases": 7,
+        "promotions": 0,
+        "reported_promotion_changes": 0
+      },
+      "2026-11-28": {
+        "releases": 8,
+        "promotions": 0,
+        "reported_promotion_changes": 0
+      },
+      "2026-11-29": {
+        "releases": 8,
+        "promotions": 3,
+        "reported_promotion_changes": 36
+      },
+      "2026-11-30": {
+        "releases": 9,
+        "promotions": 15,
+        "reported_promotion_changes": 126
+      },
+      "2026-12-01": {
+        "releases": 11,
+        "promotions": 13,
+        "reported_promotion_changes": 89
+      },
+      "2026-12-02": {
+        "releases": 8,
+        "promotions": 7,
+        "reported_promotion_changes": 91
+      }
+    }
+  },
+  "releases": [
+    {
+      "tag": "v0.1.0",
+      "created_at": "2026-11-25T23:02:04Z",
+      "published_at": "2026-11-25T23:31:23Z",
+      "release_id": 458743478
+    },
+    {
+      "tag": "v0.2.0",
+      "created_at": "2026-11-26T13:50:30Z",
+      "published_at": "2026-11-26T14:06:24Z",
+      "release_id": 459478180
+    },
+    {
+      "tag": "v0.3.0",
+      "created_at": "2026-11-26T23:58:19Z",
+      "published_at": "2026-11-27T00:15:39Z",
+      "release_id": 460012854
+    },
+    {
+      "tag": "v0.4.0",
+      "created_at": "2026-11-27T01:52:03Z",
+      "published_at": "2026-11-27T02:03:28Z",
+      "release_id": 460074676
+    },
+    {
+      "tag": "v0.5.0",
+      "created_at": "2026-11-27T06:29:48Z",
+      "published_at": "2026-11-27T06:52:47Z",
+      "release_id": 460246959
+    },
+    {
+      "tag": "v0.5.1",
+      "created_at": "2026-11-27T07:05:37Z",
+      "published_at": "2026-11-27T07:33:29Z",
+      "release_id": 460276490
+    },
+    {
+      "tag": "v0.6.0",
+      "created_at": "2026-11-27T11:13:31Z",
+      "published_at": "2026-11-27T11:36:58Z",
+      "release_id": 460513631
+    },
+    {
+      "tag": "v0.7.0",
+      "created_at": "2026-11-27T13:37:27Z",
+      "published_at": "2026-11-27T14:03:50Z",
+      "release_id": 460659240
+    },
+    {
+      "tag": "v0.8.0",
+      "created_at": "2026-11-27T19:34:25Z",
+      "published_at": "2026-11-27T20:00:07Z",
+      "release_id": 461002378
+    },
+    {
+      "tag": "v0.9.0",
+      "created_at": "2026-11-28T01:39:50Z",
+      "published_at": "2026-11-28T02:05:24Z",
+      "release_id": 461224374
+    },
+    {
+      "tag": "v0.9.1",
+      "created_at": "2026-11-28T05:07:42Z",
+      "published_at": "2026-11-28T05:32:05Z",
+      "release_id": 461321781
+    },
+    {
+      "tag": "v0.10.0",
+      "created_at": "2026-11-28T07:51:11Z",
+      "published_at": "2026-11-28T08:12:19Z",
+      "release_id": 461396302
+    },
+    {
+      "tag": "v0.11.0",
+      "created_at": "2026-11-28T10:29:43Z",
+      "published_at": "2026-11-28T10:49:22Z",
+      "release_id": 461479581
+    },
+    {
+      "tag": "v0.12.0",
+      "created_at": "2026-11-28T13:59:56Z",
+      "published_at": "2026-11-28T14:34:52Z",
+      "release_id": 461602621
+    },
+    {
+      "tag": "v0.13.0",
+      "created_at": "2026-11-28T16:26:35Z",
+      "published_at": "2026-11-28T16:51:33Z",
+      "release_id": 461697410
+    },
+    {
+      "tag": "v0.14.0",
+      "created_at": "2026-11-28T18:15:35Z",
+      "published_at": "2026-11-28T18:37:32Z",
+      "release_id": 461765035
+    },
+    {
+      "tag": "v0.15.0",
+      "created_at": "2026-11-28T22:00:26Z",
+      "published_at": "2026-11-28T22:20:09Z",
+      "release_id": 461889643
+    },
+    {
+      "tag": "v0.15.1",
+      "created_at": "2026-11-29T04:38:23Z",
+      "published_at": "2026-11-29T04:51:42Z",
+      "release_id": 462074493
+    },
+    {
+      "tag": "v0.16.0",
+      "created_at": "2026-11-29T15:03:52Z",
+      "published_at": "2026-11-29T15:32:13Z",
+      "release_id": 462433960
+    },
+    {
+      "tag": "v0.16.1",
+      "created_at": "2026-11-29T15:42:07Z",
+      "published_at": "2026-11-29T15:55:04Z",
+      "release_id": 462459898
+    },
+    {
+      "tag": "v0.16.2",
+      "created_at": "2026-11-29T17:51:29Z",
+      "published_at": "2026-11-29T18:09:16Z",
+      "release_id": 462544577
+    },
+    {
+      "tag": "v0.17.0",
+      "created_at": "2026-11-29T19:49:29Z",
+      "published_at": "2026-11-29T20:13:34Z",
+      "release_id": 462620003
+    },
+    {
+      "tag": "v0.18.0",
+      "created_at": "2026-11-29T20:22:13Z",
+      "published_at": "2026-11-29T20:56:48Z",
+      "release_id": 462640308
+    },
+    {
+      "tag": "v0.18.1",
+      "created_at": "2026-11-29T21:23:29Z",
+      "published_at": "2026-11-29T21:39:19Z",
+      "release_id": 462677449
+    },
+    {
+      "tag": "v0.18.2",
+      "created_at": "2026-11-29T22:21:01Z",
+      "published_at": "2026-11-29T22:34:59Z",
+      "release_id": 462711242
+    },
+    {
+      "tag": "v0.20.0",
+      "created_at": "2026-11-30T00:00:24Z",
+      "published_at": "2026-11-30T00:20:43Z",
+      "release_id": 462767658
+    },
+    {
+      "tag": "v0.21.0",
+      "created_at": "2026-11-30T01:27:40Z",
+      "published_at": "2026-11-30T01:50:28Z",
+      "release_id": 462814462
+    },
+    {
+      "tag": "v0.22.0",
+      "created_at": "2026-11-30T04:21:50Z",
+      "published_at": "2026-11-30T04:37:35Z",
+      "release_id": 462912216
+    },
+    {
+      "tag": "v0.23.0",
+      "created_at": "2026-11-30T10:10:23Z",
+      "published_at": "2026-11-30T10:32:33Z",
+      "release_id": 463191906
+    },
+    {
+      "tag": "v0.24.0",
+      "created_at": "2026-11-30T11:59:12Z",
+      "published_at": "2026-11-30T12:14:04Z",
+      "release_id": 463310250
+    },
+    {
+      "tag": "v0.25.0",
+      "created_at": "2026-11-30T12:46:25Z",
+      "published_at": "2026-11-30T13:01:29Z",
+      "release_id": 463362820
+    },
+    {
+      "tag": "v0.26.0",
+      "created_at": "2026-11-30T14:12:29Z",
+      "published_at": "2026-11-30T16:41:31Z",
+      "release_id": 463466233
+    },
+    {
+      "tag": "v0.27.0",
+      "created_at": "2026-11-30T18:58:17Z",
+      "published_at": "2026-11-30T19:16:35Z",
+      "release_id": 463808250
+    },
+    {
+      "tag": "v0.28.0",
+      "created_at": "2026-11-30T22:29:01Z",
+      "published_at": "2026-11-30T22:44:23Z",
+      "release_id": 464025375
+    },
+    {
+      "tag": "v0.29.0",
+      "created_at": "2026-12-01T01:15:12Z",
+      "published_at": "2026-12-01T01:30:54Z",
+      "release_id": 464148040
+    },
+    {
+      "tag": "v0.29.1",
+      "created_at": "2026-12-01T02:19:16Z",
+      "published_at": "2026-12-01T02:36:43Z",
+      "release_id": 464192311
+    },
+    {
+      "tag": "v0.29.2",
+      "created_at": "2026-12-01T02:50:33Z",
+      "published_at": "2026-12-01T03:12:18Z",
+      "release_id": 464214663
+    },
+    {
+      "tag": "v0.30.0",
+      "created_at": "2026-12-01T04:23:16Z",
+      "published_at": "2026-12-01T04:40:58Z",
+      "release_id": 464278247
+    },
+    {
+      "tag": "v0.31.0",
+      "created_at": "2026-12-01T07:25:46Z",
+      "published_at": "2026-12-01T07:47:49Z",
+      "release_id": 464411934
+    },
+    {
+      "tag": "v0.31.1",
+      "created_at": "2026-12-01T08:35:44Z",
+      "published_at": "2026-12-01T08:59:21Z",
+      "release_id": 464478732
+    },
+    {
+      "tag": "v0.31.2",
+      "created_at": "2026-12-01T10:32:28Z",
+      "published_at": "2026-12-01T10:52:51Z",
+      "release_id": 464608079
+    },
+    {
+      "tag": "v0.31.4",
+      "created_at": "2026-12-01T12:53:01Z",
+      "published_at": "2026-12-01T13:14:20Z",
+      "release_id": 464770097
+    },
+    {
+      "tag": "v0.31.5",
+      "created_at": "2026-12-01T13:26:58Z",
+      "published_at": "2026-12-01T13:59:26Z",
+      "release_id": 464811766
+    },
+    {
+      "tag": "v0.31.6",
+      "created_at": "2026-12-01T16:13:17Z",
+      "published_at": "2026-12-01T16:27:07Z",
+      "release_id": 465038473
+    },
+    {
+      "tag": "v0.32.0",
+      "created_at": "2026-12-01T19:34:57Z",
+      "published_at": "2026-12-01T19:58:03Z",
+      "release_id": 465320109
+    },
+    {
+      "tag": "v0.32.1",
+      "created_at": "2026-12-02T00:01:14Z",
+      "published_at": "2026-12-02T00:14:02Z",
+      "release_id": 465626654
+    },
+    {
+      "tag": "v0.33.0",
+      "created_at": "2026-12-02T01:14:52Z",
+      "published_at": "2026-12-02T01:30:41Z",
+      "release_id": 465679047
+    },
+    {
+      "tag": "v0.34.0",
+      "created_at": "2026-12-02T02:02:12Z",
+      "published_at": "2026-12-02T02:22:35Z",
+      "release_id": 465712951
+    },
+    {
+      "tag": "v0.35.0",
+      "created_at": "2026-12-02T05:39:26Z",
+      "published_at": "2026-12-02T05:54:25Z",
+      "release_id": 465864559
+    },
+    {
+      "tag": "v0.36.0",
+      "created_at": "2026-12-02T11:44:47Z",
+      "published_at": "2026-12-02T11:58:59Z",
+      "release_id": 466223835
+    },
+    {
+      "tag": "v0.37.0",
+      "created_at": "2026-12-02T13:40:16Z",
+      "published_at": "2026-12-02T13:58:47Z",
+      "release_id": 466363722
+    },
+    {
+      "tag": "v0.38.0",
+      "created_at": "2026-12-02T16:26:22Z",
+      "published_at": "2026-12-02T16:49:26Z",
+      "release_id": 466589728
+    },
+    {
+      "tag": "v0.39.0",
+      "created_at": "2026-12-02T21:13:02Z",
+      "published_at": "2026-12-02T21:28:42Z",
+      "release_id": 466900176
+    }
+  ],
+  "merged_prs": [
+    {
+      "number": 7,
+      "cohort": "early",
+      "merged_at": "2026-11-25T16:24:31Z",
+      "opened_at": "2026-11-25T16:14:15Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 426.866667
+    },
+    {
+      "number": 5,
+      "cohort": "early",
+      "merged_at": "2026-11-25T16:37:04Z",
+      "opened_at": "2026-11-25T16:06:17Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 414.316667
+    },
+    {
+      "number": 10,
+      "cohort": "early",
+      "merged_at": "2026-11-25T17:08:19Z",
+      "opened_at": "2026-11-25T16:44:43Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 383.066667
+    },
+    {
+      "number": 6,
+      "cohort": "early",
+      "merged_at": "2026-11-25T17:13:50Z",
+      "opened_at": "2026-11-25T16:07:15Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 377.55
+    },
+    {
+      "number": 100,
+      "cohort": "early",
+      "merged_at": "2026-11-25T18:01:21Z",
+      "opened_at": "2026-11-25T17:35:28Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 330.033333
+    },
+    {
+      "number": 103,
+      "cohort": "early",
+      "merged_at": "2026-11-25T18:17:50Z",
+      "opened_at": "2026-11-25T17:45:24Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 313.55
+    },
+    {
+      "number": 105,
+      "cohort": "early",
+      "merged_at": "2026-11-25T18:23:47Z",
+      "opened_at": "2026-11-25T18:21:33Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 307.6
+    },
+    {
+      "number": 102,
+      "cohort": "early",
+      "merged_at": "2026-11-25T18:25:57Z",
+      "opened_at": "2026-11-25T17:39:20Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 305.433333
+    },
+    {
+      "number": 96,
+      "cohort": "early",
+      "merged_at": "2026-11-25T18:32:14Z",
+      "opened_at": "2026-11-25T17:09:02Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 299.15
+    },
+    {
+      "number": 104,
+      "cohort": "early",
+      "merged_at": "2026-11-25T18:46:53Z",
+      "opened_at": "2026-11-25T17:52:02Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 284.5
+    },
+    {
+      "number": 109,
+      "cohort": "early",
+      "merged_at": "2026-11-25T19:27:17Z",
+      "opened_at": "2026-11-25T19:04:02Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 244.1
+    },
+    {
+      "number": 111,
+      "cohort": "early",
+      "merged_at": "2026-11-25T19:39:48Z",
+      "opened_at": "2026-11-25T19:31:31Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 231.583333
+    },
+    {
+      "number": 112,
+      "cohort": "early",
+      "merged_at": "2026-11-25T19:44:04Z",
+      "opened_at": "2026-11-25T19:35:52Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 227.316667
+    },
+    {
+      "number": 119,
+      "cohort": "early",
+      "merged_at": "2026-11-25T20:05:15Z",
+      "opened_at": "2026-11-25T19:56:25Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 206.133333
+    },
+    {
+      "number": 123,
+      "cohort": "early",
+      "merged_at": "2026-11-25T20:21:48Z",
+      "opened_at": "2026-11-25T20:12:31Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 189.583333
+    },
+    {
+      "number": 113,
+      "cohort": "early",
+      "merged_at": "2026-11-25T20:37:58Z",
+      "opened_at": "2026-11-25T19:36:21Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 173.416667
+    },
+    {
+      "number": 122,
+      "cohort": "early",
+      "merged_at": "2026-11-25T20:39:09Z",
+      "opened_at": "2026-11-25T20:12:08Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 172.233333
+    },
+    {
+      "number": 128,
+      "cohort": "early",
+      "merged_at": "2026-11-25T20:57:35Z",
+      "opened_at": "2026-11-25T20:48:45Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 153.8
+    },
+    {
+      "number": 116,
+      "cohort": "early",
+      "merged_at": "2026-11-25T21:02:28Z",
+      "opened_at": "2026-11-25T19:44:54Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 148.916667
+    },
+    {
+      "number": 132,
+      "cohort": "early",
+      "merged_at": "2026-11-25T21:04:46Z",
+      "opened_at": "2026-11-25T20:55:00Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 146.616667
+    },
+    {
+      "number": 127,
+      "cohort": "early",
+      "merged_at": "2026-11-25T21:22:31Z",
+      "opened_at": "2026-11-25T20:37:18Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 128.866667
+    },
+    {
+      "number": 136,
+      "cohort": "early",
+      "merged_at": "2026-11-25T21:27:28Z",
+      "opened_at": "2026-11-25T21:25:25Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 123.916667
+    },
+    {
+      "number": 133,
+      "cohort": "early",
+      "merged_at": "2026-11-25T21:36:45Z",
+      "opened_at": "2026-11-25T20:58:02Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 114.633333
+    },
+    {
+      "number": 138,
+      "cohort": "early",
+      "merged_at": "2026-11-25T21:46:00Z",
+      "opened_at": "2026-11-25T21:34:04Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 105.383333
+    },
+    {
+      "number": 147,
+      "cohort": "early",
+      "merged_at": "2026-11-25T21:57:48Z",
+      "opened_at": "2026-11-25T21:56:47Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 93.583333
+    },
+    {
+      "number": 137,
+      "cohort": "early",
+      "merged_at": "2026-11-25T22:00:13Z",
+      "opened_at": "2026-11-25T21:33:47Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 91.166667
+    },
+    {
+      "number": 142,
+      "cohort": "early",
+      "merged_at": "2026-11-25T22:20:09Z",
+      "opened_at": "2026-11-25T21:50:26Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 71.233333
+    },
+    {
+      "number": 144,
+      "cohort": "early",
+      "merged_at": "2026-11-25T22:22:48Z",
+      "opened_at": "2026-11-25T21:55:10Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 68.583333
+    },
+    {
+      "number": 152,
+      "cohort": "early",
+      "merged_at": "2026-11-25T22:28:57Z",
+      "opened_at": "2026-11-25T22:18:00Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 62.433333
+    },
+    {
+      "number": 153,
+      "cohort": "early",
+      "merged_at": "2026-11-25T22:39:35Z",
+      "opened_at": "2026-11-25T22:30:10Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 51.8
+    },
+    {
+      "number": 154,
+      "cohort": "early",
+      "merged_at": "2026-11-25T22:43:41Z",
+      "opened_at": "2026-11-25T22:32:19Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 47.7
+    },
+    {
+      "number": 148,
+      "cohort": "early",
+      "merged_at": "2026-11-25T22:46:30Z",
+      "opened_at": "2026-11-25T21:57:11Z",
+      "next_release_tag": "v0.1.0",
+      "next_release_created_at": "2026-11-25T23:02:04Z",
+      "next_release_published_at": "2026-11-25T23:31:23Z",
+      "next_release_wait_minutes": 44.883333
+    },
+    {
+      "number": 121,
+      "cohort": "early",
+      "merged_at": "2026-11-25T23:02:05Z",
+      "opened_at": "2026-11-25T20:08:58Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 904.316667
+    },
+    {
+      "number": 125,
+      "cohort": "early",
+      "merged_at": "2026-11-25T23:05:33Z",
+      "opened_at": "2026-11-25T20:33:52Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 900.85
+    },
+    {
+      "number": 163,
+      "cohort": "early",
+      "merged_at": "2026-11-25T23:29:51Z",
+      "opened_at": "2026-11-25T23:20:04Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 876.55
+    },
+    {
+      "number": 145,
+      "cohort": "early",
+      "merged_at": "2026-11-25T23:38:27Z",
+      "opened_at": "2026-11-25T21:55:16Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 867.95
+    },
+    {
+      "number": 165,
+      "cohort": "early",
+      "merged_at": "2026-11-25T23:47:02Z",
+      "opened_at": "2026-11-25T23:45:19Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 859.366667
+    },
+    {
+      "number": 150,
+      "cohort": "early",
+      "merged_at": "2026-11-26T00:06:14Z",
+      "opened_at": "2026-11-25T21:59:25Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 840.166667
+    },
+    {
+      "number": 166,
+      "cohort": "early",
+      "merged_at": "2026-11-26T00:18:46Z",
+      "opened_at": "2026-11-26T00:00:36Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 827.633333
+    },
+    {
+      "number": 168,
+      "cohort": "early",
+      "merged_at": "2026-11-26T00:18:50Z",
+      "opened_at": "2026-11-26T00:16:52Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 827.566667
+    },
+    {
+      "number": 160,
+      "cohort": "early",
+      "merged_at": "2026-11-26T00:20:18Z",
+      "opened_at": "2026-11-25T23:10:34Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 826.1
+    },
+    {
+      "number": 162,
+      "cohort": "early",
+      "merged_at": "2026-11-26T00:39:04Z",
+      "opened_at": "2026-11-25T23:17:10Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 807.333333
+    },
+    {
+      "number": 169,
+      "cohort": "early",
+      "merged_at": "2026-11-26T00:50:08Z",
+      "opened_at": "2026-11-26T00:45:29Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 796.266667
+    },
+    {
+      "number": 134,
+      "cohort": "early",
+      "merged_at": "2026-11-26T01:00:44Z",
+      "opened_at": "2026-11-25T21:08:04Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 785.666667
+    },
+    {
+      "number": 120,
+      "cohort": "early",
+      "merged_at": "2026-11-26T01:46:45Z",
+      "opened_at": "2026-11-25T20:06:19Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 739.65
+    },
+    {
+      "number": 156,
+      "cohort": "early",
+      "merged_at": "2026-11-26T01:54:20Z",
+      "opened_at": "2026-11-25T22:41:26Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 732.066667
+    },
+    {
+      "number": 173,
+      "cohort": "early",
+      "merged_at": "2026-11-26T02:25:46Z",
+      "opened_at": "2026-11-26T02:22:40Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 700.633333
+    },
+    {
+      "number": 175,
+      "cohort": "early",
+      "merged_at": "2026-11-26T02:51:21Z",
+      "opened_at": "2026-11-26T02:49:49Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 675.05
+    },
+    {
+      "number": 177,
+      "cohort": "early",
+      "merged_at": "2026-11-26T02:53:54Z",
+      "opened_at": "2026-11-26T02:52:04Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 672.5
+    },
+    {
+      "number": 140,
+      "cohort": "early",
+      "merged_at": "2026-11-26T03:26:10Z",
+      "opened_at": "2026-11-25T21:36:13Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 640.233333
+    },
+    {
+      "number": 184,
+      "cohort": "early",
+      "merged_at": "2026-11-26T03:38:50Z",
+      "opened_at": "2026-11-26T03:10:43Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 627.566667
+    },
+    {
+      "number": 186,
+      "cohort": "early",
+      "merged_at": "2026-11-26T03:43:11Z",
+      "opened_at": "2026-11-26T03:31:47Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 623.216667
+    },
+    {
+      "number": 191,
+      "cohort": "early",
+      "merged_at": "2026-11-26T04:06:41Z",
+      "opened_at": "2026-11-26T03:54:39Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 599.716667
+    },
+    {
+      "number": 157,
+      "cohort": "early",
+      "merged_at": "2026-11-26T04:13:27Z",
+      "opened_at": "2026-11-25T22:42:05Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 592.95
+    },
+    {
+      "number": 189,
+      "cohort": "early",
+      "merged_at": "2026-11-26T04:17:38Z",
+      "opened_at": "2026-11-26T03:43:39Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 588.766667
+    },
+    {
+      "number": 196,
+      "cohort": "early",
+      "merged_at": "2026-11-26T04:29:07Z",
+      "opened_at": "2026-11-26T04:27:12Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 577.283333
+    },
+    {
+      "number": 190,
+      "cohort": "early",
+      "merged_at": "2026-11-26T04:30:58Z",
+      "opened_at": "2026-11-26T03:53:20Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 575.433333
+    },
+    {
+      "number": 174,
+      "cohort": "early",
+      "merged_at": "2026-11-26T04:38:35Z",
+      "opened_at": "2026-11-26T02:35:59Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 567.816667
+    },
+    {
+      "number": 117,
+      "cohort": "early",
+      "merged_at": "2026-11-26T05:08:16Z",
+      "opened_at": "2026-11-25T19:49:48Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 538.133333
+    },
+    {
+      "number": 197,
+      "cohort": "early",
+      "merged_at": "2026-11-26T05:33:48Z",
+      "opened_at": "2026-11-26T04:43:32Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 512.6
+    },
+    {
+      "number": 178,
+      "cohort": "early",
+      "merged_at": "2026-11-26T05:42:07Z",
+      "opened_at": "2026-11-26T03:04:56Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 504.283333
+    },
+    {
+      "number": 181,
+      "cohort": "early",
+      "merged_at": "2026-11-26T05:44:53Z",
+      "opened_at": "2026-11-26T03:05:53Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 501.516667
+    },
+    {
+      "number": 179,
+      "cohort": "early",
+      "merged_at": "2026-11-26T06:19:48Z",
+      "opened_at": "2026-11-26T03:05:46Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 466.6
+    },
+    {
+      "number": 151,
+      "cohort": "early",
+      "merged_at": "2026-11-26T06:43:33Z",
+      "opened_at": "2026-11-25T22:01:14Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 442.85
+    },
+    {
+      "number": 201,
+      "cohort": "early",
+      "merged_at": "2026-11-26T06:59:42Z",
+      "opened_at": "2026-11-26T06:44:17Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 426.7
+    },
+    {
+      "number": 185,
+      "cohort": "early",
+      "merged_at": "2026-11-26T07:32:03Z",
+      "opened_at": "2026-11-26T03:17:15Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 394.35
+    },
+    {
+      "number": 176,
+      "cohort": "early",
+      "merged_at": "2026-11-26T07:43:13Z",
+      "opened_at": "2026-11-26T02:50:08Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 383.183333
+    },
+    {
+      "number": 192,
+      "cohort": "early",
+      "merged_at": "2026-11-26T07:53:09Z",
+      "opened_at": "2026-11-26T03:55:11Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 373.25
+    },
+    {
+      "number": 204,
+      "cohort": "early",
+      "merged_at": "2026-11-26T08:37:04Z",
+      "opened_at": "2026-11-26T08:21:31Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 329.333333
+    },
+    {
+      "number": 180,
+      "cohort": "early",
+      "merged_at": "2026-11-26T09:07:47Z",
+      "opened_at": "2026-11-26T03:05:50Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 298.616667
+    },
+    {
+      "number": 206,
+      "cohort": "early",
+      "merged_at": "2026-11-26T09:11:26Z",
+      "opened_at": "2026-11-26T08:55:49Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 294.966667
+    },
+    {
+      "number": 199,
+      "cohort": "early",
+      "merged_at": "2026-11-26T09:12:54Z",
+      "opened_at": "2026-11-26T05:43:02Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 293.5
+    },
+    {
+      "number": 202,
+      "cohort": "early",
+      "merged_at": "2026-11-26T09:34:29Z",
+      "opened_at": "2026-11-26T07:44:02Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 271.916667
+    },
+    {
+      "number": 183,
+      "cohort": "early",
+      "merged_at": "2026-11-26T09:38:09Z",
+      "opened_at": "2026-11-26T03:08:05Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 268.25
+    },
+    {
+      "number": 209,
+      "cohort": "early",
+      "merged_at": "2026-11-26T09:55:56Z",
+      "opened_at": "2026-11-26T09:34:42Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 250.466667
+    },
+    {
+      "number": 182,
+      "cohort": "early",
+      "merged_at": "2026-11-26T10:16:55Z",
+      "opened_at": "2026-11-26T03:05:55Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 229.483333
+    },
+    {
+      "number": 211,
+      "cohort": "early",
+      "merged_at": "2026-11-26T10:31:45Z",
+      "opened_at": "2026-11-26T10:09:10Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 214.65
+    },
+    {
+      "number": 149,
+      "cohort": "early",
+      "merged_at": "2026-11-26T10:39:47Z",
+      "opened_at": "2026-11-25T21:58:05Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 206.616667
+    },
+    {
+      "number": 216,
+      "cohort": "early",
+      "merged_at": "2026-11-26T12:19:00Z",
+      "opened_at": "2026-11-26T11:55:42Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 107.4
+    },
+    {
+      "number": 215,
+      "cohort": "early",
+      "merged_at": "2026-11-26T12:59:20Z",
+      "opened_at": "2026-11-26T11:13:03Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 67.066667
+    },
+    {
+      "number": 155,
+      "cohort": "early",
+      "merged_at": "2026-11-26T13:20:16Z",
+      "opened_at": "2026-11-25T22:33:13Z",
+      "next_release_tag": "v0.2.0",
+      "next_release_created_at": "2026-11-26T13:50:30Z",
+      "next_release_published_at": "2026-11-26T14:06:24Z",
+      "next_release_wait_minutes": 46.133333
+    },
+    {
+      "number": 164,
+      "cohort": "early",
+      "merged_at": "2026-11-26T13:50:31Z",
+      "opened_at": "2026-11-25T23:31:41Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 625.133333
+    },
+    {
+      "number": 219,
+      "cohort": "early",
+      "merged_at": "2026-11-26T13:52:31Z",
+      "opened_at": "2026-11-26T13:31:59Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 623.133333
+    },
+    {
+      "number": 210,
+      "cohort": "early",
+      "merged_at": "2026-11-26T13:53:51Z",
+      "opened_at": "2026-11-26T09:45:04Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 621.8
+    },
+    {
+      "number": 226,
+      "cohort": "early",
+      "merged_at": "2026-11-26T14:25:34Z",
+      "opened_at": "2026-11-26T14:21:21Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 590.083333
+    },
+    {
+      "number": 225,
+      "cohort": "early",
+      "merged_at": "2026-11-26T14:41:09Z",
+      "opened_at": "2026-11-26T14:21:17Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 574.5
+    },
+    {
+      "number": 228,
+      "cohort": "early",
+      "merged_at": "2026-11-26T14:56:03Z",
+      "opened_at": "2026-11-26T14:55:20Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 559.6
+    },
+    {
+      "number": 203,
+      "cohort": "early",
+      "merged_at": "2026-11-26T15:20:07Z",
+      "opened_at": "2026-11-26T08:19:29Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 535.533333
+    },
+    {
+      "number": 220,
+      "cohort": "early",
+      "merged_at": "2026-11-26T15:26:13Z",
+      "opened_at": "2026-11-26T13:35:12Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 529.433333
+    },
+    {
+      "number": 224,
+      "cohort": "early",
+      "merged_at": "2026-11-26T15:41:30Z",
+      "opened_at": "2026-11-26T14:15:21Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 514.15
+    },
+    {
+      "number": 233,
+      "cohort": "early",
+      "merged_at": "2026-11-26T15:54:53Z",
+      "opened_at": "2026-11-26T15:07:04Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 500.766667
+    },
+    {
+      "number": 235,
+      "cohort": "early",
+      "merged_at": "2026-11-26T15:59:55Z",
+      "opened_at": "2026-11-26T15:58:45Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 495.733333
+    },
+    {
+      "number": 230,
+      "cohort": "early",
+      "merged_at": "2026-11-26T16:01:54Z",
+      "opened_at": "2026-11-26T14:56:18Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 493.75
+    },
+    {
+      "number": 227,
+      "cohort": "early",
+      "merged_at": "2026-11-26T16:09:45Z",
+      "opened_at": "2026-11-26T14:30:32Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 485.9
+    },
+    {
+      "number": 238,
+      "cohort": "early",
+      "merged_at": "2026-11-26T16:21:28Z",
+      "opened_at": "2026-11-26T16:19:49Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 474.183333
+    },
+    {
+      "number": 240,
+      "cohort": "early",
+      "merged_at": "2026-11-26T16:57:00Z",
+      "opened_at": "2026-11-26T16:29:26Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 438.65
+    },
+    {
+      "number": 231,
+      "cohort": "early",
+      "merged_at": "2026-11-26T17:02:30Z",
+      "opened_at": "2026-11-26T15:00:10Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 433.15
+    },
+    {
+      "number": 241,
+      "cohort": "early",
+      "merged_at": "2026-11-26T17:06:13Z",
+      "opened_at": "2026-11-26T16:40:47Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 429.433333
+    },
+    {
+      "number": 232,
+      "cohort": "early",
+      "merged_at": "2026-11-26T17:07:40Z",
+      "opened_at": "2026-11-26T15:02:32Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 427.983333
+    },
+    {
+      "number": 249,
+      "cohort": "early",
+      "merged_at": "2026-11-26T17:40:18Z",
+      "opened_at": "2026-11-26T17:16:57Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 395.35
+    },
+    {
+      "number": 236,
+      "cohort": "early",
+      "merged_at": "2026-11-26T17:52:36Z",
+      "opened_at": "2026-11-26T16:12:17Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 383.05
+    },
+    {
+      "number": 248,
+      "cohort": "early",
+      "merged_at": "2026-11-26T18:17:23Z",
+      "opened_at": "2026-11-26T17:15:50Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 358.266667
+    },
+    {
+      "number": 251,
+      "cohort": "early",
+      "merged_at": "2026-11-26T18:46:06Z",
+      "opened_at": "2026-11-26T17:32:06Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 329.55
+    },
+    {
+      "number": 250,
+      "cohort": "early",
+      "merged_at": "2026-11-26T19:13:53Z",
+      "opened_at": "2026-11-26T17:31:39Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 301.766667
+    },
+    {
+      "number": 237,
+      "cohort": "early",
+      "merged_at": "2026-11-26T19:15:33Z",
+      "opened_at": "2026-11-26T16:19:10Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 300.1
+    },
+    {
+      "number": 255,
+      "cohort": "early",
+      "merged_at": "2026-11-26T19:46:58Z",
+      "opened_at": "2026-11-26T18:00:39Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 268.683333
+    },
+    {
+      "number": 260,
+      "cohort": "early",
+      "merged_at": "2026-11-26T20:18:20Z",
+      "opened_at": "2026-11-26T18:53:36Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 237.316667
+    },
+    {
+      "number": 258,
+      "cohort": "early",
+      "merged_at": "2026-11-26T20:19:37Z",
+      "opened_at": "2026-11-26T18:49:27Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 236.033333
+    },
+    {
+      "number": 264,
+      "cohort": "early",
+      "merged_at": "2026-11-26T20:22:24Z",
+      "opened_at": "2026-11-26T19:33:06Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 233.25
+    },
+    {
+      "number": 268,
+      "cohort": "early",
+      "merged_at": "2026-11-26T20:59:44Z",
+      "opened_at": "2026-11-26T20:27:41Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 195.916667
+    },
+    {
+      "number": 254,
+      "cohort": "early",
+      "merged_at": "2026-11-26T21:31:39Z",
+      "opened_at": "2026-11-26T17:50:54Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 164
+    },
+    {
+      "number": 252,
+      "cohort": "early",
+      "merged_at": "2026-11-26T21:33:58Z",
+      "opened_at": "2026-11-26T17:39:28Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 161.683333
+    },
+    {
+      "number": 242,
+      "cohort": "early",
+      "merged_at": "2026-11-26T22:42:52Z",
+      "opened_at": "2026-11-26T16:52:12Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 92.783333
+    },
+    {
+      "number": 271,
+      "cohort": "early",
+      "merged_at": "2026-11-26T23:02:20Z",
+      "opened_at": "2026-11-26T22:36:23Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 73.316667
+    },
+    {
+      "number": 280,
+      "cohort": "early",
+      "merged_at": "2026-11-26T23:35:45Z",
+      "opened_at": "2026-11-26T23:31:04Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 39.9
+    },
+    {
+      "number": 274,
+      "cohort": "early",
+      "merged_at": "2026-11-26T23:58:12Z",
+      "opened_at": "2026-11-26T22:48:48Z",
+      "next_release_tag": "v0.3.0",
+      "next_release_created_at": "2026-11-26T23:58:19Z",
+      "next_release_published_at": "2026-11-27T00:15:39Z",
+      "next_release_wait_minutes": 17.45
+    },
+    {
+      "number": 223,
+      "cohort": "early",
+      "merged_at": "2026-11-26T23:58:20Z",
+      "opened_at": "2026-11-26T14:06:43Z",
+      "next_release_tag": "v0.4.0",
+      "next_release_created_at": "2026-11-27T01:52:03Z",
+      "next_release_published_at": "2026-11-27T02:03:28Z",
+      "next_release_wait_minutes": 125.133333
+    },
+    {
+      "number": 273,
+      "cohort": "early",
+      "merged_at": "2026-11-27T00:31:22Z",
+      "opened_at": "2026-11-26T22:39:07Z",
+      "next_release_tag": "v0.4.0",
+      "next_release_created_at": "2026-11-27T01:52:03Z",
+      "next_release_published_at": "2026-11-27T02:03:28Z",
+      "next_release_wait_minutes": 92.1
+    },
+    {
+      "number": 284,
+      "cohort": "early",
+      "merged_at": "2026-11-27T00:42:42Z",
+      "opened_at": "2026-11-27T00:11:07Z",
+      "next_release_tag": "v0.4.0",
+      "next_release_created_at": "2026-11-27T01:52:03Z",
+      "next_release_published_at": "2026-11-27T02:03:28Z",
+      "next_release_wait_minutes": 80.766667
+    },
+    {
+      "number": 289,
+      "cohort": "early",
+      "merged_at": "2026-11-27T01:02:22Z",
+      "opened_at": "2026-11-27T00:36:11Z",
+      "next_release_tag": "v0.4.0",
+      "next_release_created_at": "2026-11-27T01:52:03Z",
+      "next_release_published_at": "2026-11-27T02:03:28Z",
+      "next_release_wait_minutes": 61.1
+    },
+    {
+      "number": 279,
+      "cohort": "early",
+      "merged_at": "2026-11-27T01:10:20Z",
+      "opened_at": "2026-11-26T23:25:59Z",
+      "next_release_tag": "v0.4.0",
+      "next_release_created_at": "2026-11-27T01:52:03Z",
+      "next_release_published_at": "2026-11-27T02:03:28Z",
+      "next_release_wait_minutes": 53.133333
+    },
+    {
+      "number": 287,
+      "cohort": "early",
+      "merged_at": "2026-11-27T01:52:04Z",
+      "opened_at": "2026-11-27T00:31:46Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 300.716667
+    },
+    {
+      "number": 295,
+      "cohort": "early",
+      "merged_at": "2026-11-27T01:54:23Z",
+      "opened_at": "2026-11-27T01:13:51Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 298.4
+    },
+    {
+      "number": 301,
+      "cohort": "early",
+      "merged_at": "2026-11-27T02:28:22Z",
+      "opened_at": "2026-11-27T02:00:22Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 264.416667
+    },
+    {
+      "number": 272,
+      "cohort": "early",
+      "merged_at": "2026-11-27T03:07:20Z",
+      "opened_at": "2026-11-26T22:36:44Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 225.45
+    },
+    {
+      "number": 296,
+      "cohort": "early",
+      "merged_at": "2026-11-27T03:07:20Z",
+      "opened_at": "2026-11-27T01:23:36Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 225.45
+    },
+    {
+      "number": 376,
+      "cohort": "early",
+      "merged_at": "2026-11-27T04:06:11Z",
+      "opened_at": "2026-11-27T03:30:50Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 166.6
+    },
+    {
+      "number": 294,
+      "cohort": "early",
+      "merged_at": "2026-11-27T04:12:38Z",
+      "opened_at": "2026-11-27T01:07:43Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 160.15
+    },
+    {
+      "number": 378,
+      "cohort": "early",
+      "merged_at": "2026-11-27T04:15:06Z",
+      "opened_at": "2026-11-27T04:00:40Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 157.683333
+    },
+    {
+      "number": 380,
+      "cohort": "early",
+      "merged_at": "2026-11-27T04:20:44Z",
+      "opened_at": "2026-11-27T04:20:31Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 152.05
+    },
+    {
+      "number": 382,
+      "cohort": "early",
+      "merged_at": "2026-11-27T04:34:40Z",
+      "opened_at": "2026-11-27T04:25:45Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 138.116667
+    },
+    {
+      "number": 381,
+      "cohort": "early",
+      "merged_at": "2026-11-27T04:36:17Z",
+      "opened_at": "2026-11-27T04:22:51Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 136.5
+    },
+    {
+      "number": 379,
+      "cohort": "early",
+      "merged_at": "2026-11-27T04:37:50Z",
+      "opened_at": "2026-11-27T04:11:57Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 134.95
+    },
+    {
+      "number": 385,
+      "cohort": "early",
+      "merged_at": "2026-11-27T04:39:18Z",
+      "opened_at": "2026-11-27T04:33:37Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 133.483333
+    },
+    {
+      "number": 377,
+      "cohort": "early",
+      "merged_at": "2026-11-27T04:43:05Z",
+      "opened_at": "2026-11-27T03:49:56Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 129.7
+    },
+    {
+      "number": 386,
+      "cohort": "early",
+      "merged_at": "2026-11-27T04:59:01Z",
+      "opened_at": "2026-11-27T04:57:10Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 113.766667
+    },
+    {
+      "number": 387,
+      "cohort": "early",
+      "merged_at": "2026-11-27T05:01:54Z",
+      "opened_at": "2026-11-27T04:58:18Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 110.883333
+    },
+    {
+      "number": 388,
+      "cohort": "early",
+      "merged_at": "2026-11-27T05:03:27Z",
+      "opened_at": "2026-11-27T04:59:50Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 109.333333
+    },
+    {
+      "number": 391,
+      "cohort": "early",
+      "merged_at": "2026-11-27T05:08:36Z",
+      "opened_at": "2026-11-27T05:06:00Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 104.183333
+    },
+    {
+      "number": 395,
+      "cohort": "early",
+      "merged_at": "2026-11-27T05:51:21Z",
+      "opened_at": "2026-11-27T05:51:17Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 61.433333
+    },
+    {
+      "number": 398,
+      "cohort": "early",
+      "merged_at": "2026-11-27T06:08:02Z",
+      "opened_at": "2026-11-27T06:03:08Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 44.75
+    },
+    {
+      "number": 389,
+      "cohort": "early",
+      "merged_at": "2026-11-27T06:18:44Z",
+      "opened_at": "2026-11-27T05:01:18Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 34.05
+    },
+    {
+      "number": 393,
+      "cohort": "early",
+      "merged_at": "2026-11-27T06:18:44Z",
+      "opened_at": "2026-11-27T05:17:09Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 34.05
+    },
+    {
+      "number": 394,
+      "cohort": "early",
+      "merged_at": "2026-11-27T06:29:19Z",
+      "opened_at": "2026-11-27T05:19:51Z",
+      "next_release_tag": "v0.5.0",
+      "next_release_created_at": "2026-11-27T06:29:48Z",
+      "next_release_published_at": "2026-11-27T06:52:47Z",
+      "next_release_wait_minutes": 23.466667
+    },
+    {
+      "number": 302,
+      "cohort": "early",
+      "merged_at": "2026-11-27T06:39:47Z",
+      "opened_at": "2026-11-27T02:03:48Z",
+      "next_release_tag": "v0.5.1",
+      "next_release_created_at": "2026-11-27T07:05:37Z",
+      "next_release_published_at": "2026-11-27T07:33:29Z",
+      "next_release_wait_minutes": 53.7
+    },
+    {
+      "number": 396,
+      "cohort": "early",
+      "merged_at": "2026-11-27T06:39:47Z",
+      "opened_at": "2026-11-27T05:52:04Z",
+      "next_release_tag": "v0.5.1",
+      "next_release_created_at": "2026-11-27T07:05:37Z",
+      "next_release_published_at": "2026-11-27T07:33:29Z",
+      "next_release_wait_minutes": 53.7
+    },
+    {
+      "number": 400,
+      "cohort": "early",
+      "merged_at": "2026-11-27T07:00:44Z",
+      "opened_at": "2026-11-27T06:30:07Z",
+      "next_release_tag": "v0.5.1",
+      "next_release_created_at": "2026-11-27T07:05:37Z",
+      "next_release_published_at": "2026-11-27T07:33:29Z",
+      "next_release_wait_minutes": 32.75
+    },
+    {
+      "number": 401,
+      "cohort": "early",
+      "merged_at": "2026-11-27T07:10:25Z",
+      "opened_at": "2026-11-27T06:46:48Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 266.55
+    },
+    {
+      "number": 403,
+      "cohort": "early",
+      "merged_at": "2026-11-27T07:22:03Z",
+      "opened_at": "2026-11-27T07:01:04Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 254.916667
+    },
+    {
+      "number": 404,
+      "cohort": "early",
+      "merged_at": "2026-11-27T07:22:03Z",
+      "opened_at": "2026-11-27T07:06:54Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 254.916667
+    },
+    {
+      "number": 390,
+      "cohort": "early",
+      "merged_at": "2026-11-27T07:37:39Z",
+      "opened_at": "2026-11-27T05:02:49Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 239.316667
+    },
+    {
+      "number": 399,
+      "cohort": "early",
+      "merged_at": "2026-11-27T07:40:50Z",
+      "opened_at": "2026-11-27T06:18:12Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 236.133333
+    },
+    {
+      "number": 405,
+      "cohort": "early",
+      "merged_at": "2026-11-27T07:40:50Z",
+      "opened_at": "2026-11-27T07:17:55Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 236.133333
+    },
+    {
+      "number": 402,
+      "cohort": "early",
+      "merged_at": "2026-11-27T08:22:43Z",
+      "opened_at": "2026-11-27T06:47:34Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 194.25
+    },
+    {
+      "number": 408,
+      "cohort": "early",
+      "merged_at": "2026-11-27T08:45:02Z",
+      "opened_at": "2026-11-27T08:13:05Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 171.933333
+    },
+    {
+      "number": 409,
+      "cohort": "early",
+      "merged_at": "2026-11-27T09:24:23Z",
+      "opened_at": "2026-11-27T09:05:42Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 132.583333
+    },
+    {
+      "number": 410,
+      "cohort": "early",
+      "merged_at": "2026-11-27T09:32:33Z",
+      "opened_at": "2026-11-27T09:07:57Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 124.416667
+    },
+    {
+      "number": 415,
+      "cohort": "early",
+      "merged_at": "2026-11-27T09:33:55Z",
+      "opened_at": "2026-11-27T09:19:00Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 123.05
+    },
+    {
+      "number": 416,
+      "cohort": "early",
+      "merged_at": "2026-11-27T09:49:54Z",
+      "opened_at": "2026-11-27T09:44:38Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 107.066667
+    },
+    {
+      "number": 417,
+      "cohort": "early",
+      "merged_at": "2026-11-27T09:53:59Z",
+      "opened_at": "2026-11-27T09:50:45Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 102.983333
+    },
+    {
+      "number": 418,
+      "cohort": "early",
+      "merged_at": "2026-11-27T10:35:49Z",
+      "opened_at": "2026-11-27T09:57:20Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 61.15
+    },
+    {
+      "number": 419,
+      "cohort": "early",
+      "merged_at": "2026-11-27T10:35:49Z",
+      "opened_at": "2026-11-27T10:03:29Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 61.15
+    },
+    {
+      "number": 420,
+      "cohort": "early",
+      "merged_at": "2026-11-27T10:35:49Z",
+      "opened_at": "2026-11-27T10:05:45Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 61.15
+    },
+    {
+      "number": 421,
+      "cohort": "early",
+      "merged_at": "2026-11-27T10:35:49Z",
+      "opened_at": "2026-11-27T10:18:57Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 61.15
+    },
+    {
+      "number": 422,
+      "cohort": "early",
+      "merged_at": "2026-11-27T11:05:23Z",
+      "opened_at": "2026-11-27T10:51:40Z",
+      "next_release_tag": "v0.6.0",
+      "next_release_created_at": "2026-11-27T11:13:31Z",
+      "next_release_published_at": "2026-11-27T11:36:58Z",
+      "next_release_wait_minutes": 31.583333
+    },
+    {
+      "number": 423,
+      "cohort": "early",
+      "merged_at": "2026-11-27T11:22:50Z",
+      "opened_at": "2026-11-27T11:08:06Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 161
+    },
+    {
+      "number": 407,
+      "cohort": "early",
+      "merged_at": "2026-11-27T11:25:35Z",
+      "opened_at": "2026-11-27T07:41:09Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 158.25
+    },
+    {
+      "number": 424,
+      "cohort": "early",
+      "merged_at": "2026-11-27T11:25:35Z",
+      "opened_at": "2026-11-27T11:09:53Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 158.25
+    },
+    {
+      "number": 425,
+      "cohort": "early",
+      "merged_at": "2026-11-27T11:42:56Z",
+      "opened_at": "2026-11-27T11:26:31Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 140.9
+    },
+    {
+      "number": 426,
+      "cohort": "early",
+      "merged_at": "2026-11-27T11:56:20Z",
+      "opened_at": "2026-11-27T11:41:31Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 127.5
+    },
+    {
+      "number": 428,
+      "cohort": "early",
+      "merged_at": "2026-11-27T12:03:41Z",
+      "opened_at": "2026-11-27T11:47:08Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 120.15
+    },
+    {
+      "number": 429,
+      "cohort": "early",
+      "merged_at": "2026-11-27T12:08:52Z",
+      "opened_at": "2026-11-27T11:51:47Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 114.966667
+    },
+    {
+      "number": 430,
+      "cohort": "early",
+      "merged_at": "2026-11-27T12:12:40Z",
+      "opened_at": "2026-11-27T11:56:34Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 111.166667
+    },
+    {
+      "number": 432,
+      "cohort": "early",
+      "merged_at": "2026-11-27T12:28:02Z",
+      "opened_at": "2026-11-27T12:13:27Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 95.8
+    },
+    {
+      "number": 433,
+      "cohort": "early",
+      "merged_at": "2026-11-27T12:39:10Z",
+      "opened_at": "2026-11-27T12:25:24Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 84.666667
+    },
+    {
+      "number": 434,
+      "cohort": "early",
+      "merged_at": "2026-11-27T13:00:56Z",
+      "opened_at": "2026-11-27T12:46:28Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 62.9
+    },
+    {
+      "number": 435,
+      "cohort": "early",
+      "merged_at": "2026-11-27T13:02:36Z",
+      "opened_at": "2026-11-27T12:46:38Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 61.233333
+    },
+    {
+      "number": 437,
+      "cohort": "early",
+      "merged_at": "2026-11-27T13:09:41Z",
+      "opened_at": "2026-11-27T12:53:12Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 54.15
+    },
+    {
+      "number": 436,
+      "cohort": "early",
+      "merged_at": "2026-11-27T13:09:59Z",
+      "opened_at": "2026-11-27T12:50:08Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 53.85
+    },
+    {
+      "number": 438,
+      "cohort": "early",
+      "merged_at": "2026-11-27T13:32:33Z",
+      "opened_at": "2026-11-27T13:18:14Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 31.283333
+    },
+    {
+      "number": 440,
+      "cohort": "early",
+      "merged_at": "2026-11-27T13:36:32Z",
+      "opened_at": "2026-11-27T13:21:55Z",
+      "next_release_tag": "v0.7.0",
+      "next_release_created_at": "2026-11-27T13:37:27Z",
+      "next_release_published_at": "2026-11-27T14:03:50Z",
+      "next_release_wait_minutes": 27.3
+    },
+    {
+      "number": 431,
+      "cohort": "early",
+      "merged_at": "2026-11-27T13:49:37Z",
+      "opened_at": "2026-11-27T12:04:02Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 370.5
+    },
+    {
+      "number": 441,
+      "cohort": "early",
+      "merged_at": "2026-11-27T14:33:45Z",
+      "opened_at": "2026-11-27T14:19:18Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 326.366667
+    },
+    {
+      "number": 442,
+      "cohort": "early",
+      "merged_at": "2026-11-27T14:42:28Z",
+      "opened_at": "2026-11-27T14:27:44Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 317.65
+    },
+    {
+      "number": 443,
+      "cohort": "early",
+      "merged_at": "2026-11-27T14:42:28Z",
+      "opened_at": "2026-11-27T14:28:09Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 317.65
+    },
+    {
+      "number": 444,
+      "cohort": "early",
+      "merged_at": "2026-11-27T14:48:14Z",
+      "opened_at": "2026-11-27T14:33:52Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 311.883333
+    },
+    {
+      "number": 447,
+      "cohort": "early",
+      "merged_at": "2026-11-27T14:48:14Z",
+      "opened_at": "2026-11-27T14:38:15Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 311.883333
+    },
+    {
+      "number": 448,
+      "cohort": "early",
+      "merged_at": "2026-11-27T14:56:45Z",
+      "opened_at": "2026-11-27T14:42:05Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 303.366667
+    },
+    {
+      "number": 446,
+      "cohort": "early",
+      "merged_at": "2026-11-27T14:59:19Z",
+      "opened_at": "2026-11-27T14:36:17Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 300.8
+    },
+    {
+      "number": 450,
+      "cohort": "early",
+      "merged_at": "2026-11-27T15:07:54Z",
+      "opened_at": "2026-11-27T14:48:26Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 292.216667
+    },
+    {
+      "number": 452,
+      "cohort": "early",
+      "merged_at": "2026-11-27T15:18:42Z",
+      "opened_at": "2026-11-27T14:58:16Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 281.416667
+    },
+    {
+      "number": 461,
+      "cohort": "early",
+      "merged_at": "2026-11-27T15:18:42Z",
+      "opened_at": "2026-11-27T15:13:35Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 281.416667
+    },
+    {
+      "number": 449,
+      "cohort": "early",
+      "merged_at": "2026-11-27T15:27:28Z",
+      "opened_at": "2026-11-27T14:45:28Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 272.65
+    },
+    {
+      "number": 453,
+      "cohort": "early",
+      "merged_at": "2026-11-27T15:28:05Z",
+      "opened_at": "2026-11-27T15:03:01Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 272.033333
+    },
+    {
+      "number": 463,
+      "cohort": "early",
+      "merged_at": "2026-11-27T15:28:22Z",
+      "opened_at": "2026-11-27T15:14:41Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 271.75
+    },
+    {
+      "number": 462,
+      "cohort": "early",
+      "merged_at": "2026-11-27T15:29:35Z",
+      "opened_at": "2026-11-27T15:14:35Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 270.533333
+    },
+    {
+      "number": 451,
+      "cohort": "early",
+      "merged_at": "2026-11-27T15:35:17Z",
+      "opened_at": "2026-11-27T14:55:45Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 264.833333
+    },
+    {
+      "number": 454,
+      "cohort": "early",
+      "merged_at": "2026-11-27T15:35:17Z",
+      "opened_at": "2026-11-27T15:03:59Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 264.833333
+    },
+    {
+      "number": 467,
+      "cohort": "early",
+      "merged_at": "2026-11-27T15:51:15Z",
+      "opened_at": "2026-11-27T15:39:17Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 248.866667
+    },
+    {
+      "number": 468,
+      "cohort": "early",
+      "merged_at": "2026-11-27T16:01:15Z",
+      "opened_at": "2026-11-27T15:46:22Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 238.866667
+    },
+    {
+      "number": 469,
+      "cohort": "early",
+      "merged_at": "2026-11-27T16:17:10Z",
+      "opened_at": "2026-11-27T15:55:09Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 222.95
+    },
+    {
+      "number": 470,
+      "cohort": "early",
+      "merged_at": "2026-11-27T16:19:15Z",
+      "opened_at": "2026-11-27T16:06:13Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 220.866667
+    },
+    {
+      "number": 471,
+      "cohort": "early",
+      "merged_at": "2026-11-27T16:34:55Z",
+      "opened_at": "2026-11-27T16:07:47Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 205.2
+    },
+    {
+      "number": 475,
+      "cohort": "early",
+      "merged_at": "2026-11-27T16:55:46Z",
+      "opened_at": "2026-11-27T16:42:28Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 184.35
+    },
+    {
+      "number": 476,
+      "cohort": "early",
+      "merged_at": "2026-11-27T17:08:05Z",
+      "opened_at": "2026-11-27T16:42:53Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 172.033333
+    },
+    {
+      "number": 478,
+      "cohort": "early",
+      "merged_at": "2026-11-27T17:16:46Z",
+      "opened_at": "2026-11-27T16:58:14Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 163.35
+    },
+    {
+      "number": 477,
+      "cohort": "early",
+      "merged_at": "2026-11-27T17:21:42Z",
+      "opened_at": "2026-11-27T16:43:33Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 158.416667
+    },
+    {
+      "number": 479,
+      "cohort": "early",
+      "merged_at": "2026-11-27T17:24:45Z",
+      "opened_at": "2026-11-27T17:12:47Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 155.366667
+    },
+    {
+      "number": 480,
+      "cohort": "early",
+      "merged_at": "2026-11-27T17:46:13Z",
+      "opened_at": "2026-11-27T17:32:59Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 133.9
+    },
+    {
+      "number": 482,
+      "cohort": "early",
+      "merged_at": "2026-11-27T18:14:16Z",
+      "opened_at": "2026-11-27T17:36:46Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 105.85
+    },
+    {
+      "number": 483,
+      "cohort": "early",
+      "merged_at": "2026-11-27T18:24:58Z",
+      "opened_at": "2026-11-27T17:57:08Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 95.15
+    },
+    {
+      "number": 484,
+      "cohort": "early",
+      "merged_at": "2026-11-27T18:30:31Z",
+      "opened_at": "2026-11-27T18:19:16Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 89.6
+    },
+    {
+      "number": 485,
+      "cohort": "early",
+      "merged_at": "2026-11-27T18:38:59Z",
+      "opened_at": "2026-11-27T18:26:24Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 81.133333
+    },
+    {
+      "number": 499,
+      "cohort": "early",
+      "merged_at": "2026-11-27T19:15:47Z",
+      "opened_at": "2026-11-27T19:03:43Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 44.333333
+    },
+    {
+      "number": 497,
+      "cohort": "early",
+      "merged_at": "2026-11-27T19:22:29Z",
+      "opened_at": "2026-11-27T18:56:11Z",
+      "next_release_tag": "v0.8.0",
+      "next_release_created_at": "2026-11-27T19:34:25Z",
+      "next_release_published_at": "2026-11-27T20:00:07Z",
+      "next_release_wait_minutes": 37.633333
+    },
+    {
+      "number": 445,
+      "cohort": "early",
+      "merged_at": "2026-11-27T19:42:50Z",
+      "opened_at": "2026-11-27T14:34:05Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 382.566667
+    },
+    {
+      "number": 501,
+      "cohort": "early",
+      "merged_at": "2026-11-27T19:49:03Z",
+      "opened_at": "2026-11-27T19:37:14Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 376.35
+    },
+    {
+      "number": 502,
+      "cohort": "early",
+      "merged_at": "2026-11-27T19:56:15Z",
+      "opened_at": "2026-11-27T19:45:02Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 369.15
+    },
+    {
+      "number": 503,
+      "cohort": "early",
+      "merged_at": "2026-11-27T20:11:23Z",
+      "opened_at": "2026-11-27T19:52:44Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 354.016667
+    },
+    {
+      "number": 505,
+      "cohort": "early",
+      "merged_at": "2026-11-27T20:36:39Z",
+      "opened_at": "2026-11-27T20:23:56Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 328.75
+    },
+    {
+      "number": 506,
+      "cohort": "early",
+      "merged_at": "2026-11-27T20:41:20Z",
+      "opened_at": "2026-11-27T20:30:05Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 324.066667
+    },
+    {
+      "number": 507,
+      "cohort": "early",
+      "merged_at": "2026-11-27T20:47:20Z",
+      "opened_at": "2026-11-27T20:35:20Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 318.066667
+    },
+    {
+      "number": 509,
+      "cohort": "early",
+      "merged_at": "2026-11-27T20:48:59Z",
+      "opened_at": "2026-11-27T20:46:49Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 316.416667
+    },
+    {
+      "number": 511,
+      "cohort": "early",
+      "merged_at": "2026-11-27T21:18:13Z",
+      "opened_at": "2026-11-27T21:00:58Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 287.183333
+    },
+    {
+      "number": 512,
+      "cohort": "early",
+      "merged_at": "2026-11-27T21:18:13Z",
+      "opened_at": "2026-11-27T21:02:14Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 287.183333
+    },
+    {
+      "number": 510,
+      "cohort": "early",
+      "merged_at": "2026-11-27T21:20:37Z",
+      "opened_at": "2026-11-27T20:51:26Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 284.783333
+    },
+    {
+      "number": 508,
+      "cohort": "early",
+      "merged_at": "2026-11-27T21:24:24Z",
+      "opened_at": "2026-11-27T20:39:17Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 281
+    },
+    {
+      "number": 516,
+      "cohort": "early",
+      "merged_at": "2026-11-27T21:27:27Z",
+      "opened_at": "2026-11-27T21:16:32Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 277.95
+    },
+    {
+      "number": 515,
+      "cohort": "early",
+      "merged_at": "2026-11-27T21:28:13Z",
+      "opened_at": "2026-11-27T21:16:19Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 277.183333
+    },
+    {
+      "number": 514,
+      "cohort": "early",
+      "merged_at": "2026-11-27T21:29:57Z",
+      "opened_at": "2026-11-27T21:04:46Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 275.45
+    },
+    {
+      "number": 519,
+      "cohort": "early",
+      "merged_at": "2026-11-27T21:31:09Z",
+      "opened_at": "2026-11-27T21:29:34Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 274.25
+    },
+    {
+      "number": 521,
+      "cohort": "early",
+      "merged_at": "2026-11-27T22:01:47Z",
+      "opened_at": "2026-11-27T21:48:21Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 243.616667
+    },
+    {
+      "number": 520,
+      "cohort": "early",
+      "merged_at": "2026-11-27T22:03:34Z",
+      "opened_at": "2026-11-27T21:47:14Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 241.833333
+    },
+    {
+      "number": 522,
+      "cohort": "early",
+      "merged_at": "2026-11-27T22:05:16Z",
+      "opened_at": "2026-11-27T21:48:37Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 240.133333
+    },
+    {
+      "number": 526,
+      "cohort": "early",
+      "merged_at": "2026-11-27T22:35:22Z",
+      "opened_at": "2026-11-27T22:21:57Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 210.033333
+    },
+    {
+      "number": 528,
+      "cohort": "early",
+      "merged_at": "2026-11-27T22:53:51Z",
+      "opened_at": "2026-11-27T22:28:50Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 191.55
+    },
+    {
+      "number": 527,
+      "cohort": "early",
+      "merged_at": "2026-11-27T22:56:36Z",
+      "opened_at": "2026-11-27T22:26:44Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 188.8
+    },
+    {
+      "number": 530,
+      "cohort": "early",
+      "merged_at": "2026-11-27T23:10:23Z",
+      "opened_at": "2026-11-27T22:57:59Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 175.016667
+    },
+    {
+      "number": 532,
+      "cohort": "early",
+      "merged_at": "2026-11-27T23:14:44Z",
+      "opened_at": "2026-11-27T23:04:11Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 170.666667
+    },
+    {
+      "number": 533,
+      "cohort": "early",
+      "merged_at": "2026-11-27T23:17:48Z",
+      "opened_at": "2026-11-27T23:04:53Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 167.6
+    },
+    {
+      "number": 535,
+      "cohort": "early",
+      "merged_at": "2026-11-27T23:36:59Z",
+      "opened_at": "2026-11-27T23:23:58Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 148.416667
+    },
+    {
+      "number": 525,
+      "cohort": "early",
+      "merged_at": "2026-11-27T23:42:52Z",
+      "opened_at": "2026-11-27T22:18:17Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 142.533333
+    },
+    {
+      "number": 541,
+      "cohort": "early",
+      "merged_at": "2026-11-27T23:53:17Z",
+      "opened_at": "2026-11-27T23:40:49Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 132.116667
+    },
+    {
+      "number": 542,
+      "cohort": "early",
+      "merged_at": "2026-11-27T23:58:05Z",
+      "opened_at": "2026-11-27T23:48:45Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 127.316667
+    },
+    {
+      "number": 544,
+      "cohort": "early",
+      "merged_at": "2026-11-28T00:11:08Z",
+      "opened_at": "2026-11-27T23:58:57Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 114.266667
+    },
+    {
+      "number": 545,
+      "cohort": "early",
+      "merged_at": "2026-11-28T00:11:25Z",
+      "opened_at": "2026-11-27T23:59:56Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 113.983333
+    },
+    {
+      "number": 550,
+      "cohort": "early",
+      "merged_at": "2026-11-28T00:32:11Z",
+      "opened_at": "2026-11-28T00:21:13Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 93.216667
+    },
+    {
+      "number": 547,
+      "cohort": "early",
+      "merged_at": "2026-11-28T00:50:37Z",
+      "opened_at": "2026-11-28T00:15:41Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 74.783333
+    },
+    {
+      "number": 554,
+      "cohort": "early",
+      "merged_at": "2026-11-28T00:57:47Z",
+      "opened_at": "2026-11-28T00:45:57Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 67.616667
+    },
+    {
+      "number": 551,
+      "cohort": "early",
+      "merged_at": "2026-11-28T00:58:33Z",
+      "opened_at": "2026-11-28T00:35:39Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 66.85
+    },
+    {
+      "number": 555,
+      "cohort": "early",
+      "merged_at": "2026-11-28T01:00:15Z",
+      "opened_at": "2026-11-28T00:47:58Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 65.15
+    },
+    {
+      "number": 559,
+      "cohort": "early",
+      "merged_at": "2026-11-28T01:24:08Z",
+      "opened_at": "2026-11-28T01:08:05Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 41.266667
+    },
+    {
+      "number": 553,
+      "cohort": "early",
+      "merged_at": "2026-11-28T01:26:00Z",
+      "opened_at": "2026-11-28T00:43:24Z",
+      "next_release_tag": "v0.9.0",
+      "next_release_created_at": "2026-11-28T01:39:50Z",
+      "next_release_published_at": "2026-11-28T02:05:24Z",
+      "next_release_wait_minutes": 39.4
+    },
+    {
+      "number": 562,
+      "cohort": "early",
+      "merged_at": "2026-11-28T01:42:28Z",
+      "opened_at": "2026-11-28T01:27:32Z",
+      "next_release_tag": "v0.9.1",
+      "next_release_created_at": "2026-11-28T05:07:42Z",
+      "next_release_published_at": "2026-11-28T05:32:05Z",
+      "next_release_wait_minutes": 229.616667
+    },
+    {
+      "number": 504,
+      "cohort": "early",
+      "merged_at": "2026-11-28T01:48:50Z",
+      "opened_at": "2026-11-27T20:01:13Z",
+      "next_release_tag": "v0.9.1",
+      "next_release_created_at": "2026-11-28T05:07:42Z",
+      "next_release_published_at": "2026-11-28T05:32:05Z",
+      "next_release_wait_minutes": 223.25
+    },
+    {
+      "number": 556,
+      "cohort": "early",
+      "merged_at": "2026-11-28T02:43:07Z",
+      "opened_at": "2026-11-28T00:54:57Z",
+      "next_release_tag": "v0.9.1",
+      "next_release_created_at": "2026-11-28T05:07:42Z",
+      "next_release_published_at": "2026-11-28T05:32:05Z",
+      "next_release_wait_minutes": 168.966667
+    },
+    {
+      "number": 567,
+      "cohort": "early",
+      "merged_at": "2026-11-28T02:43:07Z",
+      "opened_at": "2026-11-28T02:20:04Z",
+      "next_release_tag": "v0.9.1",
+      "next_release_created_at": "2026-11-28T05:07:42Z",
+      "next_release_published_at": "2026-11-28T05:32:05Z",
+      "next_release_wait_minutes": 168.966667
+    },
+    {
+      "number": 549,
+      "cohort": "early",
+      "merged_at": "2026-11-28T02:44:30Z",
+      "opened_at": "2026-11-28T00:18:18Z",
+      "next_release_tag": "v0.9.1",
+      "next_release_created_at": "2026-11-28T05:07:42Z",
+      "next_release_published_at": "2026-11-28T05:32:05Z",
+      "next_release_wait_minutes": 167.583333
+    },
+    {
+      "number": 569,
+      "cohort": "early",
+      "merged_at": "2026-11-28T02:59:15Z",
+      "opened_at": "2026-11-28T02:43:26Z",
+      "next_release_tag": "v0.9.1",
+      "next_release_created_at": "2026-11-28T05:07:42Z",
+      "next_release_published_at": "2026-11-28T05:32:05Z",
+      "next_release_wait_minutes": 152.833333
+    },
+    {
+      "number": 546,
+      "cohort": "early",
+      "merged_at": "2026-11-28T03:10:45Z",
+      "opened_at": "2026-11-28T00:08:08Z",
+      "next_release_tag": "v0.9.1",
+      "next_release_created_at": "2026-11-28T05:07:42Z",
+      "next_release_published_at": "2026-11-28T05:32:05Z",
+      "next_release_wait_minutes": 141.333333
+    },
+    {
+      "number": 573,
+      "cohort": "early",
+      "merged_at": "2026-11-28T03:24:25Z",
+      "opened_at": "2026-11-28T03:08:36Z",
+      "next_release_tag": "v0.9.1",
+      "next_release_created_at": "2026-11-28T05:07:42Z",
+      "next_release_published_at": "2026-11-28T05:32:05Z",
+      "next_release_wait_minutes": 127.666667
+    },
+    {
+      "number": 574,
+      "cohort": "early",
+      "merged_at": "2026-11-28T03:26:39Z",
+      "opened_at": "2026-11-28T03:12:34Z",
+      "next_release_tag": "v0.9.1",
+      "next_release_created_at": "2026-11-28T05:07:42Z",
+      "next_release_published_at": "2026-11-28T05:32:05Z",
+      "next_release_wait_minutes": 125.433333
+    },
+    {
+      "number": 577,
+      "cohort": "early",
+      "merged_at": "2026-11-28T04:32:37Z",
+      "opened_at": "2026-11-28T04:03:12Z",
+      "next_release_tag": "v0.9.1",
+      "next_release_created_at": "2026-11-28T05:07:42Z",
+      "next_release_published_at": "2026-11-28T05:32:05Z",
+      "next_release_wait_minutes": 59.466667
+    },
+    {
+      "number": 580,
+      "cohort": "early",
+      "merged_at": "2026-11-28T04:46:42Z",
+      "opened_at": "2026-11-28T04:42:31Z",
+      "next_release_tag": "v0.9.1",
+      "next_release_created_at": "2026-11-28T05:07:42Z",
+      "next_release_published_at": "2026-11-28T05:32:05Z",
+      "next_release_wait_minutes": 45.383333
+    },
+    {
+      "number": 572,
+      "cohort": "early",
+      "merged_at": "2026-11-28T04:47:12Z",
+      "opened_at": "2026-11-28T03:08:06Z",
+      "next_release_tag": "v0.9.1",
+      "next_release_created_at": "2026-11-28T05:07:42Z",
+      "next_release_published_at": "2026-11-28T05:32:05Z",
+      "next_release_wait_minutes": 44.883333
+    },
+    {
+      "number": 575,
+      "cohort": "early",
+      "merged_at": "2026-11-28T04:55:11Z",
+      "opened_at": "2026-11-28T03:22:38Z",
+      "next_release_tag": "v0.9.1",
+      "next_release_created_at": "2026-11-28T05:07:42Z",
+      "next_release_published_at": "2026-11-28T05:32:05Z",
+      "next_release_wait_minutes": 36.9
+    },
+    {
+      "number": 582,
+      "cohort": "early",
+      "merged_at": "2026-11-28T05:06:09Z",
+      "opened_at": "2026-11-28T05:01:20Z",
+      "next_release_tag": "v0.9.1",
+      "next_release_created_at": "2026-11-28T05:07:42Z",
+      "next_release_published_at": "2026-11-28T05:32:05Z",
+      "next_release_wait_minutes": 25.933333
+    },
+    {
+      "number": 584,
+      "cohort": "early",
+      "merged_at": "2026-11-28T05:11:51Z",
+      "opened_at": "2026-11-28T05:08:26Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 180.466667
+    },
+    {
+      "number": 570,
+      "cohort": "early",
+      "merged_at": "2026-11-28T05:19:54Z",
+      "opened_at": "2026-11-28T02:59:38Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 172.416667
+    },
+    {
+      "number": 585,
+      "cohort": "early",
+      "merged_at": "2026-11-28T05:23:33Z",
+      "opened_at": "2026-11-28T05:10:12Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 168.766667
+    },
+    {
+      "number": 583,
+      "cohort": "early",
+      "merged_at": "2026-11-28T05:30:15Z",
+      "opened_at": "2026-11-28T05:05:08Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 162.066667
+    },
+    {
+      "number": 578,
+      "cohort": "early",
+      "merged_at": "2026-11-28T05:37:06Z",
+      "opened_at": "2026-11-28T04:14:48Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 155.216667
+    },
+    {
+      "number": 587,
+      "cohort": "early",
+      "merged_at": "2026-11-28T05:40:04Z",
+      "opened_at": "2026-11-28T05:35:46Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 152.25
+    },
+    {
+      "number": 592,
+      "cohort": "early",
+      "merged_at": "2026-11-28T06:02:46Z",
+      "opened_at": "2026-11-28T05:57:34Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 129.55
+    },
+    {
+      "number": 593,
+      "cohort": "early",
+      "merged_at": "2026-11-28T06:05:49Z",
+      "opened_at": "2026-11-28T06:00:36Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 126.5
+    },
+    {
+      "number": 588,
+      "cohort": "early",
+      "merged_at": "2026-11-28T06:16:06Z",
+      "opened_at": "2026-11-28T05:37:58Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 116.216667
+    },
+    {
+      "number": 594,
+      "cohort": "early",
+      "merged_at": "2026-11-28T06:22:35Z",
+      "opened_at": "2026-11-28T06:18:07Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 109.733333
+    },
+    {
+      "number": 595,
+      "cohort": "early",
+      "merged_at": "2026-11-28T06:24:10Z",
+      "opened_at": "2026-11-28T06:19:38Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 108.15
+    },
+    {
+      "number": 597,
+      "cohort": "early",
+      "merged_at": "2026-11-28T06:32:55Z",
+      "opened_at": "2026-11-28T06:31:04Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 99.4
+    },
+    {
+      "number": 563,
+      "cohort": "early",
+      "merged_at": "2026-11-28T06:33:21Z",
+      "opened_at": "2026-11-28T01:31:51Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 98.966667
+    },
+    {
+      "number": 596,
+      "cohort": "early",
+      "merged_at": "2026-11-28T06:34:42Z",
+      "opened_at": "2026-11-28T06:28:34Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 97.616667
+    },
+    {
+      "number": 598,
+      "cohort": "early",
+      "merged_at": "2026-11-28T06:39:04Z",
+      "opened_at": "2026-11-28T06:33:55Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 93.25
+    },
+    {
+      "number": 599,
+      "cohort": "early",
+      "merged_at": "2026-11-28T06:47:49Z",
+      "opened_at": "2026-11-28T06:37:02Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 84.5
+    },
+    {
+      "number": 608,
+      "cohort": "early",
+      "merged_at": "2026-11-28T07:27:10Z",
+      "opened_at": "2026-11-28T07:05:31Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 45.15
+    },
+    {
+      "number": 591,
+      "cohort": "early",
+      "merged_at": "2026-11-28T07:35:49Z",
+      "opened_at": "2026-11-28T05:55:54Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 36.5
+    },
+    {
+      "number": 604,
+      "cohort": "early",
+      "merged_at": "2026-11-28T07:35:49Z",
+      "opened_at": "2026-11-28T06:50:00Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 36.5
+    },
+    {
+      "number": 609,
+      "cohort": "early",
+      "merged_at": "2026-11-28T07:35:49Z",
+      "opened_at": "2026-11-28T07:06:26Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 36.5
+    },
+    {
+      "number": 576,
+      "cohort": "early",
+      "merged_at": "2026-11-28T07:46:12Z",
+      "opened_at": "2026-11-28T03:58:36Z",
+      "next_release_tag": "v0.10.0",
+      "next_release_created_at": "2026-11-28T07:51:11Z",
+      "next_release_published_at": "2026-11-28T08:12:19Z",
+      "next_release_wait_minutes": 26.116667
+    },
+    {
+      "number": 589,
+      "cohort": "early",
+      "merged_at": "2026-11-28T07:58:58Z",
+      "opened_at": "2026-11-28T05:38:24Z",
+      "next_release_tag": "v0.11.0",
+      "next_release_created_at": "2026-11-28T10:29:43Z",
+      "next_release_published_at": "2026-11-28T10:49:22Z",
+      "next_release_wait_minutes": 170.4
+    },
+    {
+      "number": 615,
+      "cohort": "early",
+      "merged_at": "2026-11-28T08:13:11Z",
+      "opened_at": "2026-11-28T08:07:56Z",
+      "next_release_tag": "v0.11.0",
+      "next_release_created_at": "2026-11-28T10:29:43Z",
+      "next_release_published_at": "2026-11-28T10:49:22Z",
+      "next_release_wait_minutes": 156.183333
+    },
+    {
+      "number": 612,
+      "cohort": "early",
+      "merged_at": "2026-11-28T08:23:25Z",
+      "opened_at": "2026-11-28T07:55:23Z",
+      "next_release_tag": "v0.11.0",
+      "next_release_created_at": "2026-11-28T10:29:43Z",
+      "next_release_published_at": "2026-11-28T10:49:22Z",
+      "next_release_wait_minutes": 145.95
+    },
+    {
+      "number": 620,
+      "cohort": "early",
+      "merged_at": "2026-11-28T08:39:55Z",
+      "opened_at": "2026-11-28T08:34:38Z",
+      "next_release_tag": "v0.11.0",
+      "next_release_created_at": "2026-11-28T10:29:43Z",
+      "next_release_published_at": "2026-11-28T10:49:22Z",
+      "next_release_wait_minutes": 129.45
+    },
+    {
+      "number": 616,
+      "cohort": "early",
+      "merged_at": "2026-11-28T08:42:23Z",
+      "opened_at": "2026-11-28T08:17:39Z",
+      "next_release_tag": "v0.11.0",
+      "next_release_created_at": "2026-11-28T10:29:43Z",
+      "next_release_published_at": "2026-11-28T10:49:22Z",
+      "next_release_wait_minutes": 126.983333
+    },
+    {
+      "number": 621,
+      "cohort": "early",
+      "merged_at": "2026-11-28T08:49:16Z",
+      "opened_at": "2026-11-28T08:37:04Z",
+      "next_release_tag": "v0.11.0",
+      "next_release_created_at": "2026-11-28T10:29:43Z",
+      "next_release_published_at": "2026-11-28T10:49:22Z",
+      "next_release_wait_minutes": 120.1
+    },
+    {
+      "number": 622,
+      "cohort": "early",
+      "merged_at": "2026-11-28T10:10:42Z",
+      "opened_at": "2026-11-28T08:53:51Z",
+      "next_release_tag": "v0.11.0",
+      "next_release_created_at": "2026-11-28T10:29:43Z",
+      "next_release_published_at": "2026-11-28T10:49:22Z",
+      "next_release_wait_minutes": 38.666667
+    },
+    {
+      "number": 602,
+      "cohort": "early",
+      "merged_at": "2026-11-28T10:11:27Z",
+      "opened_at": "2026-11-28T06:46:03Z",
+      "next_release_tag": "v0.11.0",
+      "next_release_created_at": "2026-11-28T10:29:43Z",
+      "next_release_published_at": "2026-11-28T10:49:22Z",
+      "next_release_wait_minutes": 37.916667
+    },
+    {
+      "number": 613,
+      "cohort": "early",
+      "merged_at": "2026-11-28T10:13:43Z",
+      "opened_at": "2026-11-28T07:58:30Z",
+      "next_release_tag": "v0.11.0",
+      "next_release_created_at": "2026-11-28T10:29:43Z",
+      "next_release_published_at": "2026-11-28T10:49:22Z",
+      "next_release_wait_minutes": 35.65
+    },
+    {
+      "number": 619,
+      "cohort": "early",
+      "merged_at": "2026-11-28T10:32:19Z",
+      "opened_at": "2026-11-28T08:33:55Z",
+      "next_release_tag": "v0.12.0",
+      "next_release_created_at": "2026-11-28T13:59:56Z",
+      "next_release_published_at": "2026-11-28T14:34:52Z",
+      "next_release_wait_minutes": 242.55
+    },
+    {
+      "number": 617,
+      "cohort": "early",
+      "merged_at": "2026-11-28T10:36:35Z",
+      "opened_at": "2026-11-28T08:18:26Z",
+      "next_release_tag": "v0.12.0",
+      "next_release_created_at": "2026-11-28T13:59:56Z",
+      "next_release_published_at": "2026-11-28T14:34:52Z",
+      "next_release_wait_minutes": 238.283333
+    },
+    {
+      "number": 634,
+      "cohort": "early",
+      "merged_at": "2026-11-28T10:39:06Z",
+      "opened_at": "2026-11-28T10:27:28Z",
+      "next_release_tag": "v0.12.0",
+      "next_release_created_at": "2026-11-28T13:59:56Z",
+      "next_release_published_at": "2026-11-28T14:34:52Z",
+      "next_release_wait_minutes": 235.766667
+    },
+    {
+      "number": 635,
+      "cohort": "early",
+      "merged_at": "2026-11-28T10:46:20Z",
+      "opened_at": "2026-11-28T10:42:50Z",
+      "next_release_tag": "v0.12.0",
+      "next_release_created_at": "2026-11-28T13:59:56Z",
+      "next_release_published_at": "2026-11-28T14:34:52Z",
+      "next_release_wait_minutes": 228.533333
+    },
+    {
+      "number": 654,
+      "cohort": "early",
+      "merged_at": "2026-11-28T13:23:48Z",
+      "opened_at": "2026-11-28T13:19:48Z",
+      "next_release_tag": "v0.12.0",
+      "next_release_created_at": "2026-11-28T13:59:56Z",
+      "next_release_published_at": "2026-11-28T14:34:52Z",
+      "next_release_wait_minutes": 71.066667
+    },
+    {
+      "number": 650,
+      "cohort": "early",
+      "merged_at": "2026-11-28T13:36:05Z",
+      "opened_at": "2026-11-28T11:16:14Z",
+      "next_release_tag": "v0.12.0",
+      "next_release_created_at": "2026-11-28T13:59:56Z",
+      "next_release_published_at": "2026-11-28T14:34:52Z",
+      "next_release_wait_minutes": 58.783333
+    },
+    {
+      "number": 618,
+      "cohort": "early",
+      "merged_at": "2026-11-28T13:36:53Z",
+      "opened_at": "2026-11-28T08:29:48Z",
+      "next_release_tag": "v0.12.0",
+      "next_release_created_at": "2026-11-28T13:59:56Z",
+      "next_release_published_at": "2026-11-28T14:34:52Z",
+      "next_release_wait_minutes": 57.983333
+    },
+    {
+      "number": 646,
+      "cohort": "early",
+      "merged_at": "2026-11-28T13:44:22Z",
+      "opened_at": "2026-11-28T10:55:19Z",
+      "next_release_tag": "v0.12.0",
+      "next_release_created_at": "2026-11-28T13:59:56Z",
+      "next_release_published_at": "2026-11-28T14:34:52Z",
+      "next_release_wait_minutes": 50.5
+    },
+    {
+      "number": 643,
+      "cohort": "early",
+      "merged_at": "2026-11-28T13:46:40Z",
+      "opened_at": "2026-11-28T10:50:28Z",
+      "next_release_tag": "v0.12.0",
+      "next_release_created_at": "2026-11-28T13:59:56Z",
+      "next_release_published_at": "2026-11-28T14:34:52Z",
+      "next_release_wait_minutes": 48.2
+    },
+    {
+      "number": 649,
+      "cohort": "early",
+      "merged_at": "2026-11-28T13:47:44Z",
+      "opened_at": "2026-11-28T11:06:39Z",
+      "next_release_tag": "v0.12.0",
+      "next_release_created_at": "2026-11-28T13:59:56Z",
+      "next_release_published_at": "2026-11-28T14:34:52Z",
+      "next_release_wait_minutes": 47.133333
+    },
+    {
+      "number": 623,
+      "cohort": "early",
+      "merged_at": "2026-11-28T14:04:23Z",
+      "opened_at": "2026-11-28T09:05:32Z",
+      "next_release_tag": "v0.13.0",
+      "next_release_created_at": "2026-11-28T16:26:35Z",
+      "next_release_published_at": "2026-11-28T16:51:33Z",
+      "next_release_wait_minutes": 167.166667
+    },
+    {
+      "number": 647,
+      "cohort": "early",
+      "merged_at": "2026-11-28T14:06:26Z",
+      "opened_at": "2026-11-28T10:55:43Z",
+      "next_release_tag": "v0.13.0",
+      "next_release_created_at": "2026-11-28T16:26:35Z",
+      "next_release_published_at": "2026-11-28T16:51:33Z",
+      "next_release_wait_minutes": 165.116667
+    },
+    {
+      "number": 657,
+      "cohort": "early",
+      "merged_at": "2026-11-28T14:55:42Z",
+      "opened_at": "2026-11-28T14:51:54Z",
+      "next_release_tag": "v0.13.0",
+      "next_release_created_at": "2026-11-28T16:26:35Z",
+      "next_release_published_at": "2026-11-28T16:51:33Z",
+      "next_release_wait_minutes": 115.85
+    },
+    {
+      "number": 656,
+      "cohort": "early",
+      "merged_at": "2026-11-28T14:57:31Z",
+      "opened_at": "2026-11-28T14:41:59Z",
+      "next_release_tag": "v0.13.0",
+      "next_release_created_at": "2026-11-28T16:26:35Z",
+      "next_release_published_at": "2026-11-28T16:51:33Z",
+      "next_release_wait_minutes": 114.033333
+    },
+    {
+      "number": 660,
+      "cohort": "early",
+      "merged_at": "2026-11-28T14:59:01Z",
+      "opened_at": "2026-11-28T14:55:51Z",
+      "next_release_tag": "v0.13.0",
+      "next_release_created_at": "2026-11-28T16:26:35Z",
+      "next_release_published_at": "2026-11-28T16:51:33Z",
+      "next_release_wait_minutes": 112.533333
+    },
+    {
+      "number": 665,
+      "cohort": "early",
+      "merged_at": "2026-11-28T15:41:11Z",
+      "opened_at": "2026-11-28T15:37:16Z",
+      "next_release_tag": "v0.13.0",
+      "next_release_created_at": "2026-11-28T16:26:35Z",
+      "next_release_published_at": "2026-11-28T16:51:33Z",
+      "next_release_wait_minutes": 70.366667
+    },
+    {
+      "number": 664,
+      "cohort": "early",
+      "merged_at": "2026-11-28T16:00:52Z",
+      "opened_at": "2026-11-28T15:24:29Z",
+      "next_release_tag": "v0.13.0",
+      "next_release_created_at": "2026-11-28T16:26:35Z",
+      "next_release_published_at": "2026-11-28T16:51:33Z",
+      "next_release_wait_minutes": 50.683333
+    },
+    {
+      "number": 666,
+      "cohort": "early",
+      "merged_at": "2026-11-28T16:02:33Z",
+      "opened_at": "2026-11-28T15:46:18Z",
+      "next_release_tag": "v0.13.0",
+      "next_release_created_at": "2026-11-28T16:26:35Z",
+      "next_release_published_at": "2026-11-28T16:51:33Z",
+      "next_release_wait_minutes": 49
+    },
+    {
+      "number": 671,
+      "cohort": "early",
+      "merged_at": "2026-11-28T16:14:40Z",
+      "opened_at": "2026-11-28T16:11:01Z",
+      "next_release_tag": "v0.13.0",
+      "next_release_created_at": "2026-11-28T16:26:35Z",
+      "next_release_published_at": "2026-11-28T16:51:33Z",
+      "next_release_wait_minutes": 36.883333
+    },
+    {
+      "number": 672,
+      "cohort": "early",
+      "merged_at": "2026-11-28T16:22:10Z",
+      "opened_at": "2026-11-28T16:18:24Z",
+      "next_release_tag": "v0.13.0",
+      "next_release_created_at": "2026-11-28T16:26:35Z",
+      "next_release_published_at": "2026-11-28T16:51:33Z",
+      "next_release_wait_minutes": 29.383333
+    },
+    {
+      "number": 651,
+      "cohort": "early",
+      "merged_at": "2026-11-28T16:30:02Z",
+      "opened_at": "2026-11-28T11:18:04Z",
+      "next_release_tag": "v0.14.0",
+      "next_release_created_at": "2026-11-28T18:15:35Z",
+      "next_release_published_at": "2026-11-28T18:37:32Z",
+      "next_release_wait_minutes": 127.5
+    },
+    {
+      "number": 661,
+      "cohort": "early",
+      "merged_at": "2026-11-28T16:34:32Z",
+      "opened_at": "2026-11-28T14:59:21Z",
+      "next_release_tag": "v0.14.0",
+      "next_release_created_at": "2026-11-28T18:15:35Z",
+      "next_release_published_at": "2026-11-28T18:37:32Z",
+      "next_release_wait_minutes": 123
+    },
+    {
+      "number": 677,
+      "cohort": "early",
+      "merged_at": "2026-11-28T17:09:26Z",
+      "opened_at": "2026-11-28T17:05:00Z",
+      "next_release_tag": "v0.14.0",
+      "next_release_created_at": "2026-11-28T18:15:35Z",
+      "next_release_published_at": "2026-11-28T18:37:32Z",
+      "next_release_wait_minutes": 88.1
+    },
+    {
+      "number": 673,
+      "cohort": "early",
+      "merged_at": "2026-11-28T17:20:18Z",
+      "opened_at": "2026-11-28T16:23:33Z",
+      "next_release_tag": "v0.14.0",
+      "next_release_created_at": "2026-11-28T18:15:35Z",
+      "next_release_published_at": "2026-11-28T18:37:32Z",
+      "next_release_wait_minutes": 77.233333
+    },
+    {
+      "number": 680,
+      "cohort": "early",
+      "merged_at": "2026-11-28T17:32:59Z",
+      "opened_at": "2026-11-28T17:30:03Z",
+      "next_release_tag": "v0.14.0",
+      "next_release_created_at": "2026-11-28T18:15:35Z",
+      "next_release_published_at": "2026-11-28T18:37:32Z",
+      "next_release_wait_minutes": 64.55
+    },
+    {
+      "number": 681,
+      "cohort": "early",
+      "merged_at": "2026-11-28T17:38:30Z",
+      "opened_at": "2026-11-28T17:34:17Z",
+      "next_release_tag": "v0.14.0",
+      "next_release_created_at": "2026-11-28T18:15:35Z",
+      "next_release_published_at": "2026-11-28T18:37:32Z",
+      "next_release_wait_minutes": 59.033333
+    },
+    {
+      "number": 675,
+      "cohort": "early",
+      "merged_at": "2026-11-28T18:04:54Z",
+      "opened_at": "2026-11-28T17:02:21Z",
+      "next_release_tag": "v0.14.0",
+      "next_release_created_at": "2026-11-28T18:15:35Z",
+      "next_release_published_at": "2026-11-28T18:37:32Z",
+      "next_release_wait_minutes": 32.633333
+    },
+    {
+      "number": 684,
+      "cohort": "early",
+      "merged_at": "2026-11-28T18:06:51Z",
+      "opened_at": "2026-11-28T18:03:30Z",
+      "next_release_tag": "v0.14.0",
+      "next_release_created_at": "2026-11-28T18:15:35Z",
+      "next_release_published_at": "2026-11-28T18:37:32Z",
+      "next_release_wait_minutes": 30.683333
+    },
+    {
+      "number": 679,
+      "cohort": "early",
+      "merged_at": "2026-11-28T18:23:01Z",
+      "opened_at": "2026-11-28T17:20:42Z",
+      "next_release_tag": "v0.15.0",
+      "next_release_created_at": "2026-11-28T22:00:26Z",
+      "next_release_published_at": "2026-11-28T22:20:09Z",
+      "next_release_wait_minutes": 237.133333
+    },
+    {
+      "number": 690,
+      "cohort": "early",
+      "merged_at": "2026-11-28T18:47:04Z",
+      "opened_at": "2026-11-28T18:43:48Z",
+      "next_release_tag": "v0.15.0",
+      "next_release_created_at": "2026-11-28T22:00:26Z",
+      "next_release_published_at": "2026-11-28T22:20:09Z",
+      "next_release_wait_minutes": 213.083333
+    },
+    {
+      "number": 676,
+      "cohort": "early",
+      "merged_at": "2026-11-28T18:52:46Z",
+      "opened_at": "2026-11-28T17:04:22Z",
+      "next_release_tag": "v0.15.0",
+      "next_release_created_at": "2026-11-28T22:00:26Z",
+      "next_release_published_at": "2026-11-28T22:20:09Z",
+      "next_release_wait_minutes": 207.383333
+    },
+    {
+      "number": 694,
+      "cohort": "early",
+      "merged_at": "2026-11-28T19:04:32Z",
+      "opened_at": "2026-11-28T19:00:45Z",
+      "next_release_tag": "v0.15.0",
+      "next_release_created_at": "2026-11-28T22:00:26Z",
+      "next_release_published_at": "2026-11-28T22:20:09Z",
+      "next_release_wait_minutes": 195.616667
+    },
+    {
+      "number": 692,
+      "cohort": "early",
+      "merged_at": "2026-11-28T19:10:43Z",
+      "opened_at": "2026-11-28T18:53:45Z",
+      "next_release_tag": "v0.15.0",
+      "next_release_created_at": "2026-11-28T22:00:26Z",
+      "next_release_published_at": "2026-11-28T22:20:09Z",
+      "next_release_wait_minutes": 189.433333
+    },
+    {
+      "number": 696,
+      "cohort": "early",
+      "merged_at": "2026-11-28T19:15:00Z",
+      "opened_at": "2026-11-28T19:11:15Z",
+      "next_release_tag": "v0.15.0",
+      "next_release_created_at": "2026-11-28T22:00:26Z",
+      "next_release_published_at": "2026-11-28T22:20:09Z",
+      "next_release_wait_minutes": 185.15
+    },
+    {
+      "number": 667,
+      "cohort": "early",
+      "merged_at": "2026-11-28T19:20:31Z",
+      "opened_at": "2026-11-28T16:01:15Z",
+      "next_release_tag": "v0.15.0",
+      "next_release_created_at": "2026-11-28T22:00:26Z",
+      "next_release_published_at": "2026-11-28T22:20:09Z",
+      "next_release_wait_minutes": 179.633333
+    },
+    {
+      "number": 701,
+      "cohort": "early",
+      "merged_at": "2026-11-28T21:52:20Z",
+      "opened_at": "2026-11-28T19:37:30Z",
+      "next_release_tag": "v0.15.0",
+      "next_release_created_at": "2026-11-28T22:00:26Z",
+      "next_release_published_at": "2026-11-28T22:20:09Z",
+      "next_release_wait_minutes": 27.816667
+    },
+    {
+      "number": 691,
+      "cohort": "early",
+      "merged_at": "2026-11-28T22:00:28Z",
+      "opened_at": "2026-11-28T18:53:13Z",
+      "next_release_tag": "v0.15.1",
+      "next_release_created_at": "2026-11-29T04:38:23Z",
+      "next_release_published_at": "2026-11-29T04:51:42Z",
+      "next_release_wait_minutes": 411.233333
+    },
+    {
+      "number": 695,
+      "cohort": "early",
+      "merged_at": "2026-11-28T22:00:49Z",
+      "opened_at": "2026-11-28T19:03:12Z",
+      "next_release_tag": "v0.15.1",
+      "next_release_created_at": "2026-11-29T04:38:23Z",
+      "next_release_published_at": "2026-11-29T04:51:42Z",
+      "next_release_wait_minutes": 410.883333
+    },
+    {
+      "number": 708,
+      "cohort": "early",
+      "merged_at": "2026-11-28T22:08:46Z",
+      "opened_at": "2026-11-28T21:54:11Z",
+      "next_release_tag": "v0.15.1",
+      "next_release_created_at": "2026-11-29T04:38:23Z",
+      "next_release_published_at": "2026-11-29T04:51:42Z",
+      "next_release_wait_minutes": 402.933333
+    },
+    {
+      "number": 711,
+      "cohort": "early",
+      "merged_at": "2026-11-28T23:37:30Z",
+      "opened_at": "2026-11-28T22:25:23Z",
+      "next_release_tag": "v0.15.1",
+      "next_release_created_at": "2026-11-29T04:38:23Z",
+      "next_release_published_at": "2026-11-29T04:51:42Z",
+      "next_release_wait_minutes": 314.2
+    },
+    {
+      "number": 710,
+      "cohort": "early",
+      "merged_at": "2026-11-28T23:44:08Z",
+      "opened_at": "2026-11-28T22:09:31Z",
+      "next_release_tag": "v0.15.1",
+      "next_release_created_at": "2026-11-29T04:38:23Z",
+      "next_release_published_at": "2026-11-29T04:51:42Z",
+      "next_release_wait_minutes": 307.566667
+    },
+    {
+      "number": 713,
+      "cohort": "later",
+      "merged_at": "2026-11-29T01:17:07Z",
+      "opened_at": "2026-11-28T23:46:07Z",
+      "next_release_tag": "v0.15.1",
+      "next_release_created_at": "2026-11-29T04:38:23Z",
+      "next_release_published_at": "2026-11-29T04:51:42Z",
+      "next_release_wait_minutes": 214.583333
+    },
+    {
+      "number": 718,
+      "cohort": "later",
+      "merged_at": "2026-11-29T04:38:13Z",
+      "opened_at": "2026-11-29T01:17:30Z",
+      "next_release_tag": "v0.15.1",
+      "next_release_created_at": "2026-11-29T04:38:23Z",
+      "next_release_published_at": "2026-11-29T04:51:42Z",
+      "next_release_wait_minutes": 13.483333
+    },
+    {
+      "number": 712,
+      "cohort": "later",
+      "merged_at": "2026-11-29T04:38:24Z",
+      "opened_at": "2026-11-28T22:25:50Z",
+      "next_release_tag": "v0.16.0",
+      "next_release_created_at": "2026-11-29T15:03:52Z",
+      "next_release_published_at": "2026-11-29T15:32:13Z",
+      "next_release_wait_minutes": 653.816667
+    },
+    {
+      "number": 733,
+      "cohort": "later",
+      "merged_at": "2026-11-29T05:02:09Z",
+      "opened_at": "2026-11-29T04:57:57Z",
+      "next_release_tag": "v0.16.0",
+      "next_release_created_at": "2026-11-29T15:03:52Z",
+      "next_release_published_at": "2026-11-29T15:32:13Z",
+      "next_release_wait_minutes": 630.066667
+    },
+    {
+      "number": 734,
+      "cohort": "later",
+      "merged_at": "2026-11-29T05:06:40Z",
+      "opened_at": "2026-11-29T05:06:36Z",
+      "next_release_tag": "v0.16.0",
+      "next_release_created_at": "2026-11-29T15:03:52Z",
+      "next_release_published_at": "2026-11-29T15:32:13Z",
+      "next_release_wait_minutes": 625.55
+    },
+    {
+      "number": 735,
+      "cohort": "later",
+      "merged_at": "2026-11-29T05:32:34Z",
+      "opened_at": "2026-11-29T05:32:29Z",
+      "next_release_tag": "v0.16.0",
+      "next_release_created_at": "2026-11-29T15:03:52Z",
+      "next_release_published_at": "2026-11-29T15:32:13Z",
+      "next_release_wait_minutes": 599.65
+    },
+    {
+      "number": 744,
+      "cohort": "later",
+      "merged_at": "2026-11-29T11:47:19Z",
+      "opened_at": "2026-11-29T11:47:13Z",
+      "next_release_tag": "v0.16.0",
+      "next_release_created_at": "2026-11-29T15:03:52Z",
+      "next_release_published_at": "2026-11-29T15:32:13Z",
+      "next_release_wait_minutes": 224.9
+    },
+    {
+      "number": 745,
+      "cohort": "later",
+      "merged_at": "2026-11-29T12:15:54Z",
+      "opened_at": "2026-11-29T12:15:50Z",
+      "next_release_tag": "v0.16.0",
+      "next_release_created_at": "2026-11-29T15:03:52Z",
+      "next_release_published_at": "2026-11-29T15:32:13Z",
+      "next_release_wait_minutes": 196.316667
+    },
+    {
+      "number": 748,
+      "cohort": "later",
+      "merged_at": "2026-11-29T13:36:17Z",
+      "opened_at": "2026-11-29T13:36:11Z",
+      "next_release_tag": "v0.16.0",
+      "next_release_created_at": "2026-11-29T15:03:52Z",
+      "next_release_published_at": "2026-11-29T15:32:13Z",
+      "next_release_wait_minutes": 115.933333
+    },
+    {
+      "number": 750,
+      "cohort": "later",
+      "merged_at": "2026-11-29T15:01:16Z",
+      "opened_at": "2026-11-29T15:01:11Z",
+      "next_release_tag": "v0.16.0",
+      "next_release_created_at": "2026-11-29T15:03:52Z",
+      "next_release_published_at": "2026-11-29T15:32:13Z",
+      "next_release_wait_minutes": 30.95
+    },
+    {
+      "number": 751,
+      "cohort": "later",
+      "merged_at": "2026-11-29T15:03:53Z",
+      "opened_at": "2026-11-29T15:01:44Z",
+      "next_release_tag": "v0.16.1",
+      "next_release_created_at": "2026-11-29T15:42:07Z",
+      "next_release_published_at": "2026-11-29T15:55:04Z",
+      "next_release_wait_minutes": 51.183333
+    },
+    {
+      "number": 749,
+      "cohort": "later",
+      "merged_at": "2026-11-29T15:04:34Z",
+      "opened_at": "2026-11-29T14:57:12Z",
+      "next_release_tag": "v0.16.1",
+      "next_release_created_at": "2026-11-29T15:42:07Z",
+      "next_release_published_at": "2026-11-29T15:55:04Z",
+      "next_release_wait_minutes": 50.5
+    },
+    {
+      "number": 768,
+      "cohort": "later",
+      "merged_at": "2026-11-29T15:27:36Z",
+      "opened_at": "2026-11-29T15:27:31Z",
+      "next_release_tag": "v0.16.1",
+      "next_release_created_at": "2026-11-29T15:42:07Z",
+      "next_release_published_at": "2026-11-29T15:55:04Z",
+      "next_release_wait_minutes": 27.466667
+    },
+    {
+      "number": 770,
+      "cohort": "later",
+      "merged_at": "2026-11-29T15:42:08Z",
+      "opened_at": "2026-11-29T15:39:37Z",
+      "next_release_tag": "v0.16.2",
+      "next_release_created_at": "2026-11-29T17:51:29Z",
+      "next_release_published_at": "2026-11-29T18:09:16Z",
+      "next_release_wait_minutes": 147.133333
+    },
+    {
+      "number": 769,
+      "cohort": "later",
+      "merged_at": "2026-11-29T15:43:01Z",
+      "opened_at": "2026-11-29T15:39:13Z",
+      "next_release_tag": "v0.16.2",
+      "next_release_created_at": "2026-11-29T17:51:29Z",
+      "next_release_published_at": "2026-11-29T18:09:16Z",
+      "next_release_wait_minutes": 146.25
+    },
+    {
+      "number": 774,
+      "cohort": "later",
+      "merged_at": "2026-11-29T15:53:54Z",
+      "opened_at": "2026-11-29T15:53:50Z",
+      "next_release_tag": "v0.16.2",
+      "next_release_created_at": "2026-11-29T17:51:29Z",
+      "next_release_published_at": "2026-11-29T18:09:16Z",
+      "next_release_wait_minutes": 135.366667
+    },
+    {
+      "number": 777,
+      "cohort": "later",
+      "merged_at": "2026-11-29T16:49:36Z",
+      "opened_at": "2026-11-29T16:49:32Z",
+      "next_release_tag": "v0.16.2",
+      "next_release_created_at": "2026-11-29T17:51:29Z",
+      "next_release_published_at": "2026-11-29T18:09:16Z",
+      "next_release_wait_minutes": 79.666667
+    },
+    {
+      "number": 778,
+      "cohort": "later",
+      "merged_at": "2026-11-29T17:14:43Z",
+      "opened_at": "2026-11-29T17:14:39Z",
+      "next_release_tag": "v0.16.2",
+      "next_release_created_at": "2026-11-29T17:51:29Z",
+      "next_release_published_at": "2026-11-29T18:09:16Z",
+      "next_release_wait_minutes": 54.55
+    },
+    {
+      "number": 771,
+      "cohort": "later",
+      "merged_at": "2026-11-29T17:49:55Z",
+      "opened_at": "2026-11-29T15:39:42Z",
+      "next_release_tag": "v0.16.2",
+      "next_release_created_at": "2026-11-29T17:51:29Z",
+      "next_release_published_at": "2026-11-29T18:09:16Z",
+      "next_release_wait_minutes": 19.35
+    },
+    {
+      "number": 779,
+      "cohort": "later",
+      "merged_at": "2026-11-29T17:51:30Z",
+      "opened_at": "2026-11-29T17:50:20Z",
+      "next_release_tag": "v0.17.0",
+      "next_release_created_at": "2026-11-29T19:49:29Z",
+      "next_release_published_at": "2026-11-29T20:13:34Z",
+      "next_release_wait_minutes": 142.066667
+    },
+    {
+      "number": 790,
+      "cohort": "later",
+      "merged_at": "2026-11-29T18:41:55Z",
+      "opened_at": "2026-11-29T18:41:50Z",
+      "next_release_tag": "v0.17.0",
+      "next_release_created_at": "2026-11-29T19:49:29Z",
+      "next_release_published_at": "2026-11-29T20:13:34Z",
+      "next_release_wait_minutes": 91.65
+    },
+    {
+      "number": 791,
+      "cohort": "later",
+      "merged_at": "2026-11-29T19:10:54Z",
+      "opened_at": "2026-11-29T19:10:49Z",
+      "next_release_tag": "v0.17.0",
+      "next_release_created_at": "2026-11-29T19:49:29Z",
+      "next_release_published_at": "2026-11-29T20:13:34Z",
+      "next_release_wait_minutes": 62.666667
+    },
+    {
+      "number": 795,
+      "cohort": "later",
+      "merged_at": "2026-11-29T19:38:49Z",
+      "opened_at": "2026-11-29T19:38:45Z",
+      "next_release_tag": "v0.17.0",
+      "next_release_created_at": "2026-11-29T19:49:29Z",
+      "next_release_published_at": "2026-11-29T20:13:34Z",
+      "next_release_wait_minutes": 34.75
+    },
+    {
+      "number": 799,
+      "cohort": "later",
+      "merged_at": "2026-11-29T19:49:30Z",
+      "opened_at": "2026-11-29T19:47:44Z",
+      "next_release_tag": "v0.18.0",
+      "next_release_created_at": "2026-11-29T20:22:13Z",
+      "next_release_published_at": "2026-11-29T20:56:48Z",
+      "next_release_wait_minutes": 67.3
+    },
+    {
+      "number": 800,
+      "cohort": "later",
+      "merged_at": "2026-11-29T19:59:59Z",
+      "opened_at": "2026-11-29T19:59:55Z",
+      "next_release_tag": "v0.18.0",
+      "next_release_created_at": "2026-11-29T20:22:13Z",
+      "next_release_published_at": "2026-11-29T20:56:48Z",
+      "next_release_wait_minutes": 56.816667
+    },
+    {
+      "number": 808,
+      "cohort": "later",
+      "merged_at": "2026-11-29T20:22:14Z",
+      "opened_at": "2026-11-29T20:20:56Z",
+      "next_release_tag": "v0.18.1",
+      "next_release_created_at": "2026-11-29T21:23:29Z",
+      "next_release_published_at": "2026-11-29T21:39:19Z",
+      "next_release_wait_minutes": 77.083333
+    },
+    {
+      "number": 812,
+      "cohort": "later",
+      "merged_at": "2026-11-29T21:20:34Z",
+      "opened_at": "2026-11-29T20:53:52Z",
+      "next_release_tag": "v0.18.1",
+      "next_release_created_at": "2026-11-29T21:23:29Z",
+      "next_release_published_at": "2026-11-29T21:39:19Z",
+      "next_release_wait_minutes": 18.75
+    },
+    {
+      "number": 815,
+      "cohort": "later",
+      "merged_at": "2026-11-29T21:23:30Z",
+      "opened_at": "2026-11-29T21:20:57Z",
+      "next_release_tag": "v0.18.2",
+      "next_release_created_at": "2026-11-29T22:21:01Z",
+      "next_release_published_at": "2026-11-29T22:34:59Z",
+      "next_release_wait_minutes": 71.483333
+    },
+    {
+      "number": 818,
+      "cohort": "later",
+      "merged_at": "2026-11-29T22:20:00Z",
+      "opened_at": "2026-11-29T21:37:25Z",
+      "next_release_tag": "v0.18.2",
+      "next_release_created_at": "2026-11-29T22:21:01Z",
+      "next_release_published_at": "2026-11-29T22:34:59Z",
+      "next_release_wait_minutes": 14.983333
+    },
+    {
+      "number": 822,
+      "cohort": "later",
+      "merged_at": "2026-11-29T22:21:02Z",
+      "opened_at": "2026-11-29T22:20:26Z",
+      "next_release_tag": "v0.20.0",
+      "next_release_created_at": "2026-11-30T00:00:24Z",
+      "next_release_published_at": "2026-11-30T00:20:43Z",
+      "next_release_wait_minutes": 119.683333
+    },
+    {
+      "number": 827,
+      "cohort": "later",
+      "merged_at": "2026-11-29T23:04:03Z",
+      "opened_at": "2026-11-29T23:03:59Z",
+      "next_release_tag": "v0.20.0",
+      "next_release_created_at": "2026-11-30T00:00:24Z",
+      "next_release_published_at": "2026-11-30T00:20:43Z",
+      "next_release_wait_minutes": 76.666667
+    },
+    {
+      "number": 828,
+      "cohort": "later",
+      "merged_at": "2026-11-29T23:06:30Z",
+      "opened_at": "2026-11-29T23:04:27Z",
+      "next_release_tag": "v0.20.0",
+      "next_release_created_at": "2026-11-30T00:00:24Z",
+      "next_release_published_at": "2026-11-30T00:20:43Z",
+      "next_release_wait_minutes": 74.216667
+    },
+    {
+      "number": 833,
+      "cohort": "later",
+      "merged_at": "2026-11-29T23:58:22Z",
+      "opened_at": "2026-11-29T23:58:18Z",
+      "next_release_tag": "v0.20.0",
+      "next_release_created_at": "2026-11-30T00:00:24Z",
+      "next_release_published_at": "2026-11-30T00:20:43Z",
+      "next_release_wait_minutes": 22.35
+    },
+    {
+      "number": 834,
+      "cohort": "later",
+      "merged_at": "2026-11-30T00:00:25Z",
+      "opened_at": "2026-11-29T23:59:38Z",
+      "next_release_tag": "v0.21.0",
+      "next_release_created_at": "2026-11-30T01:27:40Z",
+      "next_release_published_at": "2026-11-30T01:50:28Z",
+      "next_release_wait_minutes": 110.05
+    },
+    {
+      "number": 840,
+      "cohort": "later",
+      "merged_at": "2026-11-30T00:31:38Z",
+      "opened_at": "2026-11-30T00:26:28Z",
+      "next_release_tag": "v0.21.0",
+      "next_release_created_at": "2026-11-30T01:27:40Z",
+      "next_release_published_at": "2026-11-30T01:50:28Z",
+      "next_release_wait_minutes": 78.833333
+    },
+    {
+      "number": 849,
+      "cohort": "later",
+      "merged_at": "2026-11-30T01:26:18Z",
+      "opened_at": "2026-11-30T01:26:13Z",
+      "next_release_tag": "v0.21.0",
+      "next_release_created_at": "2026-11-30T01:27:40Z",
+      "next_release_published_at": "2026-11-30T01:50:28Z",
+      "next_release_wait_minutes": 24.166667
+    },
+    {
+      "number": 850,
+      "cohort": "later",
+      "merged_at": "2026-11-30T01:27:41Z",
+      "opened_at": "2026-11-30T01:26:45Z",
+      "next_release_tag": "v0.22.0",
+      "next_release_created_at": "2026-11-30T04:21:50Z",
+      "next_release_published_at": "2026-11-30T04:37:35Z",
+      "next_release_wait_minutes": 189.9
+    },
+    {
+      "number": 857,
+      "cohort": "later",
+      "merged_at": "2026-11-30T02:00:09Z",
+      "opened_at": "2026-11-30T01:55:19Z",
+      "next_release_tag": "v0.22.0",
+      "next_release_created_at": "2026-11-30T04:21:50Z",
+      "next_release_published_at": "2026-11-30T04:37:35Z",
+      "next_release_wait_minutes": 157.433333
+    },
+    {
+      "number": 859,
+      "cohort": "later",
+      "merged_at": "2026-11-30T02:56:50Z",
+      "opened_at": "2026-11-30T02:56:46Z",
+      "next_release_tag": "v0.22.0",
+      "next_release_created_at": "2026-11-30T04:21:50Z",
+      "next_release_published_at": "2026-11-30T04:37:35Z",
+      "next_release_wait_minutes": 100.75
+    },
+    {
+      "number": 866,
+      "cohort": "later",
+      "merged_at": "2026-11-30T03:25:43Z",
+      "opened_at": "2026-11-30T03:25:39Z",
+      "next_release_tag": "v0.22.0",
+      "next_release_created_at": "2026-11-30T04:21:50Z",
+      "next_release_published_at": "2026-11-30T04:37:35Z",
+      "next_release_wait_minutes": 71.866667
+    },
+    {
+      "number": 873,
+      "cohort": "later",
+      "merged_at": "2026-11-30T03:53:02Z",
+      "opened_at": "2026-11-30T03:52:57Z",
+      "next_release_tag": "v0.22.0",
+      "next_release_created_at": "2026-11-30T04:21:50Z",
+      "next_release_published_at": "2026-11-30T04:37:35Z",
+      "next_release_wait_minutes": 44.55
+    },
+    {
+      "number": 874,
+      "cohort": "later",
+      "merged_at": "2026-11-30T04:18:39Z",
+      "opened_at": "2026-11-30T04:18:33Z",
+      "next_release_tag": "v0.22.0",
+      "next_release_created_at": "2026-11-30T04:21:50Z",
+      "next_release_published_at": "2026-11-30T04:37:35Z",
+      "next_release_wait_minutes": 18.933333
+    },
+    {
+      "number": 860,
+      "cohort": "later",
+      "merged_at": "2026-11-30T04:21:51Z",
+      "opened_at": "2026-11-30T02:57:14Z",
+      "next_release_tag": "v0.23.0",
+      "next_release_created_at": "2026-11-30T10:10:23Z",
+      "next_release_published_at": "2026-11-30T10:32:33Z",
+      "next_release_wait_minutes": 370.7
+    },
+    {
+      "number": 900,
+      "cohort": "later",
+      "merged_at": "2026-11-30T09:39:45Z",
+      "opened_at": "2026-11-30T09:39:40Z",
+      "next_release_tag": "v0.23.0",
+      "next_release_created_at": "2026-11-30T10:10:23Z",
+      "next_release_published_at": "2026-11-30T10:32:33Z",
+      "next_release_wait_minutes": 52.8
+    },
+    {
+      "number": 901,
+      "cohort": "later",
+      "merged_at": "2026-11-30T10:10:24Z",
+      "opened_at": "2026-11-30T09:40:12Z",
+      "next_release_tag": "v0.24.0",
+      "next_release_created_at": "2026-11-30T11:59:12Z",
+      "next_release_published_at": "2026-11-30T12:14:04Z",
+      "next_release_wait_minutes": 123.666667
+    },
+    {
+      "number": 902,
+      "cohort": "later",
+      "merged_at": "2026-11-30T10:11:16Z",
+      "opened_at": "2026-11-30T10:11:10Z",
+      "next_release_tag": "v0.24.0",
+      "next_release_created_at": "2026-11-30T11:59:12Z",
+      "next_release_published_at": "2026-11-30T12:14:04Z",
+      "next_release_wait_minutes": 122.8
+    },
+    {
+      "number": 889,
+      "cohort": "later",
+      "merged_at": "2026-11-30T10:46:33Z",
+      "opened_at": "2026-11-30T06:53:24Z",
+      "next_release_tag": "v0.24.0",
+      "next_release_created_at": "2026-11-30T11:59:12Z",
+      "next_release_published_at": "2026-11-30T12:14:04Z",
+      "next_release_wait_minutes": 87.516667
+    },
+    {
+      "number": 910,
+      "cohort": "later",
+      "merged_at": "2026-11-30T11:33:21Z",
+      "opened_at": "2026-11-30T11:33:17Z",
+      "next_release_tag": "v0.24.0",
+      "next_release_created_at": "2026-11-30T11:59:12Z",
+      "next_release_published_at": "2026-11-30T12:14:04Z",
+      "next_release_wait_minutes": 40.716667
+    },
+    {
+      "number": 911,
+      "cohort": "later",
+      "merged_at": "2026-11-30T11:59:13Z",
+      "opened_at": "2026-11-30T11:33:50Z",
+      "next_release_tag": "v0.25.0",
+      "next_release_created_at": "2026-11-30T12:46:25Z",
+      "next_release_published_at": "2026-11-30T13:01:29Z",
+      "next_release_wait_minutes": 62.266667
+    },
+    {
+      "number": 916,
+      "cohort": "later",
+      "merged_at": "2026-11-30T12:02:44Z",
+      "opened_at": "2026-11-30T12:02:38Z",
+      "next_release_tag": "v0.25.0",
+      "next_release_created_at": "2026-11-30T12:46:25Z",
+      "next_release_published_at": "2026-11-30T13:01:29Z",
+      "next_release_wait_minutes": 58.75
+    },
+    {
+      "number": 918,
+      "cohort": "later",
+      "merged_at": "2026-11-30T12:46:26Z",
+      "opened_at": "2026-11-30T12:16:38Z",
+      "next_release_tag": "v0.26.0",
+      "next_release_created_at": "2026-11-30T14:12:29Z",
+      "next_release_published_at": "2026-11-30T16:41:31Z",
+      "next_release_wait_minutes": 235.083333
+    },
+    {
+      "number": 919,
+      "cohort": "later",
+      "merged_at": "2026-11-30T12:46:46Z",
+      "opened_at": "2026-11-30T12:46:41Z",
+      "next_release_tag": "v0.26.0",
+      "next_release_created_at": "2026-11-30T14:12:29Z",
+      "next_release_published_at": "2026-11-30T16:41:31Z",
+      "next_release_wait_minutes": 234.75
+    },
+    {
+      "number": 922,
+      "cohort": "later",
+      "merged_at": "2026-11-30T13:16:13Z",
+      "opened_at": "2026-11-30T13:16:08Z",
+      "next_release_tag": "v0.26.0",
+      "next_release_created_at": "2026-11-30T14:12:29Z",
+      "next_release_published_at": "2026-11-30T16:41:31Z",
+      "next_release_wait_minutes": 205.3
+    },
+    {
+      "number": 927,
+      "cohort": "later",
+      "merged_at": "2026-11-30T13:46:31Z",
+      "opened_at": "2026-11-30T13:46:26Z",
+      "next_release_tag": "v0.26.0",
+      "next_release_created_at": "2026-11-30T14:12:29Z",
+      "next_release_published_at": "2026-11-30T16:41:31Z",
+      "next_release_wait_minutes": 175
+    },
+    {
+      "number": 920,
+      "cohort": "later",
+      "merged_at": "2026-11-30T14:12:30Z",
+      "opened_at": "2026-11-30T12:47:04Z",
+      "next_release_tag": "v0.27.0",
+      "next_release_created_at": "2026-11-30T18:58:17Z",
+      "next_release_published_at": "2026-11-30T19:16:35Z",
+      "next_release_wait_minutes": 304.083333
+    },
+    {
+      "number": 930,
+      "cohort": "later",
+      "merged_at": "2026-11-30T15:38:42Z",
+      "opened_at": "2026-11-30T14:55:54Z",
+      "next_release_tag": "v0.27.0",
+      "next_release_created_at": "2026-11-30T18:58:17Z",
+      "next_release_published_at": "2026-11-30T19:16:35Z",
+      "next_release_wait_minutes": 217.883333
+    },
+    {
+      "number": 937,
+      "cohort": "later",
+      "merged_at": "2026-11-30T17:32:40Z",
+      "opened_at": "2026-11-30T17:32:34Z",
+      "next_release_tag": "v0.27.0",
+      "next_release_created_at": "2026-11-30T18:58:17Z",
+      "next_release_published_at": "2026-11-30T19:16:35Z",
+      "next_release_wait_minutes": 103.916667
+    },
+    {
+      "number": 939,
+      "cohort": "later",
+      "merged_at": "2026-11-30T18:02:30Z",
+      "opened_at": "2026-11-30T18:02:26Z",
+      "next_release_tag": "v0.27.0",
+      "next_release_created_at": "2026-11-30T18:58:17Z",
+      "next_release_published_at": "2026-11-30T19:16:35Z",
+      "next_release_wait_minutes": 74.083333
+    },
+    {
+      "number": 940,
+      "cohort": "later",
+      "merged_at": "2026-11-30T18:32:52Z",
+      "opened_at": "2026-11-30T18:32:47Z",
+      "next_release_tag": "v0.27.0",
+      "next_release_created_at": "2026-11-30T18:58:17Z",
+      "next_release_published_at": "2026-11-30T19:16:35Z",
+      "next_release_wait_minutes": 43.716667
+    },
+    {
+      "number": 938,
+      "cohort": "later",
+      "merged_at": "2026-11-30T18:58:18Z",
+      "opened_at": "2026-11-30T17:33:08Z",
+      "next_release_tag": "v0.28.0",
+      "next_release_created_at": "2026-11-30T22:29:01Z",
+      "next_release_published_at": "2026-11-30T22:44:23Z",
+      "next_release_wait_minutes": 226.083333
+    },
+    {
+      "number": 942,
+      "cohort": "later",
+      "merged_at": "2026-11-30T20:54:35Z",
+      "opened_at": "2026-11-30T19:34:29Z",
+      "next_release_tag": "v0.28.0",
+      "next_release_created_at": "2026-11-30T22:29:01Z",
+      "next_release_published_at": "2026-11-30T22:44:23Z",
+      "next_release_wait_minutes": 109.8
+    },
+    {
+      "number": 950,
+      "cohort": "later",
+      "merged_at": "2026-11-30T21:26:39Z",
+      "opened_at": "2026-11-30T21:12:38Z",
+      "next_release_tag": "v0.28.0",
+      "next_release_created_at": "2026-11-30T22:29:01Z",
+      "next_release_published_at": "2026-11-30T22:44:23Z",
+      "next_release_wait_minutes": 77.733333
+    },
+    {
+      "number": 947,
+      "cohort": "later",
+      "merged_at": "2026-11-30T22:29:02Z",
+      "opened_at": "2026-11-30T21:06:17Z",
+      "next_release_tag": "v0.29.0",
+      "next_release_created_at": "2026-12-01T01:15:12Z",
+      "next_release_published_at": "2026-12-01T01:30:54Z",
+      "next_release_wait_minutes": 181.866667
+    },
+    {
+      "number": 951,
+      "cohort": "later",
+      "merged_at": "2026-12-01T01:03:59Z",
+      "opened_at": "2026-11-30T21:20:34Z",
+      "next_release_tag": "v0.29.0",
+      "next_release_created_at": "2026-12-01T01:15:12Z",
+      "next_release_published_at": "2026-12-01T01:30:54Z",
+      "next_release_wait_minutes": 26.916667
+    },
+    {
+      "number": 982,
+      "cohort": "later",
+      "merged_at": "2026-12-01T01:15:14Z",
+      "opened_at": "2026-12-01T01:04:32Z",
+      "next_release_tag": "v0.29.1",
+      "next_release_created_at": "2026-12-01T02:19:16Z",
+      "next_release_published_at": "2026-12-01T02:36:43Z",
+      "next_release_wait_minutes": 81.483333
+    },
+    {
+      "number": 984,
+      "cohort": "later",
+      "merged_at": "2026-12-01T02:08:21Z",
+      "opened_at": "2026-12-01T01:46:48Z",
+      "next_release_tag": "v0.29.1",
+      "next_release_created_at": "2026-12-01T02:19:16Z",
+      "next_release_published_at": "2026-12-01T02:36:43Z",
+      "next_release_wait_minutes": 28.366667
+    },
+    {
+      "number": 985,
+      "cohort": "later",
+      "merged_at": "2026-12-01T02:19:18Z",
+      "opened_at": "2026-12-01T02:08:52Z",
+      "next_release_tag": "v0.29.2",
+      "next_release_created_at": "2026-12-01T02:50:33Z",
+      "next_release_published_at": "2026-12-01T03:12:18Z",
+      "next_release_wait_minutes": 53
+    },
+    {
+      "number": 987,
+      "cohort": "later",
+      "merged_at": "2026-12-01T02:39:26Z",
+      "opened_at": "2026-12-01T02:23:35Z",
+      "next_release_tag": "v0.29.2",
+      "next_release_created_at": "2026-12-01T02:50:33Z",
+      "next_release_published_at": "2026-12-01T03:12:18Z",
+      "next_release_wait_minutes": 32.866667
+    },
+    {
+      "number": 988,
+      "cohort": "later",
+      "merged_at": "2026-12-01T02:50:35Z",
+      "opened_at": "2026-12-01T02:39:56Z",
+      "next_release_tag": "v0.30.0",
+      "next_release_created_at": "2026-12-01T04:23:16Z",
+      "next_release_published_at": "2026-12-01T04:40:58Z",
+      "next_release_wait_minutes": 110.383333
+    },
+    {
+      "number": 989,
+      "cohort": "later",
+      "merged_at": "2026-12-01T04:10:12Z",
+      "opened_at": "2026-12-01T02:54:36Z",
+      "next_release_tag": "v0.30.0",
+      "next_release_created_at": "2026-12-01T04:23:16Z",
+      "next_release_published_at": "2026-12-01T04:40:58Z",
+      "next_release_wait_minutes": 30.766667
+    },
+    {
+      "number": 991,
+      "cohort": "later",
+      "merged_at": "2026-12-01T04:23:18Z",
+      "opened_at": "2026-12-01T04:10:42Z",
+      "next_release_tag": "v0.31.0",
+      "next_release_created_at": "2026-12-01T07:25:46Z",
+      "next_release_published_at": "2026-12-01T07:47:49Z",
+      "next_release_wait_minutes": 204.516667
+    },
+    {
+      "number": 994,
+      "cohort": "later",
+      "merged_at": "2026-12-01T05:23:43Z",
+      "opened_at": "2026-12-01T05:06:54Z",
+      "next_release_tag": "v0.31.0",
+      "next_release_created_at": "2026-12-01T07:25:46Z",
+      "next_release_published_at": "2026-12-01T07:47:49Z",
+      "next_release_wait_minutes": 144.1
+    },
+    {
+      "number": 995,
+      "cohort": "later",
+      "merged_at": "2026-12-01T07:25:47Z",
+      "opened_at": "2026-12-01T05:24:11Z",
+      "next_release_tag": "v0.31.1",
+      "next_release_created_at": "2026-12-01T08:35:44Z",
+      "next_release_published_at": "2026-12-01T08:59:21Z",
+      "next_release_wait_minutes": 93.566667
+    },
+    {
+      "number": 998,
+      "cohort": "later",
+      "merged_at": "2026-12-01T08:22:58Z",
+      "opened_at": "2026-12-01T07:53:24Z",
+      "next_release_tag": "v0.31.1",
+      "next_release_created_at": "2026-12-01T08:35:44Z",
+      "next_release_published_at": "2026-12-01T08:59:21Z",
+      "next_release_wait_minutes": 36.383333
+    },
+    {
+      "number": 999,
+      "cohort": "later",
+      "merged_at": "2026-12-01T08:35:46Z",
+      "opened_at": "2026-12-01T08:23:24Z",
+      "next_release_tag": "v0.31.2",
+      "next_release_created_at": "2026-12-01T10:32:28Z",
+      "next_release_published_at": "2026-12-01T10:52:51Z",
+      "next_release_wait_minutes": 137.083333
+    },
+    {
+      "number": 1002,
+      "cohort": "later",
+      "merged_at": "2026-12-01T10:22:47Z",
+      "opened_at": "2026-12-01T10:02:05Z",
+      "next_release_tag": "v0.31.2",
+      "next_release_created_at": "2026-12-01T10:32:28Z",
+      "next_release_published_at": "2026-12-01T10:52:51Z",
+      "next_release_wait_minutes": 30.066667
+    },
+    {
+      "number": 1003,
+      "cohort": "later",
+      "merged_at": "2026-12-01T10:32:29Z",
+      "opened_at": "2026-12-01T10:23:15Z",
+      "next_release_tag": "v0.31.4",
+      "next_release_created_at": "2026-12-01T12:53:01Z",
+      "next_release_published_at": "2026-12-01T13:14:20Z",
+      "next_release_wait_minutes": 161.85
+    },
+    {
+      "number": 1004,
+      "cohort": "later",
+      "merged_at": "2026-12-01T10:54:06Z",
+      "opened_at": "2026-12-01T10:38:52Z",
+      "next_release_tag": "v0.31.4",
+      "next_release_created_at": "2026-12-01T12:53:01Z",
+      "next_release_published_at": "2026-12-01T13:14:20Z",
+      "next_release_wait_minutes": 140.233333
+    },
+    {
+      "number": 1006,
+      "cohort": "later",
+      "merged_at": "2026-12-01T11:07:47Z",
+      "opened_at": "2026-12-01T10:55:30Z",
+      "next_release_tag": "v0.31.4",
+      "next_release_created_at": "2026-12-01T12:53:01Z",
+      "next_release_published_at": "2026-12-01T13:14:20Z",
+      "next_release_wait_minutes": 126.55
+    },
+    {
+      "number": 1008,
+      "cohort": "later",
+      "merged_at": "2026-12-01T12:42:30Z",
+      "opened_at": "2026-12-01T12:27:15Z",
+      "next_release_tag": "v0.31.4",
+      "next_release_created_at": "2026-12-01T12:53:01Z",
+      "next_release_published_at": "2026-12-01T13:14:20Z",
+      "next_release_wait_minutes": 31.833333
+    },
+    {
+      "number": 1009,
+      "cohort": "later",
+      "merged_at": "2026-12-01T12:53:02Z",
+      "opened_at": "2026-12-01T12:42:59Z",
+      "next_release_tag": "v0.31.5",
+      "next_release_created_at": "2026-12-01T13:26:58Z",
+      "next_release_published_at": "2026-12-01T13:59:26Z",
+      "next_release_wait_minutes": 66.4
+    },
+    {
+      "number": 1010,
+      "cohort": "later",
+      "merged_at": "2026-12-01T13:15:10Z",
+      "opened_at": "2026-12-01T12:59:53Z",
+      "next_release_tag": "v0.31.5",
+      "next_release_created_at": "2026-12-01T13:26:58Z",
+      "next_release_published_at": "2026-12-01T13:59:26Z",
+      "next_release_wait_minutes": 44.266667
+    },
+    {
+      "number": 1011,
+      "cohort": "later",
+      "merged_at": "2026-12-01T13:26:59Z",
+      "opened_at": "2026-12-01T13:16:53Z",
+      "next_release_tag": "v0.31.6",
+      "next_release_created_at": "2026-12-01T16:13:17Z",
+      "next_release_published_at": "2026-12-01T16:27:07Z",
+      "next_release_wait_minutes": 180.133333
+    },
+    {
+      "number": 1012,
+      "cohort": "later",
+      "merged_at": "2026-12-01T13:32:33Z",
+      "opened_at": "2026-12-01T13:19:53Z",
+      "next_release_tag": "v0.31.6",
+      "next_release_created_at": "2026-12-01T16:13:17Z",
+      "next_release_published_at": "2026-12-01T16:27:07Z",
+      "next_release_wait_minutes": 174.566667
+    },
+    {
+      "number": 1016,
+      "cohort": "later",
+      "merged_at": "2026-12-01T16:03:58Z",
+      "opened_at": "2026-12-01T15:48:44Z",
+      "next_release_tag": "v0.31.6",
+      "next_release_created_at": "2026-12-01T16:13:17Z",
+      "next_release_published_at": "2026-12-01T16:27:07Z",
+      "next_release_wait_minutes": 23.15
+    },
+    {
+      "number": 1017,
+      "cohort": "later",
+      "merged_at": "2026-12-01T16:13:19Z",
+      "opened_at": "2026-12-01T16:04:31Z",
+      "next_release_tag": "v0.32.0",
+      "next_release_created_at": "2026-12-01T19:34:57Z",
+      "next_release_published_at": "2026-12-01T19:58:03Z",
+      "next_release_wait_minutes": 224.733333
+    },
+    {
+      "number": 1020,
+      "cohort": "later",
+      "merged_at": "2026-12-01T19:23:28Z",
+      "opened_at": "2026-12-01T19:22:43Z",
+      "next_release_tag": "v0.32.0",
+      "next_release_created_at": "2026-12-01T19:34:57Z",
+      "next_release_published_at": "2026-12-01T19:58:03Z",
+      "next_release_wait_minutes": 34.583333
+    },
+    {
+      "number": 1021,
+      "cohort": "later",
+      "merged_at": "2026-12-01T19:34:58Z",
+      "opened_at": "2026-12-01T19:24:01Z",
+      "next_release_tag": "v0.32.1",
+      "next_release_created_at": "2026-12-02T00:01:14Z",
+      "next_release_published_at": "2026-12-02T00:14:02Z",
+      "next_release_wait_minutes": 279.066667
+    },
+    {
+      "number": 1025,
+      "cohort": "later",
+      "merged_at": "2026-12-01T23:49:28Z",
+      "opened_at": "2026-12-01T23:35:07Z",
+      "next_release_tag": "v0.32.1",
+      "next_release_created_at": "2026-12-02T00:01:14Z",
+      "next_release_published_at": "2026-12-02T00:14:02Z",
+      "next_release_wait_minutes": 24.566667
+    },
+    {
+      "number": 1026,
+      "cohort": "later",
+      "merged_at": "2026-12-02T00:01:15Z",
+      "opened_at": "2026-12-01T23:49:56Z",
+      "next_release_tag": "v0.33.0",
+      "next_release_created_at": "2026-12-02T01:14:52Z",
+      "next_release_published_at": "2026-12-02T01:30:41Z",
+      "next_release_wait_minutes": 89.433333
+    },
+    {
+      "number": 1029,
+      "cohort": "later",
+      "merged_at": "2026-12-02T01:03:52Z",
+      "opened_at": "2026-12-02T00:41:46Z",
+      "next_release_tag": "v0.33.0",
+      "next_release_created_at": "2026-12-02T01:14:52Z",
+      "next_release_published_at": "2026-12-02T01:30:41Z",
+      "next_release_wait_minutes": 26.816667
+    },
+    {
+      "number": 1030,
+      "cohort": "later",
+      "merged_at": "2026-12-02T01:14:53Z",
+      "opened_at": "2026-12-02T01:04:24Z",
+      "next_release_tag": "v0.34.0",
+      "next_release_created_at": "2026-12-02T02:02:12Z",
+      "next_release_published_at": "2026-12-02T02:22:35Z",
+      "next_release_wait_minutes": 67.7
+    },
+    {
+      "number": 1031,
+      "cohort": "later",
+      "merged_at": "2026-12-02T01:53:04Z",
+      "opened_at": "2026-12-02T01:43:14Z",
+      "next_release_tag": "v0.34.0",
+      "next_release_created_at": "2026-12-02T02:02:12Z",
+      "next_release_published_at": "2026-12-02T02:22:35Z",
+      "next_release_wait_minutes": 29.516667
+    },
+    {
+      "number": 1032,
+      "cohort": "later",
+      "merged_at": "2026-12-02T02:02:14Z",
+      "opened_at": "2026-12-02T01:53:37Z",
+      "next_release_tag": "v0.35.0",
+      "next_release_created_at": "2026-12-02T05:39:26Z",
+      "next_release_published_at": "2026-12-02T05:54:25Z",
+      "next_release_wait_minutes": 232.183333
+    },
+    {
+      "number": 1034,
+      "cohort": "later",
+      "merged_at": "2026-12-02T05:31:01Z",
+      "opened_at": "2026-12-02T05:19:20Z",
+      "next_release_tag": "v0.35.0",
+      "next_release_created_at": "2026-12-02T05:39:26Z",
+      "next_release_published_at": "2026-12-02T05:54:25Z",
+      "next_release_wait_minutes": 23.4
+    },
+    {
+      "number": 1035,
+      "cohort": "later",
+      "merged_at": "2026-12-02T05:39:27Z",
+      "opened_at": "2026-12-02T05:31:32Z",
+      "next_release_tag": "v0.36.0",
+      "next_release_created_at": "2026-12-02T11:44:47Z",
+      "next_release_published_at": "2026-12-02T11:58:59Z",
+      "next_release_wait_minutes": 379.533333
+    },
+    {
+      "number": 1037,
+      "cohort": "later",
+      "merged_at": "2026-12-02T11:34:50Z",
+      "opened_at": "2026-12-02T11:23:44Z",
+      "next_release_tag": "v0.36.0",
+      "next_release_created_at": "2026-12-02T11:44:47Z",
+      "next_release_published_at": "2026-12-02T11:58:59Z",
+      "next_release_wait_minutes": 24.15
+    },
+    {
+      "number": 1038,
+      "cohort": "later",
+      "merged_at": "2026-12-02T11:44:48Z",
+      "opened_at": "2026-12-02T11:35:26Z",
+      "next_release_tag": "v0.37.0",
+      "next_release_created_at": "2026-12-02T13:40:16Z",
+      "next_release_published_at": "2026-12-02T13:58:47Z",
+      "next_release_wait_minutes": 133.983333
+    },
+    {
+      "number": 1041,
+      "cohort": "later",
+      "merged_at": "2026-12-02T13:30:02Z",
+      "opened_at": "2026-12-02T13:18:31Z",
+      "next_release_tag": "v0.37.0",
+      "next_release_created_at": "2026-12-02T13:40:16Z",
+      "next_release_published_at": "2026-12-02T13:58:47Z",
+      "next_release_wait_minutes": 28.75
+    },
+    {
+      "number": 1042,
+      "cohort": "later",
+      "merged_at": "2026-12-02T13:40:17Z",
+      "opened_at": "2026-12-02T13:30:35Z",
+      "next_release_tag": "v0.38.0",
+      "next_release_created_at": "2026-12-02T16:26:22Z",
+      "next_release_published_at": "2026-12-02T16:49:26Z",
+      "next_release_wait_minutes": 189.15
+    },
+    {
+      "number": 1049,
+      "cohort": "later",
+      "merged_at": "2026-12-02T16:14:39Z",
+      "opened_at": "2026-12-02T15:56:31Z",
+      "next_release_tag": "v0.38.0",
+      "next_release_created_at": "2026-12-02T16:26:22Z",
+      "next_release_published_at": "2026-12-02T16:49:26Z",
+      "next_release_wait_minutes": 34.783333
+    },
+    {
+      "number": 1050,
+      "cohort": "later",
+      "merged_at": "2026-12-02T16:26:24Z",
+      "opened_at": "2026-12-02T16:15:14Z",
+      "next_release_tag": "v0.39.0",
+      "next_release_created_at": "2026-12-02T21:13:02Z",
+      "next_release_published_at": "2026-12-02T21:28:42Z",
+      "next_release_wait_minutes": 302.3
+    },
+    {
+      "number": 1058,
+      "cohort": "later",
+      "merged_at": "2026-12-02T21:03:38Z",
+      "opened_at": "2026-12-02T20:44:59Z",
+      "next_release_tag": "v0.39.0",
+      "next_release_created_at": "2026-12-02T21:13:02Z",
+      "next_release_published_at": "2026-12-02T21:28:42Z",
+      "next_release_wait_minutes": 25.066667
+    },
+    {
+      "number": 1059,
+      "cohort": "later",
+      "merged_at": "2026-12-02T21:13:03Z",
+      "opened_at": "2026-12-02T21:04:11Z",
+      "next_release_tag": null
+    }
+  ],
+  "promotion_commits": [
+    {
+      "sha": "0217e14f69907ddb2eb83b893db651ba8799f626",
+      "at": "2026-11-29T19:59:57Z",
+      "reported_changes": 6,
+      "subject": "feat: land 6 change(s) from trunk (#800)"
+    },
+    {
+      "sha": "ac6bd023e57effa91696aa4291f30a9956d15628",
+      "at": "2026-11-29T23:04:02Z",
+      "reported_changes": 23,
+      "subject": "feat: land 23 change(s) from trunk (#827)"
+    },
+    {
+      "sha": "1541da2f9c357283473e3274f136dde4c22882f3",
+      "at": "2026-11-29T23:58:21Z",
+      "reported_changes": 7,
+      "subject": "feat: land 7 change(s) from trunk (#833)"
+    },
+    {
+      "sha": "c54973c9e4ab1e858a88e8e36b12812466e3be77",
+      "at": "2026-11-30T01:26:16Z",
+      "reported_changes": 22,
+      "subject": "feat: land 22 change(s) from trunk (#849)"
+    },
+    {
+      "sha": "66c0609cff5cd24a00c1d13085fd1f405c2313b6",
+      "at": "2026-11-30T02:56:48Z",
+      "reported_changes": 10,
+      "subject": "feat: land 10 change(s) from trunk (#859)"
+    },
+    {
+      "sha": "63ef5932193256c78e14ffee0a3fd29ec78fa6e5",
+      "at": "2026-11-30T03:25:41Z",
+      "reported_changes": 14,
+      "subject": "feat: land 14 change(s) from trunk (#866)"
+    },
+    {
+      "sha": "ac0d6b5dc95a19ac456eee1e226504ecd7bce639",
+      "at": "2026-11-30T03:53:00Z",
+      "reported_changes": 9,
+      "subject": "feat: land 9 change(s) from trunk (#873)"
+    },
+    {
+      "sha": "9815957edb3e7bbaea77f523691e85afd0eae3d0",
+      "at": "2026-11-30T04:18:38Z",
+      "reported_changes": 4,
+      "subject": "chore: land 4 change(s) from trunk (#874)"
+    },
+    {
+      "sha": "f538372382b15d14c3d2f6dac2886a57d40673ad",
+      "at": "2026-11-30T09:39:44Z",
+      "reported_changes": 10,
+      "subject": "feat: land 10 change(s) from trunk (#900)"
+    },
+    {
+      "sha": "16297d1ab045bb78d4eaa7328682a784202c85fd",
+      "at": "2026-11-30T10:11:14Z",
+      "reported_changes": 3,
+      "subject": "chore: land 3 change(s) from trunk (#902)"
+    },
+    {
+      "sha": "227f735723afe4b62e0a5715444abe7aa117d363",
+      "at": "2026-11-30T11:33:20Z",
+      "reported_changes": 9,
+      "subject": "feat: land 9 change(s) from trunk (#910)"
+    },
+    {
+      "sha": "71815adc8aac0fe50c4711b65ce82915ee4961cc",
+      "at": "2026-11-30T12:02:43Z",
+      "reported_changes": 12,
+      "subject": "feat: land 12 change(s) from trunk (#916)"
+    },
+    {
+      "sha": "f6ba33ce17d701ae420c59d3ae1ed3eecd0b87ca",
+      "at": "2026-11-30T12:46:45Z",
+      "reported_changes": 3,
+      "subject": "feat: land 3 change(s) from trunk (#919)"
+    },
+    {
+      "sha": "5b757b18eb48210da7f998aa885e35bf0d523635",
+      "at": "2026-11-30T13:16:11Z",
+      "reported_changes": 1,
+      "subject": "feat: land 1 change(s) from trunk (#922)"
+    },
+    {
+      "sha": "06f6c040b7d7e2e4175c6f03502e5b6e84379cd3",
+      "at": "2026-11-30T13:46:29Z",
+      "reported_changes": 7,
+      "subject": "feat: land 7 change(s) from trunk (#927)"
+    },
+    {
+      "sha": "1613c33350276107ef3d15c481205cf2e1405bff",
+      "at": "2026-11-30T17:32:38Z",
+      "reported_changes": 12,
+      "subject": "feat: land 12 change(s) from trunk (#937)"
+    },
+    {
+      "sha": "6fd18c916973e9cd41012435abb45676a69de7cf",
+      "at": "2026-11-30T18:02:29Z",
+      "reported_changes": 5,
+      "subject": "feat: land 5 change(s) from trunk (#939)"
+    },
+    {
+      "sha": "9e4c4b792f4442d0f322a830bd3b47acac109f2f",
+      "at": "2026-11-30T18:32:50Z",
+      "reported_changes": 5,
+      "subject": "feat: land 5 change(s) from trunk (#940)"
+    },
+    {
+      "sha": "8863991647c7934f8362088fd9f1a249f9859950",
+      "at": "2026-12-01T02:08:20Z",
+      "reported_changes": 1,
+      "subject": "fix: land 1 change(s) from trunk (#984)"
+    },
+    {
+      "sha": "0afc2b4415485659e302d5a80d8f077798ffd6d2",
+      "at": "2026-12-01T02:39:25Z",
+      "reported_changes": 4,
+      "subject": "fix: land 4 change(s) from trunk (#987)"
+    },
+    {
+      "sha": "333bb481c9ecb30ca25ee3f1a172d320f7251273",
+      "at": "2026-12-01T04:10:11Z",
+      "reported_changes": 6,
+      "subject": "feat: land 6 change(s) from trunk (#989)"
+    },
+    {
+      "sha": "8926ba78af2ed7d82d245e306f8c29f9a658c418",
+      "at": "2026-12-01T05:23:41Z",
+      "reported_changes": 17,
+      "subject": "feat: land 17 change(s) from trunk (#994)"
+    },
+    {
+      "sha": "9c725f2190f1f973706962f3a3cf2c81a698b224",
+      "at": "2026-12-01T08:22:56Z",
+      "reported_changes": 13,
+      "subject": "fix: land 13 change(s) from trunk (#998)"
+    },
+    {
+      "sha": "edd1899beee006e4fd26b2c79129ca1b2b1562d6",
+      "at": "2026-12-01T10:22:46Z",
+      "reported_changes": 5,
+      "subject": "fix: land 5 change(s) from trunk (#1002)"
+    },
+    {
+      "sha": "32a457c587d3eff6d9b7af370aa6dd0f7423c45f",
+      "at": "2026-12-01T10:54:05Z",
+      "reported_changes": 5,
+      "subject": "fix: land 5 change(s) from trunk (#1004)"
+    },
+    {
+      "sha": "38aa83aec561085da279978c246f0d7182978312",
+      "at": "2026-12-01T12:42:29Z",
+      "reported_changes": 12,
+      "subject": "fix: land 12 change(s) from trunk (#1008)"
+    },
+    {
+      "sha": "9e389549ba554d7d730dcfee1e1c24295b954bf8",
+      "at": "2026-12-01T13:15:09Z",
+      "reported_changes": 2,
+      "subject": "fix: land 2 change(s) from trunk (#1010)"
+    },
+    {
+      "sha": "9b9585c232d1c329c439030561d7fe05bb184ffc",
+      "at": "2026-12-01T13:32:32Z",
+      "reported_changes": 2,
+      "subject": "chore: land 2 change(s) from trunk (#1012)"
+    },
+    {
+      "sha": "0cbd288bffedb573e6484880940dd0603da7961f",
+      "at": "2026-12-01T16:03:56Z",
+      "reported_changes": 1,
+      "subject": "fix: land 1 change(s) from trunk (#1016)"
+    },
+    {
+      "sha": "33367061df6169d53fa2a99772d3ea40b18e7730",
+      "at": "2026-12-01T19:23:27Z",
+      "reported_changes": 7,
+      "subject": "feat: land 7 change(s) from trunk (#1020)"
+    },
+    {
+      "sha": "4dee7d1c6b87a0823a0ecc6959225fe8bbf6b774",
+      "at": "2026-12-01T23:49:26Z",
+      "reported_changes": 14,
+      "subject": "fix: land 14 change(s) from trunk (#1025)"
+    },
+    {
+      "sha": "ab0f8bc07028d4e7b7ea6fe19ccbd7f0dad22372",
+      "at": "2026-12-02T01:03:51Z",
+      "reported_changes": 38,
+      "subject": "feat: land 38 change(s) from trunk (#1029)"
+    },
+    {
+      "sha": "2ea4dea936ecca7b08c0f3662c81c07dce9c35e4",
+      "at": "2026-12-02T01:53:03Z",
+      "reported_changes": 3,
+      "subject": "feat: land 3 change(s) from trunk (#1031)"
+    },
+    {
+      "sha": "00e6fc151441c7580681f12540213ef238aa90c7",
+      "at": "2026-12-02T05:30:59Z",
+      "reported_changes": 11,
+      "subject": "feat: land 11 change(s) from trunk (#1034)"
+    },
+    {
+      "sha": "dea4f1bb3b389fd5efdda8d16e5c43e44694657a",
+      "at": "2026-12-02T11:34:49Z",
+      "reported_changes": 5,
+      "subject": "feat: land 5 change(s) from trunk (#1037)"
+    },
+    {
+      "sha": "dc00cf2d00551b89507dc71220e9187ad224b929",
+      "at": "2026-12-02T13:30:00Z",
+      "reported_changes": 6,
+      "subject": "feat: land 6 change(s) from trunk (#1041)"
+    },
+    {
+      "sha": "56b67dfe20984cbd18d1969d5a4844168145021b",
+      "at": "2026-12-02T16:14:38Z",
+      "reported_changes": 2,
+      "subject": "feat: land 2 change(s) from trunk (#1049)"
+    },
+    {
+      "sha": "84e639983be26c83be9a9addc87e6816d1eedf3f",
+      "at": "2026-12-02T21:03:36Z",
+      "reported_changes": 26,
+      "subject": "feat: land 26 change(s) from trunk (#1058)"
+    }
+  ]
+}
