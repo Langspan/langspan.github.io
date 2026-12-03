@@ -20,6 +20,12 @@ One of the six unmatched landings arrived after the last observed promotion. Fiv
 
 The [aggregate](landing-trace-v1.json) includes overlapping evidence counts, mutually exclusive highest-tier classifications, the number of matches per public PR and the unmatched diagnostics. The [frozen public metadata](public-promotions-v1.json) omits free text and retains the publicly listed prefixes, head and merge commit, merged time and batch size.
 
+## Follow-up on the same frozen cohort
+
+The [eleven exception records](exception-methods.md) distinguish a missing promotion identity from changed inputs, later edits and a landing recorded too late for a subsequent promotion. The [activity, timing and CI reconstruction](trace-timing.md) tracks the local checked tree, promotion merge, first-containing source tag and CI verdict available at publication. The [turn ledger](landing-turns.md) identifies the session holding the integration turn where possible and measures queue waits. It cannot assign authorship of the inputs.
+
+The [cost and acceptance protocol](cost-and-acceptance.md) specifies what a future study needs to count accepted work units per engineering hour and per AI dollar. The retrospective cohort starts at landing and has no denominator for all attempted work.
+
 ## Reconstruction rules
 
 1. Reuse the [offline repository scope](../local-coordination-methods.md) and coordinator cutoff. Count landing records. A unique earlier check must share workspace, check ID, passed result, complete Git tree and ordered input list to count as exact.
