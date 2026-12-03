@@ -1,0 +1,36 @@
+{
+  "landing_records": 50,
+  "landing_links": {
+    "one_enclosing_successful_turn": 49,
+    "with_named_operator": 46,
+    "with_previously_registered_operator_in_workspace": 42
+  },
+  "all_explicit_queue_join_to_take": {
+    "n": 46,
+    "median_ms": 821074.0,
+    "nearest_rank_p90_ms": 2239175
+  },
+  "linked_landings_with_explicit_queue_join_to_take": {
+    "n": 14,
+    "median_ms": 503042.5,
+    "nearest_rank_p90_ms": 1357655
+  },
+  "queue_join_records": 109,
+  "queue_departure_records_by_reason": {
+    "cancelled": 25,
+    "stopped": 22,
+    "timed_out": 16
+  },
+  "released_turn_records": 149,
+  "recorded_attempts_by_result": {
+    "check_failed": 69,
+    "error": 4,
+    "landed": 49,
+    "moved": 1,
+    "nothing_to_land": 1
+  },
+  "distinct_workspace_branch_target_candidate_keys": 121,
+  "keys_with_multiple_attempts": 1,
+  "attempt_rows_beyond_first_per_key": 3,
+  "keys_with_failure_then_landed_on_same_target_and_candidate": 0
+}
