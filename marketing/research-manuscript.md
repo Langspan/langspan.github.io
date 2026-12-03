@@ -66,6 +66,22 @@ python3 marketing/scripts/collect-delivery-evidence.py --check marketing/evidenc
 
 The median ratio is `79.7 / 172.3 = 0.4626`, a descriptive 53.7% reduction, **not** a treatment effect. The number of release opportunities also rose from 17 to 36. More frequent releases, independent of code coordination, can reduce waits to the next published release. Multiple PRs map to the same release; the per-PR intervals therefore are correlated, and a PR-level standard error would exaggerate statistical precision if independence were assumed. With only eight calendar days and multiple workflow interventions, we do not report a significance test or causal confidence interval.
 
+### Release ancestry and cadence sensitivity
+
+We retrieved GitHub’s merge commit for each of the 442 PRs and walked the history of all 53 release tags in order of publication. Every merge reached a published tag by cutoff, including release PR #1059. Compared with the timestamp proxy, 25 early and 36 later PRs changed release assignment, counting #1059’s first match. This verifies inclusion in tagged source. Binary contents would require separate artifact provenance. The [ancestry ledger](evidence/dogfood-2026-12-02-ancestry-v1.json) records merge commits, tag commits and both assignments.
+
+| Median minutes to publication | Nov 25–28 | Nov 29–Dec 2 cutoff |
+| --- | ---: | ---: |
+| Original next-release proxy | 172.3 | 79.7 |
+| First published tag containing the merge | 159.3 | 30.4 |
+| Hypothetical merges at one-minute intervals, original proxy | 224.8 | 112.0 |
+
+For the last row we placed one hypothetical merge at each whole UTC minute from each window’s start to its end and applied the original rule to the actual release schedule. All 5,760 early minutes and 5,594 later minutes matched. The final 15 later minutes had no eligible release by cutoff. Under uniform merge timing the schedule alone roughly halves the median wait. The timing of actual merges around promotions and releases also matters. These comparisons cannot isolate a coordination effect.
+
+### Coverage of the local event history
+
+A separate audit used a copy of the active coordinator’s event database. An archived checkpoint documents a migration that assigned older events a common recording time on November 28. In the audited copy, 270,253 rows share that timestamp. The earliest recorded timestamp therefore cannot establish when observation began. Dating earlier work requires corroboration from Git or another independently timed source.
+
 ### A traceable release
 
 On December 2, promotion [#1058](https://github.com/Langspan/LangSpan.dev/pull/1058) opened at 20:44:59 UTC, merged at 21:03:38, release PR [#1059](https://github.com/Langspan/LangSpan.dev/pull/1059) merged at 21:13:03, and [v0.39.0](https://github.com/Langspan/LangSpan.dev/releases/tag/v0.39.0) was published at 21:28:42. This is about 44 minutes from promotion opening to publication, not elapsed time from original agent assignment.
