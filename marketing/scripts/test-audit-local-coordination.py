@@ -66,6 +66,7 @@ class LocalAuditTest(unittest.TestCase):
             observed = result["repository_after_migration_timestamp"]
             self.assertEqual(observed["distinct_registered_session_ids"], 0)
             self.assertEqual(result["repository_including_migration_rows"]["distinct_registered_session_ids"], 1)
+            self.assertEqual(observed["landings"]["with_locally_verified_commit_tree_pair"], 2)
             self.assertEqual(observed["landings"]["with_unique_prior_check_id"], 2)
             self.assertEqual(observed["landings"]["with_exact_passed_check_and_published_commit"], 1)
             self.assertEqual(observed["landings"]["with_exact_passed_check_and_published_tree"], 1)

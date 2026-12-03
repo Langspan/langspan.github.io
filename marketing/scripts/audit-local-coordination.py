@@ -179,6 +179,8 @@ def counts(events, published, published_trees, tag_tip_trees, objects):
                     linked["with_exact_passed_check_and_published_tree"] += 1
                 if landing["commit_oid"] in published:
                     linked["with_exact_passed_check_and_published_commit"] += 1
+        if objects.get(landing["commit_oid"]) == landing["tree_oid"]:
+            linked["with_locally_verified_commit_tree_pair"] += 1
         commits.add(landing["commit_oid"])
         trees.add(landing["tree_oid"])
 
@@ -208,9 +210,9 @@ def counts(events, published, published_trees, tag_tip_trees, objects):
                                "outcomes": dict(sorted(outcomes.items()))},
         "landings": {**{k: linked[k] for k in ("with_unique_prior_check_id", "with_exact_passed_check",
                     "with_exact_passed_check_and_published_commit", "with_exact_passed_check_and_published_tree",
-                    "with_exact_passed_check_and_release_tip_tree", "passed", "same_tree", "same_ordered_inputs")}, "distinct_commits": len(commits),
+                    "with_exact_passed_check_and_release_tip_tree", "with_locally_verified_commit_tree_pair", "passed", "same_tree", "same_ordered_inputs")}, "distinct_commits": len(commits),
                     "distinct_commits_in_published_tags": len(commits & published),
-                    "distinct_commit_objects_present_locally": len(commits & objects),
+                    "distinct_commit_objects_present_locally": len(commits & objects.keys()),
                     "distinct_trees": len(trees), "distinct_trees_in_published_tags": len(trees & published_trees),
                     "distinct_trees_equal_release_tip": len(trees & tag_tip_trees)},
         "failed_check_followup": {k: retry[k] for k in ("with_nonempty_inputs",
@@ -245,13 +247,18 @@ def audit(database, repo, ancestry, recorded_root=None):
     ids = {r["commit_oid"] for _, _, kind, r in selected if kind == "landed"}
     if not all(OID.fullmatch(oid) for oid in ids):
         raise ValueError("Invalid landing commit in audit input")
-    objects = set()
+    present = set()
     if ids:
         for line in git(repo, "cat-file", "--batch-check=%(objectname) %(objecttype)",
                         stdin="\n".join(ids) + "\n").splitlines():
             oid, kind = line.split()
             if kind == "commit":
-                objects.add(oid)
+                present.add(oid)
+    objects = {}
+    if present:
+        pairs = git(repo, "log", "--no-walk=unsorted", "--format=%H %T", "--stdin",
+                    stdin="\n".join(present) + "\n")
+        objects = dict(line.split() for line in pairs.splitlines())
     return {"schema_version": 1, "window_start_utc": START, "cutoff_utc": CUTOFF,
             "snapshot_coverage": {"all_workspace_rows_in_recording_window": total,
                                   "rows_at_shared_migration_timestamp": ties,

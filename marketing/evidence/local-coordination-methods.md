@@ -28,7 +28,7 @@ The following figures use the repository-scoped rows recorded after the migratio
 | Landing record with one earlier check sharing its workspace and check ID | 50/50 |
 | Landing whose matched check passed on the same tree | 50/50 |
 | Landing whose matched check also lists the same input commits in the same order | 49/50 |
-| Distinct landing commit objects found in the local Git copy | 50/50 |
+| Distinct landing commit objects found in the local Git copy, each with its recorded landing tree | 50/50 |
 | Original landing commits reachable from any of the 53 cutoff release tags | 0/50 |
 | Landing trees identical to a whole tree in any tagged commit's history, including its tip | 9/50 |
 | Landing trees identical to a whole tree at a release tag tip | 0/50 |
@@ -42,7 +42,7 @@ Of 112 failed checks, 107 name input commits. One of those 107 had a later passi
 
 ## Reproduce
 
-With an offline copy of the coordinator database and any associated WAL and shared-memory files, run from the website repository:
+Run these commands from the website repository with an offline copy of the database and its associated WAL and shared-memory files.
 
 ```sh
 python3 -B marketing/scripts/audit-local-coordination.py \
