@@ -1,23 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f3ef">
-  <title>Building LangSpan with LangSpan — Eight days of delivery evidence</title>
-  <meta name="description" content="53 published releases, an observed shorter merge-to-release interval, CI setbacks, a ten-agent counterexample and the methodology behind our LangSpan dogfooding study.">
+  <meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>53 releases. What actually made it through? — LangSpan</title>
+  <meta name="description" content="We built LangSpan with parallel coding agents. Then traced their changes through local checks, Git promotions and published releases. Here's what the evidence says.">
   <link rel="canonical" href="https://langspan.dev/case-study.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Building LangSpan with LangSpan">
-  <meta property="og:description" content="Eight days of releases, delivery timing, CI failures and what our own development can—and cannot—prove.">
+  <meta property="og:title" content="53 releases. What actually made it through? — LangSpan">
+  <meta property="og:description" content="A candid look at the work between a coding agent saying done and a verified release.">
   <meta property="og:url" content="https://langspan.dev/case-study.html">
   <meta property="og:image" content="https://langspan.dev/assets/product/social-card.png?v=e7ee12d9">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/product-first.css">
   <link rel="stylesheet" href="assets/delivery-study.css">
+  <script src="assets/study-receipt.js" defer></script>
 </head>
-<body>
+<body class="case-page">
   <header class="nav"><div class="wrap top-header">
     <a class="skip" href="#main">Skip to content</a>
     <a class="brand" href="./" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" width="144" height="40" alt="LangSpan"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" width="144" height="40" alt="LangSpan"></a>
@@ -25,226 +28,179 @@
     <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Explore LangSpan"><a href="./#how-it-works">How it works</a><a href="./#proof">Evidence</a><a href="case-study.html" aria-current="page">Case study</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav></details>
     <a class="btn nav-cta" href="./#start">Install LangSpan</a>
   </div></header>
-  <main id="main" class="study-main">
-    <article class="wrap study-article">
-      <header class="study-hero">
-        <p class="study-kicker">Field notes 01 · observational case study</p>
-        <h1>Building LangSpan<br>with LangSpan.</h1>
-        <p class="study-deck">We used LangSpan while building LangSpan. Our release path got faster. We wanted to know what the record really proves.</p>
-        <p class="study-sub">A public look at our first eight days: the releases, failed checks, changing automation and evidence gaps. The question is not how much code our agents wrote. It is how much of that work became verified software.</p>
-        <div class="study-meta"><span>November 25 – December 2, 2026 (UTC)</span><span>Langspan/LangSpan.dev</span><span>Snapshot closed at 21:28:42 UTC on December 2</span></div>
-      </header>
-      <section class="study-block" aria-labelledby="numbers-title">
-        <p class="study-kicker">What we observed</p>
-        <h2 id="numbers-title">A busy repository is not automatically a productive one.</h2>
-        <p>From the first published release to v0.39.0, the GitHub record shows 53 public releases. In the later window, 38 trunk-to-main promotion commits reported 342 changes. Those are commit-message counts, not 342 independently verified features. Neither the release nor promotion totals measure deployments or customer value.</p>
-        <div class="study-metrics">
-          <div class="study-metric"><span class="num">53</span><span class="lbl">Published GitHub releases</span><span class="qual">Nov 25 – Dec 2</span></div>
-          <div class="study-metric"><span class="num">54%</span><span class="lbl">Shorter observed median interval</span><span class="qual">Across changing workflows; not a causal LangSpan effect</span></div>
-          <div class="study-metric"><span class="num">2</span><span class="lbl">Four-day windows compared</span><span class="qual">Observational, not a controlled experiment</span></div>
+  <main id="main">
+    <section class="case-intro" aria-labelledby="case-title">
+      <div class="wrap">
+        <p class="case-eyebrow">LangSpan field report <span aria-hidden="true">/</span> November 25 – December 2, 2026</p>
+        <h1 id="case-title">53 releases.<br><span>What actually</span><br>made it through?</h1>
+        <div class="case-intro-bottom">
+          <p>We built LangSpan with multiple coding agents working in parallel. Then we followed their changes from local checks into published releases. Not how many agents said “done.” What happened to the code afterward.</p>
+          <a class="case-textlink" href="#case-receipt">Follow one release <span aria-hidden="true">↘</span></a>
         </div>
-        <details class="study-daily">
-          <summary>Inspect the eight-day release and CI record</summary>
-          <div class="study-table-scroll" role="region" tabindex="0" aria-label="Daily release, promotion and CI data">
-            <table>
-              <caption>UTC dates. Changes are counts reported in promotion commit messages; CI columns are successful and failed Rust-check push runs on main.</caption>
-              <thead><tr><th scope="col">Day</th><th scope="col">Releases</th><th scope="col">Promotions</th><th scope="col">Reported changes</th><th scope="col">CI pass</th><th scope="col">CI fail</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Nov 25</th><td>1</td><td>0</td><td>0</td><td>36</td><td>2</td></tr>
-                <tr><th scope="row">Nov 26</th><td>1</td><td>0</td><td>0</td><td>74</td><td>6</td></tr>
-                <tr><th scope="row">Nov 27</th><td>7</td><td>0</td><td>0</td><td>66</td><td>19</td></tr>
-                <tr><th scope="row">Nov 28</th><td>8</td><td>0</td><td>0</td><td>74</td><td>17</td></tr>
-                <tr><th scope="row">Nov 29</th><td>8</td><td>3</td><td>36</td><td>22</td><td>11</td></tr>
-                <tr><th scope="row">Nov 30</th><td>9</td><td>15</td><td>126</td><td>22</td><td>8</td></tr>
-                <tr><th scope="row">Dec 1</th><td>11</td><td>13</td><td>89</td><td>20</td><td>6</td></tr>
-                <tr><th scope="row">Dec 2*</th><td>8</td><td>7</td><td>91</td><td>14</td><td>0</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="study-small">*December 2 ends at the study cutoff, 21:28:42 UTC. One December 2 run finished after cutoff. It and 28 earlier cancellations are excluded from CI pass/fail totals; the next-release timing uses only matched PRs.</p>
-        </details>
-      </section>
-      <section class="study-block" aria-labelledby="timing-title">
-        <p class="study-kicker">Delivery flow</p>
-        <h2 id="timing-title">How long did a merge wait for a release?</h2>
-        <p>We sorted published releases by the timestamp of their tagged commit. For each PR, we selected the first commit timestamp after the PR merged and measured the wait from merge to publication. The observed median fell from <strong>172.3 minutes</strong> to <strong>79.7 minutes</strong>. This is a timestamp-based flow proxy—not proof the PR's commits were in that next release, and not a production deployment metric.</p>
-        <div class="study-compare" aria-label="Median interval comparison">
-          <div class="study-compare-item">
-            <span>November 25–28 · 338 PRs</span>
-            <strong>2h 52m</strong>
-            <span>172.3-minute median · 8h 56m at p90</span>
-          </div>
-          <div class="study-compare-item later">
-            <span>November 29–December 2 · 103 matched of 104 PRs</span>
-            <strong>1h 20m</strong>
-            <span>79.7-minute median · 3h 55m at p90</span>
-          </div>
-        </div>
-        <div class="study-compare-visual" role="img" aria-label="Earlier median 172.3 minutes; later median 79.7 minutes, about 46 percent as long.">
-          <div class="study-compare-line"><span></span></div>
-          <div class="study-compare-line later"><span></span></div>
-        </div>
-        <p class="study-small">The windows contain 17 and 36 releases, respectively. <strong>More frequent releases can shorten this waiting-time proxy on their own.</strong> Many PRs map to the same release, so PR intervals are not independent observations. Trunk-to-main promotions changed the PR counting unit. One release PR had no matching commit timestamp by cutoff. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/README.md">Read the complete method and definition</a>.</p>
-      </section>
-      <section class="study-block" aria-labelledby="ancestry-title">
-        <p class="study-kicker">Exploratory analysis</p>
-        <h2 id="ancestry-title">When did a published tag first contain each merge?</h2>
-        <p>The original measure selected a release by its commit timestamp. For this follow-up, we walked the Git history of each published tag. All 442 merges appeared in tagged source by the cutoff. The two methods assigned different releases to 61 PRs, including one the timestamp rule missed.</p>
-        <div class="study-compare" aria-label="Time from merge to publication of the first containing tag">
-          <div class="study-compare-item"><span>November 25–28 · 338 PRs</span><strong>159.3 min</strong><span>Median · 514.2 minutes at p90</span></div>
-          <div class="study-compare-item later"><span>November 29–December 2 · 104 PRs</span><strong>30.4 min</strong><span>Median · 174.6 minutes at p90</span></div>
-        </div>
-        <p>Release PR #1059 shows why the definition matters. The tagged commit was timestamped one second before GitHub recorded the PR merge. GitHub published the release about 16 minutes after the merge. The timestamp rule skipped it. The published v0.39.0 tag contains the merge.</p>
-        <h3>How much could the release schedule explain?</h3>
-        <p>We placed a hypothetical merge at every whole minute and applied the original timestamp rule to the actual release schedule. The median wait fell from <strong>224.8 to 112.0 minutes</strong>. A more frequent release schedule can produce a decline of this size even with uniform merge timing. We cannot isolate the effect of coordination from these two periods.</p>
-        <p class="study-small">Ancestry verifies inclusion in tagged source. Confirming binary contents or production deployment requires additional evidence. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/dogfood-2026-12-02-ancestry-v1.json">Inspect the PR-to-tag assignments</a>.</p>
-      </section>
+        <div class="case-intro-foot"><span>53 GitHub releases · eight days</span><span>Our own project, not a customer benchmark</span></div>
+      </div>
+    </section>
 
-      <section class="study-block" id="trace-evidence" aria-labelledby="trace-evidence-title">
-        <p class="study-kicker">Retrospective follow-up · same cutoff</p>
-        <h2 id="trace-evidence-title">How far can we follow a landing?</h2>
-        <p>We joined local LangSpan landings to trunk-to-main promotions, then checked their resulting files against the first published tag containing each promotion. Squash merges change commit identities, so counting original commit hashes alone can miss work carried into a release.</p>
-        <figure class="study-figure study-trace-figure" aria-labelledby="trace-figure-caption">
-          <figcaption id="trace-figure-caption" class="study-figure-caption"><strong>Evidence coverage, not delivery yield</strong><span>One starting cohort · 50 recorded landings</span></figcaption>
-          <ol class="study-trace-list">
-            <li class="study-trace-step" data-trace="landings" data-count="50">
-              <span class="study-trace-index">01 / 04</span>
-              <strong class="study-trace-number">50<span> / 50</span></strong>
-              <span class="study-trace-label">Recorded landings</span>
-              <div class="study-trace-meter" aria-hidden="true"><span style="width:100%"></span></div>
-              <span class="study-trace-description">The local coordinator wrote a landing record</span>
-            </li>
-            <li class="study-trace-step" data-trace="promotions" data-count="44">
-              <span class="study-trace-index">02 / 04</span>
-              <strong class="study-trace-number">44<span> / 50</span></strong>
-              <span class="study-trace-label">Named promotions</span>
-              <div class="study-trace-meter" aria-hidden="true"><span style="width:88%"></span></div>
-              <span class="study-trace-description">Original landing commit listed in a promotion</span>
-            </li>
-            <li class="study-trace-step" data-trace="paths" data-count="40">
-              <span class="study-trace-index">03 / 04</span>
-              <strong class="study-trace-number">40<span> / 50</span></strong>
-              <span class="study-trace-label">Contents retained</span>
-              <div class="study-trace-meter" aria-hidden="true"><span style="width:80%"></span></div>
-              <span class="study-trace-description">All touched paths match at promotion and first tag</span>
-            </li>
-            <li class="study-trace-step" data-trace="check-paths" data-count="39">
-              <span class="study-trace-index">04 / 04</span>
-              <strong class="study-trace-number">39<span> / 50</span></strong>
-              <span class="study-trace-label">Check and contents</span>
-              <div class="study-trace-meter" aria-hidden="true"><span style="width:78%"></span></div>
-              <span class="study-trace-description">Prior passing tree and ordered inputs match too</span>
-            </li>
+    <section id="case-receipt" class="case-receipt-band" aria-labelledby="receipt-title">
+      <div class="wrap case-receipt-layout">
+        <div class="case-receipt-copy">
+          <p class="case-eyebrow">01 / The receipt</p>
+          <h2 id="receipt-title">A release isn't an agent saying “done.”</h2>
+          <p>Take December 2. A batch of 26 reported changes went through a promotion PR, into <code>main</code>, and then into a published GitHub release. We can point to every one of those steps.</p>
+          <p>That took about 44 minutes <em>from the promotion PR opening</em>. The agents' earlier work and the local landing queue happened before this clock started.</p>
+          <a class="case-darklink" href="https://github.com/Langspan/LangSpan.dev/pull/1058">Inspect the actual promotion PR <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="case-console" data-receipt aria-labelledby="case-console-caption">
+          <div class="case-console-top">
+            <span class="case-console-lamp" aria-hidden="true"></span>
+            <span>Langspan/LangSpan.dev</span>
+            <span class="case-console-side">GitHub delivery record</span>
+          </div>
+          <div class="case-console-head">
+            <p class="case-console-tag">PROMOTION #1058 <span>→</span> RELEASE</p>
+            <div class="case-console-result"><strong>44<span> min</span></strong><span>PR opened → release published</span></div>
+          </div>
+          <ol class="case-console-steps">
+            <li data-receipt-event="0"><time datetime="2026-12-02T20:44:59Z">20:44:59 UTC</time><div><strong>Promotion opened</strong><span>26 reported changes · <a href="https://github.com/Langspan/LangSpan.dev/pull/1058">PR #1058</a></span></div></li>
+            <li data-receipt-event="1"><time datetime="2026-12-02T21:03:38Z">21:03:38 UTC</time><div><strong>Changes merged to main</strong><span>Source promotion complete</span></div></li>
+            <li data-receipt-event="2"><time datetime="2026-12-02T21:13:03Z">21:13:03 UTC</time><div><strong>Release PR merged</strong><span><a href="https://github.com/Langspan/LangSpan.dev/pull/1059">PR #1059</a></span></div></li>
+            <li data-receipt-event="3"><time datetime="2026-12-02T21:28:42Z">21:28:42 UTC</time><div><strong>GitHub release published</strong><span><a href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.39.0">View release v0.39.0</a></span></div></li>
+          </ol>
+          <div class="case-console-bottom"><span id="case-console-caption">Reconstruction from recorded GitHub events · playback not to scale</span><button type="button" data-receipt-replay hidden>Replay <span aria-hidden="true">↺</span></button></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section case-hold" aria-labelledby="hold-title">
+      <div class="wrap case-split">
+        <div class="case-narrative">
+          <p class="case-eyebrow">02 / What happens after a hold</p>
+          <h2 id="hold-title">The homepage shows a held write. Here's what came next.</h2>
+          <p>A hold is only useful if an agent can recover and keep working. In our coordinator record, 77 refused writes had a matched settlement saying the retry was admitted.</p>
+          <p>That recovery took a median of 6.5 seconds between the recorded refusal and settlement. It tells us the interaction can resolve quickly. It doesn't tell us how many bugs were prevented.</p>
+        </div>
+        <figure class="case-hold-visual" aria-label="Recorded coordinator outcomes after held writes">
+          <div class="case-hold-surface">
+            <div class="case-hold-header"><span class="case-smallmono">RECORDED · coordinator events</span><span class="case-smallmono">77 matched retries</span></div>
+            <div class="case-hold-sequence">
+              <div class="case-hold-event"><span class="case-hold-icon">!</span><div><strong>Write refused</strong><small>Overlapping or stale edit</small></div></div>
+              <div class="case-hold-bridge"><span>6.5 sec median</span></div>
+              <div class="case-hold-event accepted"><span class="case-hold-icon">✓</span><div><strong>Retry admitted</strong><small>Session could continue</small></div></div>
+            </div>
+            <p class="case-hold-foot">Of 105 matched settlements, 77 retried and were admitted; 27 moved on and one stopped. Another 57 refusals have no unique settlement in this snapshot.</p>
+          </div>
+          <figcaption>Real recorded outcomes, not a demonstration of defects avoided. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/local-coordination-methods.md">How we matched the events</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section case-trace" id="trace-evidence" aria-labelledby="trace-evidence-title">
+      <div class="wrap">
+        <div class="case-section-heading">
+          <p class="case-eyebrow">03 / Following the code</p>
+          <h2 id="trace-evidence-title">Four checks. The same 50 landings.</h2>
+          <p>Squash merges change commit IDs. So we checked something harder: whether the exact files from a landed change could be found in the promoted code and the published source tag.</p>
+        </div>
+        <figure class="case-trace-chart" aria-labelledby="trace-caption">
+          <figcaption id="trace-caption"><strong>A source trail we can audit.</strong><span>Each row adds a stricter match. This is evidence coverage—not a feature success rate.</span></figcaption>
+          <ol class="case-trace-rows">
+            <li class="study-trace-step" data-trace="landings" data-count="50"><span class="case-trace-row-index">01</span><div class="case-trace-label"><strong>50</strong><span>Local landings recorded</span></div><div class="case-trace-meter" aria-hidden="true"><span style="width:100%"></span></div><span class="case-trace-mark">All</span></li>
+            <li class="study-trace-step" data-trace="promotions" data-count="44"><span class="case-trace-row-index">02</span><div class="case-trace-label"><strong>44</strong><span>Named in a promotion that reached a tag</span></div><div class="case-trace-meter" aria-hidden="true"><span style="width:88%"></span></div><span class="case-trace-mark">88%</span></li>
+            <li class="study-trace-step" data-trace="paths" data-count="40"><span class="case-trace-row-index">03</span><div class="case-trace-label"><strong>40</strong><span>All touched files matched at promotion and tag</span></div><div class="case-trace-meter" aria-hidden="true"><span style="width:80%"></span></div><span class="case-trace-mark">80%</span></li>
+            <li class="study-trace-step" data-trace="check-paths" data-count="39"><span class="case-trace-row-index">04</span><div class="case-trace-label"><strong>39</strong><span>Also matched an earlier passing local check</span></div><div class="case-trace-meter" aria-hidden="true"><span style="width:78%"></span></div><span class="case-trace-mark">78%</span></li>
           </ol>
         </figure>
-        <p class="study-small">Each stage adds a stricter evidence requirement to the same 50 records. Missing a unique association does not mean a task failed or was abandoned. Six landings lacked a named promotion; the follow-up investigated all eleven incomplete evidence chains. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/README.md">Matching rules</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/exception-methods.md">Exception audit</a>.</p>
-      </section>
-      <section class="study-block" id="delivery-signals" aria-labelledby="delivery-signals-title">
-        <p class="study-kicker">Time and verification</p>
-        <h2 id="delivery-signals-title">Publishing source is not the same as verifying it.</h2>
-        <p>We can distinguish a locally tested landing, its promotion to main, and the tagged source revision. We can also see whether the <em>exact release-tag revision</em> had completed the measured Rust-check workflow when it was published.</p>
-        <div class="study-signal-grid">
-          <figure class="study-figure study-time-figure" aria-labelledby="time-figure-caption">
-            <figcaption id="time-figure-caption" class="study-figure-caption"><strong>Observed median intervals</strong><span>Minutes · separate samples and overlapping windows</span></figcaption>
-            <ol class="study-time-list">
-              <li class="study-time-item" data-timing="check" data-minutes="11.4">
-                <div class="study-time-head"><span>Local passing check</span><strong>11.4<small> min</small></strong></div>
-                <div class="study-time-track" aria-hidden="true"><span style="width:10.7%"></span></div>
-                <span class="study-time-basis">49 exact-checked landings</span>
-              </li>
-              <li class="study-time-item" data-timing="land-to-promotion" data-minutes="55.3">
-                <div class="study-time-head"><span>Landing → promotion merge</span><strong>55.3<small> min</small></strong></div>
-                <div class="study-time-track" aria-hidden="true"><span style="width:51.8%"></span></div>
-                <span class="study-time-basis">44 linked landings</span>
-              </li>
-              <li class="study-time-item" data-timing="land-to-tag" data-minutes="106.7">
-                <div class="study-time-head"><span>Landing → published tag</span><strong>106.7<small> min</small></strong></div>
-                <div class="study-time-track" aria-hidden="true"><span style="width:100.0%"></span></div>
-                <span class="study-time-basis">44 linked landings</span>
-              </li>
-            </ol>
-            <p class="study-small">Landing to publication already includes time to promotion. These bars compare intervals; adding them would double-count time.</p>
-          </figure>
-          <figure class="study-figure study-ci-figure" aria-labelledby="ci-figure-caption">
-            <figcaption id="ci-figure-caption" class="study-figure-caption"><strong>Exact-tag Rust checks at publication</strong><span>18 distinct first-containing release revisions</span></figcaption>
-            <div class="study-ci-strip" role="img" aria-label="18 release tag revisions: 9 passed, 2 failed, 6 unfinished and 1 cancelled by publication.">
-              <span class="study-ci-success" style="flex:9"></span>
-              <span class="study-ci-failure" style="flex:2"></span>
-              <span class="study-ci-unfinished" style="flex:6"></span>
-              <span class="study-ci-cancelled" style="flex:1"></span>
-            </div>
-            <ul class="study-ci-key">
-              <li data-ci-status="success" data-count="9"><span class="study-ci-swatch study-ci-success" aria-hidden="true"></span><span>Passed</span><strong>9</strong></li>
-              <li data-ci-status="failure" data-count="2"><span class="study-ci-swatch study-ci-failure" aria-hidden="true"></span><span>Failed</span><strong>2</strong></li>
-              <li data-ci-status="unfinished" data-count="6"><span class="study-ci-swatch study-ci-unfinished" aria-hidden="true"></span><span>Unfinished</span><strong>6</strong></li>
-              <li data-ci-status="cancelled" data-count="1"><span class="study-ci-swatch study-ci-cancelled" aria-hidden="true"></span><span>Cancelled</span><strong>1</strong></li>
-            </ul>
-            <p class="study-small">All six unfinished runs later passed. The cancelled run passed on a subsequent attempt. A CI status is not a verdict on any individual task or released binary.</p>
-          </figure>
+        <div class="case-insight">
+          <span class="case-insight-label">The lesson</span>
+          <p>We could follow most recorded landings into a named promotion. Where the trail broke, it wasn't necessarily lost work. Some changes reached main another way, some files were edited again, and one landing happened after the last promotion we observed.</p>
+          <a href="https://github.com/Langspan/langspan.github.io/blob/research/study-two-delivery-evidence/marketing/evidence/study-two/exception-methods.md">See all 11 exceptions <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="study-small">Among 39 landings with matching local checks and retained file results, 16 were associated with both successful promotion and exact-tag Rust checks by publication. Landings share releases and CI runs; these are not independent observations or evidence of a LangSpan speedup. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/trace-timing.md">Timing and CI method</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/trace-timing-v1.json">Frozen aggregates</a>.</p>
-      </section>
-      <section class="study-block" aria-labelledby="release-title">
-        <p class="study-kicker">One traceable example</p>
-        <h2 id="release-title">Twenty-six reported changes. One published release.</h2>
-        <p>On December 2, promotion PR <a href="https://github.com/Langspan/LangSpan.dev/pull/1058">#1058</a> grouped 26 reported trunk changes. The automated Codex review and Linux and macOS checks finished before it merged. The Windows check finished seven minutes after the merge. Release automation then merged <a href="https://github.com/Langspan/LangSpan.dev/pull/1059">#1059</a> and published <a href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.39.0">v0.39.0</a>.</p>
-        <ol class="study-timeline">
-          <li><time datetime="2026-12-02T20:44:59Z">20:44:59 UTC</time><strong>Promotion opened</strong><p>PR #1058 grouped 26 reported changes from trunk.</p></li>
-          <li><time datetime="2026-12-02T21:03:38Z">21:03:38 UTC</time><strong>Promotion merged</strong><p>Its changes reached main.</p></li>
-          <li><time datetime="2026-12-02T21:13:03Z">21:13:03 UTC</time><strong>Release PR merged</strong><p>Release Please PR #1059 was merged by automation.</p></li>
-          <li><time datetime="2026-12-02T21:28:42Z">21:28:42 UTC</time><strong>Release published</strong><p>v0.39.0 became available on GitHub Releases.</p></li>
-        </ol>
-        <p class="study-small">That is about 44 minutes from opening the promotion and 25 minutes after merging it. It excludes all earlier coding and integration work. Reported changes are not necessarily independent features.</p>
-      </section>
-      <section class="study-block" aria-labelledby="limits-title">
-        <p class="study-kicker">Counterevidence matters</p>
-        <h2 id="limits-title">We also made other things faster. And our CI wasn't steadily greener.</h2>
-        <div class="study-findings">
-          <div class="study-finding"><h3>Release automation changed</h3><p>On November 30, <a href="https://github.com/Langspan/LangSpan.dev/pull/950">PR #950</a> enabled release PR auto-merge after required checks. That can shorten the measured interval without any coordination improvement.</p></div>
-          <div class="study-finding"><h3>Checks still failed</h3><p>An independent daily GitHub Actions recount found 44 failures in 294 completed main-branch Rust checks (15%) in the first window, and 25 in 103 (24.3%) in the second. The original recount included one later run that finished after cutoff. Twenty-eight earlier cancelled runs were excluded. These are CI outcomes, not production incidents.</p></div>
-          <div class="study-finding"><h3>Promotion units changed</h3><p>Later changes were grouped into trunk-to-main promotions. A promotion PR may represent many fixes and tests; PR count is not a stable unit of delivered value.</p></div>
-          <div class="study-finding"><h3>Our own benchmark has a counterexample</h3><p>In a 10-agent shared-checkout interface-change task, both plain Git and LangSpan passed 5/5 combined builds. LangSpan used 1.79× more tokens per accepted task. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-shared-checkout-n10/README.md">See the trials</a>.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section case-checks" id="delivery-signals" aria-labelledby="delivery-signals-title">
+      <div class="wrap">
+        <div class="case-section-heading">
+          <p class="case-eyebrow">04 / The part we nearly missed</p>
+          <h2 id="delivery-signals-title">Published doesn't always mean green.</h2>
+          <p>We looked at the exact Git revision behind each of 18 releases linked to our landing sample. At the moment of publication, only nine had a completed, successful matching Rust-check run.</p>
         </div>
-        <p>We can say our delivery flow changed while dogfooding. We cannot isolate LangSpan as the cause, claim fewer production incidents or turn an observed interval into a dollar-saving estimate.</p>
-      </section>
-      <section class="study-block" aria-labelledby="enterprise-title">
-        <p class="study-kicker">Why an engineering leader should care</p>
-        <h2 id="enterprise-title">Code generation is not the unit of business value.</h2>
-        <p>More agents can produce more candidate changes. That output still has to coordinate, integrate, pass verification and reach a release. LangSpan currently works in the coordination and pre-landing verification stages. Customer adoption, production deployment and ROI are not measured here.</p>
-        <p>Google's <a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">2025 DORA research</a> describes AI as an amplifier of existing engineering systems; throughput gains can accompany instability. The <a href="https://doi.org/10.1145/3454122.3454124">SPACE framework</a> likewise cautions against reducing developer productivity to activity counts.</p>
-        <p>That suggests the question we want LangSpan to help teams answer: <strong>How much agent-generated work becomes verified, releasable software—and how much time, repair and cost does it take?</strong></p>
-      </section>
-      <section class="study-block" aria-labelledby="next-title">
-        <p class="study-kicker">What would prove the value</p>
-        <h2 id="next-title">From observational history to testable outcomes.</h2>
-        <ol class="study-steps">
-          <li><div><h3>Measure verified delivery yield</h3><p>Track distinct started work units that meet a pre-registered acceptance test and enter a verified release. Link commits to actual release ancestry. Measure p50/p90 time, rework, human intervention, AI tokens and CI cost alongside yield.</p></div></li>
-          <li><div><h3>Hold the pipeline constant</h3><p>Compare matched tasks in plain shared checkouts, isolated worktrees and LangSpan, with the same agent counts, models, test oracle, machine and release automation. Include failed tasks and higher-cost cases.</p></div></li>
-          <li><div><h3>Ask outside teams to reproduce it</h3><p>Run an opt-in pilot with three to five engineering teams, agreed privacy boundaries and external review. Don't collect private source code merely to measure task and delivery transitions.</p></div></li>
-        </ol>
-        <p class="study-small">Verified delivery yield is a proposed research metric, not a shipped dashboard KPI or an established industry standard. Independent replication and field results are still needed.</p>
-        <p>Interested in testing this with real parallel-agent work? <a href="https://github.com/Langspan/LangSpan.dev/issues/934">See the public field-study plan and join the discussion.</a> We are looking for evidence, including cases where LangSpan does not help.</p>
-      </section>
-      <section class="study-block study-source" aria-labelledby="sources-title">
-        <p class="study-kicker">Audit the claims</p>
-        <h2 id="sources-title">The data and method are public.</h2>
-        <p>We want future readers to be able to challenge this report. The snapshot, provenance and a read-only standard-library Python collector live beside the marketing source.</p>
-        <ul>
-          <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/dogfood-2026-12-02.json">Machine-readable results and claim boundaries</a></li>
-          <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/dogfood-2026-12-02-events.json">Frozen PR, release and promotion event records</a></li>
-          <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/scripts/audit-dogfood-evidence.mjs">Offline audit script (Node.js)</a></li>
-          <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/README.md">Exact calculation, limitations and reproduction command</a></li>
-          <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/scripts/collect-delivery-evidence.py">Collector source (Python)</a></li>
-          <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/README.md">Landing-to-release traceability method</a></li>
-          <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/trace-timing.md">Integration timing and CI at publication</a></li>
-          <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/exception-methods.md">Eleven incomplete evidence chains</a></li>
-          <li><a href="https://github.com/Langspan/LangSpan.dev/pulls">GitHub PR history</a> and <a href="https://github.com/Langspan/LangSpan.dev/releases">published releases</a></li>
-          <li><a href="https://github.com/Langspan/LangSpan.dev/actions/workflows/check.yml">Rust check runs</a></li>
-        </ul>
-        <p class="study-small">Dated snapshot, not a live KPI feed. New releases and rerun checks after the cutoff do not retroactively change this report. We invite corrections that show their calculation and evidence.</p>
-      </section>
-      <footer class="study-footer"><a href="./" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" alt="LangSpan" width="118" height="33"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" alt="LangSpan" width="118" height="33"></a><nav aria-label="Footer"><a href="./">Product</a><a href="./#start">Install</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a><a href="technical.html">Technical guide</a></nav></footer>
-    </article>
+        <div class="case-ci-stage">
+          <div class="case-ci-head"><strong>9<span>/18</span></strong><div><b>Exact release-tag checks green at publication</b><span>Grouped results across 18 distinct revisions, not release order</span></div></div>
+          <div class="case-ci-strip" role="img" aria-label="Of 18 exact release-tag revisions, nine passed, two failed, six were unfinished and one was cancelled at publication."><span class="case-ci-pass" style="flex:9"></span><span class="case-ci-fail" style="flex:2"></span><span class="case-ci-running" style="flex:6"></span><span class="case-ci-cancel" style="flex:1"></span></div>
+          <ul class="case-ci-legend">
+            <li data-ci-status="success" data-count="9"><span class="case-ci-legend-dot case-ci-pass"></span><span>Passed</span><b>9</b></li>
+            <li data-ci-status="failure" data-count="2"><span class="case-ci-legend-dot case-ci-fail"></span><span>Failed</span><b>2</b></li>
+            <li data-ci-status="unfinished" data-count="6"><span class="case-ci-legend-dot case-ci-running"></span><span>Still running</span><b>6</b></li>
+            <li data-ci-status="cancelled" data-count="1"><span class="case-ci-legend-dot case-ci-cancel"></span><span>Cancelled</span><b>1</b></li>
+          </ul>
+          <p>All six unfinished checks passed later. The cancelled check passed on a subsequent attempt. This doesn't show production failures. It shows why “published” and “verified at publication” are different answers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-time" aria-labelledby="time-title">
+      <div class="wrap case-time-layout">
+        <div class="case-narrative">
+          <p class="case-eyebrow">05 / Where the clock ran</p>
+          <h2 id="time-title">The code passed its local check. It still had a journey ahead.</h2>
+          <p>There were 55 minutes, at the median, between a linked local landing and its promotion into main. The full interval to published source was 107 minutes.</p>
+          <p>The numbers don't tell us how much time LangSpan saved. They do tell us which parts of delivery are worth instrumenting, improving and watching.</p>
+          <p class="case-sidefact">Among 46 acquired queued integration turns, the median wait for the turn was <strong>13.7 minutes</strong>. That's an actual queue measurement—not a guess at agent productivity.</p>
+        </div>
+        <figure class="case-time-chart" aria-labelledby="time-caption">
+          <figcaption id="time-caption"><strong>Elapsed time, by stage</strong><span>Different samples; windows overlap and should not be added</span></figcaption>
+          <ol class="case-time-rows">
+            <li class="study-time-item" data-timing="check" data-minutes="11.4"><div><span>Local passing check</span><strong>11.4 <small>min</small></strong></div><div class="case-time-meter"><span style="width:10.7%"></span></div><small>49 exact-checked landings</small></li>
+            <li class="study-time-item" data-timing="land-to-promotion" data-minutes="55.3"><div><span>Landing → promotion</span><strong>55.3 <small>min</small></strong></div><div class="case-time-meter"><span style="width:51.8%"></span></div><small>44 linked landings</small></li>
+            <li class="study-time-item" data-timing="land-to-tag" data-minutes="106.7"><div><span>Landing → GitHub release</span><strong>106.7 <small>min</small></strong></div><div class="case-time-meter"><span style="width:100%"></span></div><small>44 linked landings</small></li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section case-honesty" aria-labelledby="honesty-title">
+      <div class="wrap case-honesty-layout">
+        <div><p class="case-eyebrow">06 / The claim we're not making</p><h2 id="honesty-title">Did LangSpan make us ship faster?</h2></div>
+        <div class="case-honesty-copy">
+          <p class="case-honesty-answer">We don't know yet.</p>
+          <p>Our observed merge-to-next-release median was 54% shorter in the later four days. But we also more than doubled release frequency, automated release PR merges, and changed batching and CI. Those things affect the clock too.</p>
+          <p>And in one controlled 10-agent task, LangSpan and a plain shared checkout both passed five of five combined builds. LangSpan used 1.79 times as many tokens per accepted task. We're keeping that result in the story.</p>
+          <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/research-manuscript.md">Read the study and its limitations <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-next" aria-labelledby="next-title">
+      <div class="wrap">
+        <p class="case-eyebrow">What we'd measure next</p>
+        <h2 id="next-title">The number that matters isn't commits.<br>It's working software per dollar.</h2>
+        <p>For a team paying for engineers, models and CI, the question is simple: <strong>How much requested work made it into a verified release—and what did the whole process cost?</strong> We can't calculate that from this snapshot. Here's what our next study needs.</p>
+        <div class="case-next-grid">
+          <div><span>01</span><h3>Track the request</h3><p>Give every attempted task an identity, including failed and abandoned work.</p></div>
+          <div><span>02</span><h3>Prove the release</h3><p>Keep the checked source, rewritten commits, release revision and acceptance result connected.</p></div>
+          <div><span>03</span><h3>Count the real cost</h3><p>Include human repair and review time, AI usage, and CI—not just tokens per generated change.</p></div>
+        </div>
+        <div class="case-next-links"><a class="btn" href="https://github.com/Langspan/LangSpan.dev/issues/934">Help test it with your team</a><a href="./#how-it-works">See how LangSpan works <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="case-appendix" aria-labelledby="appendix-title">
+      <div class="wrap">
+        <div class="case-appendix-heading"><div><p class="case-eyebrow">Sources &amp; method</p><h2 id="appendix-title">Check our work.</h2></div><p>This is an eight-day retrospective from our own repository. It is not a customer result, controlled comparison or production deployment study.</p></div>
+        <details class="case-method" id="case-method"><summary>What we counted—and what we didn't <span aria-hidden="true">+</span></summary>
+          <div class="case-method-body">
+            <p><strong>Public events:</strong> 442 merged PRs, 53 published GitHub releases, and 38 promotion commits whose subjects reported 342 changes. Those changes are not individually validated customer features. Git tag ancestry establishes source inclusion, not binary contents.</p>
+            <p><strong>Local evidence:</strong> a frozen, private coordinator snapshot with 50 post-migration landings. The public figures are anonymized aggregates. Older event timestamps were overwritten in a migration, so this analysis does not pretend to measure an earlier local baseline.</p>
+            <p><strong>Different denominators:</strong> 50 landings for trace coverage; 49 exact checked landings for check duration; 44 linked landings for downstream elapsed time; 18 distinct release revisions for CI at publication; 46 acquired queued turns for median queue wait. We don't add overlapping intervals or call these 50 independent features.</p>
+            <p><strong>Missing evidence:</strong> unique attempted tasks, task-level independent acceptance tests, complete human time, token billing, artifact provenance and an untreated comparison. Without them we can't estimate accepted tasks per dollar or a LangSpan-specific speedup.</p>
+            <p><strong>Research sources:</strong> <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/README.md">Study one methodology</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/research/study-two-delivery-evidence/marketing/evidence/study-two/README.md">Landing trace</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/research/study-two-delivery-evidence/marketing/evidence/study-two/trace-timing.md">Timing and release checks</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/research/study-two-delivery-evidence/marketing/evidence/study-two/exception-methods.md">Eleven exceptions</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/research/study-two-delivery-evidence/marketing/evidence/study-two/cost-and-acceptance.md">Next-study protocol</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/research-manuscript.md">Working manuscript</a>.</p>
+          </div>
+        </details>
+        <div class="case-back"><a href="./">Back to LangSpan <span aria-hidden="true">↗</span></a><span>Frozen snapshot: December 2, 2026, 21:28:42 UTC</span></div>
+        <footer class="study-footer"><a href="./" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" alt="LangSpan" width="118" height="33"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" alt="LangSpan" width="118" height="33"></a><nav aria-label="Footer"><a href="./">Product</a><a href="./#start">Install</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a></nav></footer>
+      </div>
+    </section>
   </main>
 </body>
 </html>
