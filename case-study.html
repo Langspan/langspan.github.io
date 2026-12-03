@@ -37,12 +37,32 @@
       <section class="study-block" aria-labelledby="numbers-title">
         <p class="study-kicker">What we observed</p>
         <h2 id="numbers-title">A busy repository is not automatically a productive one.</h2>
-        <p>From the first published release to v0.39.0, the GitHub record shows 53 public releases. That is evidence of an active release pipeline—not 53 distinct customer capabilities or deployments to production.</p>
+        <p>From the first published release to v0.39.0, the GitHub record shows 53 public releases. In the later window, 38 trunk-to-main promotion commits reported 342 changes. Those are commit-message counts, not 342 independently verified features. Neither the release nor promotion totals measure deployments or customer value.</p>
         <div class="study-metrics">
           <div class="study-metric"><span class="num">53</span><span class="lbl">Published GitHub releases</span><span class="qual">Nov 25 – Dec 2</span></div>
           <div class="study-metric"><span class="num">54%</span><span class="lbl">Shorter observed median interval</span><span class="qual">Across changing workflows; not a causal LangSpan effect</span></div>
           <div class="study-metric"><span class="num">2</span><span class="lbl">Four-day windows compared</span><span class="qual">Observational, not a controlled experiment</span></div>
         </div>
+        <details class="study-daily">
+          <summary>Inspect the eight-day release and CI record</summary>
+          <div class="study-table-scroll" role="region" tabindex="0" aria-label="Daily release, promotion and CI data">
+            <table>
+              <caption>UTC dates. Changes are counts reported in promotion commit messages; CI columns are successful and failed Rust-check push runs on main.</caption>
+              <thead><tr><th scope="col">Day</th><th scope="col">Releases</th><th scope="col">Promotions</th><th scope="col">Reported changes</th><th scope="col">CI pass</th><th scope="col">CI fail</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Nov 25</th><td>1</td><td>0</td><td>0</td><td>36</td><td>2</td></tr>
+                <tr><th scope="row">Nov 26</th><td>1</td><td>0</td><td>0</td><td>74</td><td>6</td></tr>
+                <tr><th scope="row">Nov 27</th><td>7</td><td>0</td><td>0</td><td>66</td><td>19</td></tr>
+                <tr><th scope="row">Nov 28</th><td>8</td><td>0</td><td>0</td><td>74</td><td>17</td></tr>
+                <tr><th scope="row">Nov 29</th><td>8</td><td>3</td><td>36</td><td>22</td><td>11</td></tr>
+                <tr><th scope="row">Nov 30</th><td>9</td><td>15</td><td>126</td><td>22</td><td>8</td></tr>
+                <tr><th scope="row">Dec 1</th><td>11</td><td>13</td><td>89</td><td>20</td><td>6</td></tr>
+                <tr><th scope="row">Dec 2*</th><td>8</td><td>7</td><td>91</td><td>15</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="study-small">*December 2 ends at the study cutoff, 21:28:42 UTC. Twenty-eight cancelled Rust-check runs on November 27 are excluded from CI pass/fail totals; the next-release timing uses only matched PRs.</p>
+        </details>
       </section>
       <section class="study-block" aria-labelledby="timing-title">
         <p class="study-kicker">Delivery flow</p>
@@ -64,7 +84,7 @@
           <div class="study-compare-line"><span></span></div>
           <div class="study-compare-line later"><span></span></div>
         </div>
-        <p class="study-small">The windows contain 17 and 36 releases, respectively. The PR counts are not directly comparable because trunk-to-main promotions became batched. One release PR had no later created release before the snapshot cutoff. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/README.md">Read the complete method and definition</a>.</p>
+        <p class="study-small">The windows contain 17 and 36 releases, respectively. **More frequent releases can shorten this waiting-time proxy on their own.** Many PRs map to the same release, so PR intervals are not independent observations. Trunk-to-main promotions changed the PR counting unit. One release PR had no later created release before the cutoff. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/README.md">Read the complete method and definition</a>.</p>
       </section>
       <section class="study-block" aria-labelledby="release-title">
         <p class="study-kicker">One traceable example</p>
@@ -83,7 +103,7 @@
         <h2 id="limits-title">We also made other things faster. And our CI wasn't steadily greener.</h2>
         <div class="study-findings">
           <div class="study-finding"><h3>Release automation changed</h3><p>On November 30, <a href="https://github.com/Langspan/LangSpan.dev/pull/950">PR #950</a> enabled release PR auto-merge after required checks. That can shorten the measured interval without any coordination improvement.</p></div>
-          <div class="study-finding"><h3>Checks still failed</h3><p>The earlier completed-run analysis counted 44 failures in 294 main-branch Rust checks (15%) in the first window, and 25 in 104 (24%) in the second. Failed push-run counts were independently rechecked. These are CI outcomes, not production incidents.</p></div>
+          <div class="study-finding"><h3>Checks still failed</h3><p>An independent daily GitHub Actions recount found 44 failures in 294 completed main-branch Rust checks (15%) in the first window, and 25 in 104 (24%) in the second. Twenty-eight earlier cancelled runs were excluded. These are CI outcomes, not production incidents.</p></div>
           <div class="study-finding"><h3>Promotion units changed</h3><p>Later changes were grouped into trunk-to-main promotions. A promotion PR may represent many fixes and tests; PR count is not a stable unit of delivered value.</p></div>
           <div class="study-finding"><h3>Our own benchmark has a counterexample</h3><p>In a 10-agent shared-checkout interface-change task, both plain Git and LangSpan passed 5/5 combined builds. LangSpan used 1.79× more tokens per accepted task. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-shared-checkout-n10/README.md">See the trials</a>.</p></div>
         </div>
@@ -113,6 +133,8 @@
         <p>We want future readers to be able to challenge this report. The snapshot, provenance and a read-only standard-library Python collector live beside the marketing source.</p>
         <ul>
           <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/dogfood-2026-12-02.json">Machine-readable results and claim boundaries</a></li>
+          <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/dogfood-2026-12-02-events.json">Frozen PR, release and promotion event records</a></li>
+          <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/scripts/audit-dogfood-evidence.mjs">Offline audit script (Node.js)</a></li>
           <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/README.md">Exact calculation, limitations and reproduction command</a></li>
           <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/scripts/collect-delivery-evidence.py">Collector source (Python)</a></li>
           <li><a href="https://github.com/Langspan/LangSpan.dev/pulls">GitHub PR history</a> and <a href="https://github.com/Langspan/LangSpan.dev/releases">published releases</a></li>
