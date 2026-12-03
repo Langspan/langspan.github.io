@@ -60,3 +60,17 @@ The film pipeline's social preview is an independently composed 1200×630 frame,
 ## Hero loop phone cut
 
 `motion/hero-loop/timing.json` is the hero loop's clock: 10 seconds at 30 fps, each event with its target, motion and text, the declared reading holds and the phone cut's size. `scripts/render-hero-loop.py` frames the home page's own coordination component at 1080×1350 with `motion/hero-loop/film.css`, drives it from the timing file with `film.js`, and writes WebM, MP4, a poster and a render report. `scripts/check-hero-loop.py` decodes both files and checks size, frame count, seam, beat changes and freezes against the declared holds. The briefing and refusal lines are recorded; the continuation is an illustration. No agent or daemon runs. The `Hero loop motion QA` workflow runs both scripts and uploads the outputs. See the [motion standard](../.agents/skills/langspan-motion/SKILL.md) and the [playbook](../docs/motion-playbook.md#render-the-phone-cut).
+
+## Dogfooding delivery research
+
+The [public field-notes page](../case-study.html) presents the eight-day observational study of how LangSpan was built while its development team used LangSpan. This is a report about **public GitHub delivery events**, not a claim of production deployment savings or an independent LangSpan treatment effect.
+
+- [Claim ledger, method and exact cohort definitions](evidence/README.md)
+- [Frozen summary, daily CI counts and claim boundaries](evidence/dogfood-2026-12-02.json)
+- [Frozen 442 PR, 53 release and 38 promotion event records](evidence/dogfood-2026-12-02-events.json)
+- [Offline audit of the frozen events](scripts/audit-dogfood-evidence.mjs): `node marketing/scripts/audit-dogfood-evidence.mjs`
+- [Live GitHub reconstruction](scripts/collect-delivery-evidence.py), using only Python's standard library
+- [Working research manuscript and arXiv readiness plan](research-manuscript.md): **not submitted** and not yet a controlled study
+- [LinkedIn/X drafts](dogfood-social.md): not posted or scheduled
+
+The core study reports the narrower merge-to-**next subsequently created** published-release proxy. It does not equate GitHub releases with production deployments, infer causal gains from the 54% observational change, or convert the 342 reported promotion changes into a count of independently delivered features. CI runs and negative benchmark results remain visible.
