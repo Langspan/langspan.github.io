@@ -4,7 +4,7 @@
 
 **The shipping layer for AI coding agents.**
 
-Your agents write code faster. Get working software to customers sooner.
+Run AI coding agents in parallel. Ship one build that works.
 
 LangSpan coordinates agents and subagents, catches conflicting edits early, and tests their combined work before it lands. We use it to build LangSpan: a [38-change batch](https://github.com/Langspan/LangSpan.dev/pull/1029) reached main and shipped in [v0.33.0](https://github.com/Langspan/LangSpan.dev/releases/tag/v0.33.0). This records a shipped release, not a measured customer time-to-market improvement.
 

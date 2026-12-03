@@ -564,7 +564,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
   main>.section{min-height:calc(var(--h,1) * 100svh);padding:var(--padt) 0 var(--padb);display:flex;flex-direction:column;justify-content:center}
   main>.g2{justify-content:flex-start}
   .g2 .screen{min-height:calc(100svh - var(--padt) - var(--padb) - 1px)}
-  .g2 .screen:first-child{justify-content:flex-end}
+  .g2 .screen:first-child{justify-content:center}
   .g2 .screen:last-child{justify-content:center}
   main>.g2{--h:2}
   .g2 .screen:first-child{margin-bottom:calc(var(--padt) + var(--padb))}

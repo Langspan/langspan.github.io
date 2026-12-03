@@ -64,7 +64,7 @@ export async function checkProductFirst(browser,base,out,axe){
    p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
    await mockLatestRelease(p,TAG);
    await p.goto(base+'/?motion=static',{waitUntil:'networkidle'});
-   assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Your agents write code faster. Get working software to customers sooner.');
+   assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Run AI coding agents in parallel. Ship one build that works.');
    assert.equal(await p.locator('#top .lede .shipping-category').innerText(),'LangSpan is the shipping layer for AI coding agents.');
    // Regression: desktop copy must use the page width, not the five-column
    // slot that wrapped the approved hero into seven lines on iPad.
