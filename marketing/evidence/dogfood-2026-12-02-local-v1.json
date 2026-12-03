@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "window_start_utc": "2026-11-25T00:00:00Z",
+  "cutoff_utc": "2026-12-02T21:28:42Z",
+  "snapshot_coverage": {
+    "all_workspace_rows_in_recording_window": 541706,
+    "rows_at_shared_migration_timestamp": 270253,
+    "first_seq": 1,
+    "last_seq": 541706,
+    "sequence_integers_absent_from_window": 0,
+    "undated_event_rows_in_snapshot": 0,
+    "snapshot_checkpoint_rows": 0,
+    "snapshot_chain_gap_rows": 0,
+    "observed_allowlisted_event_types": 65,
+    "migration_timestamp_utc": "2026-11-28T19:30:48.759Z",
+    "all_workspace_events_by_type": {
+      "booted": 14,
+      "branch_observed": 130086,
+      "briefing_delivered": 61612,
+      "check_recorded": 198,
+      "checkout_changed": 460,
+      "checkout_run_observed": 58,
+      "clock_anchored": 11,
+      "conflict_table_loaded": 7,
+      "context_added": 24150,
+      "disk_observed": 37990,
+      "example_recorded": 2,
+      "host_cleared": 17,
+      "host_not_installed": 17,
+      "inflight_delivered": 1553,
+      "intent_ended": 35,
+      "intent_set": 146,
+      "interface_alerted": 3,
+      "interface_changed": 1795,
+      "interface_dependents_found": 1717,
+      "interface_notices_told": 235,
+      "landed": 50,
+      "lease_completed": 21167,
+      "lease_expired": 166,
+      "lease_granted": 21334,
+      "message_acknowledged": 2227,
+      "message_retracted": 1,
+      "message_sent": 1203,
+      "operation_observed": 21917,
+      "other": 0,
+      "presence_observed": 1466,
+      "prompt_targets_set": 1598,
+      "refusal_settled": 118,
+      "remembered": 3,
+      "remote_enabled": 1,
+      "remote_published": 3400,
+      "reserved": 6,
+      "scan_coverage_observed": 32697,
+      "scan_failed": 8965,
+      "scan_recovered": 5502,
+      "session_adopted": 3,
+      "session_ended": 1260,
+      "session_limited": 24,
+      "session_liveness_observed": 16891,
+      "session_prompted": 2799,
+      "session_registered": 1458,
+      "session_seen": 21382,
+      "session_stopped": 1968,
+      "source_observed": 31518,
+      "told_forgotten": 295,
+      "tool_batch_observed": 63019,
+      "trail_recorded": 241,
+      "trail_taken": 224,
+      "turn_expired": 27,
+      "turn_queue_joined": 109,
+      "turn_queue_left": 63,
+      "turn_queue_seen": 10238,
+      "turn_released": 149,
+      "turn_renewed": 6297,
+      "turn_taken": 173,
+      "uncoordinated_changed": 40,
+      "uncoordinated_delivered": 328,
+      "workspace_git_observed": 381,
+      "workspace_moved": 9,
+      "workspace_registered": 368,
+      "workspace_removed": 316,
+      "write_refused": 199
+    }
+  },
+  "repository_including_migration_rows": {
+    "events": {
+      "branch_observed": 82550,
+      "check_recorded": 198,
+      "intent_set": 144,
+      "landed": 50,
+      "message_acknowledged": 2223,
+      "operation_observed": 19105,
+      "refusal_settled": 105,
+      "session_registered": 1072,
+      "write_refused": 186
+    },
+    "distinct_registered_session_ids": 1049,
+    "check_results": {
+      "passed": 83,
+      "failed": 112,
+      "inconclusive": 3
+    },
+    "refusal_settlement": {
+      "records": 105,
+      "unique_prior_refusal_match": 105,
+      "distinct_refusals_matched": 105,
+      "refusal_event_rows_without_unique_settlement_link": 81,
+      "outcomes": {
+        "moved_on": 27,
+        "retried_admitted": 77,
+        "stopped": 1
+      }
+    },
+    "landings": {
+      "with_unique_prior_check_id": 50,
+      "with_exact_passed_check": 49,
+      "with_exact_passed_check_and_published_commit": 0,
+      "with_exact_passed_check_and_published_tree": 9,
+      "with_exact_passed_check_and_release_tip_tree": 0,
+      "with_locally_verified_commit_tree_pair": 50,
+      "passed": 50,
+      "same_tree": 50,
+      "same_ordered_inputs": 49,
+      "distinct_commits": 50,
+      "distinct_commits_in_published_tags": 0,
+      "distinct_commit_objects_present_locally": 50,
+      "distinct_trees": 50,
+      "distinct_trees_in_published_tags": 9,
+      "distinct_trees_equal_release_tip": 0
+    },
+    "failed_check_followup": {
+      "with_nonempty_inputs": 107,
+      "with_later_pass_same_inputs_and_command": 1,
+      "with_later_pass_same_tree_too": 1
+    },
+    "observed_git_heads": {
+      "distinct": 1890,
+      "in_published_tags": 170
+    }
+  },
+  "repository_after_migration_timestamp": {
+    "events": {
+      "branch_observed": 37595,
+      "check_recorded": 198,
+      "intent_set": 144,
+      "landed": 50,
+      "message_acknowledged": 2217,
+      "operation_observed": 5622,
+      "refusal_settled": 105,
+      "session_registered": 626,
+      "write_refused": 162
+    },
+    "distinct_registered_session_ids": 605,
+    "check_results": {
+      "passed": 83,
+      "failed": 112,
+      "inconclusive": 3
+    },
+    "refusal_settlement": {
+      "records": 105,
+      "unique_prior_refusal_match": 105,
+      "distinct_refusals_matched": 105,
+      "refusal_event_rows_without_unique_settlement_link": 57,
+      "outcomes": {
+        "moved_on": 27,
+        "retried_admitted": 77,
+        "stopped": 1
+      }
+    },
+    "landings": {
+      "with_unique_prior_check_id": 50,
+      "with_exact_passed_check": 49,
+      "with_exact_passed_check_and_published_commit": 0,
+      "with_exact_passed_check_and_published_tree": 9,
+      "with_exact_passed_check_and_release_tip_tree": 0,
+      "with_locally_verified_commit_tree_pair": 50,
+      "passed": 50,
+      "same_tree": 50,
+      "same_ordered_inputs": 49,
+      "distinct_commits": 50,
+      "distinct_commits_in_published_tags": 0,
+      "distinct_commit_objects_present_locally": 50,
+      "distinct_trees": 50,
+      "distinct_trees_in_published_tags": 9,
+      "distinct_trees_equal_release_tip": 0
+    },
+    "failed_check_followup": {
+      "with_nonempty_inputs": 107,
+      "with_later_pass_same_inputs_and_command": 1,
+      "with_later_pass_same_tree_too": 1
+    },
+    "observed_git_heads": {
+      "distinct": 1112,
+      "in_published_tags": 19
+    }
+  }
+}

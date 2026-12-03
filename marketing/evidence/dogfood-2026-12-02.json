@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "study_id": "langspan-dogfood-2026-11-25-to-12-02",
+  "title": "Building LangSpan with LangSpan",
+  "status": "observational; not causal evidence",
+  "repository": "Langspan/LangSpan.dev",
+  "snapshot_cutoff_utc": "2026-12-02T21:28:42Z",
+  "date_basis": "UTC calendar dates",
+  "sample": {
+    "window_start_utc": "2026-11-25T00:00:00Z",
+    "window_end_utc": "2026-12-02T21:28:42Z",
+    "published_releases": 53,
+    "first_release": "v0.1.0",
+    "latest_release": "v0.39.0",
+    "earliest_release_published_utc": "2026-11-25T23:31:23Z",
+    "latest_release_published_utc": "2026-12-02T21:28:42Z"
+  },
+  "timing_method": {
+    "base_branch": "main",
+    "unit": "merged pull request",
+    "select_release": "first published non-draft GitHub release with created_at strictly after pull_request.merged_at",
+    "elapsed": "release.published_at minus pull_request.merged_at, minutes",
+    "p90": "nearest-rank (ceil(0.9 * n))",
+    "cohort_boundary": "PR merged_at UTC calendar date",
+    "caveat": "A timestamp match does not prove the PR's content is included in that release; this is not commit-to-production lead time."
+  },
+  "cohorts": [
+    {
+      "id": "early",
+      "merged_utc_from": "2026-11-25T00:00:00Z",
+      "merged_utc_through": "2026-11-28T23:59:59Z",
+      "merged_prs_main": 338,
+      "prs_with_subsequent_release": 338,
+      "published_releases_in_window": 17,
+      "median_merge_to_release_minutes": 172.3,
+      "p90_merge_to_release_minutes": 535.5,
+      "rust_checks_main_push_completed": 294,
+      "rust_checks_main_push_failed": 44
+    },
+    {
+      "id": "later",
+      "merged_utc_from": "2026-11-29T00:00:00Z",
+      "merged_utc_through": "2026-12-02T21:28:42Z",
+      "merged_prs_main": 104,
+      "prs_with_subsequent_release": 103,
+      "published_releases_in_window": 36,
+      "median_merge_to_release_minutes": 79.7,
+      "p90_merge_to_release_minutes": 234.8,
+      "rust_checks_main_push_completed": 104,
+      "rust_checks_main_push_failed": 25
+    }
+  ],
+  "calculated": {
+    "observed_median_interval_reduction_pct": 53.7,
+    "interpretation": "Shorter observational interval across a changing workflow, not attributable savings or improved production delivery.",
+    "observed_median_interval_ratio": 0.4626,
+    "release_count_ratio_later_to_early": 2.1176,
+    "caveat": "The number of published releases also rose from 17 to 36 across the equal calendar-date cohorts. More frequent release opportunities can shorten the next-release interval even without better agent coordination. PRs sharing a later release are clustered observations, not statistically independent samples."
+  },
+  "ci_provenance": "Independently reconciled all 8 UTC days using the GitHub Actions workflow-runs REST API filtered to branch=main, event=push, exact created date and workflow name 'Rust checks'. Paginated each day (avoids GitHub 1,000-result cap), counted success/failure/cancelled; 28 cancelled early runs were excluded from completed denominators. These are workflow outcomes, not production incidents.",
+  "promotion_message_counts": {
+    "reported_batches": 38,
+    "reported_changes": 342,
+    "verification": "Independently recounted from main-branch promotion commits through the snapshot cutoff. Numbers come from commit subject claims (land N change(s) from trunk), not distinct feature counts; see the 38 commit records in the frozen event ledger."
+  },
+  "example": {
+    "promotion_pr": 1058,
+    "promotion_opened_utc": "2026-12-02T20:44:59Z",
+    "promotion_merged_utc": "2026-12-02T21:03:38Z",
+    "release_pr": 1059,
+    "release_pr_merged_utc": "2026-12-02T21:13:03Z",
+    "tag": "v0.39.0",
+    "published_utc": "2026-12-02T21:28:42Z",
+    "reported_batched_changes": 26
+  },
+  "confounders": [
+    {
+      "date": "2026-11-30",
+      "evidence": "https://github.com/Langspan/LangSpan.dev/pull/950",
+      "change": "Release PR auto-merge after checks"
+    },
+    {
+      "date": "2026-11-29 to 2026-12-02",
+      "change": "Transition to batched trunk-to-main promotions"
+    },
+    {
+      "date": "2026-11-25 to 2026-12-02",
+      "change": "CI, reviews, gates, agent workflow and release automation changed"
+    }
+  ],
+  "benchmark_counterexample": {
+    "n_agents": 10,
+    "trial_count_per_arm": 5,
+    "shared_checkout_without_langspan_passed": 5,
+    "shared_checkout_with_langspan_passed": 5,
+    "langspan_tokens_per_accepted_task_multiplier": 1.79,
+    "evidence": "https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-shared-checkout-n10/README.md",
+    "scope": "Controlled local interface-change task; no production deployment measured."
+  },
+  "evidence_links": [
+    "https://api.github.com/repos/Langspan/LangSpan.dev/releases?per_page=100",
+    "https://github.com/Langspan/LangSpan.dev/pull/1058",
+    "https://github.com/Langspan/LangSpan.dev/pull/1059",
+    "https://github.com/Langspan/LangSpan.dev/releases/tag/v0.39.0",
+    "https://github.com/Langspan/LangSpan.dev/pull/950",
+    "https://github.com/Langspan/LangSpan.dev/actions/workflows/check.yml"
+  ],
+  "claims_not_supported": [
+    "54% faster because of LangSpan",
+    "54% faster production deployment",
+    "reduced engineering spend",
+    "fewer production incidents",
+    "higher customer-value delivery yield"
+  ],
+  "raw_event_ledger": "marketing/evidence/dogfood-2026-12-02-events.json",
+  "daily_records": [
+    {
+      "date_utc": "2026-11-25",
+      "published_releases": 1,
+      "promotion_commits": 0,
+      "changes_reported_in_promotion_messages": 0,
+      "rust_checks_main_push": {
+        "success": 36,
+        "failure": 2,
+        "cancelled": 0
+      }
+    },
+    {
+      "date_utc": "2026-11-26",
+      "published_releases": 1,
+      "promotion_commits": 0,
+      "changes_reported_in_promotion_messages": 0,
+      "rust_checks_main_push": {
+        "success": 74,
+        "failure": 6,
+        "cancelled": 0
+      }
+    },
+    {
+      "date_utc": "2026-11-27",
+      "published_releases": 7,
+      "promotion_commits": 0,
+      "changes_reported_in_promotion_messages": 0,
+      "rust_checks_main_push": {
+        "success": 66,
+        "failure": 19,
+        "cancelled": 28
+      }
+    },
+    {
+      "date_utc": "2026-11-28",
+      "published_releases": 8,
+      "promotion_commits": 0,
+      "changes_reported_in_promotion_messages": 0,
+      "rust_checks_main_push": {
+        "success": 74,
+        "failure": 17,
+        "cancelled": 0
+      }
+    },
+    {
+      "date_utc": "2026-11-29",
+      "published_releases": 8,
+      "promotion_commits": 3,
+      "changes_reported_in_promotion_messages": 36,
+      "rust_checks_main_push": {
+        "success": 22,
+        "failure": 11,
+        "cancelled": 0
+      }
+    },
+    {
+      "date_utc": "2026-11-30",
+      "published_releases": 9,
+      "promotion_commits": 15,
+      "changes_reported_in_promotion_messages": 126,
+      "rust_checks_main_push": {
+        "success": 22,
+        "failure": 8,
+        "cancelled": 0
+      }
+    },
+    {
+      "date_utc": "2026-12-01",
+      "published_releases": 11,
+      "promotion_commits": 13,
+      "changes_reported_in_promotion_messages": 89,
+      "rust_checks_main_push": {
+        "success": 20,
+        "failure": 6,
+        "cancelled": 0
+      }
+    },
+    {
+      "date_utc": "2026-12-02",
+      "published_releases": 8,
+      "promotion_commits": 7,
+      "changes_reported_in_promotion_messages": 91,
+      "rust_checks_main_push": {
+        "success": 15,
+        "failure": 0,
+        "cancelled": 0
+      }
+    }
+  ]
+}

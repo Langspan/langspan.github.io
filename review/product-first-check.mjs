@@ -4,7 +4,7 @@ import {mockLatestRelease} from './release-links-check.mjs';
 // Home page, revision 2 (langspan.github.io#39). The hero is LangSpan Live's
 // "Now" view flowing over a recorded slice: assets/evidence/hero-slice.json,
 // turned into a clock by marketing/scripts/build-hero-timeline.py.
-const ORDER=['top','problem','how-it-works','onboarding','dashboard','one-checkout','proof','verified','start','questions','get-langspan'];
+const ORDER=['top','problem','how-it-works','onboarding','dashboard','one-checkout','proof','field-notes','verified','start','questions','get-langspan'];
 const TAG='v0.16.1';
 const K1=[
  ['Separate worktrees','0 of 5','95,975'],
@@ -109,7 +109,10 @@ export async function checkProductFirst(browser,base,out,axe){
    if(width<1280)for(const b of await tools.all()){const r=await b.boundingBox();assert.ok(r.width>=44&&r.height>=44,'camera control at least 44 px');}
    assert.equal(await hero.locator('[data-hero-play]').textContent(),'Play');
    // Keep dated filler and replay labels out of the live scenes; the onboarding film has its own provenance.
-   const visible=(await p.locator('main > section:not(#onboarding):not(#dashboard)').allInnerTexts()).join(' ');
+   const cohorts=await p.locator('#field-notes .study-bar-label > span').allInnerTexts();
+   assert.deepEqual(cohorts,['Nov 25–28','Nov 29–Dec 2'],'chart labels identify the two measured cohorts');
+   // Remove each verified chart label once. A repeated date elsewhere still fails.
+   const visible=cohorts.reduce((text,date)=>text.replace(date,''),(await p.locator('main > section:not(#onboarding):not(#dashboard)').allInnerTexts()).join(' '));
    const dashboardEvidence=await p.locator('#dashboard').innerText();
    assert.match(dashboardEvidence,/separate captures, not one continuous agent session/i,'edited film distinguishes its real source runs');
    assert.match(dashboardEvidence,/Source evidence:/,'source links are visible beside the film');
@@ -144,8 +147,19 @@ export async function checkProductFirst(browser,base,out,axe){
    assert.equal(await hosts.getByRole('row',{name:/Antigravity CLI/}).getByRole('link',{name:/stale overwrite/i}).count(),1);
    assert.equal(await hosts.getByRole('row',{name:/Cursor CLI/}).getByRole('link',{name:/held edit/i}).count(),1);
    assert.equal(await p.locator('#questions .faq h3').count(),8);
-   assert.equal(await p.locator('.mobile-nav').isVisible(),width<=760);
-   if(width<=760){await p.locator('.mobile-nav summary').click();assert.equal(await p.locator('.mobile-nav nav a:visible').count(),5);const b=await p.locator('.mobile-nav nav').boundingBox();assert.ok(b.x>=0&&b.x+b.width<=width+1);await p.locator('.mobile-nav nav a').first().focus();await p.keyboard.press('Escape');assert.equal(await p.locator('.mobile-nav').getAttribute('open'),null);}
+   assert.equal(await p.locator('.mobile-nav').isVisible(),width<=900);
+   if(width<=900){
+    const menu=p.locator('.mobile-nav');
+    await menu.locator('summary').click();
+    const links=menu.locator('nav a:visible');
+    const destinations=await links.evaluateAll(items=>items.map(link=>link.getAttribute('href')));
+    assert.deepEqual(destinations,['#how-it-works','#proof','case-study.html','#start','guide/','https://github.com/Langspan/LangSpan.dev']);
+    const bounds=await menu.locator('nav').boundingBox();
+    assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width+1);
+    await links.first().focus();
+    await p.keyboard.press('Escape');
+    assert.equal(await menu.getAttribute('open'),null);
+   }
    if(colorScheme==='light'){
     await p.locator('[data-copy=setup-command]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'langspan setup');
     await p.locator('[data-copy=install-step]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh');

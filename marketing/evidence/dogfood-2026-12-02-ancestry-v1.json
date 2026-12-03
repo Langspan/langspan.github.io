@@ -1,0 +1,3597 @@
+{
+  "schema_version": 1,
+  "cutoff_utc": "2026-12-02T21:28:42Z",
+  "tag_commits": {
+    "v0.1.0": "8cbd13dadd942a4405d8cb9353aaae37b8358936",
+    "v0.2.0": "dc6df450f44b9146f0156563bd658c69ab4be5d4",
+    "v0.3.0": "36fac4d6a2453d43776e164bde4761752bf09233",
+    "v0.4.0": "c83488dc39351de0d0883217f1e3a172077f152f",
+    "v0.5.0": "b0ca1f6a999d9ed2cbfbe9ece98e0ec0442fd7fa",
+    "v0.5.1": "02671d3a00b2e15671caf0cb184a2c09fd991c88",
+    "v0.6.0": "e192c0f992cf8058d42c797c40d30262bac20a36",
+    "v0.7.0": "d997ee531071f06e016cd6a2650f0d796c54d75b",
+    "v0.8.0": "71a9cc0cec07203dba2a941b19a3284fef0ae0e3",
+    "v0.9.0": "28f462dbc677e18eb32286ffb0dbc99d1bc04bde",
+    "v0.9.1": "367eab35769f2b75ae2f04ef276efe446ca293a1",
+    "v0.10.0": "9b8bc93d344b3e6ef143fb361b2faf1725be9b61",
+    "v0.11.0": "c792f0ffa40ea82e2f2e810d079c9d3c1402d9a1",
+    "v0.12.0": "1ce43d761d3f51f5fdb67671f681d2557e9dca38",
+    "v0.13.0": "cd29d2d555f32edf0fad4ed1cc83b94c56d4b28a",
+    "v0.14.0": "f5e086eb251890ff5fdc5b72052646dfe009684a",
+    "v0.15.0": "92149ecb0016a8789a200a02d91b5719ff59060b",
+    "v0.15.1": "75902fefdd0d4d32f8712f1d7a7ad800490fa774",
+    "v0.16.0": "40587237cc903f9913541187fea14e439b94f4bf",
+    "v0.16.1": "376e1b8a834e953d8b039f2e463831bfc06aa6ac",
+    "v0.16.2": "eec3ad1421bdb60cdee688ea723345738069c068",
+    "v0.17.0": "fb6ff75fd044727019fd334c9df388aad372bb28",
+    "v0.18.0": "e3c8495c8066fe3a2cc6baa5829c9ff64a9daa97",
+    "v0.18.1": "e15955ddb25fdc5b0676ed986160f6200a5a16e1",
+    "v0.18.2": "243a4aeb0f16e40afba06ea6cb452d8acdb1eed6",
+    "v0.20.0": "c006651d2f7fd7ea73255a61349f0c275f68c5ae",
+    "v0.21.0": "656c3197cff3102813e8088ea08714f2e37d8fca",
+    "v0.22.0": "33992984ee8f05a67833e75dbe1af402f6cc4fdc",
+    "v0.23.0": "eb6dc1d5a3b859c6abfc3105e5fc3d038e1fe048",
+    "v0.24.0": "e089e4f2f4ea778e8b8f5298715b896ad0cf4355",
+    "v0.25.0": "d7923b3df3cce212afe97dcd9b88aa77296e0278",
+    "v0.26.0": "340b444e31ce2280fe556b115c00fcd3f954c7c6",
+    "v0.27.0": "8ede8e40255e661781aee829b4e1183370d69019",
+    "v0.28.0": "01481a1c518c3f79a2b8cc9f5459f057382c6bc1",
+    "v0.29.0": "48a22654c23b9b5a53c3033bd70af27b5067496e",
+    "v0.29.1": "7283fb9c457dd97571a7e060c43c29067555be37",
+    "v0.29.2": "84fecd8f394b7e800cf79edfd23c74b5296f1377",
+    "v0.30.0": "0080385d178e8d703db8ce7f7d41f63fcbb44d64",
+    "v0.31.0": "737adb06a97c6a6b9f9cfb0ed21aef26816b64dd",
+    "v0.31.1": "02fc5b125c3d0d22a9496640fe0bc71672bb2834",
+    "v0.31.2": "7bd710666f08ca2223fa9650c09ebb1300d6aace",
+    "v0.31.4": "3a6534f2a0e24c71306b87f263520c773fbb7b09",
+    "v0.31.5": "209f0f0210b185d904d6f9d1432e73ceb242d550",
+    "v0.31.6": "1319a6f81a767194cfd438487511b3fdb58cdc15",
+    "v0.32.0": "b5d54768796a8dd0a8c2f6374f338ecf80e0dbdb",
+    "v0.32.1": "916a1cc5033c9417aa958180cba9a70c961bf4de",
+    "v0.33.0": "3a3951601b906767f4930027de47f3a00f044789",
+    "v0.34.0": "118a01e9eafbb0b343331a621ba283064d2201b9",
+    "v0.35.0": "02d1447fe9fa331f88bfa57d214bbf7352c3cf03",
+    "v0.36.0": "7a55d1c016916b1a70116049a92a43eaadfe44bd",
+    "v0.37.0": "a842d752d35091e65f0bae7c59dbfc59a351df4f",
+    "v0.38.0": "10f1b86ddb3132a5a035671b4b3202f1ab49e38c",
+    "v0.39.0": "f6e794c3022e1c31ff858b95f05dcc28cbad48b9"
+  },
+  "merged_prs": [
+    {
+      "pr": 7,
+      "cohort": "early",
+      "sha": "135cfdf664dd4254e30a346be3285b5117e9851b",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 426.8666666666667
+    },
+    {
+      "pr": 5,
+      "cohort": "early",
+      "sha": "843da58b2de1b64a25712ceb0cc5dd5ac8a10158",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 414.31666666666666
+    },
+    {
+      "pr": 10,
+      "cohort": "early",
+      "sha": "3aad52bf5716599b7859be98600623ac9d59c22f",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 383.06666666666666
+    },
+    {
+      "pr": 6,
+      "cohort": "early",
+      "sha": "dd3a4c761c7e6d1f1858c6de08114ec73d8a441e",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 377.55
+    },
+    {
+      "pr": 100,
+      "cohort": "early",
+      "sha": "c95b6c34c35fb1398ada1968bb3dd99309169139",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 330.03333333333336
+    },
+    {
+      "pr": 103,
+      "cohort": "early",
+      "sha": "75ecd1f55df800c650e16a43efe394447a3f34af",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 313.55
+    },
+    {
+      "pr": 105,
+      "cohort": "early",
+      "sha": "fb4a60acf50c0154866423464b3ca9d5efc98d7f",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 307.6
+    },
+    {
+      "pr": 102,
+      "cohort": "early",
+      "sha": "a7e21f69ddf8a84b415bb3cae7c9b95ac3932daa",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 305.43333333333334
+    },
+    {
+      "pr": 96,
+      "cohort": "early",
+      "sha": "ea1f2217907340b1bc9e4aa4cfd3e44a308b0b8f",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 299.15
+    },
+    {
+      "pr": 104,
+      "cohort": "early",
+      "sha": "0cc300b9ba8d6be5662205b4a8415812b90fe958",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 284.5
+    },
+    {
+      "pr": 109,
+      "cohort": "early",
+      "sha": "bb75626f33951522360530d68b460e34fd154c35",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 244.1
+    },
+    {
+      "pr": 111,
+      "cohort": "early",
+      "sha": "8789d87018515f86f937ffe2db81a63f4633560b",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 231.58333333333334
+    },
+    {
+      "pr": 112,
+      "cohort": "early",
+      "sha": "fdbb686647365080a148f5c157e1a950fd951999",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 227.31666666666666
+    },
+    {
+      "pr": 119,
+      "cohort": "early",
+      "sha": "c1649deb25b28c25d3afb01057be4569f884f66a",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 206.13333333333333
+    },
+    {
+      "pr": 123,
+      "cohort": "early",
+      "sha": "326c63b55d82abe7f45083795d32c28eddc3ee4a",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 189.58333333333334
+    },
+    {
+      "pr": 113,
+      "cohort": "early",
+      "sha": "917e4e468a1b94bcd0250e0d81dc2a3035190081",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 173.41666666666666
+    },
+    {
+      "pr": 122,
+      "cohort": "early",
+      "sha": "7171a356e1274d47cabc7dad76e0cb952af416f8",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 172.23333333333332
+    },
+    {
+      "pr": 128,
+      "cohort": "early",
+      "sha": "e35aed3a2a04282e5397b9278f968942fab51d89",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 153.8
+    },
+    {
+      "pr": 116,
+      "cohort": "early",
+      "sha": "8d3219241d572a28a1f4cf9a39e2dd018761206f",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 148.91666666666666
+    },
+    {
+      "pr": 132,
+      "cohort": "early",
+      "sha": "011d9d2800339137f6f22ed9b85dbef451fd47c8",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 146.61666666666667
+    },
+    {
+      "pr": 127,
+      "cohort": "early",
+      "sha": "1321b16cf92703fbacb94bcaa1fbd631d6a880ac",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 128.86666666666667
+    },
+    {
+      "pr": 136,
+      "cohort": "early",
+      "sha": "4236b6b0c7d93262906249b813f9a539ce95877a",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 123.91666666666667
+    },
+    {
+      "pr": 133,
+      "cohort": "early",
+      "sha": "d25b932d7d7d9f56835b0d1427e6ce642559e895",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 114.63333333333334
+    },
+    {
+      "pr": 138,
+      "cohort": "early",
+      "sha": "c7d35714c89886e16a21423852b696cc8921cc3f",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 105.38333333333334
+    },
+    {
+      "pr": 147,
+      "cohort": "early",
+      "sha": "8a5ec4154746f97f891b6b3ac8d7544f6d472386",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 93.58333333333333
+    },
+    {
+      "pr": 137,
+      "cohort": "early",
+      "sha": "ed889963cdee2e7871dfa700f1a4d955b2f3d8dd",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 91.16666666666667
+    },
+    {
+      "pr": 142,
+      "cohort": "early",
+      "sha": "d8ce38fbe37bcd4e41b9f07ce0aa1c8972829651",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 71.23333333333333
+    },
+    {
+      "pr": 144,
+      "cohort": "early",
+      "sha": "84fb497d1ca3ef038cc09a8132f9ff1ecb9fb736",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 68.58333333333333
+    },
+    {
+      "pr": 152,
+      "cohort": "early",
+      "sha": "7be0701a5002faa34ec6b7afdcfe4f44f234995f",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 62.43333333333333
+    },
+    {
+      "pr": 153,
+      "cohort": "early",
+      "sha": "ef973db73600d112cb25f771df92003767617ecc",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 51.8
+    },
+    {
+      "pr": 154,
+      "cohort": "early",
+      "sha": "a811329746da3918968a32831394e27640208ba5",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 47.7
+    },
+    {
+      "pr": 148,
+      "cohort": "early",
+      "sha": "3a80b89a5508f49303f0b8aed6d4821bfcb44962",
+      "proxy": "v0.1.0",
+      "ancestry": "v0.1.0",
+      "minutes": 44.88333333333333
+    },
+    {
+      "pr": 121,
+      "cohort": "early",
+      "sha": "8cbd13dadd942a4405d8cb9353aaae37b8358936",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.1.0",
+      "minutes": 29.3
+    },
+    {
+      "pr": 125,
+      "cohort": "early",
+      "sha": "fd9391bd3e9acd3d47a1d1c10aa7d04b7e2d3fa9",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 900.85
+    },
+    {
+      "pr": 163,
+      "cohort": "early",
+      "sha": "5eaec9b3ee6503978de9649ba4b118db429d230d",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 876.55
+    },
+    {
+      "pr": 145,
+      "cohort": "early",
+      "sha": "fba8ff0673fe2efc4c72eb1041d00a809eb7fb29",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 867.95
+    },
+    {
+      "pr": 165,
+      "cohort": "early",
+      "sha": "694af000648c2c7e901b9ffd05e42566646eb350",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 859.3666666666667
+    },
+    {
+      "pr": 150,
+      "cohort": "early",
+      "sha": "3d2cfb4a78750b7ede8c156174342ee6cdad7d9c",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 840.1666666666666
+    },
+    {
+      "pr": 166,
+      "cohort": "early",
+      "sha": "889ee989d8b25ec60f5bb24db9387b89d2e97f3d",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 827.6333333333333
+    },
+    {
+      "pr": 168,
+      "cohort": "early",
+      "sha": "76e671a75e7368b7cdf0aee9fc33c6d0a4e273b0",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 827.5666666666667
+    },
+    {
+      "pr": 160,
+      "cohort": "early",
+      "sha": "215b201da3616a659546ad8b7fc296129fa639a5",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 826.1
+    },
+    {
+      "pr": 162,
+      "cohort": "early",
+      "sha": "0c57514d767cad5f8c54f44875e1664a6f9bf1de",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 807.3333333333334
+    },
+    {
+      "pr": 169,
+      "cohort": "early",
+      "sha": "2d438e77d6478ad33b2c0b9410200f30ee04004c",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 796.2666666666667
+    },
+    {
+      "pr": 134,
+      "cohort": "early",
+      "sha": "c943cb245ba516d787ca6ee5bb98d8945806129a",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 785.6666666666666
+    },
+    {
+      "pr": 120,
+      "cohort": "early",
+      "sha": "dc17e525fbfe78ee45bfc4aa9fce1e0e833fb553",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 739.65
+    },
+    {
+      "pr": 156,
+      "cohort": "early",
+      "sha": "822095dd8fee39bd72596683a29f803dccc73bd1",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 732.0666666666667
+    },
+    {
+      "pr": 173,
+      "cohort": "early",
+      "sha": "5ada521accbfcd6f94c95d964397fe2db26212f9",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 700.6333333333333
+    },
+    {
+      "pr": 175,
+      "cohort": "early",
+      "sha": "8d5623c15cc151a65d83fd5d9e0851af45f07c36",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 675.05
+    },
+    {
+      "pr": 177,
+      "cohort": "early",
+      "sha": "c54c4ebf4cdcd05ce4bf97a34389936a074d6337",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 672.5
+    },
+    {
+      "pr": 140,
+      "cohort": "early",
+      "sha": "d4f188711ac9527d2d822adf77f4a27e87e88dcd",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 640.2333333333333
+    },
+    {
+      "pr": 184,
+      "cohort": "early",
+      "sha": "4b39f89707b1a71e4e751f076e3fdbdec94c185b",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 627.5666666666667
+    },
+    {
+      "pr": 186,
+      "cohort": "early",
+      "sha": "43a35f479640766d4a96c84d53438f21aa0ef621",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 623.2166666666667
+    },
+    {
+      "pr": 191,
+      "cohort": "early",
+      "sha": "dc134bf8ec2f8a48da3fe8681eadf7243e2b7da1",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 599.7166666666667
+    },
+    {
+      "pr": 157,
+      "cohort": "early",
+      "sha": "b0b7fdd204d4023f25b1222620bd27ba1ab7aab5",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 592.95
+    },
+    {
+      "pr": 189,
+      "cohort": "early",
+      "sha": "af098f0b2c644497dbb04451e4851539512cfa1d",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 588.7666666666667
+    },
+    {
+      "pr": 196,
+      "cohort": "early",
+      "sha": "e893ad705afe8b59c4836cc0971784e06a3312ca",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 577.2833333333333
+    },
+    {
+      "pr": 190,
+      "cohort": "early",
+      "sha": "d354bc191e7418a9d0ef71cc38d9692957b7d4ec",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 575.4333333333333
+    },
+    {
+      "pr": 174,
+      "cohort": "early",
+      "sha": "a7d58bbb598819f35e0fdf4dc36b7dada84cfe1e",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 567.8166666666667
+    },
+    {
+      "pr": 117,
+      "cohort": "early",
+      "sha": "f48b57b5aece4d4eaf169d21ef9f6e6cbdb364d9",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 538.1333333333333
+    },
+    {
+      "pr": 197,
+      "cohort": "early",
+      "sha": "d6c9912e50079b44477f138497448cf41bb3dce4",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 512.6
+    },
+    {
+      "pr": 178,
+      "cohort": "early",
+      "sha": "ef947469829e2441762f878e301067a2fe98367f",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 504.28333333333336
+    },
+    {
+      "pr": 181,
+      "cohort": "early",
+      "sha": "3702059919ddd15dc59cc295678eda08d922c0a1",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 501.51666666666665
+    },
+    {
+      "pr": 179,
+      "cohort": "early",
+      "sha": "4eb775b21c2fa390c87f00063707a2dc3d83cc33",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 466.6
+    },
+    {
+      "pr": 151,
+      "cohort": "early",
+      "sha": "c59310aff251f7e8149005274ad1394acee58638",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 442.85
+    },
+    {
+      "pr": 201,
+      "cohort": "early",
+      "sha": "888aa3134f068680c016e55b9137eba76b3ef1dd",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 426.7
+    },
+    {
+      "pr": 185,
+      "cohort": "early",
+      "sha": "8e0b37f861709e415df8eafbb066ec6f35b8b423",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 394.35
+    },
+    {
+      "pr": 176,
+      "cohort": "early",
+      "sha": "22e97353c2deb4a3138ac283072d4b961742438e",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 383.18333333333334
+    },
+    {
+      "pr": 192,
+      "cohort": "early",
+      "sha": "2090d68df1f7d76553092b4e4931b7571c36bf68",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 373.25
+    },
+    {
+      "pr": 204,
+      "cohort": "early",
+      "sha": "ab59259e43a658ed38ff403ec52b5a84d2ade323",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 329.3333333333333
+    },
+    {
+      "pr": 180,
+      "cohort": "early",
+      "sha": "f8ecd24ee0301d1a7025a12b5ffea3204993b828",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 298.6166666666667
+    },
+    {
+      "pr": 206,
+      "cohort": "early",
+      "sha": "230c7b403d5bbea8e5f1c0a08bd18c7b5c6b265f",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 294.96666666666664
+    },
+    {
+      "pr": 199,
+      "cohort": "early",
+      "sha": "b264b7dc01679622f7b6cd8e6484bcf4e16a670d",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 293.5
+    },
+    {
+      "pr": 202,
+      "cohort": "early",
+      "sha": "a8a566d43b2ef2095e2cd1cae274a9f068ae8e57",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 271.9166666666667
+    },
+    {
+      "pr": 183,
+      "cohort": "early",
+      "sha": "efa5f8b753a5485e22de6a6386421d66325b5fd2",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 268.25
+    },
+    {
+      "pr": 209,
+      "cohort": "early",
+      "sha": "05186715a74d8313e1b8759a9ecb6ecd6acb0c63",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 250.46666666666667
+    },
+    {
+      "pr": 182,
+      "cohort": "early",
+      "sha": "980f4c4d3066532f8275e8048ce0f485fc096e6d",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 229.48333333333332
+    },
+    {
+      "pr": 211,
+      "cohort": "early",
+      "sha": "fba5277f13546a5f926d851cc9324166c35df314",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 214.65
+    },
+    {
+      "pr": 149,
+      "cohort": "early",
+      "sha": "d92b92b73ce2aecb2d502f11221f57107628d1b7",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 206.61666666666667
+    },
+    {
+      "pr": 216,
+      "cohort": "early",
+      "sha": "13e03962f00bab14c7780560bdd8f708903fff57",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 107.4
+    },
+    {
+      "pr": 215,
+      "cohort": "early",
+      "sha": "da308e2c2e165a2490b3b8beb54576b972588f47",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 67.06666666666666
+    },
+    {
+      "pr": 155,
+      "cohort": "early",
+      "sha": "6723e300557e03dae957c29e2ed55471d507df01",
+      "proxy": "v0.2.0",
+      "ancestry": "v0.2.0",
+      "minutes": 46.13333333333333
+    },
+    {
+      "pr": 164,
+      "cohort": "early",
+      "sha": "dc6df450f44b9146f0156563bd658c69ab4be5d4",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.2.0",
+      "minutes": 15.883333333333333
+    },
+    {
+      "pr": 219,
+      "cohort": "early",
+      "sha": "657235735846bfcb79da3d1229f1fdc29416900b",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 623.1333333333333
+    },
+    {
+      "pr": 210,
+      "cohort": "early",
+      "sha": "820e660a2c407bae23d9d6aeeb0d4a29eac82a34",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 621.8
+    },
+    {
+      "pr": 226,
+      "cohort": "early",
+      "sha": "00dd5ecb60b17fb9788dd6d6fcbad6ec26666f8a",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 590.0833333333334
+    },
+    {
+      "pr": 225,
+      "cohort": "early",
+      "sha": "3c15b14d0853313be8f425fbb0241fb784cc00d9",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 574.5
+    },
+    {
+      "pr": 228,
+      "cohort": "early",
+      "sha": "68d0d8e9cbbc30db2942867c9817e0464c4d2987",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 559.6
+    },
+    {
+      "pr": 203,
+      "cohort": "early",
+      "sha": "89af39cf9d453818aeb50603fb35753a213d8178",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 535.5333333333333
+    },
+    {
+      "pr": 220,
+      "cohort": "early",
+      "sha": "000360e71c407a7466c1719e1d1b5b867d6ffa3b",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 529.4333333333333
+    },
+    {
+      "pr": 224,
+      "cohort": "early",
+      "sha": "82779d7784b0395652359674795364f5cdb4cde7",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 514.15
+    },
+    {
+      "pr": 233,
+      "cohort": "early",
+      "sha": "458bd58987280a592c0a64f5c9f77820f81917c4",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 500.76666666666665
+    },
+    {
+      "pr": 235,
+      "cohort": "early",
+      "sha": "fac1510c5008e2b192b7a0906543f763eafbef49",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 495.73333333333335
+    },
+    {
+      "pr": 230,
+      "cohort": "early",
+      "sha": "c99370f0df6028804a832c9cb10b127b0a9fd1af",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 493.75
+    },
+    {
+      "pr": 227,
+      "cohort": "early",
+      "sha": "23cac44ebe44d97b92e7f227674190ffc54e1b12",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 485.9
+    },
+    {
+      "pr": 238,
+      "cohort": "early",
+      "sha": "7bc841e49e14650f174ec90f6b714f3b46819529",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 474.18333333333334
+    },
+    {
+      "pr": 240,
+      "cohort": "early",
+      "sha": "686369473032037942e1cf188623ca2b1c14c4d6",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 438.65
+    },
+    {
+      "pr": 231,
+      "cohort": "early",
+      "sha": "7b56a18037c3ec1e11e023fccddf7931114eeab3",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 433.15
+    },
+    {
+      "pr": 241,
+      "cohort": "early",
+      "sha": "bee1c96ff6bdebf2f6487f75ca4cd1963df7ce20",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 429.43333333333334
+    },
+    {
+      "pr": 232,
+      "cohort": "early",
+      "sha": "f8f1c1fe92ed79518592542a19fd26a8a2a9832e",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 427.98333333333335
+    },
+    {
+      "pr": 249,
+      "cohort": "early",
+      "sha": "4a8c2b4d56c5b2a19e5c5432be41bd02dfebdab7",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 395.35
+    },
+    {
+      "pr": 236,
+      "cohort": "early",
+      "sha": "d17c1a6d950bafa5f797df139ff999426050eb53",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 383.05
+    },
+    {
+      "pr": 248,
+      "cohort": "early",
+      "sha": "46fc3adf091459f880c6f19eeecb8d85378781f3",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 358.26666666666665
+    },
+    {
+      "pr": 251,
+      "cohort": "early",
+      "sha": "a65ba50c7a5287a9d8cc9d576631acf8760469f8",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 329.55
+    },
+    {
+      "pr": 250,
+      "cohort": "early",
+      "sha": "2f0a474813a2f326451b0ccee472bb9dab5d24e8",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 301.76666666666665
+    },
+    {
+      "pr": 237,
+      "cohort": "early",
+      "sha": "a9b6f880bc6fc3a656dfb4a876e27d303fcada09",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 300.1
+    },
+    {
+      "pr": 255,
+      "cohort": "early",
+      "sha": "010a52a683fe9b80792a0a9771314ad3a3c9200d",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 268.68333333333334
+    },
+    {
+      "pr": 260,
+      "cohort": "early",
+      "sha": "bf3831665f95ae709f370cf72c376fa76e5c2f2a",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 237.31666666666666
+    },
+    {
+      "pr": 258,
+      "cohort": "early",
+      "sha": "54fa757d28bb499dc36b461d599a5f2ae7ed822b",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 236.03333333333333
+    },
+    {
+      "pr": 264,
+      "cohort": "early",
+      "sha": "7af852643bdb1627fac1fc41c07ab253e5140278",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 233.25
+    },
+    {
+      "pr": 268,
+      "cohort": "early",
+      "sha": "1422ecf21ac5a7a4fc4ebf3a9b5f34ae57462afa",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 195.91666666666666
+    },
+    {
+      "pr": 254,
+      "cohort": "early",
+      "sha": "d3f2b7ccf81f5687fde6b4e4d58122d8b805390f",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 164.0
+    },
+    {
+      "pr": 252,
+      "cohort": "early",
+      "sha": "2c510dc41944e208349c1dfe0f97c5e28ff3af86",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 161.68333333333334
+    },
+    {
+      "pr": 242,
+      "cohort": "early",
+      "sha": "0232b1abd1402c2bfc1d71fce03d10333f6ae708",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 92.78333333333333
+    },
+    {
+      "pr": 271,
+      "cohort": "early",
+      "sha": "0e52ec031ec2a979944782e38652a3ede1f3c41c",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 73.31666666666666
+    },
+    {
+      "pr": 280,
+      "cohort": "early",
+      "sha": "8dca3ce04ba65708e8d6b75d3d6b260624764144",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 39.9
+    },
+    {
+      "pr": 274,
+      "cohort": "early",
+      "sha": "70aac18eeaac3d6f4bfe64d639be9466f597fbdd",
+      "proxy": "v0.3.0",
+      "ancestry": "v0.3.0",
+      "minutes": 17.45
+    },
+    {
+      "pr": 223,
+      "cohort": "early",
+      "sha": "36fac4d6a2453d43776e164bde4761752bf09233",
+      "proxy": "v0.4.0",
+      "ancestry": "v0.3.0",
+      "minutes": 17.316666666666666
+    },
+    {
+      "pr": 273,
+      "cohort": "early",
+      "sha": "f8ad02e6726cd62022bc3492e5535d8a0cb5fa1b",
+      "proxy": "v0.4.0",
+      "ancestry": "v0.4.0",
+      "minutes": 92.1
+    },
+    {
+      "pr": 284,
+      "cohort": "early",
+      "sha": "080ed60c284312e3b4449fbbbafec6162194d3db",
+      "proxy": "v0.4.0",
+      "ancestry": "v0.4.0",
+      "minutes": 80.76666666666667
+    },
+    {
+      "pr": 289,
+      "cohort": "early",
+      "sha": "1a103912db345b6e534298e6fb4b75a92e48c210",
+      "proxy": "v0.4.0",
+      "ancestry": "v0.4.0",
+      "minutes": 61.1
+    },
+    {
+      "pr": 279,
+      "cohort": "early",
+      "sha": "1c21437042e488ddd4106c6ee267584526f01b23",
+      "proxy": "v0.4.0",
+      "ancestry": "v0.4.0",
+      "minutes": 53.13333333333333
+    },
+    {
+      "pr": 287,
+      "cohort": "early",
+      "sha": "c83488dc39351de0d0883217f1e3a172077f152f",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.4.0",
+      "minutes": 11.4
+    },
+    {
+      "pr": 295,
+      "cohort": "early",
+      "sha": "80b3f9e9fb9e7788fa05de68f934ac4bcac376b1",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 298.4
+    },
+    {
+      "pr": 301,
+      "cohort": "early",
+      "sha": "7e020d7a8f07c7c9e8ffc7ec66b9a92757ec9a0e",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 264.4166666666667
+    },
+    {
+      "pr": 272,
+      "cohort": "early",
+      "sha": "62fdeeb0d2b0e2e1f1d7aa9519da5289750f1129",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 225.45
+    },
+    {
+      "pr": 296,
+      "cohort": "early",
+      "sha": "8649e0212a6e9fa4b3b38541dcb7ffb6b46c77d0",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 225.45
+    },
+    {
+      "pr": 376,
+      "cohort": "early",
+      "sha": "c6779c84302ae72b7df38759f56b7d7e3ee13df8",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 166.6
+    },
+    {
+      "pr": 294,
+      "cohort": "early",
+      "sha": "54a2d0d27de4dbd387cb683643c353fe91e83f67",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 160.15
+    },
+    {
+      "pr": 378,
+      "cohort": "early",
+      "sha": "92f475410c2bfe418cff410756634fc533a2d20b",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 157.68333333333334
+    },
+    {
+      "pr": 380,
+      "cohort": "early",
+      "sha": "516351b62713693289c8cb1598f39f300abd41be",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 152.05
+    },
+    {
+      "pr": 382,
+      "cohort": "early",
+      "sha": "e694296c0bc6e9e0ba0fa1c760b1a069312395a1",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 138.11666666666667
+    },
+    {
+      "pr": 381,
+      "cohort": "early",
+      "sha": "67326c123be485bc1579bfd662bea676e34b5226",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 136.5
+    },
+    {
+      "pr": 379,
+      "cohort": "early",
+      "sha": "6fdb454f888f619893451fc2f268f0e7df0f0c13",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 134.95
+    },
+    {
+      "pr": 385,
+      "cohort": "early",
+      "sha": "58bafa067bafbbc74fb51cdfaffaa8547372a82f",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 133.48333333333332
+    },
+    {
+      "pr": 377,
+      "cohort": "early",
+      "sha": "04268ec5068c35848957b90d098aba1a8e8c54b3",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 129.7
+    },
+    {
+      "pr": 386,
+      "cohort": "early",
+      "sha": "452bfa224608d03427420da415d18cb4f69ba815",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 113.76666666666667
+    },
+    {
+      "pr": 387,
+      "cohort": "early",
+      "sha": "2754f86245a5a63b33c13a2be5b13fcba9db7652",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 110.88333333333334
+    },
+    {
+      "pr": 388,
+      "cohort": "early",
+      "sha": "9fd203d6b428ba57fcdd1e92a2682b35a13a986a",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 109.33333333333333
+    },
+    {
+      "pr": 391,
+      "cohort": "early",
+      "sha": "9254f7235920206c780e7e683e52369ed8198b24",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 104.18333333333334
+    },
+    {
+      "pr": 395,
+      "cohort": "early",
+      "sha": "24551edd9bbf33fc58d5bf1737e247e66dafc9a1",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 61.43333333333333
+    },
+    {
+      "pr": 398,
+      "cohort": "early",
+      "sha": "e4b87f313e0f57fa4bfb267c55f47548596e1857",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 44.75
+    },
+    {
+      "pr": 389,
+      "cohort": "early",
+      "sha": "9dd7e9b5fa2d3bd192fc0fba1337db7359daa1cc",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 34.05
+    },
+    {
+      "pr": 393,
+      "cohort": "early",
+      "sha": "ec5d32655533692d947aa3ad3135685eea79f066",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 34.05
+    },
+    {
+      "pr": 394,
+      "cohort": "early",
+      "sha": "a2989e23cf31f913bc1716f8426817804ffa4938",
+      "proxy": "v0.5.0",
+      "ancestry": "v0.5.0",
+      "minutes": 23.466666666666665
+    },
+    {
+      "pr": 302,
+      "cohort": "early",
+      "sha": "b0ca1f6a999d9ed2cbfbe9ece98e0ec0442fd7fa",
+      "proxy": "v0.5.1",
+      "ancestry": "v0.5.0",
+      "minutes": 13.0
+    },
+    {
+      "pr": 396,
+      "cohort": "early",
+      "sha": "6bdc370dda65736cf2808fc803920e073a6e9195",
+      "proxy": "v0.5.1",
+      "ancestry": "v0.5.0",
+      "minutes": 13.0
+    },
+    {
+      "pr": 400,
+      "cohort": "early",
+      "sha": "54a4fdf6384f17f29a53fa219635c1ca33278373",
+      "proxy": "v0.5.1",
+      "ancestry": "v0.5.1",
+      "minutes": 32.75
+    },
+    {
+      "pr": 401,
+      "cohort": "early",
+      "sha": "f8a80b5e5f11eeeb8b7280221af2ca899e95dd7d",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.5.1",
+      "minutes": 23.066666666666666
+    },
+    {
+      "pr": 403,
+      "cohort": "early",
+      "sha": "02671d3a00b2e15671caf0cb184a2c09fd991c88",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.5.1",
+      "minutes": 11.433333333333334
+    },
+    {
+      "pr": 404,
+      "cohort": "early",
+      "sha": "5b027d4e561966ddd83cb18ec62966e22b34c7a4",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 254.91666666666666
+    },
+    {
+      "pr": 390,
+      "cohort": "early",
+      "sha": "975ffc31c3ca7639f93914581566c03a88c0b7d7",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 239.31666666666666
+    },
+    {
+      "pr": 399,
+      "cohort": "early",
+      "sha": "eacafa223a2eecf0579a779a849ab66a772bbb58",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 236.13333333333333
+    },
+    {
+      "pr": 405,
+      "cohort": "early",
+      "sha": "43e00acbba983a65201cb2cdbbf20dabd10fc614",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 236.13333333333333
+    },
+    {
+      "pr": 402,
+      "cohort": "early",
+      "sha": "e947acd25c0474cafe5c7bf1a7a06e825edb2dca",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 194.25
+    },
+    {
+      "pr": 408,
+      "cohort": "early",
+      "sha": "76e89beda904ba9b5f0a83cf6454e19354352c62",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 171.93333333333334
+    },
+    {
+      "pr": 409,
+      "cohort": "early",
+      "sha": "8e831c2c94162f9456d4794e4081f5ebd764035d",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 132.58333333333334
+    },
+    {
+      "pr": 410,
+      "cohort": "early",
+      "sha": "f427bfd28f40aaba032d95da592f470b473ff977",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 124.41666666666667
+    },
+    {
+      "pr": 415,
+      "cohort": "early",
+      "sha": "9b84f231da27033814326a722480668882e54aa8",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 123.05
+    },
+    {
+      "pr": 416,
+      "cohort": "early",
+      "sha": "0e4574e5d5255c2de46a7f71ad186dae40e27744",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 107.06666666666666
+    },
+    {
+      "pr": 417,
+      "cohort": "early",
+      "sha": "9b78aa8e71bcfe85e1c14534540685da8c9437ab",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 102.98333333333333
+    },
+    {
+      "pr": 418,
+      "cohort": "early",
+      "sha": "1c238791793a02b2d99db5cb9e7ff921db051b5c",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 61.15
+    },
+    {
+      "pr": 419,
+      "cohort": "early",
+      "sha": "18ec87ba4e4de883a7b1f2369be55a081f2b68bf",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 61.15
+    },
+    {
+      "pr": 420,
+      "cohort": "early",
+      "sha": "ee0947ac85863cd6932683607a2f10eae6306555",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 61.15
+    },
+    {
+      "pr": 421,
+      "cohort": "early",
+      "sha": "5cdf54615229a4f89896e5a13b83697d6e505d97",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 61.15
+    },
+    {
+      "pr": 422,
+      "cohort": "early",
+      "sha": "2a2588ff6c86945c4069edc16f7189f75ce95927",
+      "proxy": "v0.6.0",
+      "ancestry": "v0.6.0",
+      "minutes": 31.583333333333332
+    },
+    {
+      "pr": 423,
+      "cohort": "early",
+      "sha": "3d8c878ec321a2f05f987198b169e14cb4092a60",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.6.0",
+      "minutes": 14.133333333333333
+    },
+    {
+      "pr": 407,
+      "cohort": "early",
+      "sha": "e192c0f992cf8058d42c797c40d30262bac20a36",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.6.0",
+      "minutes": 11.383333333333333
+    },
+    {
+      "pr": 424,
+      "cohort": "early",
+      "sha": "139ab4116ac39c79c5c4f4b894ecfda6821996bc",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.7.0",
+      "minutes": 158.25
+    },
+    {
+      "pr": 425,
+      "cohort": "early",
+      "sha": "8076a71657f3b4e492dc298794f232fc55d8c4ad",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.7.0",
+      "minutes": 140.9
+    },
+    {
+      "pr": 426,
+      "cohort": "early",
+      "sha": "bdc390458a7ffd6d626645c8e3127b80d18c2974",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.7.0",
+      "minutes": 127.5
+    },
+    {
+      "pr": 428,
+      "cohort": "early",
+      "sha": "30464860481a8ba1fd7ee3cb37bc546e8d5d461d",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.7.0",
+      "minutes": 120.15
+    },
+    {
+      "pr": 429,
+      "cohort": "early",
+      "sha": "1577f0d7c722a09388489b77562248a16900d80b",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.7.0",
+      "minutes": 114.96666666666667
+    },
+    {
+      "pr": 430,
+      "cohort": "early",
+      "sha": "97cd70f8a6324f5024469aff668e4898822f3544",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.7.0",
+      "minutes": 111.16666666666667
+    },
+    {
+      "pr": 432,
+      "cohort": "early",
+      "sha": "d4342f9238f86f22735c89293e49bc57f2ed9c18",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.7.0",
+      "minutes": 95.8
+    },
+    {
+      "pr": 433,
+      "cohort": "early",
+      "sha": "b62f5d970a62f3647cb54523b84516db9c50f3ce",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.7.0",
+      "minutes": 84.66666666666667
+    },
+    {
+      "pr": 434,
+      "cohort": "early",
+      "sha": "0cc5889d7adc2b26e9c16503484746032d51c315",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.7.0",
+      "minutes": 62.9
+    },
+    {
+      "pr": 435,
+      "cohort": "early",
+      "sha": "f8f510e2a6599c50c2857123434bcbd718cd4b5b",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.7.0",
+      "minutes": 61.233333333333334
+    },
+    {
+      "pr": 437,
+      "cohort": "early",
+      "sha": "f1b5efaa8df250aa045b32491a9864e835a981ef",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.7.0",
+      "minutes": 54.15
+    },
+    {
+      "pr": 436,
+      "cohort": "early",
+      "sha": "5404d97a35abb3f9fc6593b3a71d7c46388b840a",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.7.0",
+      "minutes": 53.85
+    },
+    {
+      "pr": 438,
+      "cohort": "early",
+      "sha": "379a71292498ad5cacdb0d54c384c43f9c40982f",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.7.0",
+      "minutes": 31.283333333333335
+    },
+    {
+      "pr": 440,
+      "cohort": "early",
+      "sha": "612f1a296e8ffa12d31aab23355e7cf1fb521570",
+      "proxy": "v0.7.0",
+      "ancestry": "v0.7.0",
+      "minutes": 27.3
+    },
+    {
+      "pr": 431,
+      "cohort": "early",
+      "sha": "d997ee531071f06e016cd6a2650f0d796c54d75b",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.7.0",
+      "minutes": 14.216666666666667
+    },
+    {
+      "pr": 441,
+      "cohort": "early",
+      "sha": "35f1065944880513233c80f073db9595c23d5ff3",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 326.3666666666667
+    },
+    {
+      "pr": 442,
+      "cohort": "early",
+      "sha": "bece9dc6e08a59b11835650068568f2126e57c68",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 317.65
+    },
+    {
+      "pr": 443,
+      "cohort": "early",
+      "sha": "3bb8a30e7212476e0411bee73fd450af932de05c",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 317.65
+    },
+    {
+      "pr": 444,
+      "cohort": "early",
+      "sha": "6036ce8ce60e39cd0ad8cf0bc62c5d2fe9b5918d",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 311.8833333333333
+    },
+    {
+      "pr": 447,
+      "cohort": "early",
+      "sha": "5bd4208fad677c82a0f107cedc0ce93dc538bd6f",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 311.8833333333333
+    },
+    {
+      "pr": 448,
+      "cohort": "early",
+      "sha": "152a335fb7463433ec968a8fb5ccb250c82988e7",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 303.3666666666667
+    },
+    {
+      "pr": 446,
+      "cohort": "early",
+      "sha": "83f253c1d44b7a51f547ce0f952abda6a1b75cad",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 300.8
+    },
+    {
+      "pr": 450,
+      "cohort": "early",
+      "sha": "587ac3545f2c40ccfb31453b3ae7c194b9b318f3",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 292.21666666666664
+    },
+    {
+      "pr": 452,
+      "cohort": "early",
+      "sha": "c2ac06c28c03318135862fb11dabda2bdd2824b8",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 281.4166666666667
+    },
+    {
+      "pr": 461,
+      "cohort": "early",
+      "sha": "52ddd25d5540d7c73fa79b96bcd722dd1717441a",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 281.4166666666667
+    },
+    {
+      "pr": 449,
+      "cohort": "early",
+      "sha": "fd059e3d7df9651fa50eb66641215a175957dd7e",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 272.65
+    },
+    {
+      "pr": 453,
+      "cohort": "early",
+      "sha": "47b50dbe4ddb0c76b08a25adcabac1a7d8287ded",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 272.03333333333336
+    },
+    {
+      "pr": 463,
+      "cohort": "early",
+      "sha": "92bcba54ac81c33c43cca66bf3ee6ace910a5d1a",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 271.75
+    },
+    {
+      "pr": 462,
+      "cohort": "early",
+      "sha": "aecc41cb92fff80de89e901ffcbe7423c191c168",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 270.53333333333336
+    },
+    {
+      "pr": 451,
+      "cohort": "early",
+      "sha": "e2a29165b507eab8a22201e2971c79779201a071",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 264.8333333333333
+    },
+    {
+      "pr": 454,
+      "cohort": "early",
+      "sha": "824cc1c86f757d1f1483c67435461c19e4b51085",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 264.8333333333333
+    },
+    {
+      "pr": 467,
+      "cohort": "early",
+      "sha": "1dcc025c32d636b4876e6d0e50aff97dcfed122c",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 248.86666666666667
+    },
+    {
+      "pr": 468,
+      "cohort": "early",
+      "sha": "075ee3a528e2e8f4398e82df9ffabec7ddc389b3",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 238.86666666666667
+    },
+    {
+      "pr": 469,
+      "cohort": "early",
+      "sha": "eeaa96dbff44f059e0b8e351ee164a70104fa94f",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 222.95
+    },
+    {
+      "pr": 470,
+      "cohort": "early",
+      "sha": "ade7bde2f8de4fbaf1402142620e4f23be958ad0",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 220.86666666666667
+    },
+    {
+      "pr": 471,
+      "cohort": "early",
+      "sha": "2ce476b0158125818bd785b5cc11ed732779382e",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 205.2
+    },
+    {
+      "pr": 475,
+      "cohort": "early",
+      "sha": "d345e0880eb2676fd0843b29c9acc488adeb67ef",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 184.35
+    },
+    {
+      "pr": 476,
+      "cohort": "early",
+      "sha": "42972cbee944b725103d933003140dee9598398a",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 172.03333333333333
+    },
+    {
+      "pr": 478,
+      "cohort": "early",
+      "sha": "edd4a03cc6d01a2599f1da37189d7befd6312fc9",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 163.35
+    },
+    {
+      "pr": 477,
+      "cohort": "early",
+      "sha": "2eba11c9ef0c95314af1597508732394dc9af941",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 158.41666666666666
+    },
+    {
+      "pr": 479,
+      "cohort": "early",
+      "sha": "fc0c8fcfe2a93757c970032c81f2afb0582c35c6",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 155.36666666666667
+    },
+    {
+      "pr": 480,
+      "cohort": "early",
+      "sha": "92e89a9655ac0ae859a6ded3b8829e17a1df5be8",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 133.9
+    },
+    {
+      "pr": 482,
+      "cohort": "early",
+      "sha": "7be1cf2b28c10e2be6d2e2f46bcbf8009086ab20",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 105.85
+    },
+    {
+      "pr": 483,
+      "cohort": "early",
+      "sha": "08bd1f270b04e2aacdb8f8fa2e7abe273ab8a32a",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 95.15
+    },
+    {
+      "pr": 484,
+      "cohort": "early",
+      "sha": "6b806bfc64bf58380dcb929dc747183d926e9201",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 89.6
+    },
+    {
+      "pr": 485,
+      "cohort": "early",
+      "sha": "f4fd9764c99c871c5923697406f1bb13493e5b97",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 81.13333333333334
+    },
+    {
+      "pr": 499,
+      "cohort": "early",
+      "sha": "5f6e45ac79ccdeb0509dc5d5ae02d0eee28597a7",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 44.333333333333336
+    },
+    {
+      "pr": 497,
+      "cohort": "early",
+      "sha": "65b660c99b5dd4bf4b7a6861ccbfb57a7ada236a",
+      "proxy": "v0.8.0",
+      "ancestry": "v0.8.0",
+      "minutes": 37.63333333333333
+    },
+    {
+      "pr": 445,
+      "cohort": "early",
+      "sha": "71a9cc0cec07203dba2a941b19a3284fef0ae0e3",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.8.0",
+      "minutes": 17.283333333333335
+    },
+    {
+      "pr": 501,
+      "cohort": "early",
+      "sha": "8986e3eecf14a4c0384dcaca4002a862f994004d",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 376.35
+    },
+    {
+      "pr": 502,
+      "cohort": "early",
+      "sha": "ee724e389b7c4bdaff1398c8a2530fad30f39702",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 369.15
+    },
+    {
+      "pr": 503,
+      "cohort": "early",
+      "sha": "18f4354cf04dc35efa247882fcce32c4d0cfec83",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 354.01666666666665
+    },
+    {
+      "pr": 505,
+      "cohort": "early",
+      "sha": "1510eecd848b55ff9ae59562628b9f460d4efe5c",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 328.75
+    },
+    {
+      "pr": 506,
+      "cohort": "early",
+      "sha": "8902550041390c18a4e18bd4ebeaafe93a6de4b0",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 324.06666666666666
+    },
+    {
+      "pr": 507,
+      "cohort": "early",
+      "sha": "3dea5d9efc82615b6df8840c116c9a635e9a4159",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 318.06666666666666
+    },
+    {
+      "pr": 509,
+      "cohort": "early",
+      "sha": "9f03e4b39b2cc0869cd5ba9103c4977a70915279",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 316.4166666666667
+    },
+    {
+      "pr": 511,
+      "cohort": "early",
+      "sha": "d1c723e0304583518438bb044251aaf502288b8d",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 287.18333333333334
+    },
+    {
+      "pr": 512,
+      "cohort": "early",
+      "sha": "546b5aef18959fd09b5e1226fd8abd9d17031db4",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 287.18333333333334
+    },
+    {
+      "pr": 510,
+      "cohort": "early",
+      "sha": "57b8b519bf975ad39921d9d091eab4e9aec90a4f",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 284.78333333333336
+    },
+    {
+      "pr": 508,
+      "cohort": "early",
+      "sha": "8d5adba189d36c90776ffee702254326be80c547",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 281.0
+    },
+    {
+      "pr": 516,
+      "cohort": "early",
+      "sha": "2c2fd90eeb28a83cb31c08beb71d94f41ac5450f",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 277.95
+    },
+    {
+      "pr": 515,
+      "cohort": "early",
+      "sha": "4bf851019317e8a386de650d88408f1912aac75e",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 277.18333333333334
+    },
+    {
+      "pr": 514,
+      "cohort": "early",
+      "sha": "c43571cba7f8d15340ca27cfd39a99fda1784c26",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 275.45
+    },
+    {
+      "pr": 519,
+      "cohort": "early",
+      "sha": "2c2e1cf05280aeb4df3e80d1a6abe92b78bdaf7a",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 274.25
+    },
+    {
+      "pr": 521,
+      "cohort": "early",
+      "sha": "856b14898206a7881c8304cd64a81eaa6de3a726",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 243.61666666666667
+    },
+    {
+      "pr": 520,
+      "cohort": "early",
+      "sha": "2968eb15188c0cb49a9f2a5cf74948d920988bd6",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 241.83333333333334
+    },
+    {
+      "pr": 522,
+      "cohort": "early",
+      "sha": "d85fb9eede5ec76b4a2389107ad291cc5f5258ca",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 240.13333333333333
+    },
+    {
+      "pr": 526,
+      "cohort": "early",
+      "sha": "e81189e7900fbc4147d0f2124b6544c61865cbcd",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 210.03333333333333
+    },
+    {
+      "pr": 528,
+      "cohort": "early",
+      "sha": "ce6e9bea1da370d65e33e87b59e8a48a4e428613",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 191.55
+    },
+    {
+      "pr": 527,
+      "cohort": "early",
+      "sha": "737927030867596d806c463958505d11d83e999c",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 188.8
+    },
+    {
+      "pr": 530,
+      "cohort": "early",
+      "sha": "ff97058e9d112bbc09a8ebb2f9129803412c949e",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 175.01666666666668
+    },
+    {
+      "pr": 532,
+      "cohort": "early",
+      "sha": "714006bb63214aa2450b2b131d5bf17b851dbec7",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 170.66666666666666
+    },
+    {
+      "pr": 533,
+      "cohort": "early",
+      "sha": "8f06ef58e920d16e2daa2d58a3726ff2177e881f",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 167.6
+    },
+    {
+      "pr": 535,
+      "cohort": "early",
+      "sha": "c793150966faca123ab32cb3741b6e5ad63ce8e6",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 148.41666666666666
+    },
+    {
+      "pr": 525,
+      "cohort": "early",
+      "sha": "0e32e8619a3d5a5a87802f9e04f824f132a37f1c",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 142.53333333333333
+    },
+    {
+      "pr": 541,
+      "cohort": "early",
+      "sha": "193db8e9a65d9adf45c58423bd430effa4e4b0d6",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 132.11666666666667
+    },
+    {
+      "pr": 542,
+      "cohort": "early",
+      "sha": "cf6579b6bd6309f3b821637c89a99ecb26470f6a",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 127.31666666666666
+    },
+    {
+      "pr": 544,
+      "cohort": "early",
+      "sha": "7d72abf1009e2b23d4905d38a04d2985d45126d5",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 114.26666666666667
+    },
+    {
+      "pr": 545,
+      "cohort": "early",
+      "sha": "4afd9baeec001c011e25bcb4b93bfe8f7228c117",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 113.98333333333333
+    },
+    {
+      "pr": 550,
+      "cohort": "early",
+      "sha": "0fe860c6b46a7d28b9ad64c5c17424811b19207a",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 93.21666666666667
+    },
+    {
+      "pr": 547,
+      "cohort": "early",
+      "sha": "bf7d81d3f14c93051f92a7024f44c84ec562392a",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 74.78333333333333
+    },
+    {
+      "pr": 554,
+      "cohort": "early",
+      "sha": "a9db141da963c548a8e902a03097a7364576e0d7",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 67.61666666666666
+    },
+    {
+      "pr": 551,
+      "cohort": "early",
+      "sha": "e245e5f2a530fc9d14bc16887ae0927cd6c635ac",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 66.85
+    },
+    {
+      "pr": 555,
+      "cohort": "early",
+      "sha": "963a2475a6eb494824c823cf027e69cd2ea4c885",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 65.15
+    },
+    {
+      "pr": 559,
+      "cohort": "early",
+      "sha": "050afd10300410585d2fa9b429011670d2bcab09",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 41.266666666666666
+    },
+    {
+      "pr": 553,
+      "cohort": "early",
+      "sha": "88e62a6f1c593fd5282d469d063541001659c2fd",
+      "proxy": "v0.9.0",
+      "ancestry": "v0.9.0",
+      "minutes": 39.4
+    },
+    {
+      "pr": 562,
+      "cohort": "early",
+      "sha": "a4a8b09afe69fe3af7d99ef919b0ab4222372a2a",
+      "proxy": "v0.9.1",
+      "ancestry": "v0.9.0",
+      "minutes": 22.933333333333334
+    },
+    {
+      "pr": 504,
+      "cohort": "early",
+      "sha": "28f462dbc677e18eb32286ffb0dbc99d1bc04bde",
+      "proxy": "v0.9.1",
+      "ancestry": "v0.9.0",
+      "minutes": 16.566666666666666
+    },
+    {
+      "pr": 556,
+      "cohort": "early",
+      "sha": "c21d001ce4d48337a463af1d3847d494670a8c0a",
+      "proxy": "v0.9.1",
+      "ancestry": "v0.9.1",
+      "minutes": 168.96666666666667
+    },
+    {
+      "pr": 567,
+      "cohort": "early",
+      "sha": "a6b80b1fc5df8f47774fb27e098912af489c44d1",
+      "proxy": "v0.9.1",
+      "ancestry": "v0.9.1",
+      "minutes": 168.96666666666667
+    },
+    {
+      "pr": 549,
+      "cohort": "early",
+      "sha": "1a4286256701efbfb5ae4309096d531a85868ad6",
+      "proxy": "v0.9.1",
+      "ancestry": "v0.9.1",
+      "minutes": 167.58333333333334
+    },
+    {
+      "pr": 569,
+      "cohort": "early",
+      "sha": "b385ceb1e214ae6d4fb844c83b7f623a9fa66f26",
+      "proxy": "v0.9.1",
+      "ancestry": "v0.9.1",
+      "minutes": 152.83333333333334
+    },
+    {
+      "pr": 546,
+      "cohort": "early",
+      "sha": "8f4467df061f8c81b0f0e39b2e788d5670445b21",
+      "proxy": "v0.9.1",
+      "ancestry": "v0.9.1",
+      "minutes": 141.33333333333334
+    },
+    {
+      "pr": 573,
+      "cohort": "early",
+      "sha": "b70394a05e99feedc7ba23e605c4e78e4542ad07",
+      "proxy": "v0.9.1",
+      "ancestry": "v0.9.1",
+      "minutes": 127.66666666666667
+    },
+    {
+      "pr": 574,
+      "cohort": "early",
+      "sha": "cc7db26e2626d64c78db2babf409432950578704",
+      "proxy": "v0.9.1",
+      "ancestry": "v0.9.1",
+      "minutes": 125.43333333333334
+    },
+    {
+      "pr": 577,
+      "cohort": "early",
+      "sha": "723465182b03e354103b872cbba179f3ff9a1838",
+      "proxy": "v0.9.1",
+      "ancestry": "v0.9.1",
+      "minutes": 59.46666666666667
+    },
+    {
+      "pr": 580,
+      "cohort": "early",
+      "sha": "cb8d45311e99ec788ffa33bfe05720653599813d",
+      "proxy": "v0.9.1",
+      "ancestry": "v0.9.1",
+      "minutes": 45.38333333333333
+    },
+    {
+      "pr": 572,
+      "cohort": "early",
+      "sha": "00ec40a53a27bb9e142550d99a3ec93ebe5ef598",
+      "proxy": "v0.9.1",
+      "ancestry": "v0.9.1",
+      "minutes": 44.88333333333333
+    },
+    {
+      "pr": 575,
+      "cohort": "early",
+      "sha": "1bbb571bc5d0b8824dfc60848e5ed33cf187b9a2",
+      "proxy": "v0.9.1",
+      "ancestry": "v0.9.1",
+      "minutes": 36.9
+    },
+    {
+      "pr": 582,
+      "cohort": "early",
+      "sha": "4ae04d56e1f93e6c55b9a1aaf3d15f5a2ba689e5",
+      "proxy": "v0.9.1",
+      "ancestry": "v0.9.1",
+      "minutes": 25.933333333333334
+    },
+    {
+      "pr": 584,
+      "cohort": "early",
+      "sha": "2f8b4789b10f02ed103914e39d0328c3b67f3fd1",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.9.1",
+      "minutes": 20.233333333333334
+    },
+    {
+      "pr": 570,
+      "cohort": "early",
+      "sha": "367eab35769f2b75ae2f04ef276efe446ca293a1",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.9.1",
+      "minutes": 12.183333333333334
+    },
+    {
+      "pr": 585,
+      "cohort": "early",
+      "sha": "2b15f06815dd8f3fd5a150e8e3abaed46c5176e2",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 168.76666666666668
+    },
+    {
+      "pr": 583,
+      "cohort": "early",
+      "sha": "2357bdfaa63f2072c86d45d8fa346cc457da4850",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 162.06666666666666
+    },
+    {
+      "pr": 578,
+      "cohort": "early",
+      "sha": "56a4a7319f26a9f468aa188fbdc11bbe1e2f894f",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 155.21666666666667
+    },
+    {
+      "pr": 587,
+      "cohort": "early",
+      "sha": "92993be5cd481b51a341f071590387c254030cc8",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 152.25
+    },
+    {
+      "pr": 592,
+      "cohort": "early",
+      "sha": "f2a6825c8ad21c41097474d002dda51945a1ec6b",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 129.55
+    },
+    {
+      "pr": 593,
+      "cohort": "early",
+      "sha": "f786ca22c3b3df2eb0d3197cf817da9ce1f93a58",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 126.5
+    },
+    {
+      "pr": 588,
+      "cohort": "early",
+      "sha": "b8f334d000edae7d72513d0986822e4aa47b352c",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 116.21666666666667
+    },
+    {
+      "pr": 594,
+      "cohort": "early",
+      "sha": "c426f2216585ad6e5b3cb774ee3b364073e831d4",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 109.73333333333333
+    },
+    {
+      "pr": 595,
+      "cohort": "early",
+      "sha": "f53a3b4642714dcd00d42fc7e172bc9ff8b2cd0e",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 108.15
+    },
+    {
+      "pr": 597,
+      "cohort": "early",
+      "sha": "2b66c25ddfc9805a31a130fe10c0a3379bffee84",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 99.4
+    },
+    {
+      "pr": 563,
+      "cohort": "early",
+      "sha": "dad71f96f1b446232404ad4bc852c37ce6785bb1",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 98.96666666666667
+    },
+    {
+      "pr": 596,
+      "cohort": "early",
+      "sha": "9baa899b7bace8a5d55697caa4c3141508d6d56b",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 97.61666666666666
+    },
+    {
+      "pr": 598,
+      "cohort": "early",
+      "sha": "4530ab396ce7bf1b1c5ca98b95dd7d192e7a30a6",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 93.25
+    },
+    {
+      "pr": 599,
+      "cohort": "early",
+      "sha": "86259d0a0f9f8b6c5e14581fc7de37ea767af5b1",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 84.5
+    },
+    {
+      "pr": 608,
+      "cohort": "early",
+      "sha": "ead6a7e5a3fc047256a7b6f62cb5e3f1c1dc0a7c",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 45.15
+    },
+    {
+      "pr": 591,
+      "cohort": "early",
+      "sha": "da95edcc1f709ebe7c9c5f396757092820e39605",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 36.5
+    },
+    {
+      "pr": 604,
+      "cohort": "early",
+      "sha": "f226969027e25cefc171cc482b09e5bee988add6",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 36.5
+    },
+    {
+      "pr": 609,
+      "cohort": "early",
+      "sha": "355ae0dbefd056c438289600f087284272db2318",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 36.5
+    },
+    {
+      "pr": 576,
+      "cohort": "early",
+      "sha": "c8dc84ed667ba9d49bb25de2e1d889ceb96d2cf4",
+      "proxy": "v0.10.0",
+      "ancestry": "v0.10.0",
+      "minutes": 26.116666666666667
+    },
+    {
+      "pr": 589,
+      "cohort": "early",
+      "sha": "9b8bc93d344b3e6ef143fb361b2faf1725be9b61",
+      "proxy": "v0.11.0",
+      "ancestry": "v0.10.0",
+      "minutes": 13.35
+    },
+    {
+      "pr": 615,
+      "cohort": "early",
+      "sha": "bd895d7bd73325348fdced9a0c0d08b90f56a496",
+      "proxy": "v0.11.0",
+      "ancestry": "v0.11.0",
+      "minutes": 156.18333333333334
+    },
+    {
+      "pr": 612,
+      "cohort": "early",
+      "sha": "a9dbdae8a34cb59f7a3c3490c0a355c42d9fdcdf",
+      "proxy": "v0.11.0",
+      "ancestry": "v0.11.0",
+      "minutes": 145.95
+    },
+    {
+      "pr": 620,
+      "cohort": "early",
+      "sha": "38cbd17baa10bc7f479ef1644ebae57a6049c640",
+      "proxy": "v0.11.0",
+      "ancestry": "v0.11.0",
+      "minutes": 129.45
+    },
+    {
+      "pr": 616,
+      "cohort": "early",
+      "sha": "a68e5c405ebd32e5683a33f9fc45dfc4c09807cf",
+      "proxy": "v0.11.0",
+      "ancestry": "v0.11.0",
+      "minutes": 126.98333333333333
+    },
+    {
+      "pr": 621,
+      "cohort": "early",
+      "sha": "6517267b805a035aa2f48c2955561bced3a41f01",
+      "proxy": "v0.11.0",
+      "ancestry": "v0.11.0",
+      "minutes": 120.1
+    },
+    {
+      "pr": 622,
+      "cohort": "early",
+      "sha": "954fac03ca46733b1127fb8489c41099df26d8d4",
+      "proxy": "v0.11.0",
+      "ancestry": "v0.11.0",
+      "minutes": 38.666666666666664
+    },
+    {
+      "pr": 602,
+      "cohort": "early",
+      "sha": "62ab039a89ea17efedb2be1fb50810faaaf4903f",
+      "proxy": "v0.11.0",
+      "ancestry": "v0.11.0",
+      "minutes": 37.916666666666664
+    },
+    {
+      "pr": 613,
+      "cohort": "early",
+      "sha": "f3c02a8f5b75f9585618c8a3bede4e1d0f6ff908",
+      "proxy": "v0.11.0",
+      "ancestry": "v0.11.0",
+      "minutes": 35.65
+    },
+    {
+      "pr": 619,
+      "cohort": "early",
+      "sha": "3ffc1e198e64044612b51dd80d1050d969adaf6c",
+      "proxy": "v0.12.0",
+      "ancestry": "v0.11.0",
+      "minutes": 17.05
+    },
+    {
+      "pr": 617,
+      "cohort": "early",
+      "sha": "c792f0ffa40ea82e2f2e810d079c9d3c1402d9a1",
+      "proxy": "v0.12.0",
+      "ancestry": "v0.11.0",
+      "minutes": 12.783333333333333
+    },
+    {
+      "pr": 634,
+      "cohort": "early",
+      "sha": "1289a43fcadca43ccee3ca16f9081bad75775424",
+      "proxy": "v0.12.0",
+      "ancestry": "v0.12.0",
+      "minutes": 235.76666666666668
+    },
+    {
+      "pr": 635,
+      "cohort": "early",
+      "sha": "cea0f5754f0f92e2c40c2d88c5cf709ea0cc7300",
+      "proxy": "v0.12.0",
+      "ancestry": "v0.12.0",
+      "minutes": 228.53333333333333
+    },
+    {
+      "pr": 654,
+      "cohort": "early",
+      "sha": "72b96a3cad95c90b3fd6961b9a15a104f29907c1",
+      "proxy": "v0.12.0",
+      "ancestry": "v0.12.0",
+      "minutes": 71.06666666666666
+    },
+    {
+      "pr": 650,
+      "cohort": "early",
+      "sha": "94e37041b238ecea3ec9b414b907d693349e7086",
+      "proxy": "v0.12.0",
+      "ancestry": "v0.12.0",
+      "minutes": 58.78333333333333
+    },
+    {
+      "pr": 618,
+      "cohort": "early",
+      "sha": "9930ad469ad8d1534421842a27ed69f73426e6d9",
+      "proxy": "v0.12.0",
+      "ancestry": "v0.12.0",
+      "minutes": 57.983333333333334
+    },
+    {
+      "pr": 646,
+      "cohort": "early",
+      "sha": "16ae2d692400c5eddaefeb1e9b14dbc14b235860",
+      "proxy": "v0.12.0",
+      "ancestry": "v0.12.0",
+      "minutes": 50.5
+    },
+    {
+      "pr": 643,
+      "cohort": "early",
+      "sha": "aec0a1abfcd72b1130f4e03cd59c9c04f71e9af5",
+      "proxy": "v0.12.0",
+      "ancestry": "v0.12.0",
+      "minutes": 48.2
+    },
+    {
+      "pr": 649,
+      "cohort": "early",
+      "sha": "c539547f5b95911bef824a49b110f6976730c264",
+      "proxy": "v0.12.0",
+      "ancestry": "v0.12.0",
+      "minutes": 47.13333333333333
+    },
+    {
+      "pr": 623,
+      "cohort": "early",
+      "sha": "38dc82289fc6519eeba9d2bddf8e5d01388e8f61",
+      "proxy": "v0.13.0",
+      "ancestry": "v0.12.0",
+      "minutes": 30.483333333333334
+    },
+    {
+      "pr": 647,
+      "cohort": "early",
+      "sha": "1ce43d761d3f51f5fdb67671f681d2557e9dca38",
+      "proxy": "v0.13.0",
+      "ancestry": "v0.12.0",
+      "minutes": 28.433333333333334
+    },
+    {
+      "pr": 657,
+      "cohort": "early",
+      "sha": "bd0be7714c438adf35364d3bdcdd89851fcde28d",
+      "proxy": "v0.13.0",
+      "ancestry": "v0.13.0",
+      "minutes": 115.85
+    },
+    {
+      "pr": 656,
+      "cohort": "early",
+      "sha": "36e36d5b11052facaaaba4b61ec7833a0ca7fe09",
+      "proxy": "v0.13.0",
+      "ancestry": "v0.13.0",
+      "minutes": 114.03333333333333
+    },
+    {
+      "pr": 660,
+      "cohort": "early",
+      "sha": "64e6fc25c5f2e94e052cfb4cfe99fbecc16b5298",
+      "proxy": "v0.13.0",
+      "ancestry": "v0.13.0",
+      "minutes": 112.53333333333333
+    },
+    {
+      "pr": 665,
+      "cohort": "early",
+      "sha": "ed56110e7ea97d49e55462868fcc55e5085fc0a2",
+      "proxy": "v0.13.0",
+      "ancestry": "v0.13.0",
+      "minutes": 70.36666666666666
+    },
+    {
+      "pr": 664,
+      "cohort": "early",
+      "sha": "984f5427eff5f43660d75fb259023cf3d4d4ad15",
+      "proxy": "v0.13.0",
+      "ancestry": "v0.13.0",
+      "minutes": 50.68333333333333
+    },
+    {
+      "pr": 666,
+      "cohort": "early",
+      "sha": "218e3aed76e5f9c60d96e9437bc8150229e891b3",
+      "proxy": "v0.13.0",
+      "ancestry": "v0.13.0",
+      "minutes": 49.0
+    },
+    {
+      "pr": 671,
+      "cohort": "early",
+      "sha": "14e4643f681a875744e7293a6a108f19c9016632",
+      "proxy": "v0.13.0",
+      "ancestry": "v0.13.0",
+      "minutes": 36.88333333333333
+    },
+    {
+      "pr": 672,
+      "cohort": "early",
+      "sha": "b73f197060042d612764a1f1e34616c6cd94f85c",
+      "proxy": "v0.13.0",
+      "ancestry": "v0.13.0",
+      "minutes": 29.383333333333333
+    },
+    {
+      "pr": 651,
+      "cohort": "early",
+      "sha": "35ce55f95fe38769f9cb0410381a552482757cf3",
+      "proxy": "v0.14.0",
+      "ancestry": "v0.13.0",
+      "minutes": 21.516666666666666
+    },
+    {
+      "pr": 661,
+      "cohort": "early",
+      "sha": "cd29d2d555f32edf0fad4ed1cc83b94c56d4b28a",
+      "proxy": "v0.14.0",
+      "ancestry": "v0.13.0",
+      "minutes": 17.016666666666666
+    },
+    {
+      "pr": 677,
+      "cohort": "early",
+      "sha": "82df05c1fbaa36c1e23944d00f2942aed3d9c930",
+      "proxy": "v0.14.0",
+      "ancestry": "v0.14.0",
+      "minutes": 88.1
+    },
+    {
+      "pr": 673,
+      "cohort": "early",
+      "sha": "b2342a0c569ffcfe70d4e568b9d2b16b6e7e4c4d",
+      "proxy": "v0.14.0",
+      "ancestry": "v0.14.0",
+      "minutes": 77.23333333333333
+    },
+    {
+      "pr": 680,
+      "cohort": "early",
+      "sha": "d7d5c9c1b9f23293cdd360aa6e5c89e356fe65ea",
+      "proxy": "v0.14.0",
+      "ancestry": "v0.14.0",
+      "minutes": 64.55
+    },
+    {
+      "pr": 681,
+      "cohort": "early",
+      "sha": "87bf9f6c124d512c50848e8cee3685c0428bcf89",
+      "proxy": "v0.14.0",
+      "ancestry": "v0.14.0",
+      "minutes": 59.03333333333333
+    },
+    {
+      "pr": 675,
+      "cohort": "early",
+      "sha": "41fc5fd5549b3854949fb56fe2cdc75d5fd84d2e",
+      "proxy": "v0.14.0",
+      "ancestry": "v0.14.0",
+      "minutes": 32.63333333333333
+    },
+    {
+      "pr": 684,
+      "cohort": "early",
+      "sha": "58b353275052fc6b20c129163804274fed76d39f",
+      "proxy": "v0.14.0",
+      "ancestry": "v0.14.0",
+      "minutes": 30.683333333333334
+    },
+    {
+      "pr": 679,
+      "cohort": "early",
+      "sha": "f5e086eb251890ff5fdc5b72052646dfe009684a",
+      "proxy": "v0.15.0",
+      "ancestry": "v0.14.0",
+      "minutes": 14.516666666666667
+    },
+    {
+      "pr": 690,
+      "cohort": "early",
+      "sha": "26c0d901f1c90a3a1b78deb1e9fe8250ddc98658",
+      "proxy": "v0.15.0",
+      "ancestry": "v0.15.0",
+      "minutes": 213.08333333333334
+    },
+    {
+      "pr": 676,
+      "cohort": "early",
+      "sha": "58c14ab2ea6ce1868eb1abaf178f454566764582",
+      "proxy": "v0.15.0",
+      "ancestry": "v0.15.0",
+      "minutes": 207.38333333333333
+    },
+    {
+      "pr": 694,
+      "cohort": "early",
+      "sha": "69fc153d93dcd6ff21ceb081b7964b847840ebc8",
+      "proxy": "v0.15.0",
+      "ancestry": "v0.15.0",
+      "minutes": 195.61666666666667
+    },
+    {
+      "pr": 692,
+      "cohort": "early",
+      "sha": "5b1fd7c1c452d7e83c03a6d3bedde0a02eb0e8a8",
+      "proxy": "v0.15.0",
+      "ancestry": "v0.15.0",
+      "minutes": 189.43333333333334
+    },
+    {
+      "pr": 696,
+      "cohort": "early",
+      "sha": "fc99c10eb6386f828a9698f6a062be99df3c136b",
+      "proxy": "v0.15.0",
+      "ancestry": "v0.15.0",
+      "minutes": 185.15
+    },
+    {
+      "pr": 667,
+      "cohort": "early",
+      "sha": "1e396238f5f632e511be59bc77c645618d334be2",
+      "proxy": "v0.15.0",
+      "ancestry": "v0.15.0",
+      "minutes": 179.63333333333333
+    },
+    {
+      "pr": 701,
+      "cohort": "early",
+      "sha": "e49b1ca4d8f318fde29adcaa3e51502b1634f993",
+      "proxy": "v0.15.0",
+      "ancestry": "v0.15.0",
+      "minutes": 27.816666666666666
+    },
+    {
+      "pr": 691,
+      "cohort": "early",
+      "sha": "92149ecb0016a8789a200a02d91b5719ff59060b",
+      "proxy": "v0.15.1",
+      "ancestry": "v0.15.0",
+      "minutes": 19.683333333333334
+    },
+    {
+      "pr": 695,
+      "cohort": "early",
+      "sha": "bf663f74e4c089b4c3e864be0a24fa7a6d1c7216",
+      "proxy": "v0.15.1",
+      "ancestry": "v0.15.1",
+      "minutes": 410.8833333333333
+    },
+    {
+      "pr": 708,
+      "cohort": "early",
+      "sha": "5ba135d3723e48a2db393a3cd47a770d43745a63",
+      "proxy": "v0.15.1",
+      "ancestry": "v0.15.1",
+      "minutes": 402.93333333333334
+    },
+    {
+      "pr": 711,
+      "cohort": "early",
+      "sha": "d053270b20201e1d450cb9eb1cef11f260dbb5e3",
+      "proxy": "v0.15.1",
+      "ancestry": "v0.15.1",
+      "minutes": 314.2
+    },
+    {
+      "pr": 710,
+      "cohort": "early",
+      "sha": "71b2e08c4e10ff91766190718fcd4f888687b423",
+      "proxy": "v0.15.1",
+      "ancestry": "v0.15.1",
+      "minutes": 307.56666666666666
+    },
+    {
+      "pr": 713,
+      "cohort": "later",
+      "sha": "a249e71fd02e5a81daf06e5739bc88e3921b5039",
+      "proxy": "v0.15.1",
+      "ancestry": "v0.15.1",
+      "minutes": 214.58333333333334
+    },
+    {
+      "pr": 718,
+      "cohort": "later",
+      "sha": "6ab02c62e0fd403d7c48ff8c7790376324a39fe5",
+      "proxy": "v0.15.1",
+      "ancestry": "v0.15.1",
+      "minutes": 13.483333333333333
+    },
+    {
+      "pr": 712,
+      "cohort": "later",
+      "sha": "75902fefdd0d4d32f8712f1d7a7ad800490fa774",
+      "proxy": "v0.16.0",
+      "ancestry": "v0.15.1",
+      "minutes": 13.3
+    },
+    {
+      "pr": 733,
+      "cohort": "later",
+      "sha": "c53c4d41ad36ea2ff81cd6663ef700e89bf7d796",
+      "proxy": "v0.16.0",
+      "ancestry": "v0.16.0",
+      "minutes": 630.0666666666667
+    },
+    {
+      "pr": 734,
+      "cohort": "later",
+      "sha": "ac0554d0d00c16aba7f08599357984985130d22b",
+      "proxy": "v0.16.0",
+      "ancestry": "v0.16.0",
+      "minutes": 625.55
+    },
+    {
+      "pr": 735,
+      "cohort": "later",
+      "sha": "873d1dafa0356e12caf1f4db353d96849772d7cd",
+      "proxy": "v0.16.0",
+      "ancestry": "v0.16.0",
+      "minutes": 599.65
+    },
+    {
+      "pr": 744,
+      "cohort": "later",
+      "sha": "7d5dae091915a21d06a2d16c0d01f2840a528543",
+      "proxy": "v0.16.0",
+      "ancestry": "v0.16.0",
+      "minutes": 224.9
+    },
+    {
+      "pr": 745,
+      "cohort": "later",
+      "sha": "3258284a7ee7e7d4cd07c00f8f576e592868f13e",
+      "proxy": "v0.16.0",
+      "ancestry": "v0.16.0",
+      "minutes": 196.31666666666666
+    },
+    {
+      "pr": 748,
+      "cohort": "later",
+      "sha": "b616062d945ca6a6229db4ee00b8d8ed1be2d9ae",
+      "proxy": "v0.16.0",
+      "ancestry": "v0.16.0",
+      "minutes": 115.93333333333334
+    },
+    {
+      "pr": 750,
+      "cohort": "later",
+      "sha": "af77097c57477d296cfedd30dca31f582f9fea44",
+      "proxy": "v0.16.0",
+      "ancestry": "v0.16.0",
+      "minutes": 30.95
+    },
+    {
+      "pr": 751,
+      "cohort": "later",
+      "sha": "40587237cc903f9913541187fea14e439b94f4bf",
+      "proxy": "v0.16.1",
+      "ancestry": "v0.16.0",
+      "minutes": 28.333333333333332
+    },
+    {
+      "pr": 749,
+      "cohort": "later",
+      "sha": "dd7a4c5d24bf776e5d6bb45cb83a5da680a8d4b2",
+      "proxy": "v0.16.1",
+      "ancestry": "v0.16.1",
+      "minutes": 50.5
+    },
+    {
+      "pr": 768,
+      "cohort": "later",
+      "sha": "14a10c74d7b2cb6594a531ba579d1595ebfb19b2",
+      "proxy": "v0.16.1",
+      "ancestry": "v0.16.1",
+      "minutes": 27.466666666666665
+    },
+    {
+      "pr": 770,
+      "cohort": "later",
+      "sha": "376e1b8a834e953d8b039f2e463831bfc06aa6ac",
+      "proxy": "v0.16.2",
+      "ancestry": "v0.16.1",
+      "minutes": 12.933333333333334
+    },
+    {
+      "pr": 769,
+      "cohort": "later",
+      "sha": "3b388d5f78ece8d7163bfd313ba5e1bf57d00593",
+      "proxy": "v0.16.2",
+      "ancestry": "v0.16.2",
+      "minutes": 146.25
+    },
+    {
+      "pr": 774,
+      "cohort": "later",
+      "sha": "00fb32290fa6b15753c93345c3040b7e2855fa27",
+      "proxy": "v0.16.2",
+      "ancestry": "v0.16.2",
+      "minutes": 135.36666666666667
+    },
+    {
+      "pr": 777,
+      "cohort": "later",
+      "sha": "b0be1d11ee4f93675ce797f7f46808a8c1dc6c9e",
+      "proxy": "v0.16.2",
+      "ancestry": "v0.16.2",
+      "minutes": 79.66666666666667
+    },
+    {
+      "pr": 778,
+      "cohort": "later",
+      "sha": "1ece678bd0fda1179a9a85d56086d8d4f8af3268",
+      "proxy": "v0.16.2",
+      "ancestry": "v0.16.2",
+      "minutes": 54.55
+    },
+    {
+      "pr": 771,
+      "cohort": "later",
+      "sha": "e208f1ff2a7e62f469488543758a4984e3569a64",
+      "proxy": "v0.16.2",
+      "ancestry": "v0.16.2",
+      "minutes": 19.35
+    },
+    {
+      "pr": 779,
+      "cohort": "later",
+      "sha": "eec3ad1421bdb60cdee688ea723345738069c068",
+      "proxy": "v0.17.0",
+      "ancestry": "v0.16.2",
+      "minutes": 17.766666666666666
+    },
+    {
+      "pr": 790,
+      "cohort": "later",
+      "sha": "d71e37c6928c9affd2d4f16751e8ccc58337e290",
+      "proxy": "v0.17.0",
+      "ancestry": "v0.17.0",
+      "minutes": 91.65
+    },
+    {
+      "pr": 791,
+      "cohort": "later",
+      "sha": "2b840b1a01a655d8421328724c44111fee5582ed",
+      "proxy": "v0.17.0",
+      "ancestry": "v0.17.0",
+      "minutes": 62.666666666666664
+    },
+    {
+      "pr": 795,
+      "cohort": "later",
+      "sha": "41c30f070113765856e7859da142676f7e005c2d",
+      "proxy": "v0.17.0",
+      "ancestry": "v0.17.0",
+      "minutes": 34.75
+    },
+    {
+      "pr": 799,
+      "cohort": "later",
+      "sha": "fb6ff75fd044727019fd334c9df388aad372bb28",
+      "proxy": "v0.18.0",
+      "ancestry": "v0.17.0",
+      "minutes": 24.066666666666666
+    },
+    {
+      "pr": 800,
+      "cohort": "later",
+      "sha": "0217e14f69907ddb2eb83b893db651ba8799f626",
+      "proxy": "v0.18.0",
+      "ancestry": "v0.18.0",
+      "minutes": 56.81666666666667
+    },
+    {
+      "pr": 808,
+      "cohort": "later",
+      "sha": "e3c8495c8066fe3a2cc6baa5829c9ff64a9daa97",
+      "proxy": "v0.18.1",
+      "ancestry": "v0.18.0",
+      "minutes": 34.56666666666667
+    },
+    {
+      "pr": 812,
+      "cohort": "later",
+      "sha": "b1f3e1740bbd90e8346fc1bd5822d51f90bd2df3",
+      "proxy": "v0.18.1",
+      "ancestry": "v0.18.1",
+      "minutes": 18.75
+    },
+    {
+      "pr": 815,
+      "cohort": "later",
+      "sha": "e15955ddb25fdc5b0676ed986160f6200a5a16e1",
+      "proxy": "v0.18.2",
+      "ancestry": "v0.18.1",
+      "minutes": 15.816666666666666
+    },
+    {
+      "pr": 818,
+      "cohort": "later",
+      "sha": "0b5c049ce004d7d2a9290b161532ed227ea988ef",
+      "proxy": "v0.18.2",
+      "ancestry": "v0.18.2",
+      "minutes": 14.983333333333333
+    },
+    {
+      "pr": 822,
+      "cohort": "later",
+      "sha": "243a4aeb0f16e40afba06ea6cb452d8acdb1eed6",
+      "proxy": "v0.20.0",
+      "ancestry": "v0.18.2",
+      "minutes": 13.95
+    },
+    {
+      "pr": 827,
+      "cohort": "later",
+      "sha": "ac6bd023e57effa91696aa4291f30a9956d15628",
+      "proxy": "v0.20.0",
+      "ancestry": "v0.20.0",
+      "minutes": 76.66666666666667
+    },
+    {
+      "pr": 828,
+      "cohort": "later",
+      "sha": "b2e8610a46a3d581b4e5f3c54631fd603762f924",
+      "proxy": "v0.20.0",
+      "ancestry": "v0.20.0",
+      "minutes": 74.21666666666667
+    },
+    {
+      "pr": 833,
+      "cohort": "later",
+      "sha": "1541da2f9c357283473e3274f136dde4c22882f3",
+      "proxy": "v0.20.0",
+      "ancestry": "v0.20.0",
+      "minutes": 22.35
+    },
+    {
+      "pr": 834,
+      "cohort": "later",
+      "sha": "c006651d2f7fd7ea73255a61349f0c275f68c5ae",
+      "proxy": "v0.21.0",
+      "ancestry": "v0.20.0",
+      "minutes": 20.3
+    },
+    {
+      "pr": 840,
+      "cohort": "later",
+      "sha": "310657d78996ba53ebc6eac469e2e5c6376f2909",
+      "proxy": "v0.21.0",
+      "ancestry": "v0.21.0",
+      "minutes": 78.83333333333333
+    },
+    {
+      "pr": 849,
+      "cohort": "later",
+      "sha": "c54973c9e4ab1e858a88e8e36b12812466e3be77",
+      "proxy": "v0.21.0",
+      "ancestry": "v0.21.0",
+      "minutes": 24.166666666666668
+    },
+    {
+      "pr": 850,
+      "cohort": "later",
+      "sha": "656c3197cff3102813e8088ea08714f2e37d8fca",
+      "proxy": "v0.22.0",
+      "ancestry": "v0.21.0",
+      "minutes": 22.783333333333335
+    },
+    {
+      "pr": 857,
+      "cohort": "later",
+      "sha": "8564cfae73efe6f7af8fd0a9c851d655d73c489a",
+      "proxy": "v0.22.0",
+      "ancestry": "v0.22.0",
+      "minutes": 157.43333333333334
+    },
+    {
+      "pr": 859,
+      "cohort": "later",
+      "sha": "66c0609cff5cd24a00c1d13085fd1f405c2313b6",
+      "proxy": "v0.22.0",
+      "ancestry": "v0.22.0",
+      "minutes": 100.75
+    },
+    {
+      "pr": 866,
+      "cohort": "later",
+      "sha": "63ef5932193256c78e14ffee0a3fd29ec78fa6e5",
+      "proxy": "v0.22.0",
+      "ancestry": "v0.22.0",
+      "minutes": 71.86666666666666
+    },
+    {
+      "pr": 873,
+      "cohort": "later",
+      "sha": "ac0d6b5dc95a19ac456eee1e226504ecd7bce639",
+      "proxy": "v0.22.0",
+      "ancestry": "v0.22.0",
+      "minutes": 44.55
+    },
+    {
+      "pr": 874,
+      "cohort": "later",
+      "sha": "9815957edb3e7bbaea77f523691e85afd0eae3d0",
+      "proxy": "v0.22.0",
+      "ancestry": "v0.22.0",
+      "minutes": 18.933333333333334
+    },
+    {
+      "pr": 860,
+      "cohort": "later",
+      "sha": "33992984ee8f05a67833e75dbe1af402f6cc4fdc",
+      "proxy": "v0.23.0",
+      "ancestry": "v0.22.0",
+      "minutes": 15.733333333333333
+    },
+    {
+      "pr": 900,
+      "cohort": "later",
+      "sha": "f538372382b15d14c3d2f6dac2886a57d40673ad",
+      "proxy": "v0.23.0",
+      "ancestry": "v0.23.0",
+      "minutes": 52.8
+    },
+    {
+      "pr": 901,
+      "cohort": "later",
+      "sha": "eb6dc1d5a3b859c6abfc3105e5fc3d038e1fe048",
+      "proxy": "v0.24.0",
+      "ancestry": "v0.23.0",
+      "minutes": 22.15
+    },
+    {
+      "pr": 902,
+      "cohort": "later",
+      "sha": "16297d1ab045bb78d4eaa7328682a784202c85fd",
+      "proxy": "v0.24.0",
+      "ancestry": "v0.24.0",
+      "minutes": 122.8
+    },
+    {
+      "pr": 889,
+      "cohort": "later",
+      "sha": "21ef910dd467ecc55178a8863b531ceaf5a298cd",
+      "proxy": "v0.24.0",
+      "ancestry": "v0.24.0",
+      "minutes": 87.51666666666667
+    },
+    {
+      "pr": 910,
+      "cohort": "later",
+      "sha": "227f735723afe4b62e0a5715444abe7aa117d363",
+      "proxy": "v0.24.0",
+      "ancestry": "v0.24.0",
+      "minutes": 40.71666666666667
+    },
+    {
+      "pr": 911,
+      "cohort": "later",
+      "sha": "e089e4f2f4ea778e8b8f5298715b896ad0cf4355",
+      "proxy": "v0.25.0",
+      "ancestry": "v0.24.0",
+      "minutes": 14.85
+    },
+    {
+      "pr": 916,
+      "cohort": "later",
+      "sha": "71815adc8aac0fe50c4711b65ce82915ee4961cc",
+      "proxy": "v0.25.0",
+      "ancestry": "v0.25.0",
+      "minutes": 58.75
+    },
+    {
+      "pr": 918,
+      "cohort": "later",
+      "sha": "d7923b3df3cce212afe97dcd9b88aa77296e0278",
+      "proxy": "v0.26.0",
+      "ancestry": "v0.25.0",
+      "minutes": 15.05
+    },
+    {
+      "pr": 919,
+      "cohort": "later",
+      "sha": "f6ba33ce17d701ae420c59d3ae1ed3eecd0b87ca",
+      "proxy": "v0.26.0",
+      "ancestry": "v0.26.0",
+      "minutes": 234.75
+    },
+    {
+      "pr": 922,
+      "cohort": "later",
+      "sha": "5b757b18eb48210da7f998aa885e35bf0d523635",
+      "proxy": "v0.26.0",
+      "ancestry": "v0.26.0",
+      "minutes": 205.3
+    },
+    {
+      "pr": 927,
+      "cohort": "later",
+      "sha": "06f6c040b7d7e2e4175c6f03502e5b6e84379cd3",
+      "proxy": "v0.26.0",
+      "ancestry": "v0.26.0",
+      "minutes": 175.0
+    },
+    {
+      "pr": 920,
+      "cohort": "later",
+      "sha": "340b444e31ce2280fe556b115c00fcd3f954c7c6",
+      "proxy": "v0.27.0",
+      "ancestry": "v0.26.0",
+      "minutes": 149.01666666666668
+    },
+    {
+      "pr": 930,
+      "cohort": "later",
+      "sha": "52bec37ab45b5fa6fe975f5325181dadc8c2d395",
+      "proxy": "v0.27.0",
+      "ancestry": "v0.27.0",
+      "minutes": 217.88333333333333
+    },
+    {
+      "pr": 937,
+      "cohort": "later",
+      "sha": "1613c33350276107ef3d15c481205cf2e1405bff",
+      "proxy": "v0.27.0",
+      "ancestry": "v0.27.0",
+      "minutes": 103.91666666666667
+    },
+    {
+      "pr": 939,
+      "cohort": "later",
+      "sha": "6fd18c916973e9cd41012435abb45676a69de7cf",
+      "proxy": "v0.27.0",
+      "ancestry": "v0.27.0",
+      "minutes": 74.08333333333333
+    },
+    {
+      "pr": 940,
+      "cohort": "later",
+      "sha": "9e4c4b792f4442d0f322a830bd3b47acac109f2f",
+      "proxy": "v0.27.0",
+      "ancestry": "v0.27.0",
+      "minutes": 43.71666666666667
+    },
+    {
+      "pr": 938,
+      "cohort": "later",
+      "sha": "8ede8e40255e661781aee829b4e1183370d69019",
+      "proxy": "v0.28.0",
+      "ancestry": "v0.27.0",
+      "minutes": 18.283333333333335
+    },
+    {
+      "pr": 942,
+      "cohort": "later",
+      "sha": "d73124f1825eb039c7460a36324144800ba9d232",
+      "proxy": "v0.28.0",
+      "ancestry": "v0.28.0",
+      "minutes": 109.8
+    },
+    {
+      "pr": 950,
+      "cohort": "later",
+      "sha": "338533566f7e63a1eab8346570432eb3c6c24bb0",
+      "proxy": "v0.28.0",
+      "ancestry": "v0.28.0",
+      "minutes": 77.73333333333333
+    },
+    {
+      "pr": 947,
+      "cohort": "later",
+      "sha": "01481a1c518c3f79a2b8cc9f5459f057382c6bc1",
+      "proxy": "v0.29.0",
+      "ancestry": "v0.28.0",
+      "minutes": 15.35
+    },
+    {
+      "pr": 951,
+      "cohort": "later",
+      "sha": "671c672fed43af0e2eefa8eb4920c4c14fb34624",
+      "proxy": "v0.29.0",
+      "ancestry": "v0.29.0",
+      "minutes": 26.916666666666668
+    },
+    {
+      "pr": 982,
+      "cohort": "later",
+      "sha": "48a22654c23b9b5a53c3033bd70af27b5067496e",
+      "proxy": "v0.29.1",
+      "ancestry": "v0.29.0",
+      "minutes": 15.666666666666666
+    },
+    {
+      "pr": 984,
+      "cohort": "later",
+      "sha": "8863991647c7934f8362088fd9f1a249f9859950",
+      "proxy": "v0.29.1",
+      "ancestry": "v0.29.1",
+      "minutes": 28.366666666666667
+    },
+    {
+      "pr": 985,
+      "cohort": "later",
+      "sha": "7283fb9c457dd97571a7e060c43c29067555be37",
+      "proxy": "v0.29.2",
+      "ancestry": "v0.29.1",
+      "minutes": 17.416666666666668
+    },
+    {
+      "pr": 987,
+      "cohort": "later",
+      "sha": "0afc2b4415485659e302d5a80d8f077798ffd6d2",
+      "proxy": "v0.29.2",
+      "ancestry": "v0.29.2",
+      "minutes": 32.86666666666667
+    },
+    {
+      "pr": 988,
+      "cohort": "later",
+      "sha": "84fecd8f394b7e800cf79edfd23c74b5296f1377",
+      "proxy": "v0.30.0",
+      "ancestry": "v0.29.2",
+      "minutes": 21.716666666666665
+    },
+    {
+      "pr": 989,
+      "cohort": "later",
+      "sha": "333bb481c9ecb30ca25ee3f1a172d320f7251273",
+      "proxy": "v0.30.0",
+      "ancestry": "v0.30.0",
+      "minutes": 30.766666666666666
+    },
+    {
+      "pr": 991,
+      "cohort": "later",
+      "sha": "0080385d178e8d703db8ce7f7d41f63fcbb44d64",
+      "proxy": "v0.31.0",
+      "ancestry": "v0.30.0",
+      "minutes": 17.666666666666668
+    },
+    {
+      "pr": 994,
+      "cohort": "later",
+      "sha": "8926ba78af2ed7d82d245e306f8c29f9a658c418",
+      "proxy": "v0.31.0",
+      "ancestry": "v0.31.0",
+      "minutes": 144.1
+    },
+    {
+      "pr": 995,
+      "cohort": "later",
+      "sha": "737adb06a97c6a6b9f9cfb0ed21aef26816b64dd",
+      "proxy": "v0.31.1",
+      "ancestry": "v0.31.0",
+      "minutes": 22.033333333333335
+    },
+    {
+      "pr": 998,
+      "cohort": "later",
+      "sha": "9c725f2190f1f973706962f3a3cf2c81a698b224",
+      "proxy": "v0.31.1",
+      "ancestry": "v0.31.1",
+      "minutes": 36.38333333333333
+    },
+    {
+      "pr": 999,
+      "cohort": "later",
+      "sha": "02fc5b125c3d0d22a9496640fe0bc71672bb2834",
+      "proxy": "v0.31.2",
+      "ancestry": "v0.31.1",
+      "minutes": 23.583333333333332
+    },
+    {
+      "pr": 1002,
+      "cohort": "later",
+      "sha": "edd1899beee006e4fd26b2c79129ca1b2b1562d6",
+      "proxy": "v0.31.2",
+      "ancestry": "v0.31.2",
+      "minutes": 30.066666666666666
+    },
+    {
+      "pr": 1003,
+      "cohort": "later",
+      "sha": "7bd710666f08ca2223fa9650c09ebb1300d6aace",
+      "proxy": "v0.31.4",
+      "ancestry": "v0.31.2",
+      "minutes": 20.366666666666667
+    },
+    {
+      "pr": 1004,
+      "cohort": "later",
+      "sha": "32a457c587d3eff6d9b7af370aa6dd0f7423c45f",
+      "proxy": "v0.31.4",
+      "ancestry": "v0.31.4",
+      "minutes": 140.23333333333332
+    },
+    {
+      "pr": 1006,
+      "cohort": "later",
+      "sha": "256608c52bf5d5bad89110433a7116988a376fc6",
+      "proxy": "v0.31.4",
+      "ancestry": "v0.31.4",
+      "minutes": 126.55
+    },
+    {
+      "pr": 1008,
+      "cohort": "later",
+      "sha": "38aa83aec561085da279978c246f0d7182978312",
+      "proxy": "v0.31.4",
+      "ancestry": "v0.31.4",
+      "minutes": 31.833333333333332
+    },
+    {
+      "pr": 1009,
+      "cohort": "later",
+      "sha": "3a6534f2a0e24c71306b87f263520c773fbb7b09",
+      "proxy": "v0.31.5",
+      "ancestry": "v0.31.4",
+      "minutes": 21.3
+    },
+    {
+      "pr": 1010,
+      "cohort": "later",
+      "sha": "9e389549ba554d7d730dcfee1e1c24295b954bf8",
+      "proxy": "v0.31.5",
+      "ancestry": "v0.31.5",
+      "minutes": 44.266666666666666
+    },
+    {
+      "pr": 1011,
+      "cohort": "later",
+      "sha": "209f0f0210b185d904d6f9d1432e73ceb242d550",
+      "proxy": "v0.31.6",
+      "ancestry": "v0.31.5",
+      "minutes": 32.45
+    },
+    {
+      "pr": 1012,
+      "cohort": "later",
+      "sha": "9b9585c232d1c329c439030561d7fe05bb184ffc",
+      "proxy": "v0.31.6",
+      "ancestry": "v0.31.6",
+      "minutes": 174.56666666666666
+    },
+    {
+      "pr": 1016,
+      "cohort": "later",
+      "sha": "0cbd288bffedb573e6484880940dd0603da7961f",
+      "proxy": "v0.31.6",
+      "ancestry": "v0.31.6",
+      "minutes": 23.15
+    },
+    {
+      "pr": 1017,
+      "cohort": "later",
+      "sha": "1319a6f81a767194cfd438487511b3fdb58cdc15",
+      "proxy": "v0.32.0",
+      "ancestry": "v0.31.6",
+      "minutes": 13.8
+    },
+    {
+      "pr": 1020,
+      "cohort": "later",
+      "sha": "33367061df6169d53fa2a99772d3ea40b18e7730",
+      "proxy": "v0.32.0",
+      "ancestry": "v0.32.0",
+      "minutes": 34.583333333333336
+    },
+    {
+      "pr": 1021,
+      "cohort": "later",
+      "sha": "b5d54768796a8dd0a8c2f6374f338ecf80e0dbdb",
+      "proxy": "v0.32.1",
+      "ancestry": "v0.32.0",
+      "minutes": 23.083333333333332
+    },
+    {
+      "pr": 1025,
+      "cohort": "later",
+      "sha": "4dee7d1c6b87a0823a0ecc6959225fe8bbf6b774",
+      "proxy": "v0.32.1",
+      "ancestry": "v0.32.1",
+      "minutes": 24.566666666666666
+    },
+    {
+      "pr": 1026,
+      "cohort": "later",
+      "sha": "916a1cc5033c9417aa958180cba9a70c961bf4de",
+      "proxy": "v0.33.0",
+      "ancestry": "v0.32.1",
+      "minutes": 12.783333333333333
+    },
+    {
+      "pr": 1029,
+      "cohort": "later",
+      "sha": "ab0f8bc07028d4e7b7ea6fe19ccbd7f0dad22372",
+      "proxy": "v0.33.0",
+      "ancestry": "v0.33.0",
+      "minutes": 26.816666666666666
+    },
+    {
+      "pr": 1030,
+      "cohort": "later",
+      "sha": "3a3951601b906767f4930027de47f3a00f044789",
+      "proxy": "v0.34.0",
+      "ancestry": "v0.33.0",
+      "minutes": 15.8
+    },
+    {
+      "pr": 1031,
+      "cohort": "later",
+      "sha": "2ea4dea936ecca7b08c0f3662c81c07dce9c35e4",
+      "proxy": "v0.34.0",
+      "ancestry": "v0.34.0",
+      "minutes": 29.516666666666666
+    },
+    {
+      "pr": 1032,
+      "cohort": "later",
+      "sha": "118a01e9eafbb0b343331a621ba283064d2201b9",
+      "proxy": "v0.35.0",
+      "ancestry": "v0.34.0",
+      "minutes": 20.35
+    },
+    {
+      "pr": 1034,
+      "cohort": "later",
+      "sha": "00e6fc151441c7580681f12540213ef238aa90c7",
+      "proxy": "v0.35.0",
+      "ancestry": "v0.35.0",
+      "minutes": 23.4
+    },
+    {
+      "pr": 1035,
+      "cohort": "later",
+      "sha": "02d1447fe9fa331f88bfa57d214bbf7352c3cf03",
+      "proxy": "v0.36.0",
+      "ancestry": "v0.35.0",
+      "minutes": 14.966666666666667
+    },
+    {
+      "pr": 1037,
+      "cohort": "later",
+      "sha": "dea4f1bb3b389fd5efdda8d16e5c43e44694657a",
+      "proxy": "v0.36.0",
+      "ancestry": "v0.36.0",
+      "minutes": 24.15
+    },
+    {
+      "pr": 1038,
+      "cohort": "later",
+      "sha": "7a55d1c016916b1a70116049a92a43eaadfe44bd",
+      "proxy": "v0.37.0",
+      "ancestry": "v0.36.0",
+      "minutes": 14.183333333333334
+    },
+    {
+      "pr": 1041,
+      "cohort": "later",
+      "sha": "dc00cf2d00551b89507dc71220e9187ad224b929",
+      "proxy": "v0.37.0",
+      "ancestry": "v0.37.0",
+      "minutes": 28.75
+    },
+    {
+      "pr": 1042,
+      "cohort": "later",
+      "sha": "a842d752d35091e65f0bae7c59dbfc59a351df4f",
+      "proxy": "v0.38.0",
+      "ancestry": "v0.37.0",
+      "minutes": 18.5
+    },
+    {
+      "pr": 1049,
+      "cohort": "later",
+      "sha": "56b67dfe20984cbd18d1969d5a4844168145021b",
+      "proxy": "v0.38.0",
+      "ancestry": "v0.38.0",
+      "minutes": 34.78333333333333
+    },
+    {
+      "pr": 1050,
+      "cohort": "later",
+      "sha": "10f1b86ddb3132a5a035671b4b3202f1ab49e38c",
+      "proxy": "v0.39.0",
+      "ancestry": "v0.38.0",
+      "minutes": 23.033333333333335
+    },
+    {
+      "pr": 1058,
+      "cohort": "later",
+      "sha": "84e639983be26c83be9a9addc87e6816d1eedf3f",
+      "proxy": "v0.39.0",
+      "ancestry": "v0.39.0",
+      "minutes": 25.066666666666666
+    },
+    {
+      "pr": 1059,
+      "cohort": "later",
+      "sha": "f6e794c3022e1c31ff858b95f05dcc28cbad48b9",
+      "proxy": null,
+      "ancestry": "v0.39.0",
+      "minutes": 15.65
+    }
+  ]
+}

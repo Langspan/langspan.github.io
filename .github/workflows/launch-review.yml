@@ -8,6 +8,12 @@ on:
       - 'demo-src/**'
       - 'marketing/story.json'
       - 'marketing/parallel-story.json'
+      - 'marketing/evidence/**'
+      - 'marketing/scripts/audit-dogfood-evidence.mjs'
+      - 'marketing/scripts/verify-release-ancestry.py'
+      - 'marketing/scripts/collect-ci-attempts.py'
+      - 'marketing/scripts/*audit-local-coordination.py'
+      - 'marketing/research-manuscript.md'
       - 'review/**'
       - 'assets/product/dashboard-story-*'
       - '.github/workflows/launch-review.yml'
@@ -25,6 +31,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify frozen dogfooding PR, release and CI evidence
+        run: node marketing/scripts/audit-dogfood-evidence.mjs
+      - name: Recalculate the CI attempt ledger and test promotion tracing
+        run: |
+          python3 marketing/scripts/collect-ci-attempts.py --check marketing/evidence/dogfood-2026-12-02-ci-attempts-v1.json
+          python3 -B marketing/evidence/study-two/test-trace-landings.py
+      - name: Test private event aggregation with a synthetic snapshot
+        run: python3 marketing/scripts/test-audit-local-coordination.py
+      - name: Verify public merge identities, tag ancestry and release cadence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 marketing/scripts/verify-release-ancestry.py
       - name: Check anchors, version text, hosts and the social card
         run: node review/link-check.mjs
       - name: Decode and verify committed dashboard film
