@@ -325,12 +325,12 @@
     <div>
       <p class="study-kicker">Built with LangSpan · field notes 01</p>
       <h2 id="field-notes-title">We built LangSpan with LangSpan. Then measured the release path.</h2>
-      <p class="body-l">Across eight days, we published 53 GitHub releases. Our median merge-to-next-published-release interval fell from 172 to 80 minutes as the pipeline evolved.</p>
+      <p class="body-l">Across eight days, we published 53 GitHub releases. We matched PR merges to releases by their tagged commit timestamps. The median wait from merge to publication fell from 172 to 80 minutes.</p>
       <p class="body-m">We changed release automation and batching, too. That shorter interval is an observation—not proof LangSpan caused it. The report includes failures, counterexamples and the full method.</p>
       <a class="golink" href="case-study.html">Read the dogfooding case study and data</a>
     </div>
     <div class="study-home-bars" aria-label="Observed median merge-to-release interval">
-      <h3>Median merge → next published release</h3>
+      <h3>Median wait for the matched release</h3>
       <div class="study-bar-label"><span>Nov 25–28</span><strong>172.3 min</strong></div>
       <div class="study-track"><div class="study-fill"></div></div>
       <div class="study-bar-label"><span>Nov 29–Dec 2</span><strong>79.7 min</strong></div>

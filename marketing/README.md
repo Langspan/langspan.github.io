@@ -73,4 +73,4 @@ The [public field-notes page](../case-study.html) presents the eight-day observa
 - [Working research manuscript and arXiv readiness plan](research-manuscript.md): **not submitted** and not yet a controlled study
 - [LinkedIn/X drafts](dogfood-social.md): not posted or scheduled
 
-The core study reports the narrower merge-to-**next subsequently created** published-release proxy. It does not equate GitHub releases with production deployments, infer causal gains from the 54% observational change, or convert the 342 reported promotion changes into a count of independently delivered features. CI runs and negative benchmark results remain visible.
+The core study reports time from merge to publication of the release selected by tagged commit timestamp. It does not equate GitHub releases with production deployments, infer causal gains from the 54% observational change, or convert the 342 reported promotion changes into a count of independently delivered features. CI runs and negative benchmark results remain visible.

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "cutoff_utc": "2026-12-02T21:28:42Z",
+  "promotion_prs": 38,
+  "release_tags": 53,
+  "public_list_rows": {
+    "listed_prefixes": 342,
+    "uniquely_resolved": 342
+  },
+  "counts": {
+    "exact_prior_passed_check": 49,
+    "exact_prior_passed_check_and_unique_link_and_all_after_images_at_both": 39,
+    "landings": 50,
+    "landings_with_nonempty_delta": 50,
+    "single_parent_landings": 48,
+    "unique_promotion_in_first_containing_release": 44,
+    "unique_promotion_with_all_exact_transitions_in_main_delta": 25,
+    "unique_promotion_with_all_landing_after_images_at_both": 40,
+    "unique_promotion_with_all_landing_after_images_at_first_release_tip": 40,
+    "unique_promotion_with_all_landing_after_images_at_merge": 40,
+    "unique_promotion_with_exact_prior_passed_check": 43
+  },
+  "overlapping_evidence": {
+    "declared_landing_commit": 44,
+    "declared_change_exact_delta": 44,
+    "promotion_contains_exact_delta": 25,
+    "declared_change_stable_patch": 44,
+    "all_input_commits_declared": 20
+  },
+  "exclusive_highest_tier": {
+    "declared_landing_commit": 44,
+    "declared_change_exact_delta": 0,
+    "promotion_contains_exact_delta": 0,
+    "declared_change_stable_patch": 0,
+    "all_input_commits_declared": 0,
+    "ambiguous_at_highest_tier": 0,
+    "unmatched": 6
+  },
+  "unmatched_diagnostics": {
+    "all_after_images_at_a_later_first_release_without_identity_link": 2,
+    "all_after_images_at_a_later_merge_without_identity_link": 4,
+    "had_at_least_one_later_promotion": 5,
+    "recorded_after_last_observed_promotion": 1
+  },
+  "unique_links_by_public_promotion": {
+    "984": 1,
+    "987": 1,
+    "989": 2,
+    "994": 5,
+    "998": 3,
+    "1002": 1,
+    "1004": 1,
+    "1008": 1,
+    "1010": 2,
+    "1012": 2,
+    "1016": 1,
+    "1020": 1,
+    "1025": 1,
+    "1029": 3,
+    "1031": 1,
+    "1034": 6,
+    "1037": 4,
+    "1041": 3,
+    "1049": 1,
+    "1058": 4
+  }
+}

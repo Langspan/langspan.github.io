@@ -1,0 +1,728 @@
+{
+  "schema_version": 1,
+  "cutoff_utc": "2026-12-02T21:28:42Z",
+  "promotions": [
+    {
+      "pr": 800,
+      "merge": "0217e14f69907ddb2eb83b893db651ba8799f626",
+      "merged_at": "2026-11-29T19:59:59Z",
+      "head": "5de0b85d095f3d6a1f628233559c325194d9dc14",
+      "reported_changes": 6,
+      "listed_commit_prefixes": [
+        "f6c14a08",
+        "45d27075",
+        "b98727f6",
+        "84e5a8d8",
+        "9a281ad0",
+        "f8a4dcb2"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 827,
+      "merge": "ac6bd023e57effa91696aa4291f30a9956d15628",
+      "merged_at": "2026-11-29T23:04:03Z",
+      "head": "75aa91f82e8c52893b9e9a3d5e526a41ffa9d9c2",
+      "reported_changes": 23,
+      "listed_commit_prefixes": [
+        "75aa91f8",
+        "fe3309bb",
+        "5e207a67",
+        "60d20def",
+        "243a4aeb",
+        "0b5c049c",
+        "5097213c",
+        "1f94f061",
+        "7ab17029",
+        "e15955dd",
+        "b1f3e174",
+        "17d3342f",
+        "dbbae44f",
+        "e3c8495c",
+        "0217e14f",
+        "65eb4652",
+        "9fb11dda",
+        "661aaf81",
+        "470ae31a",
+        "c360ed9f",
+        "69eaf66f",
+        "fb6ff75f",
+        "7c81db61"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 833,
+      "merge": "1541da2f9c357283473e3274f136dde4c22882f3",
+      "merged_at": "2026-11-29T23:58:22Z",
+      "head": "4478cb0018c938e50bf20d2a7bfdaee1f58c7a9f",
+      "reported_changes": 7,
+      "listed_commit_prefixes": [
+        "4478cb00",
+        "79cda3a7",
+        "4b1fbcf0",
+        "3828d2ca",
+        "b2e8610a",
+        "34860451",
+        "ac6bd023"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 849,
+      "merge": "c54973c9e4ab1e858a88e8e36b12812466e3be77",
+      "merged_at": "2026-11-30T01:26:18Z",
+      "head": "eedab1a31b00cb9e07e60d99051507e7172f9db9",
+      "reported_changes": 22,
+      "listed_commit_prefixes": [
+        "eedab1a3",
+        "310657d7",
+        "56981f61",
+        "3abd1708",
+        "ae358f3f",
+        "d394f2f9",
+        "272eb209",
+        "90a46e55",
+        "3cba1b70",
+        "a516c2aa",
+        "7432fec5",
+        "bac34271",
+        "9c023fd5",
+        "4020495a",
+        "c006651d",
+        "dbfb674b",
+        "1541da2f",
+        "6e2c3453",
+        "910e4c85",
+        "989acef5",
+        "310ddc6a",
+        "e1c880c5"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 859,
+      "merge": "66c0609cff5cd24a00c1d13085fd1f405c2313b6",
+      "merged_at": "2026-11-30T02:56:50Z",
+      "head": "a05b730db20c6509b0eddf74265c4ff8b735363c",
+      "reported_changes": 10,
+      "listed_commit_prefixes": [
+        "a05b730d",
+        "8564cfae",
+        "bef9b859",
+        "20b1de0a",
+        "972a169e",
+        "fd4bd3ae",
+        "a6aa5601",
+        "656c3197",
+        "8711997d",
+        "c54973c9"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 866,
+      "merge": "63ef5932193256c78e14ffee0a3fd29ec78fa6e5",
+      "merged_at": "2026-11-30T03:25:43Z",
+      "head": "3395aa895cf3ed2ed7e888faef4c28bae218cb96",
+      "reported_changes": 14,
+      "listed_commit_prefixes": [
+        "3395aa89",
+        "b55ea37f",
+        "23ada911",
+        "c7026943",
+        "b6704858",
+        "1b10da8e",
+        "eda0f1f3",
+        "ecfb7166",
+        "c4ccd224",
+        "3e42d8b8",
+        "017a7b23",
+        "e90b3102",
+        "7c95221a",
+        "66c0609c"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 873,
+      "merge": "ac0d6b5dc95a19ac456eee1e226504ecd7bce639",
+      "merged_at": "2026-11-30T03:53:02Z",
+      "head": "7a7a57da9cd5355f417e7c9781c5eb6b0a5ea299",
+      "reported_changes": 9,
+      "listed_commit_prefixes": [
+        "7a7a57da",
+        "f01c5428",
+        "63ef5932",
+        "c7b08af9",
+        "03186423",
+        "33a7c466",
+        "75a887e8",
+        "d6b5c442",
+        "125041a5"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 874,
+      "merge": "9815957edb3e7bbaea77f523691e85afd0eae3d0",
+      "merged_at": "2026-11-30T04:18:39Z",
+      "head": "ae8a86e76e9ffb712aa034276cb08141a15ab203",
+      "reported_changes": 4,
+      "listed_commit_prefixes": [
+        "ae8a86e7",
+        "2571e733",
+        "c8f14473",
+        "9e74f7d2"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 900,
+      "merge": "f538372382b15d14c3d2f6dac2886a57d40673ad",
+      "merged_at": "2026-11-30T09:39:45Z",
+      "head": "d54138ea747216eea460b5fd357f29f0ac6d9521",
+      "reported_changes": 10,
+      "listed_commit_prefixes": [
+        "d54138ea",
+        "62c698b1",
+        "33992984",
+        "9815957e",
+        "fcd1b25a",
+        "3e2e43c7",
+        "ecd35d9f",
+        "e8630a36",
+        "df38ddda",
+        "ac0d6b5d"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 902,
+      "merge": "16297d1ab045bb78d4eaa7328682a784202c85fd",
+      "merged_at": "2026-11-30T10:11:16Z",
+      "head": "60ca8cb5fa205849580af6a90f17d66b54df69b1",
+      "reported_changes": 3,
+      "listed_commit_prefixes": [
+        "60ca8cb5",
+        "f48e0547",
+        "f0bfad49"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 910,
+      "merge": "227f735723afe4b62e0a5715444abe7aa117d363",
+      "merged_at": "2026-11-30T11:33:21Z",
+      "head": "0b4d4cd9de5829d743657e46d7699528b602afec",
+      "reported_changes": 9,
+      "listed_commit_prefixes": [
+        "0b4d4cd9",
+        "21ef910d",
+        "16297d1a",
+        "eb6dc1d5",
+        "3523b803",
+        "165925fa",
+        "d9f71e42",
+        "1e84e567",
+        "f5383723"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 916,
+      "merge": "71815adc8aac0fe50c4711b65ce82915ee4961cc",
+      "merged_at": "2026-11-30T12:02:44Z",
+      "head": "c17db3403f3d2bf0ca38785c2fa02ca8a15f82b3",
+      "reported_changes": 12,
+      "listed_commit_prefixes": [
+        "0a1ba62c",
+        "4ae0eea9",
+        "1739c87d",
+        "74db5276",
+        "6163e468",
+        "3e0a89e6",
+        "d575337f",
+        "192f0dc6",
+        "73b2cb14",
+        "56d9e152",
+        "f28a7e91",
+        "227f7357"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 919,
+      "merge": "f6ba33ce17d701ae420c59d3ae1ed3eecd0b87ca",
+      "merged_at": "2026-11-30T12:46:46Z",
+      "head": "36dc89429d8e864b58188baf60686ee3c0071b8c",
+      "reported_changes": 3,
+      "listed_commit_prefixes": [
+        "d8352fe7",
+        "71815adc",
+        "e089e4f2"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 922,
+      "merge": "5b757b18eb48210da7f998aa885e35bf0d523635",
+      "merged_at": "2026-11-30T13:16:13Z",
+      "head": "194764058c1094f268b2d23af2e710b2ce8dbdf8",
+      "reported_changes": 1,
+      "listed_commit_prefixes": [
+        "19476405"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 927,
+      "merge": "06f6c040b7d7e2e4175c6f03502e5b6e84379cd3",
+      "merged_at": "2026-11-30T13:46:31Z",
+      "head": "504b503da292d7b538a19af3f71d2f6662efa9f1",
+      "reported_changes": 7,
+      "listed_commit_prefixes": [
+        "504b503d",
+        "0ff8add4",
+        "2b6c0d50",
+        "7a969178",
+        "24bffb8d",
+        "f6ba33ce",
+        "d7923b3d"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 937,
+      "merge": "1613c33350276107ef3d15c481205cf2e1405bff",
+      "merged_at": "2026-11-30T17:32:40Z",
+      "head": "078f4b7cc56925cfb730515b607fd2fe3a370175",
+      "reported_changes": 12,
+      "listed_commit_prefixes": [
+        "1060390a",
+        "52bec37a",
+        "340b444e",
+        "06f6c040",
+        "863618bd",
+        "0447aa08",
+        "45fd0d9f",
+        "9d866841",
+        "2c65498b",
+        "1e147a2d",
+        "7eb74124",
+        "5b757b18"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 939,
+      "merge": "6fd18c916973e9cd41012435abb45676a69de7cf",
+      "merged_at": "2026-11-30T18:02:30Z",
+      "head": "a71836eb74138d917112e39f2317f7deb2b98bc4",
+      "reported_changes": 5,
+      "listed_commit_prefixes": [
+        "a71836eb",
+        "5485f1a0",
+        "37a49de8",
+        "b79032db",
+        "1613c333"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 940,
+      "merge": "9e4c4b792f4442d0f322a830bd3b47acac109f2f",
+      "merged_at": "2026-11-30T18:32:52Z",
+      "head": "dcd5dc8891a2e72c83e085064c24f4d39628979c",
+      "reported_changes": 5,
+      "listed_commit_prefixes": [
+        "6fd18c91",
+        "dae105d0",
+        "5878bb3d",
+        "d2a7b7de",
+        "f7c66e0a"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 984,
+      "merge": "8863991647c7934f8362088fd9f1a249f9859950",
+      "merged_at": "2026-12-01T02:08:21Z",
+      "head": "6b05e5071443634f725f17cfac55a36aede4f139",
+      "reported_changes": 1,
+      "listed_commit_prefixes": [
+        "6b05e507"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 987,
+      "merge": "0afc2b4415485659e302d5a80d8f077798ffd6d2",
+      "merged_at": "2026-12-01T02:39:26Z",
+      "head": "62ae02cf0dab16f731246fd4d96299bad60c366e",
+      "reported_changes": 4,
+      "listed_commit_prefixes": [
+        "62ae02cf",
+        "45a574d2",
+        "ccda7fd7",
+        "54a62dd2"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 989,
+      "merge": "333bb481c9ecb30ca25ee3f1a172d320f7251273",
+      "merged_at": "2026-12-01T04:10:12Z",
+      "head": "de13a3bd0d591ae60ed64251c874b0418ec93364",
+      "reported_changes": 6,
+      "listed_commit_prefixes": [
+        "8a211363",
+        "afa210a9",
+        "58a1a422",
+        "339bde22",
+        "07a9fd68",
+        "27fc2f0a"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 994,
+      "merge": "8926ba78af2ed7d82d245e306f8c29f9a658c418",
+      "merged_at": "2026-12-01T05:23:43Z",
+      "head": "b65d3f87017169ce0c6fc74cb543a91f991779b5",
+      "reported_changes": 17,
+      "listed_commit_prefixes": [
+        "6a01d293",
+        "ca326346",
+        "6070fe00",
+        "a146922a",
+        "0a9f07d1",
+        "29227e42",
+        "c062baf0",
+        "3bb37ac7",
+        "cb020bfa",
+        "d4a218aa",
+        "b4283a26",
+        "d5007efe",
+        "a1d382c2",
+        "67274a6c",
+        "f376bfc5",
+        "09c0b165",
+        "035391e2"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 998,
+      "merge": "9c725f2190f1f973706962f3a3cf2c81a698b224",
+      "merged_at": "2026-12-01T08:22:58Z",
+      "head": "064ac07ff1254f2f6f8903ec2562965cc967dfc1",
+      "reported_changes": 13,
+      "listed_commit_prefixes": [
+        "85f18c3f",
+        "3f8b3457",
+        "20b6a1dd",
+        "55ca07db",
+        "69d28e07",
+        "5eba2ac8",
+        "a99fc12a",
+        "19a2352e",
+        "894fa2ea",
+        "fac6fa09",
+        "427dedc2",
+        "e9446e9e",
+        "7288d46b"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 1002,
+      "merge": "edd1899beee006e4fd26b2c79129ca1b2b1562d6",
+      "merged_at": "2026-12-01T10:22:47Z",
+      "head": "0f8b6b418b5c252e3492bd8ea2248dd3883d5b6d",
+      "reported_changes": 5,
+      "listed_commit_prefixes": [
+        "0f8b6b41",
+        "e6f98227",
+        "1900c231",
+        "230554b3",
+        "9cf0c228"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 1004,
+      "merge": "32a457c587d3eff6d9b7af370aa6dd0f7423c45f",
+      "merged_at": "2026-12-01T10:54:06Z",
+      "head": "b51e00bf62685913e6d45332874f844004e447fd",
+      "reported_changes": 5,
+      "listed_commit_prefixes": [
+        "7816c571",
+        "8b7a97b0",
+        "bf0c6664",
+        "b3fa64f0",
+        "ab00eb68"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 1008,
+      "merge": "38aa83aec561085da279978c246f0d7182978312",
+      "merged_at": "2026-12-01T12:42:30Z",
+      "head": "0b00e7238aac5008c3dbdea728bd6d30e35f0f09",
+      "reported_changes": 12,
+      "listed_commit_prefixes": [
+        "0b00e723",
+        "7cddf867",
+        "8606035a",
+        "9159f383",
+        "cc91ccf2",
+        "a3cb5f06",
+        "feca9f78",
+        "5f02bebc",
+        "3edd4145",
+        "07592451",
+        "4cbef059",
+        "83adad3d"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 1010,
+      "merge": "9e389549ba554d7d730dcfee1e1c24295b954bf8",
+      "merged_at": "2026-12-01T13:15:10Z",
+      "head": "e9c7f19892bcb490e46f469c957ed60b30928e95",
+      "reported_changes": 2,
+      "listed_commit_prefixes": [
+        "f9aa13fe",
+        "e053bb05"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 1012,
+      "merge": "9b9585c232d1c329c439030561d7fe05bb184ffc",
+      "merged_at": "2026-12-01T13:32:33Z",
+      "head": "90b4493c1958dd320e76ad3ff484eee5e7a158c4",
+      "reported_changes": 2,
+      "listed_commit_prefixes": [
+        "a9159c70",
+        "054c8221"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 1016,
+      "merge": "0cbd288bffedb573e6484880940dd0603da7961f",
+      "merged_at": "2026-12-01T16:03:58Z",
+      "head": "dcdadfb4c6c73b016b555772cd30d3409ae10784",
+      "reported_changes": 1,
+      "listed_commit_prefixes": [
+        "dcdadfb4"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 1020,
+      "merge": "33367061df6169d53fa2a99772d3ea40b18e7730",
+      "merged_at": "2026-12-01T19:23:28Z",
+      "head": "f15581502a1a441ed4a142e2fea55508f82c0826",
+      "reported_changes": 7,
+      "listed_commit_prefixes": [
+        "cc8c6c8d",
+        "42f95028",
+        "a9b675bd",
+        "b56728d9",
+        "8cce7964",
+        "5e93fd93",
+        "b41b0d58"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 1025,
+      "merge": "4dee7d1c6b87a0823a0ecc6959225fe8bbf6b774",
+      "merged_at": "2026-12-01T23:49:28Z",
+      "head": "05dea90ea010df7af0f869676de2fa328bc96a94",
+      "reported_changes": 14,
+      "listed_commit_prefixes": [
+        "a91ac8b1",
+        "e2a2f0ef",
+        "beaa65fa",
+        "29cb2084",
+        "b3cd4ea3",
+        "0cff8cb7",
+        "ae6cab50",
+        "e5ac6dd0",
+        "cc5a0243",
+        "dcf8e2ee",
+        "fae897db",
+        "9692abf9",
+        "b7d8d70c",
+        "fbc2717a"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 1029,
+      "merge": "ab0f8bc07028d4e7b7ea6fe19ccbd7f0dad22372",
+      "merged_at": "2026-12-02T01:03:52Z",
+      "head": "df614815affb569b1cc23e5e29ba1535ec0873e0",
+      "reported_changes": 38,
+      "listed_commit_prefixes": [
+        "df614815",
+        "7e216575",
+        "e00f6708",
+        "66f0a4e0",
+        "35877cc9",
+        "f4790fc8",
+        "8c69453e",
+        "cda4079d",
+        "9db40ff4",
+        "07c616f7",
+        "934dbe0c",
+        "3aa52654",
+        "53d64417",
+        "c2144d91",
+        "b86164a9",
+        "3539d4b3",
+        "7ea81056",
+        "6e733508",
+        "3fa07bd8",
+        "9c234a8a",
+        "ad901e59",
+        "bc67e955",
+        "0b116ddf",
+        "b819a43a",
+        "7f050edb",
+        "95aa4f07",
+        "bba65b9a",
+        "ef4b92a4",
+        "5bef05da",
+        "33b94dbd",
+        "9d1f09ee",
+        "e661dc9e",
+        "426109c1",
+        "1d4a0fc1",
+        "f514bd52",
+        "b26ec430",
+        "9246846d",
+        "a78e7166"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 1031,
+      "merge": "2ea4dea936ecca7b08c0f3662c81c07dce9c35e4",
+      "merged_at": "2026-12-02T01:53:04Z",
+      "head": "17689c48ec2cfb385e1f88bdd1cc34c968485b1b",
+      "reported_changes": 3,
+      "listed_commit_prefixes": [
+        "99334127",
+        "bdf22463",
+        "c8c6a852"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 1034,
+      "merge": "00e6fc151441c7580681f12540213ef238aa90c7",
+      "merged_at": "2026-12-02T05:31:01Z",
+      "head": "20350cdde8ca301a39deccdaa7f68756a6159672",
+      "reported_changes": 11,
+      "listed_commit_prefixes": [
+        "a572245b",
+        "c9f29e41",
+        "8db9f15d",
+        "2b60d881",
+        "9845280c",
+        "6866cbf1",
+        "ec3660e3",
+        "bbfa2b41",
+        "8ca8ad3f",
+        "ab38a020",
+        "f2ffea0d"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 1037,
+      "merge": "dea4f1bb3b389fd5efdda8d16e5c43e44694657a",
+      "merged_at": "2026-12-02T11:34:50Z",
+      "head": "a9b3e31d3822617726ed66e1c803f1ae7ece6d11",
+      "reported_changes": 5,
+      "listed_commit_prefixes": [
+        "31a9550a",
+        "d334e039",
+        "d1794110",
+        "7327b843",
+        "2078ace1"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 1041,
+      "merge": "dc00cf2d00551b89507dc71220e9187ad224b929",
+      "merged_at": "2026-12-02T13:30:02Z",
+      "head": "455d35290ac6dd2e43b6fdb58fdef6a7dc884ea0",
+      "reported_changes": 6,
+      "listed_commit_prefixes": [
+        "455d3529",
+        "63018874",
+        "824b7092",
+        "8414ace4",
+        "43664782",
+        "36baaffb"
+      ],
+      "previous_head_unplaced_warning": false
+    },
+    {
+      "pr": 1049,
+      "merge": "56b67dfe20984cbd18d1969d5a4844168145021b",
+      "merged_at": "2026-12-02T16:14:39Z",
+      "head": "40a8d2295cac495191408ea16e1564564bb667b6",
+      "reported_changes": 2,
+      "listed_commit_prefixes": [
+        "74c48dee",
+        "c72faf12"
+      ],
+      "previous_head_unplaced_warning": true
+    },
+    {
+      "pr": 1058,
+      "merge": "84e639983be26c83be9a9addc87e6816d1eedf3f",
+      "merged_at": "2026-12-02T21:03:38Z",
+      "head": "2a5e9963f702e5773f1cfeb82c97347591728bae",
+      "reported_changes": 26,
+      "listed_commit_prefixes": [
+        "2a5e9963",
+        "80a7dc7f",
+        "0ac79aa1",
+        "84bed416",
+        "c6870364",
+        "edd1a7d4",
+        "32dfb2e0",
+        "ea7c024b",
+        "41f50f20",
+        "795398ed",
+        "1c2994fc",
+        "2abf5471",
+        "cb9ba23e",
+        "24973c75",
+        "67e8e472",
+        "658fbb23",
+        "bef904ff",
+        "c9afedc2",
+        "f8b6ab3c",
+        "fd7e808a",
+        "fda45830",
+        "94f91db6",
+        "ca468ffe",
+        "2629b16a",
+        "a3ace9cc",
+        "e5ed3503"
+      ],
+      "previous_head_unplaced_warning": true
+    }
+  ]
+}

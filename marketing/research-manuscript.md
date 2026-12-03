@@ -7,11 +7,11 @@
 
 ## Abstract
 
-AI coding agents can generate and finish individual changes without producing an integrated, releasable result. We examine the public GitHub delivery record of LangSpan, a coordination and pre-landing verification tool developed while its maintainers used AI coding agents and LangSpan itself. In an eight-day observational window (November 25–December 2, 2026 UTC), the project published 53 GitHub releases. Across two four-day cohorts, 338 and 104 pull requests were merged into `main`, while 17 and 36 releases were published. The median elapsed time from a pull request's merge to the publication of the first **subsequently created** release decreased from 172.3 to 79.7 minutes (53.7%). Nearest-rank p90 decreased from 535.5 to 234.8 minutes. However, the main-branch Rust-check failure fraction among completed push runs increased from 44/294 to 25/104; 28 earlier cancelled runs were excluded. Changes to promotion batching, CI, and release PR auto-merge make attribution to LangSpan impossible from these observations. The 442 PR events, 53 releases, 38 promotion commits and calculation source are frozen for audit. We propose measuring verified delivery yield, integration rework, human intervention and cost in controlled tasks and external field studies before advancing causal or ROI claims.
+AI coding agents can generate and finish individual changes without producing an integrated, releasable result. We examine the public GitHub delivery record of LangSpan, a coordination and pre-landing verification tool developed while its maintainers used AI coding agents and LangSpan itself. In an eight-day observational window (November 25–December 2, 2026 UTC), the project published 53 GitHub releases. Across two four-day cohorts, 338 and 104 pull requests were merged into `main`, while 17 and 36 releases were published. The median elapsed time from a pull request's merge to publication of the first release selected by a later tagged commit timestamp decreased from 172.3 to 79.7 minutes (53.7%). Nearest-rank p90 decreased from 535.5 to 234.8 minutes. However, the main-branch Rust-check failure fraction among completed push runs increased from 44/294 to 25/103 by cutoff. We excluded 28 earlier cancellations and one later run still in progress. Changes to promotion batching, CI, and release PR auto-merge make attribution to LangSpan impossible from these observations. The 442 PR events, 53 releases, 38 promotion commits and calculation source are frozen for audit. We propose measuring verified delivery yield, integration rework, human intervention and cost in controlled tasks and external field studies before advancing causal or ROI claims.
 
 ## Research questions
 
-- **RQ1 — Delivery flow:** How did the frequency of public releases and the time from main-branch PR merge to the next subsequently created published release vary as the system evolved?
+- **RQ1 — Delivery flow:** How did the frequency of public releases and the time from main-branch PR merge to publication of the release matched by tagged commit timestamp vary as the system evolved?
 - **RQ2 — Reliability:** Did failures in main-branch CI decrease over the same period? How many CI runs were excluded as cancelled?
 - **RQ3 — Attribution:** Do the available events distinguish effects of LangSpan coordination from automation, test, batching and agent-workflow changes?
 - **RQ4 — Next evidence:** Which outcomes would establish an economically meaningful improvement in **accepted, releasable software**, rather than agent or commit activity?
@@ -27,7 +27,7 @@ The [frozen event ledger](evidence/dogfood-2026-12-02-events.json) includes:
 | Unit | Retained fields | Count |
 | --- | --- | ---: |
 | Merged PR to `main` | PR number, opening/merge times, cohort, assigned subsequent release and elapsed time | 442 |
-| GitHub release | Tag, creation time, publication time and release ID | 53 |
+| GitHub release | Tag, tagged commit timestamp, publication time and release ID | 53 |
 | Promotion commit | SHA, commit time, subject and claimed change count | 38 |
 | Daily Rust-check count | Success, failure and cancellation totals, with day-specific API extraction procedure | 8 UTC days |
 
@@ -35,9 +35,9 @@ The 38 promotion subjects report a total of 342 changes. This is a sum of **comm
 
 ### Measurement definitions
 
-The **merge-to-next-release proxy** assigns each PR to the first published GitHub release whose release record's `created_at` timestamp is strictly after the PR's `merged_at`. We subtract the PR merge timestamp from that release's `published_at` timestamp. A timestamp assignment does not establish that the PR's commits are ancestors of the release artifact. One later PR (#1059) is unmatched by this rule at cutoff and excluded from latency summaries. Medians use the conventional midpoint for even sample sizes; p90 uses nearest rank, `ceil(0.9 * n)`.
+The **merge-to-next-release proxy** assigns each PR to the published GitHub release with the earliest tagged commit timestamp (`created_at`) strictly after the PR's `merged_at`. We subtract the PR merge timestamp from that release's `published_at` timestamp. A timestamp assignment does not establish that the PR's commits are ancestors of the release artifact. One later PR (#1059) is unmatched by this rule at cutoff and excluded from latency summaries. Medians use the conventional midpoint for even sample sizes; p90 uses nearest rank, `ceil(0.9 * n)`.
 
-CI counts use a separate per-day, fully paginated GitHub Actions REST query with `branch=main`, `event=push`, `created=YYYY-MM-DD`, and workflow name **Rust checks**. We count successes and failures among completed runs and exclude cancellations. Daily aggregation avoids the GitHub endpoint's broad-query pagination limit. Run IDs and rerun-attempt histories have **not** yet been frozen; reproduce them before external scholarly submission.
+CI counts use a separate per-day, fully paginated GitHub Actions REST query with `branch=main`, `event=push`, `created=YYYY-MM-DD`, and workflow name **Rust checks**. We count successes and failures among completed runs and exclude cancellations. Daily aggregation avoids the GitHub endpoint's broad-query pagination limit. The [attempt audit](evidence/ci-attempt-methods.md) distinguishes eventual results for eligible runs from results observable at cutoff.
 
 The audit command uses frozen data and needs no API access:
 
@@ -56,12 +56,12 @@ python3 marketing/scripts/collect-delivery-evidence.py --check marketing/evidenc
 | Outcome | Nov 25–28 | Nov 29–Dec 2 |
 | --- | ---: | ---: |
 | Merged PRs to `main` | 338 | 104 |
-| PRs assigned a subsequent created/published release | 338 | 103 |
+| PRs assigned a release by tagged commit timestamp | 338 | 103 |
 | Published GitHub releases | 17 | 36 |
 | Median merge-to-next-release interval (min) | 172.3 | 79.7 |
 | Nearest-rank p90 interval (min) | 535.5 | 234.8 |
-| Completed main Rust-check push runs | 294 | 104 |
-| Failed completed Rust-check push runs | 44 (15.0%) | 25 (24.0%) |
+| Completed main Rust-check push runs by cutoff | 294 | 103 |
+| Failed completed Rust-check push runs | 44 (15.0%) | 25 (24.3%) |
 | Cancelled main Rust-check push runs, excluded | 28 | 0 |
 
 The median ratio is `79.7 / 172.3 = 0.4626`, a descriptive 53.7% reduction, **not** a treatment effect. The number of release opportunities also rose from 17 to 36. More frequent releases, independent of code coordination, can reduce waits to the next published release. Multiple PRs map to the same release; the per-PR intervals therefore are correlated, and a PR-level standard error would exaggerate statistical precision if independence were assumed. With only eight calendar days and multiple workflow interventions, we do not report a significance test or causal confidence interval.
@@ -102,7 +102,7 @@ A separate controlled, local 10-agent task found that both a plain shared checko
 - **Selection and censoring:** The study begins near the project's first published release, excludes a late unmatched PR, and observes only merged PRs—not all started or abandoned work.
 - **Construct validity:** Releases are publications, not deployments; merge-to-next-release is not DORA change lead time or release ancestry; PRs, promotions, and change counts do not measure accepted capabilities.
 - **Dependence:** Many PRs share the same subsequent release and CI gate. The two cohorts contain nonexchangeable mixes of individual PRs, batch promotions and release automation.
-- **Data durability:** Public GitHub event timestamps and statuses are retrievable, but run attempts can change after reruns. The ancestry extension freezes the merge and tag commits. Retaining CI run IDs and rerun attempts remains necessary to reconstruct the check history.
+- **Data durability:** Public GitHub event timestamps and statuses are retrievable, but run attempts can change after reruns. The ancestry extension freezes the merge and tag commits. The CI supplement preserves the retrieved run and attempt records and documents their coverage.
 - **Observer bias and generalizability:** LangSpan's maintainer produced the tool and the study. Eight days in one repository cannot establish effects for other companies, teams or repositories.
 
 ## Prospective study design
@@ -125,6 +125,6 @@ The above context motivates the research questions. None is external validation 
 
 The correct venue name is **[arXiv](https://arxiv.org/)**. Its [submission guidelines](https://info.arxiv.org/help/submit/index.html) expect topical, original, refereeable scholarly work; first-time category submissions can require [endorsement](https://info.arxiv.org/help/endorsement.html). A self-promotional case study alone is not an appropriate substitute for research. This working document is **not yet arXiv-ready**.
 
-Before considering a preprint, retain the full CI event and rerun ledger, join accepted changes to published tag ancestry, conduct pre-registered matched comparisons, perform an independent reproduction of the data and analysis, add relevant software-engineering literature, and document authorship and conflicts of interest. A potential subject area is software engineering (cs.SE), subject to arXiv's requirements and editorial judgment. Submission requires the author's own review and action; nothing has been submitted.
+Before considering a preprint, join accepted changes to published tag ancestry, conduct pre-registered matched comparisons, perform an independent reproduction of the data and analysis, add relevant software-engineering literature, and document authorship and conflicts of interest. A potential subject area is software engineering (cs.SE), subject to arXiv's requirements and editorial judgment. Submission requires the author's own review and action; nothing has been submitted.
 
 For immediate public feedback, link the [marketing field notes](../case-study.html) after they are published. Preserve the negative evidence and limitations rather than advertising a causal “54% speedup.”

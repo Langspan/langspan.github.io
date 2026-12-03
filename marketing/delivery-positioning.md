@@ -8,7 +8,7 @@ Working editorial guide for the website, social channels and the public field no
 - **Plain-language promise:** AI agents write code faster. LangSpan helps make their work shippable.
 - **Mechanism:** Bring related work to agents while they edit, hold supported overlapping or stale writes, keep changes attributable, and check the combined tree before landing.
 - **Enterprise reason to care:** More generated code is not necessarily more accepted, releasable software. The goal is higher verified delivery yield from existing engineering and AI spending.
-- **Observed proof:** While building LangSpan with LangSpan, the project's median merge-to-next-published-release interval decreased from 172.3 to 79.7 minutes across two four-day windows. Release automation, batching and CI changed at the same time. This **does not** demonstrate LangSpan caused the reduction.
+- **Observed proof:** While building LangSpan with LangSpan, we matched PR merges to releases by tagged commit timestamp. The median wait from merge to publication fell from 172.3 to 79.7 minutes across two four-day windows. Release automation, batching and CI changed at the same time. This **does not** demonstrate LangSpan caused the reduction.
 - **Evidence link:** [Public case study](https://langspan.dev/case-study.html) and [method/source ledger](evidence/README.md).
 
 The former “Your agents. On the same page.” remains a memorable historical phrase, but the December 2 core contract retires it as the public headline. Keep the shipping-layer positioning consistent.

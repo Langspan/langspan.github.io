@@ -42,7 +42,7 @@ for (const cohort of report.cohorts) {
       continue;
     }
     assert.equal(pr.next_release_tag, release.tag, 'Wrong next release for PR #' + pr.number);
-    assert.equal(pr.next_release_created_at, release.created_at, 'Wrong release creation for PR #' + pr.number);
+    assert.equal(pr.next_release_created_at, release.created_at, 'Wrong tagged commit timestamp for PR #' + pr.number);
     assert.equal(pr.next_release_published_at, release.published_at, 'Wrong release publication for PR #' + pr.number);
     const elapsed = minutes(release.published_at, pr.merged_at);
     assert.ok(Math.abs(elapsed - pr.next_release_wait_minutes) < 0.00001,

@@ -6,7 +6,7 @@ Publish these **only after the case study is live** at https://langspan.dev/case
 
 We used LangSpan to build LangSpan. Then we looked at what actually shipped.
 
-From November 25 to December 2, the project published 53 GitHub releases. Across two four-day windows, the median time from a PR merging into main to the next subsequently created and published release fell from 2h 52m to 1h 20m.
+From November 25 to December 2, the project published 53 GitHub releases. Across two four-day windows, we matched PR merges to releases by tagged commit timestamp. The median wait from merge to publication fell from 2h 52m to 1h 20m.
 
 That's roughly a 54% shorter observed interval.
 
@@ -40,7 +40,7 @@ https://langspan.dev/case-study.html
 
 We built LangSpan with LangSpan.
 
-53 GitHub releases in 8 days. Median merge → next published release: 172 min → 80 min.
+53 GitHub releases in 8 days. Median merge to publication, matched by tagged commit time: 172 min → 80 min.
 
 Not a 54% LangSpan speedup claim. We also changed automation, batching and CI.
 
@@ -55,7 +55,7 @@ We built LangSpan while running parallel coding agents. Here's what our GitHub h
 
 2/ Nov 25–Dec 2: 53 published releases.
 
-Our observed median merge → next published release fell from 172.3 min to 79.7 min across two four-day windows.
+Matching releases by tagged commit time, our median wait from merge to publication fell from 172.3 min to 79.7 min across two four-day windows.
 
 3/ We didn't isolate LangSpan as the cause. During the same period, we changed release PR auto-merge, trunk promotions, gates and tests. CI failure rates were uneven.
 
@@ -67,7 +67,7 @@ Full source-backed case study: https://langspan.dev/case-study.html
 
 ## Press / outreach one-paragraph summary
 
-Open-source LangSpan coordinates parallel AI coding agents and checks their combined work before landing. In a self-study of development from November 25 to December 2, 2026, the project published 53 GitHub releases. Its observed median interval from main-branch PR merge to the next subsequently created and published release decreased by about 54% across two four-day windows. The result is **observational**, not a causal estimate of LangSpan's effect: release automation, promotion batching and CI changed at the same time. The study reports failures, benchmark counterexamples, methods and source links.
+Open-source LangSpan coordinates parallel AI coding agents and checks their combined work before landing. In a self-study of development from November 25 to December 2, 2026, the project published 53 GitHub releases. Matching each main-branch merge to the release with the next tagged commit timestamp, the median wait from merge to publication decreased by about 54% across two four-day windows. The result is **observational**, not a causal estimate of LangSpan's effect: release automation, promotion batching and CI changed at the same time. The study reports failures, benchmark counterexamples, methods and source links.
 
 ## Usage and claims guardrails
 

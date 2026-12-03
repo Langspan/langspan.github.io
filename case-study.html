@@ -57,17 +57,17 @@
                 <tr><th scope="row">Nov 29</th><td>8</td><td>3</td><td>36</td><td>22</td><td>11</td></tr>
                 <tr><th scope="row">Nov 30</th><td>9</td><td>15</td><td>126</td><td>22</td><td>8</td></tr>
                 <tr><th scope="row">Dec 1</th><td>11</td><td>13</td><td>89</td><td>20</td><td>6</td></tr>
-                <tr><th scope="row">Dec 2*</th><td>8</td><td>7</td><td>91</td><td>15</td><td>0</td></tr>
+                <tr><th scope="row">Dec 2*</th><td>8</td><td>7</td><td>91</td><td>14</td><td>0</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="study-small">*December 2 ends at the study cutoff, 21:28:42 UTC. Twenty-eight cancelled Rust-check runs on November 27 are excluded from CI pass/fail totals; the next-release timing uses only matched PRs.</p>
+          <p class="study-small">*December 2 ends at the study cutoff, 21:28:42 UTC. One December 2 run finished after cutoff. It and 28 earlier cancellations are excluded from CI pass/fail totals; the next-release timing uses only matched PRs.</p>
         </details>
       </section>
       <section class="study-block" aria-labelledby="timing-title">
         <p class="study-kicker">Delivery flow</p>
-        <h2 id="timing-title">From main-branch merge to the next published release.</h2>
-        <p>For every merged PR in each period, we selected the first release <em>created after</em> its merge, then measured the time until publication. The observed median fell from <strong>172.3 minutes</strong> to <strong>79.7 minutes</strong>. This is a timestamp-based flow proxy—not proof the PR's commits were in that next release, and not a production deployment metric.</p>
+        <h2 id="timing-title">How long did a merge wait for a release?</h2>
+        <p>We sorted published releases by the timestamp of their tagged commit. For each PR, we selected the first commit timestamp after the PR merged and measured the wait from merge to publication. The observed median fell from <strong>172.3 minutes</strong> to <strong>79.7 minutes</strong>. This is a timestamp-based flow proxy—not proof the PR's commits were in that next release, and not a production deployment metric.</p>
         <div class="study-compare" aria-label="Median interval comparison">
           <div class="study-compare-item">
             <span>November 25–28 · 338 PRs</span>
@@ -84,17 +84,17 @@
           <div class="study-compare-line"><span></span></div>
           <div class="study-compare-line later"><span></span></div>
         </div>
-        <p class="study-small">The windows contain 17 and 36 releases, respectively. <strong>More frequent releases can shorten this waiting-time proxy on their own.</strong> Many PRs map to the same release, so PR intervals are not independent observations. Trunk-to-main promotions changed the PR counting unit. One release PR had no later created release before the cutoff. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/README.md">Read the complete method and definition</a>.</p>
+        <p class="study-small">The windows contain 17 and 36 releases, respectively. <strong>More frequent releases can shorten this waiting-time proxy on their own.</strong> Many PRs map to the same release, so PR intervals are not independent observations. Trunk-to-main promotions changed the PR counting unit. One release PR had no matching commit timestamp by cutoff. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/README.md">Read the complete method and definition</a>.</p>
       </section>
       <section class="study-block" aria-labelledby="ancestry-title">
         <p class="study-kicker">Exploratory analysis</p>
         <h2 id="ancestry-title">When did a published tag first contain each merge?</h2>
-        <p>The original measure picked the next release by its creation time. For this follow-up, we walked the Git history of each published tag. All 442 merges appeared in tagged source by the cutoff. The two methods assigned different releases to 61 PRs, including one the timestamp rule missed.</p>
+        <p>The original measure selected a release by its commit timestamp. For this follow-up, we walked the Git history of each published tag. All 442 merges appeared in tagged source by the cutoff. The two methods assigned different releases to 61 PRs, including one the timestamp rule missed.</p>
         <div class="study-compare" aria-label="Time from merge to publication of the first containing tag">
           <div class="study-compare-item"><span>November 25–28 · 338 PRs</span><strong>159.3 min</strong><span>Median · 514.2 minutes at p90</span></div>
           <div class="study-compare-item later"><span>November 29–December 2 · 104 PRs</span><strong>30.4 min</strong><span>Median · 174.6 minutes at p90</span></div>
         </div>
-        <p>Release PR #1059 shows why the definition matters. GitHub created its release record one second before the merge and published it about 16 minutes later. The timestamp rule skipped it. The published v0.39.0 tag contains the merge.</p>
+        <p>Release PR #1059 shows why the definition matters. The tagged commit was timestamped one second before GitHub recorded the PR merge. GitHub published the release about 16 minutes after the merge. The timestamp rule skipped it. The published v0.39.0 tag contains the merge.</p>
         <h3>How much could the release schedule explain?</h3>
         <p>We placed a hypothetical merge at every whole minute and applied the original timestamp rule to the actual release schedule. The median wait fell from <strong>224.8 to 112.0 minutes</strong>. A more frequent release schedule can produce a decline of this size even with uniform merge timing. We cannot isolate the effect of coordination from these two periods.</p>
         <p class="study-small">Ancestry verifies inclusion in tagged source. Confirming binary contents or production deployment requires additional evidence. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/dogfood-2026-12-02-ancestry-v1.json">Inspect the PR-to-tag assignments</a>.</p>
@@ -102,10 +102,10 @@
       <section class="study-block" aria-labelledby="release-title">
         <p class="study-kicker">One traceable example</p>
         <h2 id="release-title">Twenty-six reported changes. One published release.</h2>
-        <p>On December 2, promotion PR <a href="https://github.com/Langspan/LangSpan.dev/pull/1058">#1058</a> grouped 26 reported trunk changes. Its checks and review preceded its merge into main. Release automation then merged <a href="https://github.com/Langspan/LangSpan.dev/pull/1059">#1059</a> and published <a href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.39.0">v0.39.0</a>.</p>
+        <p>On December 2, promotion PR <a href="https://github.com/Langspan/LangSpan.dev/pull/1058">#1058</a> grouped 26 reported trunk changes. The automated Codex review and Linux and macOS checks finished before it merged. The Windows check finished seven minutes after the merge. Release automation then merged <a href="https://github.com/Langspan/LangSpan.dev/pull/1059">#1059</a> and published <a href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.39.0">v0.39.0</a>.</p>
         <ol class="study-timeline">
           <li><time datetime="2026-12-02T20:44:59Z">20:44:59 UTC</time><strong>Promotion opened</strong><p>PR #1058 grouped 26 reported changes from trunk.</p></li>
-          <li><time datetime="2026-12-02T21:03:38Z">21:03:38 UTC</time><strong>Promotion merged</strong><p>Its changes reached main after review and checks.</p></li>
+          <li><time datetime="2026-12-02T21:03:38Z">21:03:38 UTC</time><strong>Promotion merged</strong><p>Its changes reached main.</p></li>
           <li><time datetime="2026-12-02T21:13:03Z">21:13:03 UTC</time><strong>Release PR merged</strong><p>Release Please PR #1059 was merged by automation.</p></li>
           <li><time datetime="2026-12-02T21:28:42Z">21:28:42 UTC</time><strong>Release published</strong><p>v0.39.0 became available on GitHub Releases.</p></li>
         </ol>
@@ -116,7 +116,7 @@
         <h2 id="limits-title">We also made other things faster. And our CI wasn't steadily greener.</h2>
         <div class="study-findings">
           <div class="study-finding"><h3>Release automation changed</h3><p>On November 30, <a href="https://github.com/Langspan/LangSpan.dev/pull/950">PR #950</a> enabled release PR auto-merge after required checks. That can shorten the measured interval without any coordination improvement.</p></div>
-          <div class="study-finding"><h3>Checks still failed</h3><p>An independent daily GitHub Actions recount found 44 failures in 294 completed main-branch Rust checks (15%) in the first window, and 25 in 104 (24%) in the second. Twenty-eight earlier cancelled runs were excluded. These are CI outcomes, not production incidents.</p></div>
+          <div class="study-finding"><h3>Checks still failed</h3><p>An independent daily GitHub Actions recount found 44 failures in 294 completed main-branch Rust checks (15%) in the first window, and 25 in 103 (24.3%) in the second. The original recount included one later run that finished after cutoff. Twenty-eight earlier cancelled runs were excluded. These are CI outcomes, not production incidents.</p></div>
           <div class="study-finding"><h3>Promotion units changed</h3><p>Later changes were grouped into trunk-to-main promotions. A promotion PR may represent many fixes and tests; PR count is not a stable unit of delivered value.</p></div>
           <div class="study-finding"><h3>Our own benchmark has a counterexample</h3><p>In a 10-agent shared-checkout interface-change task, both plain Git and LangSpan passed 5/5 combined builds. LangSpan used 1.79× more tokens per accepted task. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-shared-checkout-n10/README.md">See the trials</a>.</p></div>
         </div>
