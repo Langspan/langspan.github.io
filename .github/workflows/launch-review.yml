@@ -37,6 +37,8 @@ jobs:
         run: |
           python3 marketing/scripts/collect-ci-attempts.py --check marketing/evidence/dogfood-2026-12-02-ci-attempts-v1.json
           python3 -B marketing/evidence/study-two/test-trace-landings.py
+          python3 -B marketing/evidence/study-two/test-exception-forensics.py
+          python3 -B marketing/evidence/study-two/test-landing-turns.py
       - name: Test private event aggregation with a synthetic snapshot
         run: python3 marketing/scripts/test-audit-local-coordination.py
       - name: Verify public merge identities, tag ancestry and release cadence

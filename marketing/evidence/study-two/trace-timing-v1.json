@@ -1,0 +1,175 @@
+{
+  "content_and_check_intersection_as_of_publication": {
+    "failure_promotion__failure_tag": {
+      "landings": 3,
+      "promotions": 3,
+      "tags": 2
+    },
+    "success_promotion__cancelled_tag": {
+      "landings": 2,
+      "promotions": 1,
+      "tags": 1
+    },
+    "success_promotion__success_tag": {
+      "landings": 16,
+      "promotions": 9,
+      "tags": 9
+    },
+    "success_promotion__unfinished_tag": {
+      "landings": 18,
+      "promotions": 7,
+      "tags": 6
+    }
+  },
+  "content_and_check_landings": 39,
+  "cutoff_utc": "2026-12-02T21:28:42Z",
+  "distinct_first_containing_tags": 18,
+  "distinct_input_oids": 70,
+  "distinct_linked_promotions": 20,
+  "distinct_prior_failed_same_inputs_checks": 0,
+  "distinct_promotions_with_content_and_check_landing": 20,
+  "distinct_session_ids_direct_or_context": 35,
+  "first_containing_tag_tip_ci": {
+    "as_of_publication_cancelled": 1,
+    "as_of_publication_failure": 2,
+    "as_of_publication_success": 9,
+    "as_of_publication_unfinished": 6,
+    "exact_tip_runs": 18,
+    "tags_cancelled_by_publication": 1,
+    "tags_failure_by_publication": 2,
+    "tags_job_completed_after_publication": 7,
+    "tags_success_by_publication": 9,
+    "tags_success_updated_after_publication": 7,
+    "tags_with_exact_tip_run": 18,
+    "tags_without_recorded_success_by_publication": 9
+  },
+  "input_slots": 100,
+  "input_slots_by_allowlisted_session_prefix": {
+    "codex": 5,
+    "cursor": 4,
+    "other": 32
+  },
+  "landing_and_input_counts": {
+    "exact_landings_with_prior_failed_same_check_inputs": 0,
+    "exact_landings_with_prior_failed_same_check_inputs_and_tree": 0,
+    "exact_landings_with_prior_failure_sharing_any_input": 18,
+    "input_slots_explicitly_named_in_prior_intent_summary": 0,
+    "input_slots_with_checkout_session_at_input_head": 0,
+    "input_slots_with_nearby_intent": 19,
+    "input_slots_with_nearby_operation": 4,
+    "input_slots_with_observed_input_head": 30,
+    "landings": 50,
+    "landings_exact_check": 49,
+    "landings_with_explicit_inputs": 50,
+    "landings_with_nearby_operation": 4,
+    "landings_with_prior_checkout_session_at_input_head": 0,
+    "landings_with_prior_input_head": 29,
+    "no_declared_match": 6
+  },
+  "promotion_ci": {
+    "attempts_failure_before_or_at_publication": 3,
+    "attempts_success_before_or_at_publication": 17,
+    "content_and_check_landings_latest_attempt_failure_by_publication": 3,
+    "content_and_check_landings_latest_attempt_success_by_publication": 36,
+    "exact_merge_sha_runs": 20,
+    "linked_landings_latest_attempt_failure_by_publication": 3,
+    "linked_landings_latest_attempt_success_by_publication": 41,
+    "promotions_failure_before_or_at_publication": 3,
+    "promotions_latest_attempt_failure_by_publication": 3,
+    "promotions_latest_attempt_success_by_publication": 17,
+    "promotions_success_before_or_at_publication": 17,
+    "promotions_with_exact_merge_sha_run": 20,
+    "promotions_without_recorded_success_by_publication": 3
+  },
+  "refusal_timing_coverage": {
+    "distinct_unique_prior_refusals_retried_admitted": 77,
+    "retried_admitted_records": 77,
+    "settlement_records": 105
+  },
+  "repeated_checks_repository_window": {
+    "additional_records_for_repeated_exact_groups": 20,
+    "check_records": 198,
+    "checks_with_empty_inputs": 17,
+    "distinct_nonempty_exact_groups": 161,
+    "failed_nonempty_inputs": 107,
+    "failed_then_later_pass_exact_tree_inputs_and_check": 1,
+    "repeated_exact_groups": 7
+  },
+  "reported_additional_check_seconds_for_repeated_exact_groups": 1452.082,
+  "reported_duration_seconds_of_those_failed_checks": 0.0,
+  "schema_version": 1,
+  "timing_seconds": {
+    "first_observed_input_head_to_pass_record_per_input_slot": {
+      "median_s": 1622.7,
+      "n": 30,
+      "negative": 0,
+      "p90_s": 4684.423
+    },
+    "land_record_to_promotion_merge_per_linked_landing": {
+      "median_s": 3316.552,
+      "n": 44,
+      "negative": 0,
+      "p90_s": 9610.221
+    },
+    "land_record_to_publication_per_linked_landing": {
+      "median_s": 6400.258,
+      "n": 44,
+      "negative": 0,
+      "p90_s": 14063.106
+    },
+    "pass_record_to_land_record_per_exact_landing": {
+      "median_s": 2.618,
+      "n": 49,
+      "negative": 0,
+      "p90_s": 3.878
+    },
+    "pass_record_to_publication_per_linked_exact_landing": {
+      "median_s": 6363.531,
+      "n": 43,
+      "negative": 0,
+      "p90_s": 12045.891
+    },
+    "passed_check_duration_per_exact_landing": {
+      "median_s": 682.464,
+      "n": 49,
+      "negative": 0,
+      "p90_s": 1339.009
+    },
+    "promotion_ci_attempt_update_minus_publication": {
+      "median_s": -1019.0,
+      "n": 20,
+      "negative": 20,
+      "p90_s": -508.0
+    },
+    "promotion_merge_to_ci_run_creation": {
+      "median_s": 4.0,
+      "n": 20,
+      "negative": 0,
+      "p90_s": 5.0
+    },
+    "promotion_merge_to_publication_per_distinct_promotion": {
+      "median_s": 1825.0,
+      "n": 20,
+      "negative": 0,
+      "p90_s": 8414.0
+    },
+    "refusal_record_to_retried_admitted_settlement_record": {
+      "median_s": 6.534,
+      "n": 77,
+      "negative": 0,
+      "p90_s": 29.629
+    },
+    "refusal_to_retried_admitted_within_generation_monotonic": {
+      "median_s": 6.494,
+      "n": 77,
+      "negative": 0,
+      "p90_s": 29.627
+    },
+    "tag_tip_ci_attempt_update_minus_publication": {
+      "median_s": -185.0,
+      "n": 19,
+      "negative": 12,
+      "p90_s": 397.0
+    }
+  }
+}

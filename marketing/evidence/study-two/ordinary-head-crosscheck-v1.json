@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "cutoff_utc": "2026-12-02T21:28:42Z",
+  "public_head_crosscheck": {
+    "U2": [
+      {
+        "landing_equals_public_pr_head": false,
+        "landing_is_ancestor_of_public_pr_head": false,
+        "landing_equals_main_merge": false,
+        "head_has_same_complete_tree": false,
+        "head_has_all_landing_after_images": true,
+        "all_after_images_at_first_containing_release_tip": true
+      }
+    ],
+    "U3": [
+      {
+        "landing_equals_public_pr_head": true,
+        "landing_is_ancestor_of_public_pr_head": true,
+        "landing_equals_main_merge": false,
+        "head_has_same_complete_tree": true,
+        "head_has_all_landing_after_images": true,
+        "all_after_images_at_first_containing_release_tip": true
+      }
+    ]
+  }
+}
