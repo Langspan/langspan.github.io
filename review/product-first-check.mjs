@@ -147,8 +147,19 @@ export async function checkProductFirst(browser,base,out,axe){
    assert.equal(await hosts.getByRole('row',{name:/Antigravity CLI/}).getByRole('link',{name:/stale overwrite/i}).count(),1);
    assert.equal(await hosts.getByRole('row',{name:/Cursor CLI/}).getByRole('link',{name:/held edit/i}).count(),1);
    assert.equal(await p.locator('#questions .faq h3').count(),8);
-   assert.equal(await p.locator('.mobile-nav').isVisible(),width<=760);
-   if(width<=760){await p.locator('.mobile-nav summary').click();assert.equal(await p.locator('.mobile-nav nav a:visible').count(),5);const b=await p.locator('.mobile-nav nav').boundingBox();assert.ok(b.x>=0&&b.x+b.width<=width+1);await p.locator('.mobile-nav nav a').first().focus();await p.keyboard.press('Escape');assert.equal(await p.locator('.mobile-nav').getAttribute('open'),null);}
+   assert.equal(await p.locator('.mobile-nav').isVisible(),width<=900);
+   if(width<=900){
+    const menu=p.locator('.mobile-nav');
+    await menu.locator('summary').click();
+    const links=menu.locator('nav a:visible');
+    const destinations=await links.evaluateAll(items=>items.map(link=>link.getAttribute('href')));
+    assert.deepEqual(destinations,['#how-it-works','#proof','case-study.html','#start','guide/','https://github.com/Langspan/LangSpan.dev']);
+    const bounds=await menu.locator('nav').boundingBox();
+    assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width+1);
+    await links.first().focus();
+    await p.keyboard.press('Escape');
+    assert.equal(await menu.getAttribute('open'),null);
+   }
    if(colorScheme==='light'){
     await p.locator('[data-copy=setup-command]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'langspan setup');
     await p.locator('[data-copy=install-step]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh');
