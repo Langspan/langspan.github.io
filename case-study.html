@@ -31,20 +31,18 @@
   <main id="main">
     <section class="case-intro" aria-labelledby="case-title">
       <div class="wrap">
-        <p class="case-eyebrow">LangSpan field report <span aria-hidden="true">/</span> November 25 – December 2, 2026</p>
         <h1 id="case-title">50 agent changes. <br><span>Can we follow them</span> <br>into a release?</h1>
         <div class="case-intro-bottom">
           <p>We built LangSpan with multiple coding agents working in parallel. Then we followed their changes from local checks into published releases. Not how many agents said “done.” What happened to the code afterward.</p>
           <a class="case-textlink" href="#case-receipt">Follow one release <span aria-hidden="true">↘</span></a>
         </div>
-        <div class="case-intro-foot"><span>53 GitHub releases · eight days</span><span>Our own project, not a customer benchmark</span></div>
+        <div class="case-intro-foot"><span>November 25 – December 2, 2026 · 53 GitHub releases</span><span>Our own project, not a customer benchmark</span></div>
       </div>
     </section>
 
     <section id="case-receipt" class="case-receipt-band" aria-labelledby="receipt-title">
       <div class="wrap case-receipt-layout">
         <div class="case-receipt-copy">
-          <p class="case-eyebrow">01 / The receipt</p>
           <h2 id="receipt-title">A release isn't an agent saying “done.”</h2>
           <p>Take December 2. A batch of 26 reported changes went through a promotion PR, into <code>main</code>, and then into a published GitHub release. We can point to every one of those steps.</p>
           <p>That took about 44 minutes <em>from the promotion PR opening</em>. The agents' earlier work and the local landing queue happened before this clock started.</p>
@@ -74,7 +72,6 @@
     <section class="case-section case-hold" aria-labelledby="hold-title">
       <div class="wrap case-split">
         <div class="case-narrative">
-          <p class="case-eyebrow">02 / What happens after a hold</p>
           <h2 id="hold-title">The homepage shows a held write. Here's what came next.</h2>
           <p>A hold is only useful if an agent can recover and keep working. Our coordinator recorded 162 refused writes. For 77 of them, a matched settlement says the retry was admitted.</p>
           <p>Among those 77, the median gap between refusal and admitted retry was 6.5 seconds. When a hold resolves, it can resolve quickly. That doesn't tell us how many bugs were prevented, and 57 refusals have no matched outcome at all.</p>
@@ -101,7 +98,6 @@
     <section class="case-section case-trace" id="trace-evidence" aria-labelledby="trace-evidence-title">
       <div class="wrap">
         <div class="case-section-heading">
-          <p class="case-eyebrow">03 / Following the code</p>
           <h2 id="trace-evidence-title">Three tests. The same 50 landings.</h2>
           <p>Squash merges change commit IDs. So we checked something harder: whether the exact files from a landed change could be found in the promoted code and the published source tag.</p>
         </div>
@@ -125,7 +121,6 @@
     <section class="case-section case-checks" id="delivery-signals" aria-labelledby="delivery-signals-title">
       <div class="wrap">
         <div class="case-section-heading">
-          <p class="case-eyebrow">04 / The part we nearly missed</p>
           <h2 id="delivery-signals-title">Published doesn't always mean green.</h2>
           <p>We looked at the exact Git revision behind each of 18 releases linked to our landing sample. At the moment of publication, only nine had a completed, successful matching Rust-check run.</p>
         </div>
@@ -146,7 +141,6 @@
     <section class="case-section case-time" aria-labelledby="time-title">
       <div class="wrap case-time-layout">
         <div class="case-narrative">
-          <p class="case-eyebrow">05 / Where the clock ran</p>
           <h2 id="time-title">The code passed its local check. It still had a journey ahead.</h2>
           <p>There were 55 minutes, at the median, between a linked local landing and its promotion into main. The full interval to published source was 107 minutes.</p>
           <p>The numbers don't tell us how much time LangSpan saved. They do tell us which parts of delivery are worth instrumenting, improving and watching.</p>
@@ -167,7 +161,7 @@
 
     <section class="case-section case-honesty" aria-labelledby="honesty-title">
       <div class="wrap case-honesty-layout">
-        <div><p class="case-eyebrow">06 / The claim we're not making</p><h2 id="honesty-title">Did LangSpan make us ship faster?</h2></div>
+        <div><h2 id="honesty-title">Did LangSpan make us ship faster?</h2></div>
         <div class="case-honesty-copy">
           <p class="case-honesty-answer">We don't know yet.</p>
           <p>Our observed merge-to-next-release median was 54% shorter in the later four days. But we also more than doubled release frequency, automated release PR merges, and changed batching and CI. Those things affect the clock too, so this is not evidence of a LangSpan speedup.</p>
@@ -179,7 +173,6 @@
 
     <section class="case-section case-next" aria-labelledby="next-title">
       <div class="wrap">
-        <p class="case-eyebrow">What we'd measure next</p>
         <h2 id="next-title">The number that matters isn't commits.<br>It's working software per dollar.</h2>
         <p>For a team paying for engineers, models and CI, the question is simple: <strong>How much requested work made it into a verified release—and what did the whole process cost?</strong> We can't calculate that from this snapshot. Here's what our next study needs.</p>
         <div class="case-next-grid">
@@ -193,7 +186,7 @@
 
     <section class="case-appendix" aria-labelledby="appendix-title">
       <div class="wrap">
-        <div class="case-appendix-heading"><div><p class="case-eyebrow">Sources &amp; method</p><h2 id="appendix-title">Check our work.</h2></div><p>This is an eight-day retrospective from our own repository. It is not a customer result, controlled comparison or production deployment study.</p></div>
+        <div class="case-appendix-heading"><div><h2 id="appendix-title">Check our work.</h2></div><p>This is an eight-day retrospective from our own repository. It is not a customer result, controlled comparison or production deployment study.</p></div>
         <details class="case-method" id="case-method"><summary>What we counted—and what we didn't <span aria-hidden="true">+</span></summary>
           <div class="case-method-body">
             <p><strong>Public events:</strong> 442 merged PRs, 53 published GitHub releases, and 38 promotion commits whose subjects reported 342 changes. Those changes are not individually validated customer features. Git tag ancestry establishes source inclusion, not binary contents.</p>
