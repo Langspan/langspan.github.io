@@ -17,7 +17,15 @@ try {
    assert.deepEqual(errors,[],'no page errors');
    assert.equal(await p.locator('h1').count(),1);
    assert.ok(await p.getByRole('heading',{name:'53 releases. What actually made it through?'}).isVisible());
-   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'no page overflow '+width+'/'+colorScheme);
+   const bounds = await p.evaluate(() => {
+     const scrollWidth=document.documentElement.scrollWidth, viewport=innerWidth;
+     const offending=[...document.body.querySelectorAll('*')].map(el=>{
+       const r=el.getBoundingClientRect();
+       return {tag:el.tagName,cl:typeof el.className==='string'?el.className:'',right:Math.round(r.right),left:Math.round(r.left),width:Math.round(r.width)};
+     }).filter(r=>r.right>viewport+2||r.left<-2).sort((a,b)=>b.right-a.right).slice(0,12);
+     return {scrollWidth,viewport,offending};
+   });
+   assert.ok(bounds.scrollWidth<=bounds.viewport+2,'no page overflow '+width+'/'+colorScheme+' '+JSON.stringify(bounds));
    assert.equal(await p.locator('#trace-evidence .study-trace-step').count(),4);
    assert.equal(await p.locator('#delivery-signals .case-ci-legend li').count(),4);
    assert.equal(await p.locator('.case-time-rows .study-time-item').count(),3);
