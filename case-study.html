@@ -99,6 +99,91 @@
         <p>We placed a hypothetical merge at every whole minute and applied the original timestamp rule to the actual release schedule. The median wait fell from <strong>224.8 to 112.0 minutes</strong>. A more frequent release schedule can produce a decline of this size even with uniform merge timing. We cannot isolate the effect of coordination from these two periods.</p>
         <p class="study-small">Ancestry verifies inclusion in tagged source. Confirming binary contents or production deployment requires additional evidence. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/dogfood-2026-12-02-ancestry-v1.json">Inspect the PR-to-tag assignments</a>.</p>
       </section>
+
+      <section class="study-block" id="trace-evidence" aria-labelledby="trace-evidence-title">
+        <p class="study-kicker">Retrospective follow-up · same cutoff</p>
+        <h2 id="trace-evidence-title">How far can we follow a landing?</h2>
+        <p>We joined local LangSpan landings to trunk-to-main promotions, then checked their resulting files against the first published tag containing each promotion. Squash merges change commit identities, so counting original commit hashes alone can miss work carried into a release.</p>
+        <figure class="study-figure study-trace-figure" aria-labelledby="trace-figure-caption">
+          <figcaption id="trace-figure-caption" class="study-figure-caption"><strong>Evidence coverage, not delivery yield</strong><span>One starting cohort · 50 recorded landings</span></figcaption>
+          <ol class="study-trace-list">
+            <li class="study-trace-step" data-trace="landings" data-count="50">
+              <span class="study-trace-index">01 / 04</span>
+              <strong class="study-trace-number">50<span> / 50</span></strong>
+              <span class="study-trace-label">Recorded landings</span>
+              <div class="study-trace-meter" aria-hidden="true"><span style="width:100%"></span></div>
+              <span class="study-trace-description">The local coordinator wrote a landing record</span>
+            </li>
+            <li class="study-trace-step" data-trace="promotions" data-count="44">
+              <span class="study-trace-index">02 / 04</span>
+              <strong class="study-trace-number">44<span> / 50</span></strong>
+              <span class="study-trace-label">Named promotions</span>
+              <div class="study-trace-meter" aria-hidden="true"><span style="width:88%"></span></div>
+              <span class="study-trace-description">Original landing commit listed in a promotion</span>
+            </li>
+            <li class="study-trace-step" data-trace="paths" data-count="40">
+              <span class="study-trace-index">03 / 04</span>
+              <strong class="study-trace-number">40<span> / 50</span></strong>
+              <span class="study-trace-label">Contents retained</span>
+              <div class="study-trace-meter" aria-hidden="true"><span style="width:80%"></span></div>
+              <span class="study-trace-description">All touched paths match at promotion and first tag</span>
+            </li>
+            <li class="study-trace-step" data-trace="check-paths" data-count="39">
+              <span class="study-trace-index">04 / 04</span>
+              <strong class="study-trace-number">39<span> / 50</span></strong>
+              <span class="study-trace-label">Check and contents</span>
+              <div class="study-trace-meter" aria-hidden="true"><span style="width:78%"></span></div>
+              <span class="study-trace-description">Prior passing tree and ordered inputs match too</span>
+            </li>
+          </ol>
+        </figure>
+        <p class="study-small">Each stage adds a stricter evidence requirement to the same 50 records. Missing a unique association does not mean a task failed or was abandoned. Six landings lacked a named promotion; the follow-up investigated all eleven incomplete evidence chains. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/README.md">Matching rules</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/exception-methods.md">Exception audit</a>.</p>
+      </section>
+      <section class="study-block" id="delivery-signals" aria-labelledby="delivery-signals-title">
+        <p class="study-kicker">Time and verification</p>
+        <h2 id="delivery-signals-title">Publishing source is not the same as verifying it.</h2>
+        <p>We can distinguish a locally tested landing, its promotion to main, and the tagged source revision. We can also see whether the <em>exact release-tag revision</em> had completed the measured Rust-check workflow when it was published.</p>
+        <div class="study-signal-grid">
+          <figure class="study-figure study-time-figure" aria-labelledby="time-figure-caption">
+            <figcaption id="time-figure-caption" class="study-figure-caption"><strong>Observed median intervals</strong><span>Minutes · separate samples and overlapping windows</span></figcaption>
+            <ol class="study-time-list">
+              <li class="study-time-item" data-timing="check" data-minutes="11.4">
+                <div class="study-time-head"><span>Local passing check</span><strong>11.4<small> min</small></strong></div>
+                <div class="study-time-track" aria-hidden="true"><span style="width:10.7%"></span></div>
+                <span class="study-time-basis">49 exact-checked landings</span>
+              </li>
+              <li class="study-time-item" data-timing="land-to-promotion" data-minutes="55.3">
+                <div class="study-time-head"><span>Landing → promotion merge</span><strong>55.3<small> min</small></strong></div>
+                <div class="study-time-track" aria-hidden="true"><span style="width:51.8%"></span></div>
+                <span class="study-time-basis">44 linked landings</span>
+              </li>
+              <li class="study-time-item" data-timing="land-to-tag" data-minutes="106.7">
+                <div class="study-time-head"><span>Landing → published tag</span><strong>106.7<small> min</small></strong></div>
+                <div class="study-time-track" aria-hidden="true"><span style="width:100.0%"></span></div>
+                <span class="study-time-basis">44 linked landings</span>
+              </li>
+            </ol>
+            <p class="study-small">Landing to publication already includes time to promotion. These bars compare intervals; adding them would double-count time.</p>
+          </figure>
+          <figure class="study-figure study-ci-figure" aria-labelledby="ci-figure-caption">
+            <figcaption id="ci-figure-caption" class="study-figure-caption"><strong>Exact-tag Rust checks at publication</strong><span>18 distinct first-containing release revisions</span></figcaption>
+            <div class="study-ci-strip" role="img" aria-label="18 release tag revisions: 9 passed, 2 failed, 6 unfinished and 1 cancelled by publication.">
+              <span class="study-ci-success" style="flex:9"></span>
+              <span class="study-ci-failure" style="flex:2"></span>
+              <span class="study-ci-unfinished" style="flex:6"></span>
+              <span class="study-ci-cancelled" style="flex:1"></span>
+            </div>
+            <ul class="study-ci-key">
+              <li data-ci-status="success" data-count="9"><span class="study-ci-swatch study-ci-success" aria-hidden="true"></span><span>Passed</span><strong>9</strong></li>
+              <li data-ci-status="failure" data-count="2"><span class="study-ci-swatch study-ci-failure" aria-hidden="true"></span><span>Failed</span><strong>2</strong></li>
+              <li data-ci-status="unfinished" data-count="6"><span class="study-ci-swatch study-ci-unfinished" aria-hidden="true"></span><span>Unfinished</span><strong>6</strong></li>
+              <li data-ci-status="cancelled" data-count="1"><span class="study-ci-swatch study-ci-cancelled" aria-hidden="true"></span><span>Cancelled</span><strong>1</strong></li>
+            </ul>
+            <p class="study-small">All six unfinished runs later passed. The cancelled run passed on a subsequent attempt. A CI status is not a verdict on any individual task or released binary.</p>
+          </figure>
+        </div>
+        <p class="study-small">Among 39 landings with matching local checks and retained file results, 16 were associated with both successful promotion and exact-tag Rust checks by publication. Landings share releases and CI runs; these are not independent observations or evidence of a LangSpan speedup. <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/trace-timing.md">Timing and CI method</a> · <a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/trace-timing-v1.json">Frozen aggregates</a>.</p>
+      </section>
       <section class="study-block" aria-labelledby="release-title">
         <p class="study-kicker">One traceable example</p>
         <h2 id="release-title">Twenty-six reported changes. One published release.</h2>
@@ -150,6 +235,9 @@
           <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/scripts/audit-dogfood-evidence.mjs">Offline audit script (Node.js)</a></li>
           <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/README.md">Exact calculation, limitations and reproduction command</a></li>
           <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/scripts/collect-delivery-evidence.py">Collector source (Python)</a></li>
+          <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/README.md">Landing-to-release traceability method</a></li>
+          <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/trace-timing.md">Integration timing and CI at publication</a></li>
+          <li><a href="https://github.com/Langspan/langspan.github.io/blob/main/marketing/evidence/study-two/exception-methods.md">Eleven incomplete evidence chains</a></li>
           <li><a href="https://github.com/Langspan/LangSpan.dev/pulls">GitHub PR history</a> and <a href="https://github.com/Langspan/LangSpan.dev/releases">published releases</a></li>
           <li><a href="https://github.com/Langspan/LangSpan.dev/actions/workflows/check.yml">Rust check runs</a></li>
         </ul>
