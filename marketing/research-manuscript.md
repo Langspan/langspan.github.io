@@ -98,6 +98,8 @@ The status of CI depends on the revision and when it was observed. Of those 39 l
 
 For the 44 linked landings, the median interval from landing to promotion merge was 55.3 minutes. At the level of the 20 distinct promotions, the median from merge to publication was 30.4 minutes. The medians have different denominators and cannot be added to estimate team time. Neither interval measures engineering labor or the contribution of coordination. A [separate review of the frozen snapshot](evidence/study-two/follow-up-review.md) reproduced the main counts and timing distributions.
 
+Across the 198 checks, 181 had nonempty input lists. Seven groups repeated the same recorded workspace, check name, command text, ordered inputs and source tree. The 20 observations beyond the first in those groups accounted for 24.2 cumulative check-minutes. These minutes can overlap in wall time. The same recorded command can also be retried deliberately. The records give neither a waste estimate nor an engineering labor cost. The [prospective measurement protocol](evidence/study-two/cost-and-acceptance.md) ties independently accepted requests to human work intervals and billed AI and CI usage.
+
 ### A traceable release
 
 On December 2, promotion [#1058](https://github.com/Langspan/LangSpan.dev/pull/1058) opened at 20:44:59 UTC, merged at 21:03:38, release PR [#1059](https://github.com/Langspan/LangSpan.dev/pull/1059) merged at 21:13:03, and [v0.39.0](https://github.com/Langspan/LangSpan.dev/releases/tag/v0.39.0) was published at 21:28:42. This is about 44 minutes from promotion opening to publication, not elapsed time from original agent assignment.
