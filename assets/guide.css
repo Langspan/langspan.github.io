@@ -1,5 +1,5 @@
 /* Documentation pages (guide/). Tokens come from product-first.css; diagrams use currentColor and one accent. */
-.guide{max-width:860px;padding:48px 20px 80px}
+.guide{max-width:860px;padding:calc(var(--nav-h) + 28px) 20px 80px}
 .guide h1{font-size:44px;margin:6px 0 20px}
 .guide h2{font-size:28px;margin:48px 0 14px;max-width:none}
 .guide h3{font-size:19px;margin:28px 0 10px}
@@ -8,22 +8,20 @@
 .guide ul,.guide ol{padding-left:22px;margin:0 0 16px}
 .guide pre{margin:0 0 16px;padding:14px 16px;border-radius:10px;background:var(--night);color:var(--night-text);overflow-x:auto;font-size:13px;line-height:1.5}
 .guide :not(pre)>code{background:var(--pill);padding:1px 5px;border-radius:4px;font-size:.9em}
-.crumb{font-size:14px;margin:0}
 .page-meta{display:grid;gap:10px;margin:0 0 28px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}
-.page-meta dt{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.page-meta dt{font-size:14px;font-weight:650;color:var(--ink)}
 .page-meta dd{margin:0}
-.scope{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
-.nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:0 0 8px}
-.card{display:block;padding:18px;border:1px solid var(--card-line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
-.card:hover{border-color:var(--accent)}
-.card h2{font-size:20px;margin:0 0 8px}
-.card p{margin:0;font-size:15px;color:var(--slate)}
+.scope{font-size:14px;color:var(--slate);border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--raised)}
+.guide-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:0 0 8px}
+.guide-card{display:block;padding:18px;border:1px solid var(--card-line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
+.guide-card:hover{border-color:var(--accent)}
+.guide-card h2,.guide-card h3{font-size:20px;margin:0 0 8px}
+.guide-card p{margin:0;font-size:15px;color:var(--slate)}
 table.ref{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:14px}
 table.ref th,table.ref td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
-table.ref th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+table.ref th{font-size:13px;font-weight:650;color:var(--slate)}
 table.ref td code{overflow-wrap:anywhere;white-space:normal}
-.diagram{margin:20px 0 24px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--canvas)}
+.diagram{margin:20px 0 24px;padding:16px;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--canvas)}
 .diagram svg{display:block;width:100%;max-width:100%;height:auto;color:var(--ink);font:12px var(--sans)}
 .diagram text{fill:currentColor}
 .diagram .mono{font-family:var(--mono)}
@@ -37,4 +35,56 @@ table.ref td code{overflow-wrap:anywhere;white-space:normal}
 .diagram .bar{fill:var(--accent)}
 .diagram .barz{fill:none;stroke:currentColor;stroke-dasharray:3 3}
 .diagram figcaption{margin-top:10px;font-size:14px;color:var(--slate);max-width:70ch}
-@media (max-width:560px){.guide h1{font-size:34px}.diagram{padding:8px}}
+/* Section nav, contents, pager and copy. */
+body[data-guide] .nav-cta{margin-left:auto}
+.guide-nav{display:flex;flex-wrap:wrap;gap:4px 6px;margin:0 0 28px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.guide-nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:8px;color:var(--slate);text-decoration:none;font-size:15px;font-weight:550}
+.guide-nav a:hover{background:var(--hover);color:var(--ink)}
+.guide-nav a[aria-current=page]{background:var(--pill);color:var(--ink);font-weight:650}
+.guide-toc{margin:0 0 32px;padding:14px 16px;border:1px solid var(--line);border-radius:10px}
+.guide .guide-toc-title{font-size:15px;margin:0 0 8px}
+.guide-toc ol{margin:0;padding:0;list-style:none;columns:2 240px;column-gap:24px}
+.guide-toc li{font-size:15px;line-height:1.5;margin:0 0 4px;break-inside:avoid}
+.guide-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:56px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.guide-pager a{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-weight:650;min-height:44px}
+.guide-pager a:hover{border-color:var(--accent)}
+.guide-pager span{font-size:13px;font-weight:500;color:var(--muted)}
+.guide-next{grid-column:2;text-align:right}
+.guide-cmd{position:relative}
+.guide-cmd pre{padding-right:84px}
+.guide-copy{position:absolute;top:6px;right:6px;min-height:36px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:var(--night-text);font:600 13px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.guide-copy:hover{color:var(--night-muted)}
+.diagram:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){
+  .guide h1{font-size:34px}
+  .diagram{padding:8px}
+  .diagram svg{min-width:600px}
+  .guide-nav{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px 12px;scrollbar-width:none}
+  .guide-nav a{min-height:44px;flex:none}
+  .guide-toc ol{columns:1}
+  .guide-pager{grid-template-columns:1fr}
+  .guide-next{grid-column:1}
+}
+/* Reference tables (build-guide-reference.py). */
+table.ref caption{caption-side:top}
+table.ref thead th{border-bottom:2px solid var(--line);color:var(--slate)}
+table.ref tbody th{font-size:14px;font-weight:400;color:var(--ink)}
+table.ref td code,table.ref tbody th code{font-family:var(--mono);background:var(--pill);word-break:normal;overflow-wrap:break-word}
+table.ref tr:target>*{background:var(--pill)}
+table.ref td[data-label=Guide]{width:22%;color:var(--slate)}
+table.ref-exit tbody th{width:6em}
+table.ref .cmd-name,table.ref .cmd-arg{white-space:nowrap}
+@media (min-width:561px){
+  table.ref-cmd tbody th{width:34%}
+  table.ref-mcp tbody th code,table.ref-exit tbody th code{white-space:nowrap}
+}
+@media (max-width:560px){
+  table.ref,table.ref tbody,table.ref tr,table.ref tbody th,table.ref td{display:block;width:auto}
+  table.ref thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  table.ref tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  table.ref tbody th,table.ref td{padding:2px 0;border-bottom:0}
+  table.ref tbody th{font-weight:600}
+  table.ref td[data-label=Guide]{width:auto;font-size:13px}
+  table.ref td[data-label=Guide]::before{content:"Guide: ";color:var(--slate)}
+  table.ref-exit tbody th{width:auto}
+}

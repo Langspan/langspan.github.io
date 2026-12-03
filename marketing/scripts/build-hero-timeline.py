@@ -228,7 +228,7 @@ def write_markup(timing):
     without JavaScript, in index.html between the HERO markers."""
     from html import escape
     lanes = ''.join(
-        f'            <button type="button" class="lane-name lane-{"abcdefghij"[i % 10]}" data-lane="{i}" data-detail-open="lane:{i}" aria-haspopup="dialog" aria-expanded="false">'
+        f'            <button type="button" class="lane-name lane-{"abcdefghij"[i % 10]}" data-lane="{i}" data-detail-open="lane:{i}" aria-haspopup="dialog" aria-expanded="false" style="--y:{i * PACE["static_layout"]["row"]}px">'
         f'<span class="full">{lane_label(l["label"])}</span><span class="short">{escape(l["short"])}</span></button>\n'
         for i, l in enumerate(timing['lanes']))
     L = PACE['static_layout']
@@ -253,6 +253,12 @@ def write_markup(timing):
     html = page.read_text()
     html = re.sub(r'(<!-- BEGIN HERO LANES -->\n).*?(\s*<!-- END HERO LANES -->)', lambda m: m.group(1) + lanes.rstrip('\n') + m.group(2), html, flags=re.S)
     html = re.sub(r'(<!-- BEGIN HERO STATIC -->\n).*?(\s*<!-- END HERO STATIC -->)', lambda m: m.group(1) + still.rstrip('\n') + m.group(2), html, flags=re.S)
+    # The status line without JavaScript describes the same moment as the still.
+    st = [x for x in timing['status'] if x['at'] <= t][-1]
+    html, n = re.subn(r'<strong data-status-agents>[^<]*</strong>', f'<strong data-status-agents>{st["agents"]} agents</strong>', html)
+    assert n == 1, 'one agents count'
+    html, n = re.subn(r'<span data-status-held>[^<]*</span>', f'<span data-status-held>{st["held"]} {"write" if st["held"] == 1 else "writes"}</span>', html)
+    assert n == 1, 'one held count'
     page.write_text(html)
     write_scenes(timing)
 
@@ -270,7 +276,9 @@ def lane_label(label):
 def card_inner(c):
     """A card's text, the same in the hero, its still and the scenes."""
     from html import escape
-    return ''.join(f'<{tag} class="{cls}">{escape(c[k])}</{tag}>' for tag, cls, k in (('span', 'who', 'who'), ('span', 'verb', 'verb'), ('code', 'path', 'code'), ('span', 'sub', 'sub')) if c.get(k))
+    # A path may wrap only after a slash, never inside a name.
+    text = lambda k: escape(c[k]).replace('/', '/<wbr>') if k == 'code' else escape(c[k])
+    return ''.join(f'<{tag} class="{cls}">{text(k)}</{tag}>' for tag, cls, k in (('span', 'who', 'who'), ('span', 'verb', 'verb'), ('code', 'path', 'code'), ('span', 'sub', 'sub')) if c.get(k))
 
 
 # The home page's scenes: small stills of the same view, each one coordination

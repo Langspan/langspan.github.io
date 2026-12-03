@@ -8,16 +8,20 @@ const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const timing=JSON.parse(read('marketing/motion/scenes/timing.json'));
 const land=JSON.parse(read('assets/evidence/land-gate-v0.21.0.json'));
 const delivery=JSON.parse(read('assets/evidence/delivery-v0.35.0.json'));
+const ship=JSON.parse(read('assets/evidence/ship-v0.35.0.json'));
 
 function checkEvidence(){
- const filmRenderer=read('marketing/scripts/render-dashboard-story.py');
- assert.doesNotMatch(filmRenderer,/\b(?:19|20)\d{2}\b/,'recording dates stay in evidence, never in homepage film labels');
- for(const [name,doc] of [['land',land],['delivery',delivery]]){
+ for(const [name,doc] of [['land',land],['delivery',delivery],['ship',ship]]){
   const text=JSON.stringify(doc);
   for(const banned of [/\/Users\//,/\/Volumes\//,/\/home\//,/\/private\/tmp/,/claude-code\.[0-9a-f]{8}/,/ghp_|github_pat_/])
    assert.ok(!banned.test(text),name+' evidence contains '+banned);
  }
- assert.equal(land.kind,'Simulated');assert.equal(delivery.kind,'Recorded');
+ assert.equal(land.kind,'Simulated');assert.equal(delivery.kind,'Recorded');assert.equal(ship.kind,'Recorded');
+ // Held, passed, shipped: every number on the panels is recomputed from the frozen GitHub record.
+ const passed=ship.checks.filter(c=>c.conclusion==='success');
+ assert.equal(ship.summary.jobs_passed,passed.length);assert.equal(ship.summary.jobs_failed,0);
+ assert.ok(passed.every(c=>c.completed_at<=ship.release.published_at),'every check passed before the release was published');
+ assert.equal(ship.summary.changes,+ship.pull_request.title.match(/land (\d+) change/)[1]);
  assert.deepEqual(land.steps.map(s=>s.exit),[0,1,0],'the run lands, fails, then lands after the fix');
  assert.ok(land.coordinator_events.filter(e=>e.event.type==='landed').length===2,'the coordinator logged two landings');
 }
@@ -48,7 +52,6 @@ export async function checkSceneReplays(browser,base){
  const clocks=await page.evaluate(n=>n.map(x=>window.LangSpanScenes.clock(x)),names);
  assert.ok(clocks.every(c=>!c.playing),'reduced motion plays nothing on its own');
  await page.locator('#dashboard').scrollIntoViewIfNeeded();await page.waitForTimeout(500);
- assert.equal(await page.locator('[data-film] video').count(),0,'reduced motion loads no film');
  assert.ok(await page.locator('.replay-toggle').evaluateAll(b=>b.every(x=>/^Play /.test(x.getAttribute('aria-label')))),'every control offers Play');
  // Seek parity and the loop seam, per replay, with nothing else playing.
  for(const n of names.filter(x=>!timing.scenes[x].once)){
@@ -73,7 +76,6 @@ export async function checkSceneReplays(browser,base){
  const clock=n=>p.evaluate(x=>window.LangSpanScenes.clock(x),n);
  await p.waitForTimeout(1200);
  assert.equal((await clock('deliver')).elapsed,0,'a replay off screen does not play');
- assert.equal(await p.locator('[data-film] video').count(),0,'the film loads only when on screen');
  await p.locator('[data-replay=deliver]').scrollIntoViewIfNeeded();await p.waitForTimeout(1500);
  const a=(await clock('deliver')).elapsed;assert.ok(a>0.8,'an on-screen replay plays: '+a);
  const deliveryScene=p.locator('li.scene').filter({has:p.locator('[data-replay=deliver]')});
@@ -89,37 +91,31 @@ export async function checkSceneReplays(browser,base){
  // The K1 figure plays once, then stays still.
  await p.waitForTimeout(1500);
  const k=await clock('k1');assert.equal(k.playing,false);assert.equal(k.elapsed,k.end,'K1 plays once and stays at its last frame');
- // The film plays while on screen and pauses when scrolled away.
- await p.locator('[data-film]').scrollIntoViewIfNeeded();await p.waitForTimeout(1500);
- let f=await p.evaluate(()=>window.LangSpanScenes.film(0));assert.ok(f.loaded&&!f.paused,'shipping story plays in view');
- const video=p.locator('#dashboard [data-film] video');
- assert.ok(await video.evaluate(v=>v.loop&&v.muted&&v.playsInline),'film loops silently inline');
- assert.ok((await video.locator('source[type="video/webm"]').getAttribute('src')).endsWith('dashboard-story-desktop.webm'),'desktop asset selected');
- await p.waitForFunction(()=>Math.abs(document.querySelector('#dashboard [data-film] video').duration-21)<.1);
- await p.locator('#proof').scrollIntoViewIfNeeded();await p.waitForTimeout(400);
- f=await p.evaluate(()=>window.LangSpanScenes.film(0));assert.ok(f.paused,'the Live film pauses off screen');
+ // Held, passed, shipped plays while on screen and stops when scrolled away.
+ await p.locator('[data-replay=ship]').scrollIntoViewIfNeeded();await p.waitForTimeout(1500);
+ const s1=(await clock('ship')).elapsed;assert.ok(s1>0.8,'ship plays on screen: '+s1);
+ await p.locator('#proof').scrollIntoViewIfNeeded();await p.waitForTimeout(300);
+ const s2=(await clock('ship')).elapsed;await p.waitForTimeout(600);
+ assert.equal((await clock('ship')).elapsed,s2,'ship stops off screen');
  await p.close();
 
  // Without JavaScript every step shows and no control appears.
  const nojs=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false});
  await nojs.goto(base+'/',{waitUntil:'domcontentloaded'});
- assert.equal(await nojs.locator('#dashboard [data-film] video').count(),0,'no JavaScript: use honest recorded poster');
- assert.match(await nojs.locator('.dash-story img').getAttribute('alt'),/separate real events/i);
+ assert.equal(await nojs.locator('#dashboard video').count(),0,'the dashboard section loads no film');
+ assert.match(await nojs.locator('.ship-held img').getAttribute('alt'),/commit held/i);
  assert.equal(await nojs.locator('.replay-toggle').count(),0);
  assert.equal(await nojs.locator('[data-step]').evaluateAll(els=>els.filter(e=>+getComputedStyle(e).opacity<0.999).length),0,'no-JS shows every step');
  await nojs.close();
- // A phone gets its own portrait cut, not a miniature desktop film.
- const phone=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'});
- await phone.goto(base+'/',{waitUntil:'domcontentloaded'});
- await phone.locator('#dashboard [data-film]').scrollIntoViewIfNeeded();
- await phone.waitForFunction(()=>{
-   const v=document.querySelector('#dashboard [data-film] video');
-   return v && !v.paused && v.currentTime>0.1;
- },null,{timeout:15000});
- assert.ok((await phone.locator('#dashboard [data-film] video source[type="video/webm"]').getAttribute('src')).endsWith('dashboard-story-mobile.webm'),'portrait asset selected');
- await phone.locator('#proof').scrollIntoViewIfNeeded();
- await phone.waitForTimeout(350);
- assert.ok(await phone.locator('#dashboard [data-film] video').evaluate(v=>v.paused),'mobile video pauses offscreen');
+ // Held, passed, shipped quotes its record and reads on a phone.
+ const phone=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ await phone.goto(base+'/',{waitUntil:'networkidle'});
+ const shipText=await phone.locator('[data-replay=ship]').innerText();
+ for(const want of [ship.summary.jobs_passed+' of '+ship.summary.jobs_passed+' jobs passed',ship.release.tag,ship.summary.changes+' changes','#'+ship.pull_request.number,
+   Math.round((Date.parse(ship.release.published_at)-Date.parse(ship.summary.last_check_completed_at))/60000)+' minutes after its last check passed'])
+  assert.ok(shipText.includes(want),'ship shows: '+want);
+ assert.equal((shipText.match(/Recorded/g)||[]).length,3,'each moment is labelled Recorded');
+ assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'ship fits a phone');
  await phone.close();
  assert.deepEqual(errors,[],'replay page errors');
  console.log('PASS replays: clock equals timing.json for '+names.length+' replays; cards match their evidence; scripted example identified; reduced motion and no-JS show the last frame; plays only on screen; Pause and Play; K1 plays once; seek parity at '+timing.seek_samples_s.join(', ')+' s; loop seam; the film loads and plays only on screen');

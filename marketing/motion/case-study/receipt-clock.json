@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "illustrated_reconstruction",
+  "description": "Four recorded GitHub event milestones, compressed into a finite 3.6-second playback; not to scale. No agent actions are simulated.",
+  "duration_ms": 3600,
+  "beats_ms": [
+    0,
+    900,
+    1800,
+    2700
+  ],
+  "events": [
+    {
+      "at": "2026-12-02T20:44:59Z",
+      "label": "Promotion opened",
+      "pr": 1058
+    },
+    {
+      "at": "2026-12-02T21:03:38Z",
+      "label": "Changes merged to main",
+      "pr": 1058
+    },
+    {
+      "at": "2026-12-02T21:13:03Z",
+      "label": "Release PR merged",
+      "pr": 1059
+    },
+    {
+      "at": "2026-12-02T21:28:42Z",
+      "label": "GitHub release published",
+      "tag": "v0.39.0"
+    }
+  ]
+}

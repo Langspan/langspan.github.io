@@ -70,38 +70,19 @@ prompt answered): session B's `git add -A` is held because it would take
 session A's uncommitted edit of `src/session.rs`. The run and the test that
 made it are in LangSpan.dev's `docs/evidence/live-view-scenes/README.md`.
 
-## Edited shipping story: `dashboard-story-{desktop,mobile}.{webm,mp4,webp}`
+## Held, passed, shipped: the `ship` replay
 
-**21 seconds at 24 fps.** Rendered from repository-owned evidence, not a new
-uninterrupted agent session. The film permanently says
-**“Edited from separate real runs”** and
-**“A documented shipping path, not one continuous session.”** Each segment is
-a different recorded event or historical snapshot:
+The 21-second edited film that stood here was retired on December 3, 2026. It
+held four stills behind fades to black, drew its CI result as a card rather than
+showing a record, and repeated the Value replay below it. Its place is a
+three-step replay on the page's own scene clock (`marketing/motion/scenes/timing.json`,
+scene `ship`: beat 2.4 s, hold 4.0 s), labelled **Recorded** on each moment:
 
-| Cut | Time in film | Actual source | What may be claimed |
-| --- | --- | --- | --- |
-| Agents working | 0–5.5 s | The first 5.5 seconds of the archived Live film from source time 10 s: `dashboard-live-replay-dark.webm`, recorded 30 Nov 2026 | Concurrent reads and edits in LangSpan's own shared checkout. The original capture is already 10× real time. |
-| Held write | 5.5–10.5 s | `live-held-write.webp`, from the **separate** two-Claude-session run of 29 Nov 2026 | A commit that would take another session's uncommitted edit was held. This is **not** shown as being caused by the first clip. |
-| Checks and release | 10.5–15 s | [LangSpan.dev PR #1034](https://github.com/Langspan/LangSpan.dev/pull/1034/checks) and [v0.35.0](https://github.com/Langspan/LangSpan.dev/releases/tag/v0.35.0) | Eleven changes merged, all four GitHub workflows passed, and v0.35.0 was published. These facts come from an editorial proof card, **not** an invented dashboard capture or the held-write run. |
-| Before/after delivery | 15–21 s | `dashboard-value-before-dark.webp` and `dashboard-value-after-dark.webp`, separately taken on 30 Nov 2026 (details above) | Eleven changes waiting before v0.21.0 and none waiting afterward, with six features and five fixes in the released version. These are two authentic snapshots, **not** time-lapse footage of the transition. |
+| Step | Source | What may be claimed |
+| --- | --- | --- |
+| Held | `live-held-write.webp` (above), the separate two-Claude-session run | A commit that would take another session's uncommitted edit was held. |
+| Passed | GitHub's checks for [PR #1034](https://github.com/Langspan/LangSpan.dev/pull/1034/checks), frozen in `ship-v0.35.0.json` | 22 jobs across five workflows passed and none failed; three report jobs were skipped. Eight finished after the merge, all before publication. |
+| Shipped | [v0.35.0](https://github.com/Langspan/LangSpan.dev/releases/tag/v0.35.0), frozen in `ship-v0.35.0.json` | Published with #1034's 11 changes, 18 minutes after its last check passed. |
 
-The visual never claims that the first, second, third and fourth cuts are one
-feature or one continuous workflow. The title describes the *product responsibility*
-to coordinate and verify before delivery, not an observed causal chain in this film.
-
-**Rendering:** `python3 marketing/scripts/render-dashboard-story.py`. The
-script uses Pillow/CairoSVG and FFmpeg, copies pixels from the listed real assets,
-and adds editorial titles and source labels outside the captures. Recording
-dates stay in this evidence file, not in the film's editorial captions.
-For the before/after segment, the mobile cut crops each original snapshot to
-its complete waiting-and-release column (`x=0..752`, `y=355..940`), avoiding
-truncated text from the neighboring dashboard card. The desktop cut keeps the
-full-width release comparison. It does not
-generate fictitious agent actions, alter dashboard numbers, or recolor captured
-product states. The 1280×720 desktop and 720×900 phone versions share one
-21-second clock and have matching WebM/MP4 encodes and static WebP posters.
-
-The render action [finished successfully](https://github.com/Langspan/langspan.github.io/actions/runs/46956662267).
-The automated renderer verifies that each video reports a duration of
-21.000 seconds and produces nonempty WebM, MP4 and WebP outputs. Source-only
-tests do **not** replace a visual check of the film on actual browsers/devices.
+The held run and the #1034 promotion are separate; the page says so. Recording
+dates stay in this file and the evidence JSON, not on the page.
