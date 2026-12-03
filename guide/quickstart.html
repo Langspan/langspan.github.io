@@ -12,17 +12,27 @@
   <link rel="stylesheet" href="../assets/product-first.css">
   <link rel="stylesheet" href="../assets/proof.css">
   <link rel="stylesheet" href="../assets/guide.css">
+  <script src="../assets/guide.js" defer></script>
 </head>
 <body data-guide>
-<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><header class="wrap top-header">
+<!-- GUIDE:HEADER -->
+<header class="nav"><div class="wrap top-header">
+  <a class="skip" href="#main">Skip to content</a>
   <a class="brand" href="../" aria-label="LangSpan home"><img class="lk-light" src="../assets/brand/langspan-lockup-light.svg" width="144" height="40" alt="LangSpan"><img class="lk-dark" src="../assets/brand/langspan-lockup-dark.svg" width="144" height="40" alt="LangSpan"></a>
-  <nav class="nav" aria-label="Documentation"><a href="quickstart.html" aria-current="page">Quickstart</a><a href="how-to.html">How-to guides</a><a href="concepts.html">Concepts</a><a href="reference.html">Reference</a></nav>
-</header></div>
+  <nav class="nav-links" aria-label="Main navigation"><a href="../#how-it-works">How it works</a><a href="../#proof">Evidence</a><a href="../case-study.html">Case study</a><a href="./" aria-current="page">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav>
+  <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Explore LangSpan"><a href="../#how-it-works">How it works</a><a href="../#proof">Evidence</a><a href="../case-study.html">Case study</a><a href="./" aria-current="page">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav></details>
+  <a class="btn nav-cta" href="../#start"><span class="wide-only">Install LangSpan</span><span class="narrow-only">Install</span></a>
+</div></header>
+<!-- /GUIDE:HEADER -->
 <main id="main" class="wrap guide">
-  <p class="crumb"><a href="./">Documentation</a></p>
+<!-- GUIDE:NAV -->
+<nav class="guide-nav" aria-label="Documentation"><a href="./">Overview</a><a href="quickstart.html" aria-current="page">Quickstart</a><a href="how-to.html">How-to guides</a><a href="concepts.html">Concepts</a><a href="reference.html">Reference</a></nav>
+<!-- /GUIDE:NAV -->
   <h1>Quickstart</h1>
   <dl class="page-meta"><div><dt>Who this is for</dt><dd>Developers who run Claude Code, Codex or Cursor on macOS or Linux and haven't used LangSpan.</dd></div><div><dt>What it covers</dt><dd>Installing LangSpan, running the demo, connecting a host and checking the setup.</dd></div></dl>
+<!-- GUIDE:TOC -->
+<nav class="guide-toc" aria-labelledby="toc-title"><h2 id="toc-title" class="guide-toc-title">On this page</h2><ol><li><a href="#install">1. Install LangSpan</a></li><li><a href="#demo">2. See a refusal with no agent</a></li><li><a href="#connect">3. Connect your agent host</a></li><li><a href="#check">4. Check that it works</a></li><li><a href="#next">Next steps</a></li></ol></nav>
+<!-- /GUIDE:TOC -->
 
 <p>Two coding agents edit one file in one checkout. LangSpan holds the second edit and tells the second agent who has the file. This page takes about five minutes: you install LangSpan, see that refusal without an agent, and connect your agent host.</p>
 <h2 id="install">1. Install LangSpan</h2>
@@ -74,13 +84,18 @@ Not run from a terminal and no --yes, so nothing was changed. Run `langspan setu
 </ul>
 <p class="scope">Evidence level: the demo is a recorded run of the binary with example sessions, not a native agent run. For recorded native-host runs, see the <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/codex-real-host/README.md">Codex real-host evidence</a> and the <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/m4-briefing/README.md">Claude briefing evidence</a>.</p>
 
+<!-- GUIDE:PAGER -->
+<nav class="guide-pager" aria-label="Previous and next page"><a class="guide-prev" href="./" rel="prev"><span>Previous</span>Overview</a><a class="guide-next" href="how-to.html" rel="next"><span>Next</span>How-to guides</a></nav>
+<!-- /GUIDE:PAGER -->
 </main>
+<!-- GUIDE:FOOTER -->
 <footer class="footer">
   <div class="wrap footer-row">
     <a href="../" aria-label="LangSpan home"><img class="lk-light" src="../assets/brand/langspan-lockup-light.svg" width="118" height="33" alt="LangSpan" loading="lazy"><img class="lk-dark" src="../assets/brand/langspan-lockup-dark.svg" width="118" height="33" alt="LangSpan" loading="lazy"></a>
-    <span>Output on these pages comes from the built <code>langspan</code> binary, version 0.16.1.</span>
+    <span>Written for LangSpan 0.39.0. <a href="https://github.com/Langspan/LangSpan.dev/releases">Release notes</a></span>
     <nav aria-label="Footer"><a href="./">Documentation</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/README.md">Protocol</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">Security</a><span>Apache-2.0</span></nav>
   </div>
 </footer>
+<!-- /GUIDE:FOOTER -->
 </body>
 </html>
