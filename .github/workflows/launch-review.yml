@@ -8,6 +8,8 @@ on:
       - 'demo-src/**'
       - 'marketing/story.json'
       - 'marketing/parallel-story.json'
+      - 'marketing/evidence/**'
+      - 'marketing/scripts/audit-dogfood-evidence.mjs'
       - 'review/**'
       - 'assets/product/dashboard-story-*'
       - '.github/workflows/launch-review.yml'
@@ -25,6 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify frozen dogfooding PR, release and CI evidence
+        run: node marketing/scripts/audit-dogfood-evidence.mjs
       - name: Check anchors, version text, hosts and the social card
         run: node review/link-check.mjs
       - name: Decode and verify committed dashboard film
