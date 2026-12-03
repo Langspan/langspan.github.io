@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Documentation | LangSpan docs</title>
-  <meta name="description" content="LangSpan documentation: quickstart, how-to guides, concepts and reference.">
+  <meta name="description" content="LangSpan, the shipping layer for AI coding agents: quickstart, how-to guides, concepts and reference.">
   <link rel="canonical" href="https://langspan.dev/guide/">
   <link rel="icon" href="../assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/inter-5.2.5/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,22 +29,39 @@
 <nav class="guide-nav" aria-label="Documentation"><a href="./" aria-current="page">Overview</a><a href="quickstart.html">Quickstart</a><a href="how-to.html">How-to guides</a><a href="concepts.html">Concepts</a><a href="reference.html">Reference</a></nav>
 <!-- /GUIDE:NAV -->
   <h1>Documentation</h1>
-  <dl class="page-meta"><div><dt>Who this is for</dt><dd>Developers who run coding agents in one repository.</dd></div><div><dt>What it covers</dt><dd>How the documentation is organized and where to start.</dd></div></dl>
+  <dl class="page-meta"><div><dt>Who this is for</dt><dd>Developers who run several AI coding agents in one repository.</dd></div><div><dt>What it covers</dt><dd>What LangSpan does, where to start, how these pages are organized and what LangSpan's own trials have measured.</dd></div></dl>
+<!-- GUIDE:TOC -->
+<nav class="guide-toc" aria-labelledby="toc-title"><h2 id="toc-title" class="guide-toc-title">On this page</h2><ol><li><a href="#start-here">Start here</a></li><li><a href="#pages">Documentation pages</a></li><li><a href="#evidence">What LangSpan's own trials show</a></li><li><a href="#more">More</a></li></ol></nav>
+<!-- /GUIDE:TOC -->
 
-<p>LangSpan keeps coding agents that share a repository aware of each other's work. These pages teach you to use it, in four kinds.</p>
+<p>LangSpan is the shipping layer for AI coding agents. It keeps agents that work in parallel aware of each other's changes, catches conflicting edits before they are written, checks the combined changes before they land, and can promote a tested snapshot toward your default branch. It works with Claude Code, Codex, Cursor and Antigravity, Git and your existing CI. It does not replace code review or deploy to production.</p>
+<h2 id="start-here">Start here</h2>
+<ol>
+  <li><strong>Install</strong> with Homebrew, npm or the install script.</li>
+  <li><strong>Connect</strong> your agents with the setup guide that <code>langspan</code> opens, then check the result with <code>langspan doctor</code>.</li>
+  <li><strong>Land</strong> each session's own commits with <code>langspan commit --mine</code> and <code>langspan land</code>, which pushes only after your repository's check passes.</li>
+</ol>
+<p>The <a href="quickstart.html">Quickstart</a> walks through the first two steps and a first session with two agents in about five minutes.</p>
+<h2 id="pages">Documentation pages</h2>
 <div class="guide-cards">
-<a class="guide-card" href="quickstart.html"><h2>Quickstart</h2><p>Install LangSpan, watch a refusal and connect your agent host in about five minutes.</p></a>
-<a class="guide-card" href="how-to.html"><h2>How-to guides</h2><p>Commit your own lines, land, promote, stop the line, send messages and share across computers.</p></a>
-<a class="guide-card" href="concepts.html"><h2>Concepts</h2><p>The architecture, write coordination, landing, message delivery and the K1 result, each with a diagram.</p></a>
-<a class="guide-card" href="reference.html"><h2>Reference</h2><p>Every command and every MCP tool the binary lists.</p></a>
+<a class="guide-card" href="quickstart.html"><h3>Quickstart</h3><p>Install LangSpan, connect your agents and watch two of them work in one checkout.</p></a>
+<a class="guide-card" href="how-to.html"><h3>How-to guides</h3><p>Commit your own lines, land, promote, stop the line, send messages and share across computers.</p></a>
+<a class="guide-card" href="concepts.html"><h3>Concepts</h3><p>How LangSpan works: write coordination, landing, message delivery, the evidence and the limits.</p></a>
+<a class="guide-card" href="reference.html"><h3>Reference</h3><p>Every command and all 48 MCP tools.</p></a>
 </div>
-<h2 id="evidence">Start with the evidence</h2>
-<p>In the K1 <code>private_decision</code> run, the combined build passed before repair in 5 of 5 LangSpan trials and 0 of 5 without. LangSpan used 28% to 43% more tokens per trial. See <a href="concepts.html#evidence">what the result shows</a> and the <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-private-decision/README.md">full evidence</a>.</p>
+<h2 id="evidence">What LangSpan's own trials show</h2>
+<p>These results come from LangSpan's own benchmark trials with Claude Code on one Mac, five trials per arm. They are not independent measurements.</p>
+<ul>
+  <li>When each session worked in its own worktree and only the change itself showed a function's new form, the combined build passed before repair in 5 of 5 trials with LangSpan, at 2 and at 5 sessions, and in 0 of 5 with separate clones. LangSpan used 1.28 to 1.43 times the tokens of separate clones. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-private-decision/README.md">Evidence</a>.</li>
+  <li>In one shared checkout, LangSpan's default, there is no such gain yet. At 10 sessions on the same task, the combined build passed before repair in 5 of 5 trials with LangSpan and 5 of 5 without it, and LangSpan used 1.79 times the tokens per accepted task, repair included. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-shared-checkout-n10/README.md">Evidence</a>.</li>
+</ul>
+<p><a href="concepts.html#evidence">What the K1 result shows</a> explains these trials and what they leave out.</p>
 <h2 id="more">More</h2>
 <ul>
 <li>The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/README.md">coordination protocol</a>, with its status stated plainly.</li>
 <li>The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/IMPLEMENTATION_STATUS.md">implementation status</a>: what is built and what evidence exists.</li>
-<li>The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">threat model</a>.</li>
+<li>The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/limits.md">limits</a>: what isn't verified yet.</li>
+<li>The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">threat model</a> and <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/reference/what-leaves-your-machine.md">what leaves your machine</a>.</li>
 </ul>
 
 <!-- GUIDE:PAGER -->

@@ -11,6 +11,8 @@ for file in index.html case-study.html protocol.html technical.html walkthrough.
 done
 cp -R assets "$out/assets"
 cp -R guide "$out/guide"
+# Local tool output (for example .hallmark screenshots) never ships.
+find "$out/assets" "$out/guide" -name '.*' -prune -exec rm -rf {} +
 # Fail if anything outside the allowlist slipped in.
 unexpected=$(cd "$out" && find . -type f ! -path './assets/*' ! -path './guide/*' ! -name index.html ! -name case-study.html ! -name protocol.html ! -name technical.html ! -name walkthrough.html ! -name 404.html ! -name robots.txt ! -name sitemap.xml ! -name CNAME)
 if [ -n "$unexpected" ]; then

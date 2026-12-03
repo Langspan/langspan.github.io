@@ -64,6 +64,8 @@ jobs:
         run: |
           python3 -m http.server 8125 --bind 127.0.0.1 >/tmp/langspan-study-http.log 2>&1 &
           SITE_URL=http://127.0.0.1:8125 node review/case-study-visual-check.mjs
+      - name: Check the documentation guide at desktop and phone widths
+        run: SITE_URL=http://127.0.0.1:8125 node review/guide-check.mjs
       - name: Reproduce clean-merge semantic failure and verify story source
         run: |
           node review/check-parallel-story.mjs

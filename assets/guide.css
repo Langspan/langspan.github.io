@@ -15,7 +15,7 @@
 .guide-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:0 0 8px}
 .guide-card{display:block;padding:18px;border:1px solid var(--card-line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
 .guide-card:hover{border-color:var(--accent)}
-.guide-card h2{font-size:20px;margin:0 0 8px}
+.guide-card h2,.guide-card h3{font-size:20px;margin:0 0 8px}
 .guide-card p{margin:0;font-size:15px;color:var(--slate)}
 table.ref{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:14px}
 table.ref th,table.ref td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
@@ -64,4 +64,27 @@ body[data-guide] .nav-cta{margin-left:auto}
   .guide-toc ol{columns:1}
   .guide-pager{grid-template-columns:1fr}
   .guide-next{grid-column:1}
+}
+/* Reference tables (build-guide-reference.py). */
+table.ref caption{caption-side:top}
+table.ref thead th{border-bottom:2px solid var(--line);color:var(--slate)}
+table.ref tbody th{font-size:14px;font-weight:400;color:var(--ink)}
+table.ref td code,table.ref tbody th code{font-family:var(--mono);background:var(--pill);word-break:normal;overflow-wrap:break-word}
+table.ref tr:target>*{background:var(--pill)}
+table.ref td[data-label=Guide]{width:22%;color:var(--slate)}
+table.ref-exit tbody th{width:6em}
+table.ref .cmd-name,table.ref .cmd-arg{white-space:nowrap}
+@media (min-width:561px){
+  table.ref-cmd tbody th{width:34%}
+  table.ref-mcp tbody th code,table.ref-exit tbody th code{white-space:nowrap}
+}
+@media (max-width:560px){
+  table.ref,table.ref tbody,table.ref tr,table.ref tbody th,table.ref td{display:block;width:auto}
+  table.ref thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  table.ref tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  table.ref tbody th,table.ref td{padding:2px 0;border-bottom:0}
+  table.ref tbody th{font-weight:600}
+  table.ref td[data-label=Guide]{width:auto;font-size:13px}
+  table.ref td[data-label=Guide]::before{content:"Guide: ";color:var(--slate)}
+  table.ref-exit tbody th{width:auto}
 }
