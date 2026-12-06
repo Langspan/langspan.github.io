@@ -60,3 +60,20 @@ Local static checks passed before the pull request:
 Browser layout, interaction and accessibility checks run through the existing
 pull-request workflows. Their results and deployment state remain unverified
 until those runs complete.
+
+The first PR run tested merge candidate `e82eed7d` (head `3b2b464` on base
+`7b80388`). Visual design review, hero motion QA, site assembly, binary
+availability and release-v02 checks passed. The launch review stopped on a
+new offscreen assertion: it mistook the replay's retained autoplay preference
+(`playing`) for scheduled animation (`running`). The correction checks both
+visibility and scheduled frames, then verifies that elapsed time stays fixed
+offscreen and advances after scrolling into view. Playback code is unchanged.
+
+The 1440px desktop hero, 390px phone hero and full phone page from that run
+were visually inspected. The terminal detail, source label, install commands,
+workflow steps and relocated graph fit the layout. These are browser renders,
+not physical-device testing. The corrected interaction check and deployed
+site still require verification.
+
+- [Visual review](https://github.com/Langspan/langspan.github.io/actions/runs/47687861539)
+- [Launch review](https://github.com/Langspan/langspan.github.io/actions/runs/47687861437)
