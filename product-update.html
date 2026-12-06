@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>The terminal workflow and its evidence | LangSpan</title>
+<meta name="description" content="What the current LangSpan terminal release adds, what native-agent runs establish, and what the latest repair evaluations do not prove.">
+  <meta property="og:title" content="LangSpan’s terminal workflow and its evidence">
+  <meta property="og:description" content="Run Claude Code and Codex together from your terminal. Coordinate their edits, keep work attributable, and check the combined changes before landing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://langspan.dev/product-update.html">
+  <meta property="og:image" content="https://langspan.dev/assets/product/social-card.png?v=e7ee12d9">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="LangSpan. Split the work across agents. Ship it in one piece. PR #1034 merged 11 changes to main. All four GitHub workflows passed.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LangSpan’s terminal workflow and its evidence">
+  <meta name="twitter:description" content="Run Claude Code and Codex together from your terminal. Coordinate their edits, keep work attributable, and check the combined changes before landing.">
+  <meta name="twitter:image" content="https://langspan.dev/assets/product/social-card.png?v=e7ee12d9">
+  <meta name="twitter:image:alt" content="LangSpan. Split the work across agents. Ship it in one piece. PR #1034 merged 11 changes to main. All four GitHub workflows passed.">
+<link rel="canonical" href="https://langspan.dev/product-update.html"><link rel="icon" href="assets/brand/langspan-favicon-16px.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/product-first.css"><link rel="stylesheet" href="assets/guide.css"></head>
+<body data-guide><header class="nav"><div class="wrap top-header">
+  <a class="skip" href="#main">Skip to content</a>
+  <a class="brand" href="./" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" width="144" height="40" alt="LangSpan"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" width="144" height="40" alt="LangSpan"></a>
+  <nav class="nav-links" aria-label="Main navigation"><a href="index.html#how-it-works">How it works</a><a href="index.html#proof">Evidence</a><a href="case-study.html">Case study</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav>
+  <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Explore LangSpan"><a href="index.html#how-it-works">How it works</a><a href="index.html#proof">Evidence</a><a href="case-study.html">Case study</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav></details>
+  <a class="btn nav-cta" href="index.html#start"><span class="wide-only">Install LangSpan</span><span class="narrow-only">Install</span></a>
+</div></header>
+<main id="main" class="wrap guide">
+<h1>The terminal workflow, and what we have verified</h1>
+<p class="body-l">Product and evidence update · 6 December 2026</p>
+<p>LangSpan now starts Claude Code and Codex from a terminal control pane. Choose a lead and up to three other agents, give the lead a task, and review work in each agent’s own interface. The current release is <a href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.53.0">version 0.53.0</a>.</p>
+<p><a href="guide/quickstart.html">Start a two-agent swarm</a> · <a href="https://github.com/Langspan/LangSpan.dev">Read the source</a></p>
+<h2>What you can use now</h2>
+<ul>
+<li><strong>Start the agents together.</strong> LangSpan opens native Claude Code or Codex sessions in tmux panes. Each joins the workspace and receives its role and roster before its first turn.</li>
+<li><strong>Reach an agent that needs your input.</strong> When a member needs your input, press <code>w</code> in the control pane. You answer in the agent’s own permission or question interface.</li>
+<li><strong>Keep work visible.</strong> Members use a shared task ledger. The lead plans and delegates; LangSpan coordinates edits, messages and task state.</li>
+<li><strong>Return after detaching.</strong> Close the outer terminal, then use <code>langspan swarm attach</code> from the same checkout. Stop explicitly when the work is finished.</li>
+<li><strong>Keep the checks.</strong> The agents retain their own permissions. Your repository still decides what must pass before code lands or reaches its release branch.</li>
+</ul>
+<p>The <a href="https://github.com/Langspan/LangSpan.dev/blob/79e97b636ff3ec13419d333dceeeb8a7f24c86b0/docs/usage/start-a-swarm.md">released swarm guide</a> defines the requirements and limits. Version 0.53.0 also adds a lead-requested Claude Code member to a running swarm, within the four-live-member limit; see the <a href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.53.0">release notes</a>. Keeping panes after ending a run is not part of this release.</p>
+<h2>What the native-agent runs show</h2>
+<p>The recent qualification work separates native agents from controlled fixtures. These are focused observations, not a claim of reliability across every host, platform or task.</p>
+<table class="ref qualification-table"><caption>Qualification evidence retained with the release</caption><thead><tr><th scope="col">Observation</th><th scope="col">What ran</th><th scope="col">Boundary</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://github.com/Langspan/LangSpan.dev/blob/79e97b636ff3ec13419d333dceeeb8a7f24c86b0/docs/evidence/swarm-claude-code/README.md">Claude Code joined, received a role, exchanged a message and reached a waiting pane</a></th><td>Two real Claude Code sessions on macOS, with driver-entered prompts and keys.</td><td>Development builds. The keyboard recordings include a historical launch-record error; they are not a current-release demo of a completed coding task.</td></tr>
+<tr><th scope="row"><a href="https://github.com/Langspan/LangSpan.dev/blob/79e97b636ff3ec13419d333dceeeb8a7f24c86b0/docs/evidence/swarm-host-codex/README.md">Codex joined the configured workspace and exposed its permission wait</a></th><td>Real Codex and Claude Code on macOS, after native hook review.</td><td>Qualification builds. The permission capture ends before the owner answers; earlier failures remain in the record.</td></tr>
+<tr><th scope="row"><a href="https://github.com/Langspan/LangSpan.dev/blob/79e97b636ff3ec13419d333dceeeb8a7f24c86b0/docs/evidence/swarm-detach/README.md">Detach and return preserved panes, processes and tasks</a></th><td>Real tmux, coordinator and temporary Git repository.</td><td>Executable agent stand-ins, not a native Claude task.</td></tr>
+<tr><th scope="row"><a href="https://github.com/Langspan/LangSpan.dev/blob/79e97b636ff3ec13419d333dceeeb8a7f24c86b0/docs/evidence/swarm-rebind/README.md">A restarted Claude member kept its tasks</a></th><td>A real Claude Code <code>/clear</code> and replacement session.</td><td>One documented recovery path, not every crash mode.</td></tr>
+</tbody></table>
+<h2>A passing focused test can still hide a broken repair</h2>
+<p>The latest repair evaluations give us a useful failure case. In one eight-session pilot, six patches passed the focused status oracle. None met the frozen engineering acceptance rule. Independent reconstruction found caller-contract failures in those six; the other two changed test helpers to accept an invalid lease state.</p>
+<p>This was one historical task and model, with two randomized blocks and four conditions. It does not show that LangSpan’s skills improve agent performance. A four-session follow-up also produced no independently accepted repair and did not settle the treatment comparison.</p>
+<p>The practical lesson is to verify the caller’s behavior and the integrated result, not only the local test a patch was written to pass. Read the <a href="https://github.com/Langspan/LangSpan.dev/blob/79e97b636ff3ec13419d333dceeeb8a7f24c86b0/benchmarks/skills/history/qualified/README.md">eight-session pilot</a> and the <a href="https://github.com/Langspan/LangSpan.dev/blob/79e97b636ff3ec13419d333dceeeb8a7f24c86b0/benchmarks/skills/history/impact/README.md">consumer-evidence follow-up</a>, including their failed attempts and limitations.</p>
+<h2>Keep the delivery claims bounded</h2>
+<p>The <a href="case-study.html">published delivery study</a> remains a historical observation through December 2. Its measured interval improved while release automation and batching also changed. New releases and native-agent captures do not make that result causal.</p>
+<p>In the private-decision family of the earlier ten-agent fixture comparison, plain shared checkout and LangSpan shared checkout each passed five of five combined builds. LangSpan used 327,102 tokens per accepted task versus 182,492 for the plain checkout, about 1.79 times as many. See the <a href="https://github.com/Langspan/LangSpan.dev/blob/79e97b636ff3ec13419d333dceeeb8a7f24c86b0/docs/evidence/k1-shared-checkout-n10/README.md">complete comparison and limits</a>. We are not claiming lower token cost, customer ROI or faster production delivery.</p>
+<h2>Try one useful task</h2>
+<p>Start with a lead and one teammate. Give them a bounded task in a repository you know, keep normal review and checks, and tell us where setup or coordination gets in the way.</p>
+<p><a href="guide/quickstart.html">Follow the quickstart</a> · <a href="https://github.com/Langspan/LangSpan.dev/discussions">Ask a question or share feedback</a></p>
+</main><footer class="footer"><div class="wrap footer-row"><a href="./">LangSpan home</a><nav aria-label="Footer"><a href="guide/">Documentation</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a><a href="case-study.html">Delivery study</a><span>Apache-2.0</span></nav></div></footer></body></html>

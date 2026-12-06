@@ -19,7 +19,7 @@ try {
    };
    return {
     overflow:document.documentElement.scrollWidth-innerWidth,
-    hero:bounds('#top'),heroCanvas:bounds('#edit-coordination'),
+    hero:bounds('#top'),heroCanvas:bounds('#terminal-preview'),
     onboarding:bounds('#onboarding'),dashboard:bounds('#dashboard'),
     firstDashboardScreen:bounds('#dashboard .screen:first-child'),
     evidenceLinks:document.querySelectorAll('#dashboard .dash-story-sources a').length,
@@ -40,7 +40,7 @@ try {
   assert.ok(layout.contrast>=4.5,`proof links need 4.5:1 contrast (got ${layout.contrast})`);
   if(width===1440){
    assert.ok(Math.abs(layout.hero.height-height)<=2,`desktop hero is not one viewport: ${layout.hero.height}`);
-   assert.ok(layout.heroCanvas.bottom<=layout.hero.bottom+1,'recorded Live view is clipped below the hero');
+   assert.ok(layout.heroCanvas.bottom<=layout.hero.bottom+1,'terminal preview is clipped below the hero');
    assert.ok(layout.onboarding.height<=height+2,`setup exceeds one viewport: ${layout.onboarding.height}`);
    assert.ok(layout.dashboard.height<=height*2+2,`dashboard exceeds two viewports: ${layout.dashboard.height}`);
    assert.ok(layout.firstDashboardScreen.height<=height-140,
