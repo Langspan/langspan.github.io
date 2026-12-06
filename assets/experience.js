@@ -9,7 +9,7 @@
   const isStatic=()=>reduced.matches||new URLSearchParams(location.search).get('motion')==='static';
   const paused=()=>document.documentElement.dataset.motionPaused==='true'||isStatic();
   // Reuse the site's pinned Motion mini for a short, caused state transition.
-  function settle(el){if(!el||paused()||!window.Motion?.animate)return;try{window.Motion.animate(el,{opacity:[.84,1],transform:['translateY(3px)','translateY(0px)']},{duration:.18,ease:[.2,0,0,1]});}catch{}}
+  function settle(el){if(!el||paused()||!window.Motion?.animate)return;try{window.Motion.animate(el,{opacity:[.84,1],transform:['translateY(3px)','translateY(0px)']},{duration:.24,ease:[0.23,1,0.32,1]});}catch{}}
   function bind(el,selector,fn){$$(selector,el).forEach(b=>b.addEventListener('click',()=>fn(b)));}
   const sem=$('[data-lx-semantic]');
   if(sem){

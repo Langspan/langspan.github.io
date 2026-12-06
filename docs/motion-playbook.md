@@ -48,8 +48,8 @@ with a number or a named value.
 
 | Instead of | Write |
 | --- | --- |
-| smooth | entrance `cubic-bezier(0.16, 1, 0.3, 1)`, 280 ms |
-| snappy, fast | feedback, 150 ms; exit `cubic-bezier(0.7, 0, 0.84, 0)`, 160 ms |
+| smooth | entrance `cubic-bezier(0.23, 1, 0.32, 1)`, 240 ms |
+| snappy, fast | feedback, 150 ms; exit on the same curve, 180 ms |
 | bouncy | don't; state changes settle with no overshoot |
 | big enough | text at least 28 px in a 1080 px wide frame; hero at least 160 px tall at 390 px width |
 | clean | brand colors only; at most 0 extra colors |
@@ -122,17 +122,61 @@ motion the table doesn't cover:
 - **Motion explains state.** Each move shows a hold, a briefing, a refusal,
   a notice or a choice. Remove a move that explains nothing.
 
-### Surfaces not yet on the standard
+### Entrances, exits and component defaults
 
-These still use the retired curve or older values. Move each one to the
-table when its surface is next rebuilt, and check it again at that time.
+Issue [#65](https://github.com/Langspan/langspan.github.io/issues/65) replaces
+the previous two-curve policy with `cubic-bezier(0.23, 1, 0.32, 1)` in both
+directions. UI entrances take 200–280 ms and exits take 150–200 ms. An exit
+returns toward the same offset as its entrance. The homepage's stepped
+replays keep their 280 ms entrances and 160 ms exits; the scene kit uses
+240 ms and 180 ms. Fade-only labels stay in place in both directions.
 
-| Surface | Current values |
-| --- | --- |
-| `marketing/story.json` `motion` (scene kit demo, older films) | `cubic-bezier(.2,0,0,1)`, 300 ms enter, 24 fps |
-| `assets/site.css` `--action-ease` | `cubic-bezier(.2,0,0,1)` |
-| `demo-src/capability-explorer.css` | `cubic-bezier(.2,0,0,1)` at 270 and 620 ms |
-| `demo-src/coordination-demo.css` | `ease` and `cubic-bezier(.25,.8,.25,1)`, 220 to 480 ms |
+The active homepage, technical-page feedback, capability scenes and canvas
+use the same curve. The scene kit's consumed `Roll` and `Collapse` components
+have scoped, unlayered overrides in `demo-src/coordination-demo.css`:
+Roll's width and fade-in take 240 ms, fade-out takes 180 ms, and Collapse's
+grid, opacity and glide follow 240/180 ms with no delayed tail. Its drop
+content returns to the same 8 px offset. The vendored defaults remain in
+their named CSS layer, with their original hashes and licenses.
+
+Motion mini's named easing registry is also unchanged. Its unused names
+are not application choices: each first-party call supplies the approved
+curve explicitly. A whole-bundle keyword grep cannot establish which
+curve a component applies.
+
+### Explanatory motion
+
+The recorded hero uses the complete `pacing` object from the core fixture
+at [79e97b6](https://github.com/Langspan/LangSpan.dev/blob/79e97b636ff3ec13419d333dceeeb8a7f24c86b0/fixtures/live-view-hero.json).
+The offline reference in `review/fixtures/core-hero-pacing.json` records
+that commit and the original blob ID. Its longer values explain events;
+they are exceptions to the UI-transition limit, not new UI defaults.
+
+| Motion | Duration | Reason |
+| --- | --- | --- |
+| Hero camera stop ramp | 500 ms | Decelerate the continuous lateral record around a coordination stop. The existing integrated flow clock preserves the recorded card positions and loop geometry. |
+| Held-write framing | 600 ms each way | Show both ends of the held-write relationship while keeping text readable. The same curve controls outward and return framing. |
+| Held-write wire | 600 ms | Let the reader trace the source of a refusal before the held card receives emphasis. |
+| Message wire | 400 ms | Make the sender-to-recipient relationship readable within its declared stop. |
+| Settled wire fade | 400 ms | Keep earlier relationships visible while the next recorded event becomes prominent. |
+| Saved-state tint | 300 ms | Separate the recorded transition to saved from the adjacent message and wire beats. |
+| Technical-page diagram connectors | 620 ms | Trace the relationship before revealing its result; result entrances remain 260–280 ms. |
+| Shared-work canvas reset | 1,600 ms in its 15-second clock | Fade the connection drawing for a repeat after the narrative finishes; it does not dismiss a UI panel or imply another agent event. |
+
+The hero's card entrance remains 200 ms with 8 px travel; its emphasis
+remains a 150 ms recorded accent, with forward easing progress on each
+half so its return also settles. Stop durations, card and wire counts,
+event order, and the 33.4-second loop are unchanged by the easing update. The lateral flow's
+continuous speed and stop schedule are clock geometry, separate from the
+entrance and framing easing. All new curve-based interpolation uses the
+approved curve, including the canvas helper and hero emphasis.
+
+`marketing/story.json` now supplies the same curve and a 280 ms entrance
+default. Existing versioned product captures, films, README card exports
+and their historical capture recipes retain their provenance and bytes.
+Rebuilding one is a separate media change: follow this standard, declare
+its timing, and run its decoded playback checks. Do not rewrite historical
+evidence merely to make a keyword scan pass.
 
 ## Provenance
 
@@ -174,6 +218,15 @@ lane, and put moving objects behind text, never across it.
 
 Record the checks you ran, with their values, in
 `docs/marketing-overhaul.md` or the pull request.
+
+For the site's motion policy, run `node review/motion-standard-check.mjs`.
+It checks the full core pacing reference, generated timing, active
+first-party curves, compiled scoped CSS, accent return and pinned vendor
+hashes. The existing browser suite calls `checkMotionStandard(browser, base)` to check
+the applied label and collapse timing and the replay's actual exit path.
+These checks complement seek, pause, reduced-motion, no-JS, decoded freeze
+and loop checks. They do not replace a person pressing play on phone and
+desktop.
 
 ## Framing at phone size
 

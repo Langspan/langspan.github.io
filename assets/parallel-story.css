@@ -1,5 +1,5 @@
 /* Parallel development: a new page composition using the established LangSpan palette. */
-:root{--story-dark:#151513;--story-panel:#232320;--story-edge:#4a4942;--story-text:#f4f3ef;--story-muted:#c6c2b8;--story-accent:#e8a58d;--story-good:#c4d7b3;--story-ease:cubic-bezier(.2,0,0,1)}
+:root{--story-dark:#151513;--story-panel:#232320;--story-edge:#4a4942;--story-text:#f4f3ef;--story-muted:#c6c2b8;--story-accent:#e8a58d;--story-good:#c4d7b3;--story-ease:cubic-bezier(0.23,1,0.32,1)}
 .parallel-hero.hero{grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(30px,4vw,62px);padding-block:64px 76px;align-items:center;max-width:1240px}
 .parallel-hero .hero-content{min-width:0;max-width:540px}
 .parallel-hero h1{font-size:clamp(44px,5.25vw,76px);letter-spacing:-.03em;line-height:1.01;margin:22px 0 22px;text-wrap:initial}
@@ -239,9 +239,9 @@ html[data-motion-paused=true] .semantic-lab *,html[data-motion-paused=true] .sca
 .source-links .text-link{color:var(--coral-ink);font-size:12px}
 .source-map[data-rehearsed=true] .source-path-active{animation:source-draw 620ms var(--story-ease) both}
 .source-map[data-rehearsed=true] .source-path-peer{animation-delay:120ms}
-.source-map[data-rehearsed=true] .source-index-node{animation:source-result 300ms 620ms var(--story-ease) both}
+.source-map[data-rehearsed=true] .source-index-node{animation:source-result 280ms 620ms var(--story-ease) both}
 .source-map[data-rehearsed=true] .source-down .source-path-active{animation-delay:800ms;animation-duration:360ms}
-.source-map[data-rehearsed=true] .source-advisory{animation:source-result 300ms 1120ms var(--story-ease) both}
+.source-map[data-rehearsed=true] .source-advisory{animation:source-result 280ms 1120ms var(--story-ease) both}
 @keyframes source-draw{from{stroke-dashoffset:1;opacity:.45}to{stroke-dashoffset:0;opacity:1}}
 @keyframes source-result{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
 html[data-motion-paused=true] .source-map *{animation:none!important}

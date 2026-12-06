@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {mockLatestRelease} from './release-links-check.mjs';
+import {checkMotionStandard} from './motion-standard-check.mjs';
 // Home page, revision 2 (langspan.github.io#39). The hero is LangSpan Live's
 // "Now" view flowing over a recorded slice: assets/evidence/hero-slice.json,
 // turned into a clock by marketing/scripts/build-hero-timeline.py.
@@ -57,6 +58,7 @@ function checkFixture(){
 export async function checkProductFirst(browser,base,out,axe){
  checkFixture();
  await checkPauseResume(browser,base);
+ await checkMotionStandard(browser,base);
  const finalStatus=timing.status.filter(s=>s.at<=timing.final_s).pop();
  for(const width of [1440,1280,768,390,358]){
   for(const colorScheme of ['light','dark']){

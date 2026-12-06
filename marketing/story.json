@@ -78,10 +78,10 @@
     "admit": 6.6
   },
   "motion": {
-    "enterMs": 300,
+    "enterMs": 280,
     "feedbackMs": 150,
     "pressScale": 0.96,
-    "curve": "cubic-bezier(.2,0,0,1)",
+    "curve": "cubic-bezier(0.23,1,0.32,1)",
     "frameRate": 24,
     "captureScale": 2,
     "autoplay": false

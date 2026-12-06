@@ -31,13 +31,31 @@ QA method and a table of common failures. If the two disagree, this file wins.
 
 | Use | Curve | Duration |
 | --- | --- | --- |
-| Entrance | `cubic-bezier(0.16, 1, 0.3, 1)` | 280 ms |
-| Exit | `cubic-bezier(0.7, 0, 0.84, 0)` | 160 ms |
-| Feedback: a text or color change | Entrance curve | 150 ms |
-| State change | Entrance curve | 280 ms |
+| Entrance | `cubic-bezier(0.23, 1, 0.32, 1)` | 200–280 ms; default 240 ms |
+| Exit | Same curve | 150–200 ms; default 180 ms |
+| Feedback: a text or color change | Same curve | 150 ms |
+| State change | Same curve | 240 ms |
 
-`cubic-bezier(.2, 0, 0, 1)` at 300 ms is retired. An entrance travels at
-most 8 px. Don't use zooms, glow, particles, typing effects or gradients.
+Use this one curve for entrances and exits. Do not use `ease-in`,
+`ease-in-out`, the former entrance or exit curves, or a library's default
+easing. An exit returns along the entrance path; a label that fades in
+place fades out in place. Travel is at most 8 px. UI transitions take less
+than 300 ms; a modal, drawer or sheet may take up to 500 ms when its travel
+needs it. Don't use zooms, glow, particles, typing effects or gradients.
+
+The owner approved this policy in
+[#65](https://github.com/Langspan/langspan.github.io/issues/65). Longer
+explanatory movements have a different purpose from UI entrances: retain
+the core hero fixture's camera, framing, wire, message and recorded-state
+timing. The [playbook](../../../docs/motion-playbook.md#explanatory-motion)
+lists their values and rationale. Keep the complete hero pacing object
+equal to the pinned core fixture, then regenerate the timing and page copy.
+Do not shorten recorded holds or alter events to satisfy a duration scan.
+
+Run `node review/motion-standard-check.mjs` for the pacing, source, compiled
+CSS and vendor checks. Its browser check verifies the applied Roll/Collapse
+overrides and reversible replay exit. Preserve upstream files and licenses;
+override consumed component defaults in scoped first-party CSS.
 
 ## The phone cut
 

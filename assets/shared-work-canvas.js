@@ -21,9 +21,18 @@
   let pageSuspended = false;
 
   const clamp = value => Math.max(0, Math.min(1, value));
+  // Invert the time axis of the same curve used by the page's CSS.
+  // Computing from the requested time keeps playback and arbitrary seeks equal.
   const ease = value => {
     const t = clamp(value);
-    return t * t * (3 - 2 * t);
+    if (t === 0 || t === 1) return t;
+    let lo = 0, hi = 1, u = t;
+    for (let i = 0; i < 40; i++) {
+      u = (lo + hi) / 2;
+      const x = 3 * (1 - u) ** 2 * u * 0.23 + 3 * (1 - u) * u * u * 0.32 + u ** 3;
+      if (x < t) lo = u; else hi = u;
+    }
+    return 1 - (1 - u) ** 3;
   };
 
   function roundRect(ctx, x, y, width, height, radius) {

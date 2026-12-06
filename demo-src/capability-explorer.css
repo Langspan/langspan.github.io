@@ -40,8 +40,8 @@
 .cx-scene[data-scenario=remote] .cx-bridge{left:65px;right:65px}
 .cx-scene[data-scenario=commit] .cx-window-a{width:570px}.cx-scene[data-scenario=commit] .cx-window-b{width:440px}
 .cx-scene[data-scenario=integration] .cx-window-a{width:440px}.cx-scene[data-scenario=integration] .cx-window-b{width:570px}
-.cx-scene[data-playing=true] .cx-window-content,.cx-scene[data-playing=true] .cx-result{animation:cx-arrive 270ms cubic-bezier(.2,0,0,1) both}
-.cx-scene[data-playing=true][data-beat="1"] .cx-bridge>span{animation:cx-flow 620ms cubic-bezier(.2,0,0,1) both;background:#d87859}
+.cx-scene[data-playing=true] .cx-window-content,.cx-scene[data-playing=true] .cx-result{animation:cx-arrive 270ms cubic-bezier(0.23,1,0.32,1) both}
+.cx-scene[data-playing=true][data-beat="1"] .cx-bridge>span{animation:cx-flow 620ms cubic-bezier(0.23,1,0.32,1) both;background:#d87859}
 @keyframes cx-arrive{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
 @keyframes cx-flow{from{transform:scaleX(.15);opacity:.4}to{transform:scaleX(1);opacity:1}}
 .cx-scene[data-layout=compact] .cx-scene-header{font-size:10.5px;height:27px}

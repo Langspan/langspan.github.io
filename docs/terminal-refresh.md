@@ -90,3 +90,33 @@ Chromium launcher points to a missing executable. No local browser success
 is claimed.
 
 - [Second launch review](https://github.com/Langspan/langspan.github.io/actions/runs/47688927663)
+
+## Delivery and follow-up
+
+Jonathan merged PR #66 on 6 December at 19:11 UTC while that user-journey
+failure remained open. Main commit `33e313eae25fb196db2b027242c0b4495e7631b1`
+deployed successfully, and the automated live verification passed. A separate
+browser inspection reloaded the homepage, followed the quickstart and opened
+the product update. All three showed the terminal workflow and dated evidence.
+This establishes the refresh's availability; it does not erase the failed
+pre-merge test or establish the human motion review required by issue #65.
+
+- [Merged refresh](https://github.com/Langspan/langspan.github.io/pull/66)
+- [Deployment](https://github.com/Langspan/langspan.github.io/actions/runs/47689892655)
+- [Live verification](https://github.com/Langspan/langspan.github.io/actions/runs/47689892654)
+
+PR #67 carries the observer-wait correction and the motion changes requested
+in issue #65. The first follow-up candidate is `06772d9c5340d5fbdbba642d52857992fecbead9`.
+Its launch review passed on tested merge candidate
+`759a2a68bab2271790255b56c07d41c8fe18cd61`: the visibility and pause/resume
+checks, full five-width user journey and scene replay checks completed.
+Visual review, assembly and both binary fixtures also passed. This verifies
+the condition-based wait on that candidate; it does not independently prove
+the precise scheduling cause of the earlier failure.
+
+The integrated motion candidate requires its own CI results. Motion
+acceptance, the final candidate and the required phone/desktop playback are
+recorded separately in the motion playbook and the pull request.
+
+- [Motion follow-up](https://github.com/Langspan/langspan.github.io/pull/67)
+- [Initial follow-up launch review](https://github.com/Langspan/langspan.github.io/actions/runs/47690596053)

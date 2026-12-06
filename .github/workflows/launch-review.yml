@@ -48,6 +48,8 @@ jobs:
         run: node review/case-study-evidence-check.mjs
       - name: Check anchors, version text, hosts and the social card
         run: node review/link-check.mjs
+      - name: Verify the shared motion policy and pinned replay pacing
+        run: node review/motion-standard-check.mjs
       - name: Verify generated Stageshow bundle
         working-directory: demo-src
         run: |

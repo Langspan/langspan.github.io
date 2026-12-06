@@ -855,3 +855,33 @@ the revision’s review. The still uses simulated agent events in a real
 development-build terminal interface. It does not depict a completed native
 agent task or imply a current-release recording. No new runtime dependency,
 tracking, signup or motion was added.
+
+## One motion curve — issue #65
+
+The [owner's motion decision](https://github.com/Langspan/langspan.github.io/issues/65)
+uses `cubic-bezier(0.23, 1, 0.32, 1)` for entrances and exits. The active
+homepage and technical surfaces now share it. Replay shapes return along
+their entrance path, and the scene kit overrides consumed Roll and Collapse
+defaults with 240 ms entrances and 180 ms exits. Labels crossfade in place;
+drop content returns to its original 8 px offset. Vendor source files,
+hashes and licenses remain unchanged.
+
+The baseline phone hero was inspected at 390 px. Its terminal image,
+caption, install controls and composition need no motion redesign. The
+recorded graph keeps the same events: 43 cards, three held wires, two
+message wires and a 33.4-second loop. Hero pacing equals the full core
+fixture pinned at `79e97b636ff3ec13419d333dceeeb8a7f24c86b0`, recorded in
+`review/fixtures/core-hero-pacing.json`. The [playbook](motion-playbook.md#explanatory-motion)
+explains the retained camera, framing and connection durations.
+
+Local verification for this candidate: the hero and scene generators ran,
+`npm ci --ignore-scripts` and the demo bundle build succeeded, and
+`node review/motion-standard-check.mjs` passed source curves, full pacing
+parity, embedded timing, compiled overrides, canvas interpolation samples
+and vendor hashes. The accent regression verifies that both halves of the
+150 ms pulse settle on the approved curve. The source slice and other
+evidence fixtures were not edited. Browser motion checks and decoded hero
+checks are separate gates;
+their results belong to the exact PR candidate and CI run. Human playback
+on phone and desktop remains pending. This implementation is not a claim
+that those playback checks have passed or that the change has shipped.
