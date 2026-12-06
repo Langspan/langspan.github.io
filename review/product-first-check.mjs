@@ -4,7 +4,7 @@ import {mockLatestRelease} from './release-links-check.mjs';
 // Home page, revision 2 (langspan.github.io#39). The hero is LangSpan Live's
 // "Now" view flowing over a recorded slice: assets/evidence/hero-slice.json,
 // turned into a clock by marketing/scripts/build-hero-timeline.py.
-const ORDER=['top','problem','how-it-works','onboarding','dashboard','one-checkout','proof','field-notes','verified','start','questions','get-langspan'];
+const ORDER=['top','problem','how-it-works','coordination','onboarding','dashboard','one-checkout','proof','field-notes','verified','start','questions','get-langspan'];
 const TAG='v0.16.1';
 const K1=[
  ['Separate worktrees','0 of 5','95,975'],
@@ -81,15 +81,19 @@ export async function checkProductFirst(browser,base,out,axe){
    assert.deepEqual(await p.locator('main > section').evaluateAll(s=>s.map(x=>x.id)),ORDER);
    assert.equal(await p.locator('#top .btn').count(),0,'the install switcher is the only primary hero action');
    assert.equal(await p.locator('#onboarding #try-demo').count(),1,'the old homepage demo bookmark points to onboarding');
-   assert.equal(await p.locator('#top a[href="https://github.com/Langspan/LangSpan.dev/pull/1029"]').count(),1);
-   assert.equal(await p.locator('#top a[href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.33.0"]').count(),1);
+   assert.equal(await p.locator('#top a[href="product-update.html"]').count(),1);
+   assert.match(await p.locator('#top .lede').innerText(),/Claude Code and Codex.*terminal control pane/);
+   assert.equal(await p.locator('#terminal-preview img').getAttribute('src'),'assets/product/terminal-refusal.png');
+   assert.match(await p.locator('#terminal-preview figcaption').innerText(),/simulated agent events.*Development build/);
+   assert.ok(await p.locator('#terminal-preview a[aria-label="Open the full-size terminal capture"]').isVisible());
+   assert.equal(await p.locator('#top a[href="guide/quickstart.html"]').count(),2);
    assert.equal(await overflow(p),false,'overflow '+width+' '+colorScheme);
    assert.deepEqual(await smallText(p),[],'text under 11 px at '+width+' '+colorScheme);
    assert.equal(await p.locator('[data-release-version]').first().textContent(),TAG);
    // Hero: reduced motion starts paused on the first held moment, in the flow.
    const hero=p.locator('[data-hero-loop]');
-   const graphBox=await hero.boundingBox(),heroBox=await p.locator('#top').boundingBox();
-   assert.ok(graphBox.y+graphBox.height<=heroBox.y+heroBox.height+1,'the entire graph stays inside the hero at '+width);
+   const graphBox=await hero.boundingBox(),heroBox=await p.locator('#coordination').boundingBox();
+   assert.ok(graphBox.y+graphBox.height<=heroBox.y+heroBox.height+1,'the entire graph stays inside its coordination section at '+width);
    assert.deepEqual(await p.evaluate(()=>{const c=window.LangSpanHero.clock();return [c.playing,c.elapsed];}),[false,timing.final_s]);
    assert.equal((await hero.locator('.live-agents').textContent()).trim(),'3 agents');
    assert.equal(await hero.locator('.lane-name').count(),timing.lanes.length,'one lane name per lane in the fixture');
@@ -112,7 +116,7 @@ export async function checkProductFirst(browser,base,out,axe){
    const cohorts=await p.locator('#field-notes .study-bar-label > span').allInnerTexts();
    assert.deepEqual(cohorts,['Nov 25–28','Nov 29–Dec 2'],'chart labels identify the two measured cohorts');
    // Remove each verified chart label once. A repeated date elsewhere still fails.
-   const visible=cohorts.reduce((text,date)=>text.replace(date,''),(await p.locator('main > section:not(#onboarding):not(#dashboard)').allInnerTexts()).join(' '));
+   const visible=cohorts.reduce((text,date)=>text.replace(date,''),(await p.locator('main > section:not(#onboarding):not(#dashboard):not(#field-notes)').allInnerTexts()).join(' '));
    const dashboardEvidence=await p.locator('#dashboard').innerText();
    assert.match(dashboardEvidence,/separate captures, not one continuous agent session/i,'edited film distinguishes its real source runs');
    assert.match(dashboardEvidence,/Source evidence:/,'source links are visible beside the film');
@@ -161,7 +165,7 @@ export async function checkProductFirst(browser,base,out,axe){
     assert.equal(await menu.getAttribute('open'),null);
    }
    if(colorScheme==='light'){
-    await p.locator('[data-copy=setup-command]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'langspan setup');
+    await p.locator('[data-copy=setup-command]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'langspan setup --interactive');
     await p.locator('[data-copy=install-step]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh');
     // The install choices are visible without opening a disclosure.
     const BREW='brew install langspan/tap/langspan',NPM='npm install -g langspan',SCRIPT='curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh',RELEASES='https://github.com/Langspan/LangSpan.dev/releases/latest';
@@ -355,7 +359,9 @@ async function checkPauseResume(browser,base){
   const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});await mockLatestRelease(p,TAG);
   await p.clock.install();await p.goto(base+'/',{waitUntil:'networkidle'});await p.clock.runFor(3000);
   const clock=()=>p.evaluate(()=>window.LangSpanHero.clock());
-  assert.equal((await clock()).playing,true,'plays when untouched');
+  assert.equal((await clock()).playing,false,'the coordination replay pauses while below the viewport');
+  await p.locator('[data-hero-loop]').scrollIntoViewIfNeeded();await p.clock.runFor(3000);
+  assert.equal((await clock()).playing,true,'plays when visible and untouched');
   await p.locator('[data-cards] .card-hit').last().click({force:true});
   assert.equal((await clock()).playing,false,'a click pauses');assert.equal(await p.locator('[data-hero-play]').innerText(),'Play','the control shows Play');
   const at=(await clock()).elapsed;await p.clock.runFor(7000);assert.equal((await clock()).elapsed,at,'stays paused for 7 s');

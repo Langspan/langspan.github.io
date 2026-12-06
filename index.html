@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <title>LangSpan | The shipping layer for AI coding agents</title>
-  <meta name="description" content="LangSpan is the shipping layer for AI coding agents: coordinate their work, catch conflicting edits, and test changes together before they land.">
+  <meta name="description" content="Start Claude Code and Codex from a terminal control pane. Coordinate their edits and check the combined changes before they land. Local and open source.">
   <link rel="canonical" href="https://langspan.dev/">
   <meta property="og:title" content="LangSpan — The shipping layer for AI coding agents">
-  <meta property="og:description" content="Your AI writes the code. LangSpan helps get it ready to ship by coordinating agents and checking their work together.">
+  <meta property="og:description" content="Run Claude Code and Codex together from your terminal. Coordinate their edits, keep work attributable, and check the combined changes before landing.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://langspan.dev/">
   <meta property="og:image" content="https://langspan.dev/assets/product/social-card.png?v=e7ee12d9">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="LangSpan. Split the work across agents. Ship it in one piece. PR #1034 merged 11 changes to main. All four GitHub workflows passed.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LangSpan — The shipping layer for AI coding agents">
-  <meta name="twitter:description" content="Your AI writes the code. LangSpan helps get it ready to ship by coordinating agents and checking their work together.">
+  <meta name="twitter:description" content="Run Claude Code and Codex together from your terminal. Coordinate their edits, keep work attributable, and check the combined changes before landing.">
   <meta name="twitter:image" content="https://langspan.dev/assets/product/social-card.png?v=e7ee12d9">
   <meta name="twitter:image:alt" content="LangSpan. Split the work across agents. Ship it in one piece. PR #1034 merged 11 changes to main. All four GitHub workflows passed.">
   <link rel="icon" href="assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
@@ -48,7 +48,7 @@
         <h1 id="hero-title"><span>Run AI coding agents in parallel.</span> <span>Ship one build that works.</span></h1>
       </div>
       <div class="lead-cta">
-        <p class="lede"><span class="shipping-category">LangSpan is the shipping layer for AI coding agents.</span> It keeps each agent aware of the others’ work, catches conflicting edits early, and checks the combined changes before they merge.</p>
+        <p class="lede"><span class="shipping-category">LangSpan is the shipping layer for AI coding agents.</span> Start Claude Code and Codex from one terminal control pane. Give a lead agent the task, coordinate the edits, and check the combined changes before they land.</p>
         <div class="install-switch" data-install-switch>
           <div class="install-tabs" role="tablist" aria-label="Install LangSpan with" hidden><button type="button" role="tab" id="tab-brew" aria-controls="pane-brew" aria-selected="true">Homebrew</button><button type="button" role="tab" id="tab-npm" aria-controls="pane-npm" aria-selected="false" tabindex="-1">npm</button><button type="button" role="tab" id="tab-shell" aria-controls="pane-shell" aria-selected="false" tabindex="-1">Install script</button></div>
           <div class="install-panes">
@@ -57,43 +57,28 @@
             <div class="cmd" id="pane-shell" role="tabpanel" aria-labelledby="tab-shell"><code id="hero-shell" tabindex="0">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="hero-shell" hidden>Copy</button></div>
           </div>
         </div>
-        <p class="install-next">Then run <code>langspan setup</code> in your repo · macOS and Linux · free, Apache-2.0</p>
-        <p class="ship-receipt">We <a href="https://github.com/Langspan/LangSpan.dev/pull/1029">merged 38 changes</a> and <a href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.33.0">shipped them in v0.33.0</a>.</p>
+        <p class="install-next">In your repo, run <code>langspan setup --interactive</code>, then <code>langspan</code>. macOS or Linux · tmux 3.2+ · Apache-2.0</p>
+        <p class="ship-receipt"><a href="guide/quickstart.html">Start your first swarm</a> · <a href="product-update.html">What the current release adds</a></p>
       </div>
     </div>
 
-  <figure class="live" id="edit-coordination" data-hero-loop>
-    <div class="live-band">
-    <div class="live-frame" data-ui data-slot="hero" data-kind="product">
-      <div class="live-bar">
-        <code class="live-repo-name">Langspan/LangSpan.dev</code>
-        <span class="live-agents"><i aria-hidden="true"></i>3 agents</span>
-      </div>
-      <div class="live-tools" role="group" aria-label="Camera" data-camera hidden>
-        <button type="button" class="live-pause" data-hero-play>Pause</button><button type="button" aria-label="Zoom in" data-cam="in">+</button><button type="button" aria-label="Zoom out" data-cam="out">−</button><button type="button" aria-label="Fit all work" data-cam="fit">Fit</button><button type="button" aria-label="Follow the newest work" aria-pressed="true" data-cam="follow"><span class="wide-only">Follow newest</span><span class="narrow-only">Follow</span></button>
-      </div>
-      <div class="live-main">
-        <div class="live-canvas" data-canvas tabindex="0" role="group" aria-label="Agent activity. Arrow keys pan, plus and minus zoom, 0 fits all work, L follows the newest work.">
-          <div class="live-status"><strong data-status-agents>3 agents</strong> working · <span data-status-held>1 write</span> held in the last 10 min</div>
-          <div class="live-world" data-world>
-            <svg class="wires" aria-hidden="true" data-wires></svg>
-            <ol class="cards" aria-label="Work in the recording, oldest first" data-cards></ol>
-            <div class="wire-labels" data-wire-labels></div>
-          </div>
-          <!-- BEGIN HERO STATIC -->
-          <div class="live-static" data-static aria-hidden="true"><ol class="cards"><li class="card edit lane-b" style="left:877px;top:210px"><span class="card-hit"><span class="verb">Edited</span><code class="path">src/<wbr>hook.rs</code><span class="sub">13 edits</span></span></li><li class="card held lane-a" style="left:910px;top:56px"><span class="card-hit"><span class="who">LangSpan</span><span class="verb">Write held</span><code class="path">tests/<wbr>break_alerts.rs</code><span class="sub">changed since this agent read it</span></span></li></ol></div>          <!-- END HERO STATIC -->
-          <div class="gutter" data-gutter>
-            <!-- BEGIN HERO LANES -->
-            <button type="button" class="lane-name lane-a" data-lane="0" data-detail-open="lane:0" aria-haspopup="dialog" aria-expanded="false" style="--y:0px"><span class="full"><span class="lane-kind">Agent</span> <span class="lane-task">#29 renames</span></span><span class="short">#29</span></button>
-            <button type="button" class="lane-name lane-b" data-lane="1" data-detail-open="lane:1" aria-haspopup="dialog" aria-expanded="false" style="--y:154px"><span class="full"><span class="lane-kind">Agent</span> <span class="lane-task">#28 signature alerts</span></span><span class="short">#28</span></button>
-            <button type="button" class="lane-name lane-c" data-lane="2" data-detail-open="lane:2" aria-haspopup="dialog" aria-expanded="false" style="--y:308px"><span class="full"><span class="lane-kind">Agent</span> <span class="lane-task">worktree signatures</span></span><span class="short">Worktree</span></button>            <!-- END HERO LANES -->
-          </div>
-          <div class="pop" role="dialog" aria-label="Details" data-pop hidden><button type="button" class="pop-close" data-pop-close aria-label="Close details">×</button><div data-pop-body></div></div>
-        </div>
-      </div>
+  <div class="terminal-entry">
+    <figure class="terminal-preview" id="terminal-preview">
+      <a class="terminal-image-link" href="assets/product/terminal-refusal.png" aria-label="Open the full-size terminal capture">
+        <div class="terminal-window"><img src="assets/product/terminal-refusal.png" width="1200" height="776" alt="LangSpan’s Refusals view identifies the held src/retry.rs edit and the session holding it." fetchpriority="high"></div>
+      </a>
+      <figcaption>Real terminal interface, simulated agent events. Development build. <a href="https://github.com/Langspan/LangSpan.dev/blob/e09758f74800bd98198b33a2d7739a76a74e0b00/docs/evidence/native-terminal/README.md">Capture notes</a> · <a href="assets/product/terminal-refusal.png">Full image</a></figcaption>
+    </figure>
+    <div class="terminal-steps">
+      <h2>One task. A lead. Your agents.</h2>
+      <ol>
+        <li><strong>Choose the agents.</strong> Pick a lead and up to three other Claude Code or Codex sessions.</li>
+        <li><strong>Give the lead a task.</strong> Each agent keeps its own interface in a tmux pane. The lead plans and delegates.</li>
+        <li><strong>Review where it matters.</strong> Press <kbd>w</kbd> to reach an agent waiting on you. Keep its permission prompts and your repository’s checks.</li>
+      </ol>
+      <a class="golink" href="guide/quickstart.html">Try the two-agent workflow</a>
     </div>
-    </div>
-  </figure>
+  </div>
   </div>
   </div>
 </section>
@@ -158,6 +143,45 @@
       </li>
     </ol>
     </div>
+  </div>
+</section>
+
+<section class="section band" id="coordination" aria-labelledby="coordination-title">
+  <div class="wrap stack">
+    <h2 id="coordination-title">See how related work connects</h2>
+    <p class="body-l">Explore messages, held edits and rereads from LangSpan’s own agents. This interactive view follows the retained event log.</p>
+  <figure class="live" id="edit-coordination" data-hero-loop>
+    <div class="live-band">
+    <div class="live-frame" data-ui data-slot="hero" data-kind="product">
+      <div class="live-bar">
+        <code class="live-repo-name">Langspan/LangSpan.dev</code>
+        <span class="live-agents"><i aria-hidden="true"></i>3 agents</span>
+      </div>
+      <div class="live-tools" role="group" aria-label="Camera" data-camera hidden>
+        <button type="button" class="live-pause" data-hero-play>Pause</button><button type="button" aria-label="Zoom in" data-cam="in">+</button><button type="button" aria-label="Zoom out" data-cam="out">−</button><button type="button" aria-label="Fit all work" data-cam="fit">Fit</button><button type="button" aria-label="Follow the newest work" aria-pressed="true" data-cam="follow"><span class="wide-only">Follow newest</span><span class="narrow-only">Follow</span></button>
+      </div>
+      <div class="live-main">
+        <div class="live-canvas" data-canvas tabindex="0" role="group" aria-label="Agent activity. Arrow keys pan, plus and minus zoom, 0 fits all work, L follows the newest work.">
+          <div class="live-status"><strong data-status-agents>3 agents</strong> working · <span data-status-held>1 write</span> held in the last 10 min</div>
+          <div class="live-world" data-world>
+            <svg class="wires" aria-hidden="true" data-wires></svg>
+            <ol class="cards" aria-label="Work in the recording, oldest first" data-cards></ol>
+            <div class="wire-labels" data-wire-labels></div>
+          </div>
+          <!-- BEGIN HERO STATIC -->
+          <div class="live-static" data-static aria-hidden="true"><ol class="cards"><li class="card edit lane-b" style="left:877px;top:210px"><span class="card-hit"><span class="verb">Edited</span><code class="path">src/<wbr>hook.rs</code><span class="sub">13 edits</span></span></li><li class="card held lane-a" style="left:910px;top:56px"><span class="card-hit"><span class="who">LangSpan</span><span class="verb">Write held</span><code class="path">tests/<wbr>break_alerts.rs</code><span class="sub">changed since this agent read it</span></span></li></ol></div>          <!-- END HERO STATIC -->
+          <div class="gutter" data-gutter>
+            <!-- BEGIN HERO LANES -->
+            <button type="button" class="lane-name lane-a" data-lane="0" data-detail-open="lane:0" aria-haspopup="dialog" aria-expanded="false" style="--y:0px"><span class="full"><span class="lane-kind">Agent</span> <span class="lane-task">#29 renames</span></span><span class="short">#29</span></button>
+            <button type="button" class="lane-name lane-b" data-lane="1" data-detail-open="lane:1" aria-haspopup="dialog" aria-expanded="false" style="--y:154px"><span class="full"><span class="lane-kind">Agent</span> <span class="lane-task">#28 signature alerts</span></span><span class="short">#28</span></button>
+            <button type="button" class="lane-name lane-c" data-lane="2" data-detail-open="lane:2" aria-haspopup="dialog" aria-expanded="false" style="--y:308px"><span class="full"><span class="lane-kind">Agent</span> <span class="lane-task">worktree signatures</span></span><span class="short">Worktree</span></button>            <!-- END HERO LANES -->
+          </div>
+          <div class="pop" role="dialog" aria-label="Details" data-pop hidden><button type="button" class="pop-close" data-pop-close aria-label="Close details">×</button><div data-pop-body></div></div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </figure>
   </div>
 </section>
 
@@ -349,6 +373,7 @@
     <div>
       <h2 id="field-notes-title">We built LangSpan with LangSpan, and measured our own release path.</h2>
       <p class="body-l">Over eight days and 53 GitHub releases, we followed agent changes from local checks to published source. Some trails broke. Half the releases we traced were published before a passing check on that exact revision. The report keeps all of it.</p>
+      <p class="body-m">This study covers November 25 through December 2. See the <a href="product-update.html">newer terminal workflow and native-agent evidence</a>.</p>
       <p class="body-m">The median wait from merge to publication also fell from 172 to 80 minutes, while we changed release automation and batching. That is an observation, not proof that LangSpan caused it.</p>
       <a class="btn secondary" href="case-study.html">Read the case study</a>
     </div>
@@ -366,13 +391,14 @@
 <section class="section band" id="verified" aria-labelledby="hosts-title">
   <div class="wrap split">
     <div class="stack">
-      <h2 id="hosts-title">Supported agents</h2>
+      <h2 id="hosts-title">Start Claude Code and Codex together</h2>
+      <p class="body-l">The swarm launcher opens Claude Code and Codex in tmux panes. The hook integrations below also coordinate sessions you start yourself.</p>
       <table class="hosts">
         <caption class="sr-only">How well LangSpan is tested with each agent, and how each one connects</caption>
         <thead><tr><th scope="col">Agent</th><th scope="col">What the agent can do</th><th scope="col">Setup</th></tr></thead>
         <tbody>
           <tr><th scope="row">Claude Code</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-rework/README.md">Retry stale edits</a></td><td>Setup adds the hooks.</td></tr>
-          <tr><th scope="row">Codex</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/codex-real-host/README.md#results">Commit own edits</a></td><td>Setup adds the hooks. Approve them in <code>/hooks</code>.</td></tr>
+          <tr><th scope="row">Codex</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/codex-real-host/README.md#results">Commit own edits</a></td><td>Enable <code>features.hooks</code>, then review the LangSpan hooks in <code>/hooks</code>.</td></tr>
           <tr><th scope="row">Antigravity CLI</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/antigravity-whole-file-write/README.md">Stale overwrite</a></td><td><code>langspan setup --hosts antigravity</code></td></tr>
           <tr><th scope="row">Cursor CLI</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/cursor-12-refusal/README.md">Retry held edits</a></td><td>Trust the workspace. Setup adds hooks and MCP.</td></tr>
           <tr><th scope="row">Other agents</th><td>Read workspace status</td><td>Connect through MCP.</td></tr>
@@ -395,7 +421,7 @@
     <h2 id="start-title">Install on macOS or Linux</h2>
     <div class="split">
       <div class="stack">
-        <p class="body-l">Choose an installer, then run <code>langspan setup</code> in your repository. You can review the hook and MCP configuration before applying it.</p>
+        <p class="body-l">Install LangSpan and Claude Code or Codex. A swarm also needs Git and tmux 3.2 or later. In your repository, review the setup changes, run the checks, then open the terminal interface.</p>
         <p><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/install.md">Installation guide</a></p>
       </div>
       <div class="install-col">
@@ -404,7 +430,7 @@
         <div><dt>npm</dt><dd class="cmd"><code id="install-npm">npm install -g langspan</code><button type="button" data-copy="install-npm" hidden>Copy</button></dd></div>
         <div><dt>Install script</dt><dd class="cmd"><code id="install-step">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="install-step" hidden>Copy</button></dd></div>
         <div><dt>Manual install</dt><dd><a href="https://github.com/Langspan/LangSpan.dev/releases/latest">Archives and checksums</a></dd></div>
-        <div><dt>Next</dt><dd class="cmd"><code id="setup-command">langspan setup</code><button type="button" data-copy="setup-command" hidden>Copy</button></dd><dd class="cmd"><code id="live-command">langspan live</code><button type="button" data-copy="live-command" hidden>Copy</button></dd></div>
+        <div><dt>Next</dt><dd class="cmd"><code id="setup-command">langspan setup --interactive</code><button type="button" data-copy="setup-command" hidden>Copy</button></dd><dd class="cmd"><code id="doctor-command">langspan doctor</code><button type="button" data-copy="doctor-command" hidden>Copy</button></dd><dd class="cmd"><code id="live-command">langspan</code><button type="button" data-copy="live-command" hidden>Copy</button></dd></div>
       </dl>
       </div>
     </div>
@@ -422,7 +448,7 @@
       <details><summary><h3>Does LangSpan send my code anywhere?</h3></summary><p>No. LangSpan keeps its records on your computer. If you turn on sharing, it posts a short status to your Git remote: which agents are working, on which branches and files. Your agents still send code to their AI providers, as they do today.</p></details>
       <details><summary><h3>Does this work with Claude Code and its subagents?</h3></summary><p>Yes. When Claude delegates, LangSpan tracks which files each subagent reads and edits. If one tries to overwrite a change its sibling just made, LangSpan can ask it to reread the file. Their edits belong to the parent session when it commits. See <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.38.0/docs/adr/0026-commit-guard-and-commit-mine.md">how LangSpan attributes commits</a>.</p></details>
       <details><summary><h3>Which languages does LangSpan read for changed functions?</h3></summary><p>Rust, Python, TypeScript, JavaScript, Go, Java, C#, C, Ruby, PHP, C++, Kotlin and Swift. LangSpan matches function names, not their full meaning, so treat each notice as a heads-up.</p></details>
-      <details><summary><h3>What does LangSpan cost?</h3></summary><p>Nothing. LangSpan is open source under the Apache-2.0 license. There’s no account and no hosted service.</p></details>
+      <details><summary><h3>What does LangSpan cost?</h3></summary><p>The current LangSpan core is open source under Apache-2.0. No LangSpan account is required. Your coding agents use their own accounts and provider billing.</p></details>
     </div>
   </div>
 </section>
@@ -432,8 +458,9 @@
     <div class="split">
     <div class="close-call">
       <h2 id="close-title">Turn your agents’ work into working software.</h2>
-      <p class="body-l">Start with two agents on one feature. Watch their edits, test their combined work, and see what is ready to land.</p>
+      <p class="body-l">Start with a lead and one other agent on a small task. Review their work, run your checks, and see what is ready to land.</p>
       <div class="cta-row"><a class="btn" href="#start">Get started</a><a class="btn secondary" href="https://github.com/Langspan/LangSpan.dev">View on GitHub</a></div>
+      <p class="body-s">If LangSpan would be useful in your workflow, star the repository to find it later. For help, use <a href="https://github.com/Langspan/LangSpan.dev/discussions">GitHub Discussions</a>.</p>
     </div>
     <picture class="dash-shot close-shot" data-slot="close-live" data-kind="product">
       <img src="assets/product/live-lanes-held.webp" width="1280" height="640" loading="lazy" decoding="async" alt="LangSpan Live from a real run of two Claude Code sessions in one checkout: one session's lane reads Read, Write held because src/retry.rs changed since it read it, Read again, and Saved after re-reading.">

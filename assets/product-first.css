@@ -702,3 +702,29 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .notice-chart .k1-g,.notice-chart .k1-lead,.notice-chart .fl-title{font-size:20px}
 #proof .k1-table tr{border-bottom:1px solid var(--night-line)}
 #proof .k1-table td{font-variant-numeric:tabular-nums}
+
+/* The terminal entry uses an unchanged capture. Narrow screens show the
+   inspector at readable size; the full image remains one link away. */
+.terminal-entry{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:28px;align-items:start}
+.terminal-preview{min-width:0}
+.terminal-image-link{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--term-line);background:var(--term-bg)}
+.terminal-window{height:320px;overflow:hidden}
+.terminal-window img{width:100%;max-width:none;height:auto}
+.terminal-preview figcaption{font-size:12px;line-height:1.5;color:var(--slate);margin-top:8px}
+.terminal-preview figcaption a{display:inline-flex;align-items:center;min-height:32px}
+.terminal-steps{display:flex;flex-direction:column;gap:16px;padding-top:4px}
+.terminal-steps h2{font-size:26px;line-height:1.15;max-width:20ch}
+.terminal-steps ol{padding-left:20px;display:grid;gap:14px;color:var(--slate);font-size:15px}
+.terminal-steps strong{color:var(--ink)}
+.terminal-steps kbd{font:600 13px var(--mono);border:1px solid var(--line);padding:1px 4px;border-radius:3px}
+#coordination .live-canvas{height:448px;--row-top:56px;--row-h:142px}
+#coordination .live-band{padding:16px 16px 0}
+@media (min-width:1024px) and (min-height:860px){.hero .terminal-entry{margin-top:8px}.terminal-window{height:370px}}
+@media (max-width:900px){.terminal-entry{grid-template-columns:minmax(0,1fr)}.terminal-window{height:300px}.terminal-steps h2{max-width:none}.terminal-steps ol{gap:12px}.terminal-preview figcaption a{min-height:44px}}
+@media (max-width:600px){.terminal-window{height:270px}.terminal-window img{width:900px;transform:translateX(-550px)}.terminal-steps h2{font-size:24px}#coordination .live-canvas{height:640px;--row-top:48px;--row-h:200px}}
+
+@media (max-width:1023px){.terminal-entry{grid-template-columns:minmax(0,1fr)}.terminal-image-link{max-width:350px;margin-inline:auto}.terminal-window{height:270px}.terminal-window img{width:900px;transform:translateX(-550px)}}
+.qualification-table td::before{font-weight:600}
+@media (max-width:560px){.qualification-table td:nth-child(2)::before{content:"What ran: "}.qualification-table td:nth-child(3)::before{content:"Boundary: "}}
+
+@media (max-width:759px){#coordination .live-canvas{height:640px;--row-top:48px;--row-h:200px}}
