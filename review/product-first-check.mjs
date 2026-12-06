@@ -56,6 +56,7 @@ function checkFixture(){
 
 export async function checkProductFirst(browser,base,out,axe){
  checkFixture();
+ await checkPauseResume(browser,base);
  const finalStatus=timing.status.filter(s=>s.at<=timing.final_s).pop();
  for(const width of [1440,1280,768,390,358]){
   for(const colorScheme of ['light','dark']){
@@ -204,7 +205,6 @@ export async function checkProductFirst(browser,base,out,axe){
   }
  }
  await checkMotion(browser,base);
- await checkPauseResume(browser,base);
  await checkOnboardingAutoplay(browser,base);
  const nojs=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false});
  await nojs.goto(base+'/',{waitUntil:'domcontentloaded'});
@@ -364,7 +364,14 @@ async function checkPauseResume(browser,base){
   assert.equal(offscreen.running,false,'the coordination replay has no frame scheduled while offscreen');
   await p.clock.runFor(3000);
   assert.equal((await clock()).elapsed,offscreen.elapsed,'the coordination replay clock stays fixed while offscreen');
-  await p.locator('[data-hero-loop]').scrollIntoViewIfNeeded();await p.clock.runFor(3000);
+  await p.locator('[data-hero-loop]').scrollIntoViewIfNeeded();
+  // IntersectionObserver delivery follows browser layout, not the mocked clock.
+  try { await p.waitForFunction(()=>window.LangSpanHero.clock().visible,null,{timeout:5000}); }
+  catch(error){
+   console.error('Replay visibility after scroll',await p.evaluate(()=>({width:innerWidth,height:innerHeight,scrollY,rect:document.querySelector('[data-hero-loop]').getBoundingClientRect().toJSON(),clock:window.LangSpanHero.clock()})));
+   throw error;
+  }
+  await p.clock.runFor(3000);
   const onscreen=await clock();
   assert.equal(onscreen.visible,true,'the coordination replay is visible after scrolling');
   assert.equal(onscreen.playing,true,'plays when visible and untouched');

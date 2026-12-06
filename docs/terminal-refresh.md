@@ -77,3 +77,16 @@ site still require verification.
 
 - [Visual review](https://github.com/Langspan/langspan.github.io/actions/runs/47687861539)
 - [Launch review](https://github.com/Langspan/langspan.github.io/actions/runs/47687861437)
+
+The second launch review on `fde8435` passed the offscreen clock assertions,
+then failed because the native visibility observer had not reported the
+scrolled replay as visible. Advancing virtual time does not establish browser
+layout completion. The test now waits for the visibility condition with a
+five-second deadline, retains all frame and elapsed-time assertions, and
+prints viewport, scroll, rectangle and clock evidence if the condition fails.
+This check runs before the longer page checks to make any remaining failure
+actionable sooner. A local reproduction could not launch: the available
+Chromium launcher points to a missing executable. No local browser success
+is claimed.
+
+- [Second launch review](https://github.com/Langspan/langspan.github.io/actions/runs/47688927663)
