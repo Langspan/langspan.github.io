@@ -835,23 +835,3 @@ On shorter laptop windows the hero grows to fit its timeline. At 1280 × 720
 users can scroll to all of the activity cards. At 1440 × 1100 the hero
 still fits one screen. The browser check now verifies that the timeline
 fits within the hero and starts its drag from visible status text.
-
-
-## Terminal workflow refresh — 6 December 2026
-
-The homepage now leads with the terminal interface and the released Claude
-Code/Codex swarm workflow. The unchanged historical coordination graph moves
-to its own section; its event fixture, clock, controls and provenance remain
-intact. The former release-batch hero receipt moves out of the acquisition
-path; the same source-backed batches remain in the delivery example.
-
-The quickstart now covers reviewed setup, doctor, a two-agent task, permission
-focus, detach/return and stop. The product update distinguishes native-agent
-qualification from stand-in fixtures and keeps the failed repair evaluations
-and token-cost counterexample visible. The frozen delivery studies are unchanged.
-
-[Acceptance, media provenance and verification](terminal-refresh.md) records
-the revision’s review. The still uses simulated agent events in a real
-development-build terminal interface. It does not depict a completed native
-agent task or imply a current-release recording. No new runtime dependency,
-tracking, signup or motion was added.

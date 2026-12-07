@@ -15,7 +15,7 @@ import {readFileSync,readdirSync,statSync} from 'node:fs';
 import {join} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
-const pages=['index.html','product-update.html','technical.html','walkthrough.html','404.html','protocol.html'];
+const pages=['index.html','technical.html','walkthrough.html','404.html','protocol.html'];
 const failures=[];
 const fail=m=>failures.push(m);
 const ids={};
@@ -50,7 +50,7 @@ for(const md of markdown)for(const [,path,id] of read(md).matchAll(/https:\/\/la
   if(!pages.includes(target))fail(`${md}: langspan.dev/${path||''}#${id} points to a page that does not exist`);
   else if(!resolves(target,id))fail(`${md}: langspan.dev/${path||''}#${id} has no such id`);
 }
-for(const p of ['index.html','product-update.html','technical.html','protocol.html']){
+for(const p of ['index.html','technical.html','protocol.html']){
   const html=read(p),meta=n=>html.match(new RegExp(`<meta (?:property|name)="${n}" content="([^"]*)"`))?.[1];
   const og=meta('og:image'),tw=meta('twitter:image');
   if(!og||og!==tw){fail(`${p}: og:image and twitter:image must name the same card`);continue;}

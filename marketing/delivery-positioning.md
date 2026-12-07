@@ -27,7 +27,7 @@ The former “Your agents. On the same page.” remains a memorable historical p
 
 | Common alternative | What it handles | LangSpan's relevant addition | Boundary |
 | --- | --- | --- | --- |
-| More coding agents | Produces changes faster | Coordinates related work and checks combined output | Starts Claude Code and Codex in tmux panes; the lead agent plans and delegates |
+| More coding agents | Produces changes faster | Coordinates related work and checks combined output | Does not start or orchestrate agents |
 | Worktrees | Isolates edits | Shares relevant activity and interface notices across supported sessions | Does not guarantee semantic compatibility |
 | Shared checkout | Makes work immediately visible in files | Adds session attribution, supported stale-write protection, contextual notices and landing checks | In one 10-agent task family it did **not** outperform the plain checkout |
 | Git + CI | Versions and validates committed code | Pre-commit coordination and exact integration-tree checking before landing | Complements, does not replace, Git reviews/CI |
@@ -54,20 +54,3 @@ Describe the CI deterioration in the first case study. The more credible story i
 Pre-register individual work units, task difficulty and acceptance tests. **Verified delivery yield** is the share of started work units that pass their oracle and are actually included in a verified release. Monitor p50/p90 task-to-release time, repair/relay effort, release and production stability, and total human + token + CI cost alongside it. Never substitute releases or PR count for verified units.
 
 Compare plain shared checkout, worktrees and LangSpan on matched task families with the same models, agents and release automation. Follow with an opt-in 3–5 team external study. Avoid claiming an ROI until a matched, externally reviewable measurement supports it.
-
-
-## Terminal entry point
-
-The released terminal launcher makes the developer pitch more concrete:
-“Start Claude Code and Codex together. Give a lead the task. Keep the work
-attributable and check the combined changes before landing.”
-
-Keep “the shipping layer for AI coding agents” as the category. The TUI is
-how a developer first uses that layer, not evidence of faster customer delivery.
-The native swarm captures are qualification runs with small samples and
-version-specific limits. See the [product update](https://langspan.dev/product-update.html).
-
-Test three messages in relevant channels: starting and supervising a swarm,
-protecting work in a shared checkout, and checking the integrated result.
-Compare relevant visits and voluntary successful trials. Stars indicate
-interest; they do not establish installation, retained use or a causal win.
