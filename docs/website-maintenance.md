@@ -96,6 +96,14 @@ sources, `demo-src/` and agent instructions stay in the repository and are not
 served. A new public file outside `assets/` must be added to that script.
 Run `sh tools/assemble-site.sh` to check the allowlist and the page's local
 references before opening a pull request.
+It first runs `review/web-rules-check.mjs`, which holds the HTML and CSS to
+LangSpan's interaction rules: zoom is never disabled; every animation and
+transition sits inside `@media (prefers-reduced-motion: no-preference)`; nothing
+eases in (enter and exit on `cubic-bezier(0.23, 1, 0.32, 1)`); no
+`transition: all`; and every `:hover` rule sits inside `@media (hover: hover)`.
+`review/motion-static-check.mjs`, part of `review/site-check.mjs`, opens each
+page with `?motion=static` and fails if anything still moves or any text stays
+invisible.
 
 Serve the repository root for a preview, for example:
 
