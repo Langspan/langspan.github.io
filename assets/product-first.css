@@ -42,7 +42,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--s
 h1,h2,h3,p,figure,pre,ul,ol,dl,dd{margin:0}
 h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
 p{text-wrap:pretty}
-a{color:var(--accent)}a:hover{color:var(--ink)}
+a{color:var(--accent)}@media (hover:hover){a:hover{color:var(--ink)}}
 code,pre{font-family:var(--mono);font-size:.92em}
 button{font:inherit;cursor:pointer;color:inherit}
 a:focus-visible,button:focus-visible,summary:focus-visible,pre:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -62,9 +62,9 @@ header.nav{position:absolute;top:0;left:0;right:0;z-index:10;height:var(--nav-h)
 .brand{flex:none}.brand img{width:144px}
 .nav-links{display:flex;gap:24px;font-size:14px;font-weight:500}
 .nav-links a{color:var(--slate);text-decoration:none;white-space:nowrap}
-.nav-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media (hover:hover){.nav-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}}
 .version{margin-left:auto;font-size:13px;color:var(--muted);text-decoration:none}
-.version:hover{color:var(--ink);text-decoration:underline}
+@media (hover:hover){.version:hover{color:var(--ink);text-decoration:underline}}
 .narrow-only{display:none}
 .mobile-nav{display:none;position:relative}
 .mobile-nav>summary{list-style:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);font-size:14px;cursor:pointer}
@@ -73,21 +73,21 @@ header.nav{position:absolute;top:0;left:0;right:0;z-index:10;height:var(--nav-h)
 .mobile-nav nav a{display:flex;align-items:center;min-height:44px;padding:8px 12px;font-size:14px;color:var(--ink);text-decoration:none}
 
 /* Buttons, commands and tags */
-.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border:1px solid var(--btn-bg);background:var(--btn-bg);color:var(--btn-fg);border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background 150ms var(--ease-in)}
-.btn:hover{background:var(--btn-hover);color:var(--btn-fg)}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border:1px solid var(--btn-bg);background:var(--btn-bg);color:var(--btn-fg);border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}@media (prefers-reduced-motion:no-preference){.btn{transition:background 150ms var(--ease-in)}}
+@media (hover:hover){.btn:hover{background:var(--btn-hover);color:var(--btn-fg)}}
 .btn:active{transform:translateY(1px)}
 button:disabled,.btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
 .btn.secondary{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn.secondary:hover{background:var(--hover);color:var(--ink)}
+@media (hover:hover){.btn.secondary:hover{background:var(--hover);color:var(--ink)}}
 .btn.light{background:var(--night-text);color:var(--term-bg);border-color:var(--night-text)}
 .cmd{display:flex;align-items:center;gap:12px;min-width:0;padding:12px 12px 12px 16px;border-radius:10px;background:var(--term-bg);color:var(--term-text);border:1px solid var(--term-bg);text-align:left}
 @media (prefers-color-scheme:dark){.cmd{background:var(--term-2);border-color:var(--term-line)}}
 .cmd code{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}
 .cmd button{flex:none;font-size:13px;font-weight:600;min-height:44px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--term-text);text-decoration:underline;text-underline-offset:4px}
-.cmd button:hover{color:var(--term-muted)}
+@media (hover:hover){.cmd button:hover{color:var(--term-muted)}}
 .cmd button:active{color:var(--term-muted)}
 .tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;border:1px solid transparent;font-size:12px;font-weight:600;line-height:1.3;text-decoration:none}
-a.tag:hover{border-color:currentColor}
+@media (hover:hover){a.tag:hover{border-color:currentColor}}
 .tag-rec{background:var(--rec-bg);color:var(--rec-fg)}
 .tag-now{background:var(--now-bg);color:var(--now-fg)}
 .tag-next{background:var(--next-bg);color:var(--next-fg)}
@@ -132,8 +132,8 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 .cta-line{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .install-switch{display:flex;align-items:center;gap:12px;min-width:0}
 .install-tabs{flex:none;display:flex;padding:4px;gap:4px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}
-.install-tabs button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:transparent;color:var(--slate);font-size:14px;font-weight:600;transition:background 150ms var(--ease-in)}
-.install-tabs button:hover{background:var(--hover);color:var(--ink)}
+.install-tabs button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:transparent;color:var(--slate);font-size:14px;font-weight:600}@media (prefers-reduced-motion:no-preference){.install-tabs button{transition:background 150ms var(--ease-in)}}
+@media (hover:hover){.install-tabs button:hover{background:var(--hover);color:var(--ink)}}
 .install-tabs button:active{transform:translateY(1px)}
 .install-tabs button[aria-selected=true]{background:var(--btn-bg);color:var(--btn-fg)}
 .install-panes{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
@@ -161,7 +161,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .live-agents i{width:8px;height:8px;border-radius:50%;background:var(--rec-fg)}
 .live-tools{position:absolute;right:16px;top:48px;z-index:3;display:flex;flex-wrap:wrap;gap:8px}
 .live-tools button{white-space:nowrap;font-size:15px;font-weight:600;min-width:44px;height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink)}
-.live-tools button:hover{background:var(--hover)}
+@media (hover:hover){.live-tools button:hover{background:var(--hover)}}
 .live-tools .live-pause{min-width:60px}
 .live-tools button[aria-pressed=true]{background:var(--pill);color:var(--ink);border-color:var(--ink)}
 .live-main{position:relative}
@@ -268,7 +268,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 /* Details popover: small, light, anchored to what was clicked, inside the canvas. */
 .pop{position:absolute;z-index:5;width:min(300px,calc(100% - 16px));overflow:auto;background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px var(--shadow-pop);padding:12px 12px 12px;font-size:13px;line-height:1.4}
 .pop-close{position:absolute;right:4px;top:4px;width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:18px;line-height:1}
-.pop-close:hover{background:var(--hover);color:var(--ink)}
+@media (hover:hover){.pop-close:hover{background:var(--hover);color:var(--ink)}}
 .pop-kind{font-weight:600;padding-right:32px;margin-bottom:8px}
 .pop dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
 .pop dt{color:var(--muted);font-size:12px;padding-top:1px}
@@ -390,13 +390,13 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 /* Each step keeps its own layer, so a seek draws the same pixels whatever played before. */
 .js-replay [data-step]{will-change:opacity,transform}
 .replay-toggle{align-self:flex-end;margin-top:8px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--slate);font-family:inherit;font-weight:600;font-size:13px;line-height:1;cursor:pointer}
-.replay-toggle:hover{background:var(--hover);color:var(--ink)}
+@media (hover:hover){.replay-toggle:hover{background:var(--hover);color:var(--ink)}}
 /* the glyph */
 .replay-toggle svg{fill:currentColor}
 .setup .replay-group{display:inline-flex;vertical-align:middle;margin:0 0 0 16px}
 .scene-cap .replay-toggle{align-self:flex-start;margin-top:4px}
 .term .replay-toggle{border-color:var(--term-line);color:var(--term-muted)}
-.term .replay-toggle:hover{background:var(--term-2);color:var(--term-text)}
+@media (hover:hover){.term .replay-toggle:hover{background:var(--term-2);color:var(--term-text)}}
 .dash-shot{display:block;position:relative}
 .dash-shot img{display:block;height:auto}
 .dash-steps{display:grid}
@@ -508,7 +508,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .install-list .cmd{padding:4px 4px 4px 12px}
 @media (max-width:600px){.install-list>div{grid-template-columns:minmax(0,1fr);gap:4px}.install-list dt{grid-row:auto;padding-top:0}.install-list dd{grid-column:1}}
 .install-list dd>a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--term-text);text-underline-offset:4px}
-.install-list dd>a:hover{color:var(--term-muted)}
+@media (hover:hover){.install-list dd>a:hover{color:var(--term-muted)}}
 /* The demo's own output, as the command prints it */
 /* A first-run recording visitors can play, seek or read at their own pace. */
 .ship-receipt{font-size:14px;line-height:1.5;color:var(--slate)}
@@ -542,7 +542,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .faq details:last-child{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:8px 0;cursor:pointer}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--chev) center/24px no-repeat;mask:var(--chev) center/24px no-repeat;transition:transform 150ms var(--ease-in)}
+.faq summary::after{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--chev) center/24px no-repeat;mask:var(--chev) center/24px no-repeat}@media (prefers-reduced-motion:no-preference){.faq summary::after{transition:transform 150ms var(--ease-in)}}
 .faq details[open] summary::after{transform:rotate(180deg)}
 .faq{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
 .faq details:not([open])>:not(summary){display:none}
@@ -667,7 +667,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 }
 /* Evidence links on the dark proof surface must reach WCAG AA contrast. */
 .night .k1-limits a{color:var(--night-coral);text-underline-offset:3px}
-.night .k1-limits a:hover{color:var(--night-text)}
+@media (hover:hover){.night .k1-limits a:hover{color:var(--night-text)}}
 /* Phone links outside prose have a full touch target. */
 @media (max-width:760px){
   a.golink,.scene-src a,.setup-links a,.story-links a,.hosts td a{

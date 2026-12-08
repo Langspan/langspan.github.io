@@ -9,7 +9,7 @@
 .chip-rec::before{border-radius:50%;background:currentColor}
 .chip-sim::before{border-radius:50%;border:1.5px solid currentColor}
 .chip-ill::before{border:1.5px solid currentColor;transform:rotate(45deg) scale(.85)}
-a.chip:hover{border-color:currentColor}
+@media (hover:hover){a.chip:hover{border-color:currentColor}}
 a.chip:focus-visible{outline:3px solid var(--chip-focus,var(--accent,var(--chip-base-focus)));outline-offset:3px}
 /* On the dark product panels, which are dark in both themes. */
 .on-panel,.demo,.scale-stage{--chip-fg:var(--chip-base-panel-fg);--chip-line:var(--chip-base-panel-line);--chip-focus:var(--chip-base-panel-focus)}
