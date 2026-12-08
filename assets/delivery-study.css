@@ -66,7 +66,7 @@
 @media (hover:hover){.case-console-bottom button:hover{border-color:var(--night-coral)}}
 /* JS only dims unrevealed milestones while the 3.6s, one-shot reconstruction plays. */
 .case-console[data-playing=true] [data-receipt-event][data-lit=false]{opacity:.35}
-@media (prefers-reduced-motion:no-preference){.case-console [data-receipt-event]{transition:opacity 280ms var(--ease-in)}}
+@media (prefers-reduced-motion:no-preference){.case-console [data-receipt-event]{transition:opacity 280ms var(--ease-out)}}
 .case-console[data-playing=true] [data-receipt-event][data-lit=true]::before{background:var(--night-coral)}
 .case-section{padding:clamp(76px,8vw,130px) 0}
 .case-section-heading{max-width:850px}
