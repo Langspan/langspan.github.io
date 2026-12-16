@@ -3,6 +3,8 @@
 # repository (docs, review scripts, marketing sources, demo sources, agent
 # instructions) stays in Git and is never published on langspan.dev.
 set -eu
+# The zoom, motion, easing, transition and hover rules (review/web-rules-check.mjs).
+node review/web-rules-check.mjs
 out=${1:-_site}
 rm -rf "$out"
 mkdir -p "$out"

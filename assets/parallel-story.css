@@ -27,7 +27,7 @@
 .scale-group-title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 8px;margin:0 0 9px;line-height:1.4;font-size:13px;font-weight:650;color:var(--story-text)}
 .scale-group-title>span+span{font-weight:400;font-size:11px;color:var(--story-muted)}
 .scale-agents{display:grid;grid-template-columns:repeat(var(--scale-cols),minmax(0,1fr));gap:6px}
-.scale-agent{min-width:0;min-height:71px;display:flex;flex-direction:column;gap:4px;padding:9px 7px 7px;border:1px solid var(--story-edge);border-radius:5px;background:var(--story-panel);transition:border-color 150ms var(--story-ease);overflow:hidden}
+.scale-agent{min-width:0;min-height:71px;display:flex;flex-direction:column;gap:4px;padding:9px 7px 7px;border:1px solid var(--story-edge);border-radius:5px;background:var(--story-panel);overflow:hidden}@media (prefers-reduced-motion:no-preference){.scale-agent{transition:border-color 150ms var(--story-ease)}}
 .scale-agent-top{display:flex;align-items:center;justify-content:space-between;gap:4px;font:11px/1.4 var(--mono);color:var(--story-muted)}
 .scale-agent-mark{width:5px;height:5px;border-radius:50%;background:#98968b;flex:none}
 .scale-task{font-size:11px;color:var(--story-text);font-weight:600;white-space:nowrap}
@@ -102,12 +102,12 @@
 .sem-disclosure{border-top:1px solid var(--story-edge);margin-top:20px;padding-top:16px;display:flex;align-items:start;flex-wrap:wrap;gap:10px 22px}
 .sem-disclosure p{font-size:12px;line-height:1.6;color:var(--story-muted);flex:1 1 360px}
 .sem-disclosure .text-link{color:var(--story-text);font-size:12px}
-.sem-disclosure .text-link:hover{color:var(--story-accent)}
+@media (hover:hover){.sem-disclosure .text-link:hover{color:var(--story-accent)}}
 .semantic-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:42px;align-items:end;padding-top:30px}
 .semantic-bottom h3{font-size:clamp(24px,3vw,36px);line-height:1.13;letter-spacing:-.03em;color:var(--story-text)}
 .semantic-bottom p{color:var(--story-muted);font-size:15px;line-height:1.65}
-.sem-beat[data-enter=true] .sem-result,.sem-beat[data-enter=true] .sem-notice{animation:sem-enter 270ms var(--story-ease) both}
-.sem-beat[data-enter=true] .sem-join path{animation:sem-line 620ms var(--story-ease) both}
+@media (prefers-reduced-motion:no-preference){.sem-beat[data-enter=true] .sem-result,.sem-beat[data-enter=true] .sem-notice{animation:sem-enter 270ms var(--story-ease) both}}
+@media (prefers-reduced-motion:no-preference){.sem-beat[data-enter=true] .sem-join path{animation:sem-line 620ms var(--story-ease) both}}
 @keyframes sem-enter{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
 @keyframes sem-line{from{stroke-dasharray:1000;stroke-dashoffset:1000;opacity:.35}to{stroke-dasharray:1000;stroke-dashoffset:0;opacity:1}}
 .research-section{padding-block:76px 65px}.research-section .section-heading{margin-bottom:26px}.research-section h2{max-width:16ch}
@@ -237,11 +237,11 @@ html[data-motion-paused=true] .semantic-lab *,html[data-motion-paused=true] .sca
 .source-boundary p{font-size:14px;line-height:1.65;color:var(--muted)}
 .source-links{display:flex;align-items:start;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
 .source-links .text-link{color:var(--coral-ink);font-size:12px}
-.source-map[data-rehearsed=true] .source-path-active{animation:source-draw 620ms var(--story-ease) both}
+@media (prefers-reduced-motion:no-preference){.source-map[data-rehearsed=true] .source-path-active{animation:source-draw 620ms var(--story-ease) both}}
 .source-map[data-rehearsed=true] .source-path-peer{animation-delay:120ms}
-.source-map[data-rehearsed=true] .source-index-node{animation:source-result 300ms 620ms var(--story-ease) both}
-.source-map[data-rehearsed=true] .source-down .source-path-active{animation-delay:800ms;animation-duration:360ms}
-.source-map[data-rehearsed=true] .source-advisory{animation:source-result 300ms 1120ms var(--story-ease) both}
+@media (prefers-reduced-motion:no-preference){.source-map[data-rehearsed=true] .source-index-node{animation:source-result 300ms 620ms var(--story-ease) both}}
+.source-map[data-rehearsed=true] .source-down .source-path-active{animation-delay:800ms}@media (prefers-reduced-motion:no-preference){.source-map[data-rehearsed=true] .source-down .source-path-active{animation-duration:360ms}}
+@media (prefers-reduced-motion:no-preference){.source-map[data-rehearsed=true] .source-advisory{animation:source-result 300ms 1120ms var(--story-ease) both}}
 @keyframes source-draw{from{stroke-dashoffset:1;opacity:.45}to{stroke-dashoffset:0;opacity:1}}
 @keyframes source-result{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
 html[data-motion-paused=true] .source-map *{animation:none!important}
