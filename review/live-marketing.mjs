@@ -8,9 +8,9 @@ const origin='https://langspan.dev';
 const manifest=JSON.parse(readFileSync('marketing/published-assets.json','utf8'));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 let html='';
-for(let i=0;i<30;i++){try{const r=await fetch(origin+'/?verify=marketing-v1',{cache:'no-store'});html=await r.text();if(r.ok&&html.includes('data-hero-loop')&&html.includes('id="onboarding"')&&html.includes('data-release-version'))break;}catch{}await new Promise(r=>setTimeout(r,3000));}
-assert.ok(html.includes('data-hero-loop')&&html.includes('id="onboarding"')&&html.includes('data-release-version'),'homepage with onboarding film not yet deployed');
-for(const path of ['assets/latest-release.js','assets/product-first.js','assets/product-first.css','assets/evidence/hero-slice.json','assets/evidence/delivery-v0.35.0.json','assets/product/onboarding-poster.webp','assets/product/onboarding.webm','assets/product/onboarding.mp4','assets/product/onboarding.en.vtt','assets/product/langspan-live-v0.2.0.html','technical.html','walkthrough.html']){const r=await fetch(origin+'/'+path,{cache:'no-store'});assert.ok(r.ok,path);assert.equal(hash(Buffer.from(await r.arrayBuffer())),hash(readFileSync(path)),path+' served hash');}
+for(let i=0;i<30;i++){try{const r=await fetch(origin+'/?verify=marketing-v1',{cache:'no-store'});html=await r.text();if(r.ok&&html.includes('data-hero-loop')&&html.includes('assets/product/story.webm')&&html.includes('data-release-version'))break;}catch{}await new Promise(r=>setTimeout(r,3000));}
+assert.ok(html.includes('data-hero-loop')&&html.includes('assets/product/story.webm')&&html.includes('data-release-version'),'homepage with the story recording not yet deployed');
+for(const path of ['assets/latest-release.js','assets/product-first.js','assets/product-first.css','assets/evidence/hero-slice.json','assets/evidence/delivery-v0.35.0.json','assets/product/story.webm','assets/product/story.mp4','assets/product/story-poster.png','assets/product/claude-code-statusline.webm','assets/product/claude-code-statusline.mp4','assets/product/claude-code-statusline-poster.png','technical.html','walkthrough.html']){const r=await fetch(origin+'/'+path,{cache:'no-store'});assert.ok(r.ok,path);assert.equal(hash(Buffer.from(await r.arrayBuffer())),hash(readFileSync(path)),path+' served hash');}
 for(const f of manifest.files){const r=await fetch(origin+'/'+f.path);assert.ok(r.ok,f.path+' HTTP '+r.status);const data=Buffer.from(await r.arrayBuffer());assert.equal(hash(data),f.sha256,f.path+' served hash');}
 const b=await chromium.launch();try{
  const page=await b.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
@@ -25,16 +25,12 @@ const b=await chromium.launch();try{
   assert.equal(release.url,'https://github.com/Langspan/LangSpan.dev/releases/tag/'+release.label);
  }
  console.log('PASS live home page: recorded hero replay, inspector and release version');
- await page.goto(origin+'/technical.html#film',{waitUntil:'domcontentloaded'});
- const film=page.locator('.launch-film');await film.locator('summary').click();const v=film.locator('video');
- assert.ok(await v.isVisible());await v.evaluate(e=>{e.preload='metadata';e.load()});await page.waitForFunction(()=>document.querySelector('.launch-film video').readyState>=1,{},{timeout:20000});
- assert.ok(Math.abs(await v.evaluate(e=>e.duration)-33)<.1);await v.evaluate(async e=>{e.muted=true;await e.play()});await page.waitForFunction(()=>document.querySelector('.launch-film video').currentTime>.1,{},{timeout:15000});await v.evaluate(e=>e.pause());
+ await page.goto(origin+'/technical.html#langspan-live',{waitUntil:'domcontentloaded'});
+ const v=page.locator('#langspan-live video');
+ assert.ok(await v.isVisible());await v.evaluate(async e=>{e.muted=true;await e.play()});await page.waitForFunction(()=>document.querySelector('#langspan-live video').currentTime>.1,{},{timeout:15000});await v.evaluate(e=>e.pause());
  console.log('PASS public site and all committed media hashes; actual video playback');
  await page.goto(origin+'/technical.html',{waitUntil:'domcontentloaded'});
  await page.locator('[data-scale-count="10"]').waitFor();
- await page.locator('#langspan-live iframe').scrollIntoViewIfNeeded();
- const live=page.frameLocator('#langspan-live iframe');await live.locator('#status-text').getByText('Simulated data',{exact:true}).waitFor();
- assert.equal(await live.locator('#kpis li').count(),7);
  assert.equal(await page.locator('[data-release-target]:visible').count(),4);
  await checkAgentEvidence(page,1440);
  await checkArchitecture(page,1440);
@@ -60,9 +56,9 @@ const b=await chromium.launch();try{
  for(const mode of ['light','dark']){
   const p=await b.newPage({viewport:{width:1440,height:900},colorScheme:mode,reducedMotion:'no-preference'});
   await p.goto('https://github.com/Langspan/LangSpan.dev',{waitUntil:'domcontentloaded',timeout:45000});
-  // The README leads with a still of the Live view (docs/assets/dashboard/live/held-write.png, 1280x640),
-  // one PNG for both themes, since the docs rewrite of LangSpan.dev#766.
-  const card=p.locator('article.markdown-body img[alt^="The Live view from a real run"]').first();
+  // The README leads with the terminal recording (docs/assets/recordings/story.gif, 1064x628),
+  // one GIF for both themes, since README v2.
+  const card=p.locator('article.markdown-body img[alt^="LangSpan\'s terminal with four agents"]').first();
   // GitHub re-renders the README after load, which can detach the image the
   // locator first resolved to. Each step re-resolves the locator and retries
   // once if the element went away mid-action.
@@ -71,11 +67,11 @@ const b=await chromium.launch();try{
   await settle(()=>card.scrollIntoViewIfNeeded());
   await settle(()=>card.evaluate(img=>img.decode()));
   const img=await settle(()=>card.evaluate(i=>({complete:i.complete,w:i.naturalWidth,h:i.naturalHeight,src:i.currentSrc})));
-  assert.ok(img.complete,'GitHub-rendered '+mode+' Live view still loaded');
-  assert.match(img.src,/docs\/assets\/dashboard\/live\/held-write\.png/,'GitHub-rendered '+mode+' Live view still source');
-  assert.deepEqual([img.w,img.h],[1280,640],'GitHub-rendered '+mode+' Live view still decoded at its natural size');
-  assert.ok((await settle(()=>card.screenshot())).length>0,'GitHub-rendered '+mode+' Live view still painted');
-  console.log('PASS GitHub '+mode+' README lead image decoded at 1280x640: '+img.src);
+  assert.ok(img.complete,'GitHub-rendered '+mode+' README recording loaded');
+  assert.match(img.src,/docs\/assets\/recordings\/story\.gif/,'GitHub-rendered '+mode+' README recording source');
+  assert.deepEqual([img.w,img.h],[1064,628],'GitHub-rendered '+mode+' README recording decoded at its natural size');
+  assert.ok((await settle(()=>card.screenshot())).length>0,'GitHub-rendered '+mode+' README recording painted');
+  console.log('PASS GitHub '+mode+' README lead recording decoded at 1064x628: '+img.src);
   await p.close();
  }
 }finally{await b.close()}

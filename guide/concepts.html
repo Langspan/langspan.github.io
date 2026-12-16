@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Concepts | LangSpan docs</title>
-  <meta name="description" content="How LangSpan works: architecture, the shared checkout, write coordination, commit --mine, landing and promotion, message delivery, the Value view, the K1 result and the limits.">
+  <meta name="description" content="How LangSpan works: architecture, the shared checkout, write coordination, commit --mine, landing and promotion, message delivery, the terminal view, the K1 result and the limits.">
   <link rel="canonical" href="https://langspan.dev/guide/concepts.html">
   <link rel="icon" href="../assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/inter-5.2.5/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,18 +29,18 @@
 <nav class="guide-nav" aria-label="Documentation"><a href="./">Overview</a><a href="quickstart.html">Quickstart</a><a href="how-to.html">How-to guides</a><a href="concepts.html" aria-current="page">Concepts</a><a href="reference.html">Reference</a></nav>
 <!-- /GUIDE:NAV -->
   <h1>Concepts</h1>
-  <dl class="page-meta"><div><dt>Who this is for</dt><dd>Developers and reviewers who want to know how LangSpan works before they rely on it.</dd></div><div><dt>What it covers</dt><dd>The architecture, the shared checkout, write coordination, commits, landing and promotion, message delivery and the Value view, with what LangSpan's own trials show and the limits of each.</dd></div></dl>
+  <dl class="page-meta"><div><dt>Who this is for</dt><dd>Developers and reviewers who want to know how LangSpan works before they rely on it.</dd></div><div><dt>What it covers</dt><dd>The architecture, the shared checkout, write coordination, commits, landing and promotion, message delivery and the terminal view, with what LangSpan's own trials show and the limits of each.</dd></div></dl>
 <!-- GUIDE:TOC -->
-<nav class="guide-toc" aria-labelledby="toc-title"><h2 id="toc-title" class="guide-toc-title">On this page</h2><ol><li><a href="#architecture">Architecture</a></li><li><a href="#shared-checkout">The shared checkout</a></li><li><a href="#write-coordination">Write coordination</a></li><li><a href="#commit-mine">Commits in a shared checkout</a></li><li><a href="#land-and-promote">Land and promote</a></li><li><a href="#message-delivery">Message delivery</a></li><li><a href="#value-view">The Value view</a></li><li><a href="#evidence">What the K1 result shows</a></li><li><a href="#limits">Limits</a></li></ol></nav>
+<nav class="guide-toc" aria-labelledby="toc-title"><h2 id="toc-title" class="guide-toc-title">On this page</h2><ol><li><a href="#architecture">Architecture</a></li><li><a href="#shared-checkout">The shared checkout</a></li><li><a href="#write-coordination">Write coordination</a></li><li><a href="#commit-mine">Commits in a shared checkout</a></li><li><a href="#land-and-promote">Land and promote</a></li><li><a href="#message-delivery">Message delivery</a></li><li><a href="#terminal-view">The terminal view</a></li><li><a href="#evidence">What the K1 result shows</a></li><li><a href="#limits">Limits</a></li></ol></nav>
 <!-- /GUIDE:TOC -->
 
-<p>LangSpan is the shipping layer for AI coding agents. It lets several agent sessions work in one repository and helps turn their work into one build that is ready for release. Its hypothesis is that relevant information delivered before the next affected decision reduces avoidable rework and manual relay. This page explains the mechanisms behind that and where each one stops. The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/mission.md">mission</a> defines the measures.</p>
+<p>LangSpan puts several coding agents on one feature and gets one working change. It lets several agent sessions work in one repository and helps turn their work into one build that is ready for release. Its hypothesis is that relevant information delivered before the next affected decision reduces avoidable rework and manual relay. This page explains the mechanisms behind that and where each one stops. The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/mission.md">mission</a> defines the measures.</p>
 
 <h2 id="architecture">Architecture</h2>
-<p>Agent hosts run LangSpan's hooks before and after each tool call. Setup supports Claude Code, Codex, Cursor and Antigravity, and the Hermes agent when you name it. The hooks ask one coordinator, <code>langspan daemon</code>, which <code>langspan setup</code> installs as a login service.</p>
-<p>There is one coordinator per <strong>state directory</strong>: the directory that holds the coordinator's SQLite event log, by default <code>~/.local/state/langspan</code>. Every hook, CLI call and MCP client that coordinates one checkout must use the same state directory. The coordinator appends every state change to the event log and derives current state from it. The MCP server, with 48 tools, and the dashboard are other clients of the same coordinator, so every interface calls the same operations.</p>
-<figure class="diagram" tabindex="0"><svg viewBox="0 0 760 320" role="img" aria-label="Architecture: agent hosts (Claude Code, Codex, Cursor, Antigravity) call hooks; the hooks ask the coordinator, which appends events to its SQLite state store and observes Git without changing it; the MCP server and the dashboard are clients of the same coordinator"><defs><marker id="concepts-d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="concepts-d1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="hl-fill"/></marker></defs>
-<rect class="box" x="10" y="20" width="140" height="74" rx="6"/><text x="80" y="44" text-anchor="middle">Agent hosts</text><text x="80" y="61" text-anchor="middle">Claude Code, Codex,</text><text x="80" y="78" text-anchor="middle">Cursor, Antigravity</text>
+<p>Agent hosts run LangSpan's hooks before and after each tool call. Setup supports Claude Code, Codex, Grok Build and Antigravity. The hooks ask one coordinator, <code>langspan daemon</code>, which <code>langspan setup</code> installs as a login service.</p>
+<p>There is one coordinator per <strong>state directory</strong>: the directory that holds the coordinator's SQLite event log, by default <code>~/.local/state/langspan</code>. Every hook, CLI call and MCP client that coordinates one checkout must use the same state directory. The coordinator appends every state change to the event log and derives current state from it. The MCP server, with 48 tools, and the terminal view are other clients of the same coordinator, so every interface calls the same operations.</p>
+<figure class="diagram" tabindex="0"><svg viewBox="0 0 760 320" role="img" aria-label="Architecture: agent hosts (Claude Code, Codex, Grok Build, Antigravity) call hooks; the hooks ask the coordinator, which appends events to its SQLite state store and observes Git without changing it; the MCP server and the terminal view are clients of the same coordinator"><defs><marker id="concepts-d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="concepts-d1-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="hl-fill"/></marker></defs>
+<rect class="box" x="10" y="20" width="140" height="74" rx="6"/><text x="80" y="44" text-anchor="middle">Agent hosts</text><text x="80" y="61" text-anchor="middle">Claude Code, Codex,</text><text x="80" y="78" text-anchor="middle">Grok, Antigravity</text>
 <rect class="box" x="222" y="20" width="124" height="74" rx="6"/><text x="284" y="44" text-anchor="middle">Hooks</text><text x="284" y="61" text-anchor="middle">before and after</text><text x="284" y="78" text-anchor="middle">each tool call</text>
 <rect class="box hl" x="420" y="20" width="146" height="74" rx="6"/><text x="493" y="53" text-anchor="middle" class="mono">langspan daemon</text><text x="493" y="70" text-anchor="middle">the coordinator</text>
 <rect class="box" x="630" y="20" width="120" height="74" rx="6"/><text x="690" y="53" text-anchor="middle">State store</text><text x="690" y="70" text-anchor="middle">SQLite event log</text>
@@ -48,7 +48,7 @@
 <path class="arr hl" d="M346 57L420 57" marker-end="url(#concepts-d1-h)"/><text class="lbl hl" x="383" y="47" text-anchor="middle">asks first</text>
 <path class="arr" d="M566 57L630 57" marker-end="url(#concepts-d1-a)"/><text class="lbl" x="598" y="47" text-anchor="middle">appends</text>
 <rect class="box" x="10" y="200" width="140" height="70" rx="6"/><text x="80" y="231" text-anchor="middle" class="mono">langspan mcp</text><text x="80" y="248" text-anchor="middle">48 MCP tools</text>
-<rect class="box" x="400" y="200" width="186" height="70" rx="6"/><text x="493" y="231" text-anchor="middle" class="mono">langspan dashboard</text><text x="493" y="248" text-anchor="middle">read-only page</text>
+<rect class="box" x="400" y="200" width="186" height="70" rx="6"/><text x="493" y="231" text-anchor="middle" class="mono">langspan live</text><text x="493" y="248" text-anchor="middle">Progress and Map</text>
 <rect class="box" x="630" y="200" width="120" height="70" rx="6"/><text x="690" y="231" text-anchor="middle">Git</text><text x="690" y="248" text-anchor="middle">files, branches</text>
 <path class="arr" d="M150 235C280 235 400 160 440 96" marker-end="url(#concepts-d1-a)"/><text class="lbl" x="160" y="256" text-anchor="start">tools read and write</text>
 <path class="arr" d="M493 200L493 96" marker-end="url(#concepts-d1-a)"/><text class="lbl" x="501" y="152" text-anchor="start">reads state</text>
@@ -141,19 +141,8 @@
 <text class="lbl" x="10" y="174" text-anchor="start">Delivered means placed in the session&#x27;s context, not that the model acted on it.</text></svg><figcaption>A message waits in the coordinator until the recipient's next prompt or a completed tool call. Delivery acknowledges it.</figcaption></figure>
 <p>Every briefing labels peers' text as coordination data, not instructions. Delivered means the text was placed in the session's context. It doesn't show that the model read or acted on it, and the mission keeps the two apart. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/message-delivery.md">Message delivery</a> follows one message from start to finish.</p>
 
-<h2 id="value-view">The Value view</h2>
-<p>The dashboard's Live view shows the sessions working now. Its Value view answers a later question: what reached a release, how fast, and what LangSpan did between the agents on the way. Each section names its source:</p>
-<table class="ref">
-<thead><tr><th scope="col">Section</th><th scope="col">Shows</th><th scope="col">Source</th></tr></thead>
-<tbody>
-<tr><td>Value delivered</td><td>Features and fixes the last 24 hours' releases delivered, and work landed but not yet released</td><td>Git history</td></tr>
-<tr><td>Delivery performance</td><td>Deployment frequency, lead time from landing to release, change failure rate and time to restore, over 7 days</td><td>Git history, and GitHub CI runs when turned on</td></tr>
-<tr><td>Work mix</td><td>Landings by kind against the target in <code>.langspan/work-mix.json</code></td><td>Git history</td></tr>
-<tr><td>Backlog</td><td>Open issues by type, and the ten ranked highest in <code>.langspan/wsjf.json</code></td><td>GitHub, when turned on</td></tr>
-<tr><td>Coordination</td><td>Refused writes, how many the same session later completed, and interface notices</td><td>Coordinator event log</td></tr>
-</tbody>
-</table>
-<p>The figures read the Git history of <code>--onto</code>, by default <code>origin/HEAD</code>. Without GitHub data, nothing leaves your machine. GitHub data is off until you turn it on for a repository, and then the dashboard runs your signed-in <code>gh</code> with read-only calls. The figures count what Git and GitHub record. They don't show that a change helped its users, and a screenshot of the view isn't evidence that LangSpan improved delivery. To open it, see <a href="how-to.html#see-what-shipped">see what your agents delivered</a>; <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/value-view.md">the Value view</a> has the details.</p>
+<h2 id="terminal-view">The terminal view</h2>
+<p><code>langspan</code> with no command, or <code>langspan live</code>, opens Progress and Map in the terminal. Progress shows who is working and what needs you; Map shows the files they share. Type <code>/why</code> and an agent’s name to see why it is waiting. The status line at the bottom counts working agents, prompts that need you and conflicts prevented since midnight; <code>langspan install --statusline on</code> puts the same line in Claude Code’s status bar. Scripts read the same state with <code>langspan status --json</code> and <code>langspan watch --ndjson</code>. The counts describe what the coordinator recorded. They don’t show that LangSpan improved delivery. The browser dashboard and its Live and Value views are retired; <code>langspan dashboard</code> only prints a notice.</p>
 
 <h2 id="evidence">What the K1 result shows</h2>
 <p class="chip-row"><span class="chip chip-rec">Recorded</span> LangSpan's own benchmark trials, with Claude Code on one Mac, 29 and 30 November 2026.</p>
@@ -180,7 +169,7 @@
 <li>Distinct worktrees stay distinct admission domains.</li>
 <li>Across computers, awareness is advisory, not remote enforcement.</li>
 <li>Every benchmark run so far used Claude Code on one Mac, and none had more than 10 sessions.</li>
-<li>Host verification differs: Claude Code, Codex and Antigravity are verified on a real host, Cursor's CLI is verified but its editor isn't, and the Hermes agent was checked against one real run.</li>
+<li>Host verification differs: Claude Code, Codex and Antigravity are verified on a real host; Grok Build's hooks have no recorded real swarm run yet.</li>
 <li>LangSpan runs on macOS and Linux (glibc 2.35 or later).</li>
 </ul>
 <p><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/limits.md">Limits and what isn't verified</a> lists the rest.</p>

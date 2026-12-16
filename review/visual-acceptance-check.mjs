@@ -20,9 +20,6 @@ try {
    return {
     overflow:document.documentElement.scrollWidth-innerWidth,
     hero:bounds('#top'),heroCanvas:bounds('#edit-coordination'),
-    onboarding:bounds('#onboarding'),dashboard:bounds('#dashboard'),
-    firstDashboardScreen:bounds('#dashboard .screen:first-child'),
-    evidenceLinks:document.querySelectorAll('#dashboard .dash-story-sources a').length,
     tapTargets:[...document.querySelectorAll('.golink,.scene-src a,.setup-links a,.story-links a,.hosts td a,.brand')]
      .filter(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.visibility!=='hidden'&&s.display!=='none'&&r.width>0})
      .map(e=>({text:e.textContent.trim().slice(0,45),height:e.getBoundingClientRect().height})),
@@ -36,15 +33,10 @@ try {
    };
   });
   assert.ok(layout.overflow<=2,`horizontal overflow at ${width}: ${layout.overflow}px`);
-  assert.equal(layout.evidenceLinks,4,'four independent evidence sources remain linked');
   assert.ok(layout.contrast>=4.5,`proof links need 4.5:1 contrast (got ${layout.contrast})`);
   if(width===1440){
    assert.ok(Math.abs(layout.hero.height-height)<=2,`desktop hero is not one viewport: ${layout.hero.height}`);
    assert.ok(layout.heroCanvas.bottom<=layout.hero.bottom+1,'recorded Live view is clipped below the hero');
-   assert.ok(layout.onboarding.height<=height+2,`setup exceeds one viewport: ${layout.onboarding.height}`);
-   assert.ok(layout.dashboard.height<=height*2+2,`dashboard exceeds two viewports: ${layout.dashboard.height}`);
-   assert.ok(layout.firstDashboardScreen.height<=height-140,
-     'first dashboard screen group leaves no room for section spacing');
   }else{
    for(const t of layout.tapTargets){
     // Running prose links are excluded; standalone navigation / evidence links
@@ -54,5 +46,5 @@ try {
   }
   await page.close();
  }
- console.log('PASS visual acceptance: hero and dashboard fit, evidence is linked, contrast >=4.5:1, mobile taps >=44px, no horizontal overflow');
+ console.log('PASS visual acceptance: hero fits, contrast >=4.5:1, mobile taps >=44px, no horizontal overflow');
 }finally{await browser.close();}

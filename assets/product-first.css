@@ -114,7 +114,6 @@ h3{font-size:22px;line-height:1.25;letter-spacing:-.01em}
 .hero{padding:calc(var(--nav-h) + 24px) 0 48px}
 .hero-text{display:flex;flex-direction:column;gap:24px}
 .lead-text{min-width:0}
-.shipping-category{color:var(--ink);font-weight:600}
 .install-next{font-size:14px;line-height:1.5;color:var(--slate);margin:0}
 .install-next code{font-size:13px;color:var(--ink)}
 h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
@@ -397,7 +396,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .scene-cap .replay-toggle{align-self:flex-start;margin-top:4px}
 .term .replay-toggle{border-color:var(--term-line);color:var(--term-muted)}
 @media (hover:hover){.term .replay-toggle:hover{background:var(--term-2);color:var(--term-text)}}
-.dash-shot{display:block;position:relative}
+.dash-shot{display:block;position:relative;margin:0}
 .dash-shot img{display:block;height:auto}
 .dash-steps{display:grid}
 .dash-steps>picture{grid-area:1/1}
@@ -521,6 +520,16 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .setup-film{margin:0;min-width:0}
 .setup-film video{display:block;width:100%;height:auto;aspect-ratio:1488/670;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:var(--night)}
 .setup-film[data-complete] video{background:var(--canvas)}
+.rec-film{margin:0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.rec-film video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--night)}
+.with-langspan{margin-top:24px}
+.with-list{margin:0;padding-left:1.2em;display:grid;gap:10px;color:var(--slate)}
+.ways-in{margin-top:32px}
+.ways{margin:0}
+.ways>div{padding:12px 0;border-top:1px solid var(--line)}
+.ways dt{font-weight:600}
+.ways dd{margin:6px 0 0;color:var(--slate)}
+.ways code{overflow-wrap:anywhere}
 .setup-film-controls{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:12px;color:var(--slate);font-size:14px}
 .setup-links{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
 .setup-links button{padding:0;color:inherit;background:transparent;border:0;text-decoration:underline;text-underline-offset:.18em}
@@ -692,7 +701,6 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
   .hero .lead-row{row-gap:16px}
   .hero .hero-text{gap:16px}
   .hero #hero-title{font-size:clamp(34px,9vw,42px);line-height:1.08}
-  .hero .shipping-category{margin-bottom:10px;font-size:13px}
   .hero .lead-cta .lede{font-size:16px;line-height:1.5}
   .hero .lead-cta .install-switch{gap:8px}
   .setup-film-controls{align-items:flex-start}

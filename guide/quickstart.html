@@ -29,7 +29,7 @@
 <nav class="guide-nav" aria-label="Documentation"><a href="./">Overview</a><a href="quickstart.html" aria-current="page">Quickstart</a><a href="how-to.html">How-to guides</a><a href="concepts.html">Concepts</a><a href="reference.html">Reference</a></nav>
 <!-- /GUIDE:NAV -->
   <h1>Quickstart</h1>
-  <dl class="page-meta"><div><dt>Who this is for</dt><dd>Developers on macOS or Linux who run Claude Code, Codex, Cursor or Antigravity and haven't used LangSpan.</dd></div><div><dt>What it covers</dt><dd>Installing LangSpan, connecting your agents with the setup guide, checking the setup, working with two agents in one checkout and removing LangSpan.</dd></div></dl>
+  <dl class="page-meta"><div><dt>Who this is for</dt><dd>Developers on macOS or Linux who run Claude Code, Codex, Grok Build or Antigravity and haven't used LangSpan.</dd></div><div><dt>What it covers</dt><dd>Installing LangSpan, connecting your agents with the setup guide, checking the setup, working with two agents in one checkout and removing LangSpan.</dd></div></dl>
 <!-- GUIDE:TOC -->
 <nav class="guide-toc" aria-labelledby="toc-title"><h2 id="toc-title" class="guide-toc-title">On this page</h2><ol><li><a href="#install">1. Install LangSpan</a></li><li><a href="#connect">2. Connect your agents</a></li><li><a href="#doctor">3. Check the setup</a></li><li><a href="#two-agents">4. Work with two agents</a></li><li><a href="#check">5. Check that it worked</a></li><li><a href="#demo">Optional: see a refusal without an agent</a></li><li><a href="#remove">Remove LangSpan</a></li><li><a href="#next">Next steps</a></li></ol></nav>
 <!-- /GUIDE:TOC -->
@@ -50,12 +50,12 @@
 <pre data-command tabindex="0"><code>langspan</code></pre>
 <p>Work through the guide:</p>
 <ol>
-  <li>When the guide suggests agents, press Enter to review them. Setup detects Claude Code, Codex, Cursor and Antigravity. To pick agents individually, choose <strong>Choose agents myself</strong>. The Hermes agent is set up only when you name it.</li>
+  <li>When the guide suggests agents, press Enter to review them. Setup detects Claude Code, Codex and Antigravity, and writes Grok Build’s hooks with Claude Code’s when a Grok home exists. To pick agents individually, choose <strong>Choose agents myself</strong>.</li>
   <li>When Claude Code's settings are ready, the suggested setup can also turn on LangSpan's status line, which shows session and refusal counts. If you already use a custom status line, the guide keeps it.</li>
   <li>Review the files and the coordinator setup, then approve the changes. The guide shows which settings are in place and whether LangSpan has seen the startup hook and a successful MCP briefing in this checkout.</li>
   <li>Follow the next step the guide shows for your agent. In Codex, run <code>/hooks</code> to review and trust the LangSpan hooks. Codex runs them only after you trust them.</li>
   <li>In a Git checkout, review the repository's landing settings if you want LangSpan to help integrate changes. The release branch comes from the chosen remote's default branch. Choose which existing branch agents land on and which command must pass before a push. To change these choices later, run <code>langspan setup repository</code> from that checkout.</li>
-  <li>At the end, choose whether to open the local dashboard. It shows agent sessions as they start. Keep that terminal open while you watch.</li>
+  <li>At the end, open LangSpan in this terminal. <code>langspan</code> with no command opens Progress and Map for this checkout, and agent sessions appear there as they start. Keep that terminal open while you watch.</li>
 </ol>
 <p>For a still welcome screen, set <code>LANGSPAN_NO_ANIMATION=1</code>. For plain text without color or animation, set <code>NO_COLOR=1</code>.</p>
 <p>To set up from a script instead, <code>langspan setup --yes</code> applies the plan without asking. Without a terminal and without <code>--yes</code>, <code>langspan setup</code> prints the plan and changes nothing.</p>
@@ -84,9 +84,9 @@ Nothing needs attention.</code></pre>
 <pre data-command tabindex="0"><code>langspan status</code></pre>
 <p>To confirm that each of the two commits holds only its own session's lines, run:</p>
 <pre data-command tabindex="0"><code>git log --stat -2</code></pre>
-<p>To open the dashboard, run the following. The Live view shows both sessions, the files each one edited and the refused write.</p>
-<pre data-command tabindex="0"><code>langspan dashboard --open</code></pre>
-<p>To see the dashboard before you run any agents, run <code>langspan dashboard --demo --open</code>. It shows labeled, simulated data.</p>
+<p>To watch both sessions in the terminal, run the following. It opens Progress and Map, the same view as <code>langspan</code> with no command. Type <code>/why</code> and an agent’s name to see why it is waiting. The status line at the bottom counts working agents and conflicts prevented today.</p>
+<pre data-command tabindex="0"><code>langspan live</code></pre>
+<p>The browser dashboard is retired: <code>langspan dashboard</code> only prints a notice that points to <code>langspan live</code>.</p>
 <h2 id="demo">Optional: see a refusal without an agent</h2>
 <p>To see the coordination loop before you open an agent, run the demo. It runs its own coordinator in a temporary directory, sends two example sessions' edits of one file through the Claude Code hook, and removes everything it made. It doesn't touch your coordinator, settings or repositories.</p>
 <pre data-command tabindex="0"><code>langspan demo</code></pre>

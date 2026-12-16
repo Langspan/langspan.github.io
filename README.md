@@ -2,11 +2,9 @@
 
 # langspan.dev
 
-**The shipping layer for AI coding agents.**
+**Put several coding agents on one feature. Get one working change.**
 
-Run AI coding agents in parallel. Ship one build that works.
-
-LangSpan coordinates agents and subagents, catches conflicting edits early, and tests their combined work before it lands. We use it to build LangSpan: a [38-change batch](https://github.com/Langspan/LangSpan.dev/pull/1029) reached main and shipped in [v0.33.0](https://github.com/Langspan/LangSpan.dev/releases/tag/v0.33.0). This records a shipped release, not a measured customer time-to-market improvement.
+Tools that give each agent its own worktree avoid conflicts until the merge, where they break your build. LangSpan settles them while Claude Code, Codex, Grok Build and Antigravity are still editing the same checkout. This repository holds the LangSpan website.
 
 [![Latest stable release](https://img.shields.io/github/v/release/Langspan/LangSpan.dev?style=flat-square&labelColor=151513&display_name=tag&sort=date&color=A34A34)](https://github.com/Langspan/LangSpan.dev/releases/latest) [![Website deployment on main](https://github.com/Langspan/langspan.github.io/actions/workflows/pages.yml/badge.svg?branch=main&event=push)](https://github.com/Langspan/langspan.github.io/actions/workflows/pages.yml) [![Live-site verification](https://github.com/Langspan/langspan.github.io/actions/workflows/verify-live-marketing.yml/badge.svg?branch=main&event=push)](https://github.com/Langspan/langspan.github.io/actions/workflows/verify-live-marketing.yml) [![Project website](https://img.shields.io/badge/website-langspan.dev-3F3E44?style=flat-square&labelColor=151513)](https://langspan.dev/)
 

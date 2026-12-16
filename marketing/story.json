@@ -16,28 +16,6 @@
     "shared": "src/auth/session.ts",
     "independent": "tests/session.test.ts"
   },
-  "evidence": {
-    "source": "assets/evidence/dashboard-v0.1.0.png",
-    "sha256": "7daf31796a8207b89c0c2cdee70820b17b105fc6b064c53e3502c3cc547d6eb3",
-    "run": 45724200921,
-    "shared": "src/session.ts",
-    "independent": "tests/session.test.ts",
-    "scope": "Actual v0.1.0 dashboard, scripted hook events. No live model invoked.",
-    "crops": {
-      "denial": [
-        110,
-        1110,
-        790,
-        310
-      ],
-      "sessions": [
-        110,
-        185,
-        880,
-        425
-      ]
-    }
-  },
   "stageshow": {
     "offsetsMs": [
       0,
@@ -128,18 +106,6 @@
         "kind": "workflow",
         "asset": "agent-b-3",
         "scope": "Illustrated local workflow"
-      },
-      "proof": {
-        "title": "See the recorded result.",
-        "body": "The released dashboard shows two active sessions and a recorded refusal.",
-        "kind": "proof",
-        "scope": "Actual v0.1.0 capture from scripted hook events; no live model"
-      },
-      "cta": {
-        "title": "Keep building.\\nTogether.",
-        "body": "Get LangSpan v0.1.0 for macOS and Linux.",
-        "kind": "cta",
-        "scope": "Apache-2.0"
       }
     },
     "plans": {
@@ -170,14 +136,6 @@
           [
             "outcome",
             4
-          ],
-          [
-            "proof",
-            4.5
-          ],
-          [
-            "cta",
-            3
           ]
         ]
       },
@@ -203,14 +161,6 @@
           ],
           [
             "choose",
-            2.5
-          ],
-          [
-            "proof",
-            3.5
-          ],
-          [
-            "cta",
             2.5
           ]
         ]
@@ -238,14 +188,6 @@
           [
             "choose",
             2.5
-          ],
-          [
-            "proof",
-            3.5
-          ],
-          [
-            "cta",
-            2.5
           ]
         ]
       },
@@ -271,14 +213,6 @@
           ],
           [
             "choose",
-            2.5
-          ],
-          [
-            "proof",
-            3.5
-          ],
-          [
-            "cta",
             2.5
           ]
         ]

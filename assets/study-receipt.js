@@ -1,4 +1,4 @@
-/* LangSpan case-study receipt: four public GitHub events, not a live dashboard.
+/* LangSpan case-study receipt: four public GitHub events, not a live view.
    Clock: marketing/motion/case-study/receipt-clock.json. Static HTML contains
    every event. One finite 3.6 s reconstruction; never loop or imply scale. */
 (() => {

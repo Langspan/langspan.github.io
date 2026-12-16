@@ -6,7 +6,7 @@
   document.documentElement.classList.remove('no-js');
 
   // Old home-page anchors whose sections now live on the technical guide.
-  const legacy = new Set(['scale','why','research','workflow','capabilities','evidence','benchmark','film','team-story','peer-briefings','source-awareness','commit-ownership','team-awareness','integration-checks','coordination-demo','planned-setup','manual-setup','mission','hosts','semantic-awareness','langspan-live','demo']);
+  const legacy = new Set(['scale','why','research','workflow','capabilities','evidence','benchmark','team-story','peer-briefings','source-awareness','commit-ownership','team-awareness','integration-checks','coordination-demo','planned-setup','manual-setup','mission','hosts','semantic-awareness','langspan-live','demo']);
   function followLegacy() { if (legacy.has(location.hash.slice(1))) { location.replace('technical.html' + location.search + location.hash); return true; } return false; }
   if (followLegacy()) return;
   addEventListener('hashchange', followLegacy);
@@ -631,8 +631,8 @@
      first one. renderAt(t) draws any frame from t alone. A replay plays only
      while it is on screen, has its own Pause button and, with reduced motion
      or ?motion=static, shows its last frame still. Without JavaScript every
-     step shows. A [data-film] element is a film of a real dashboard view: its
-     picture is the film's last frame, and the film loads only when it plays. */
+     step shows. A [data-film] element is a film: its picture is the film's last
+     frame, and the film loads only when it plays. No page uses one today. */
   const SC = { enter: 0.28, exit: 0.16, travel: 8, threshold: 0.2 };
   const easeEnter = bezier([0.16, 1, 0.3, 1]), easeExit = bezier([0.7, 0, 0.84, 0]);
   const nameOf = el => {

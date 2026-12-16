@@ -228,3 +228,6 @@ html[data-motion-paused=true] [data-story-motion] *{animation:none!important}
 @media(max-width:600px){.header-inner>.brand img{width:120px}.header-inner .motion-toggle{width:44px;min-width:44px;padding-inline:12px}.header-inner{gap:6px}}
 @media(max-width:370px){.header-inner>.brand img{width:104px}.header-inner{gap:4px}.header-inner .nav-start{padding-inline:9px}}
 .agent-sees-foot code{font-size:max(11px,.9em)}
+.live-recording{margin:48px 0 0}
+.live-recording video{display:block;width:100%;height:auto;border-radius:12px;background:#151513}
+.live-recording figcaption{margin-top:12px}

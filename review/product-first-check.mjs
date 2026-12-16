@@ -4,7 +4,7 @@ import {mockLatestRelease} from './release-links-check.mjs';
 // Home page, revision 2 (langspan.github.io#39). The hero is LangSpan Live's
 // "Now" view flowing over a recorded slice: assets/evidence/hero-slice.json,
 // turned into a clock by marketing/scripts/build-hero-timeline.py.
-const ORDER=['top','problem','how-it-works','onboarding','dashboard','one-checkout','proof','field-notes','verified','start','questions','get-langspan'];
+const ORDER=['top','problem','how-it-works','one-checkout','proof','field-notes','verified','start','questions','get-langspan'];
 const TAG='v0.16.1';
 const K1=[
  ['Separate worktrees','0 of 5','95,975'],
@@ -64,8 +64,8 @@ export async function checkProductFirst(browser,base,out,axe){
    p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
    await mockLatestRelease(p,TAG);
    await p.goto(base+'/?motion=static',{waitUntil:'networkidle'});
-   assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Run AI coding agents in parallel. Ship one build that works.');
-   assert.equal(await p.locator('#top .lede .shipping-category').innerText(),'LangSpan is the shipping layer for AI coding agents.');
+   assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Put several coding agents on one feature. Get one working change.');
+   assert.equal(await p.locator('#top .ship-receipt').innerText(),'5 of 5 combined builds passed with LangSpan, 0 of 5 with separate clones.');
    // Regression: desktop copy must use the page width, not the five-column
    // slot that wrapped the approved hero into seven lines on iPad.
    const h1box=await p.locator('#hero-title').boundingBox();
@@ -73,16 +73,9 @@ export async function checkProductFirst(browser,base,out,axe){
      assert.ok(h1box.width>width*.72,'hero headline uses full width at '+width);
      assert.ok(h1box.height<210,'hero headline must not push the demo out of view at '+width);
    }
-   const onboardFilm=p.locator('#onboarding video');
-   assert.ok(await onboardFilm.evaluate(v=>v.paused),'reduced motion never autoplays onboarding');
-   assert.equal(await onboardFilm.evaluate(v=>v.controls),false,'JavaScript uses a clean video surface');
-   assert.equal(await onboardFilm.evaluate(v=>v.loop),true,'onboarding loops automatically when playing');
-   assert.ok(await p.locator('[data-setup-toggle]').isVisible(),'film has a pause/play control');
    assert.deepEqual(await p.locator('main > section').evaluateAll(s=>s.map(x=>x.id)),ORDER);
    assert.equal(await p.locator('#top .btn').count(),0,'the install switcher is the only primary hero action');
-   assert.equal(await p.locator('#onboarding #try-demo').count(),1,'the old homepage demo bookmark points to onboarding');
-   assert.equal(await p.locator('#top a[href="https://github.com/Langspan/LangSpan.dev/pull/1029"]').count(),1);
-   assert.equal(await p.locator('#top a[href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.33.0"]').count(),1);
+   assert.equal(await p.locator('#top a[href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-private-decision/README.md"]').count(),1);
    assert.equal(await overflow(p),false,'overflow '+width+' '+colorScheme);
    assert.deepEqual(await smallText(p),[],'text under 11 px at '+width+' '+colorScheme);
    assert.equal(await p.locator('[data-release-version]').first().textContent(),TAG);
@@ -108,14 +101,11 @@ export async function checkProductFirst(browser,base,out,axe){
    assert.equal(await tools.count(),5);
    if(width<1280)for(const b of await tools.all()){const r=await b.boundingBox();assert.ok(r.width>=44&&r.height>=44,'camera control at least 44 px');}
    assert.equal(await hero.locator('[data-hero-play]').textContent(),'Play');
-   // Keep dated filler and replay labels out of the live scenes; the onboarding film has its own provenance.
+   // Keep dated filler and replay labels out of the live scenes.
    const cohorts=await p.locator('#field-notes .study-bar-label > span').allInnerTexts();
    assert.deepEqual(cohorts,['Nov 25–28','Nov 29–Dec 2'],'chart labels identify the two measured cohorts');
    // Remove each verified chart label once. A repeated date elsewhere still fails.
-   const visible=cohorts.reduce((text,date)=>text.replace(date,''),(await p.locator('main > section:not(#onboarding):not(#dashboard)').allInnerTexts()).join(' '));
-   const dashboardEvidence=await p.locator('#dashboard').innerText();
-   assert.match(dashboardEvidence,/separate captures, not one continuous agent session/i,'edited film distinguishes its real source runs');
-   assert.match(dashboardEvidence,/Source evidence:/,'source links are visible beside the film');
+   const visible=cohorts.reduce((text,date)=>text.replace(date,''),(await p.locator('main > section').allInnerTexts()).join(' '));
    assert.ok(!/\b20\d\d\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d|\bas of\b|recorded|replay/i.test(visible.replace(/arXiv \d{4}\.\d+/g,'').replace(/\blines \d+(?:(?:–| to )\d+)?(?:, \d+(?:(?:–| to )\d+)?)*/g,'')),'no decorative as-of/recorded labels outside provenance-backed film');
    // Independently published trials cover the interface notices and the cost of the ten-agent setups.
    const proof=p.locator('#proof');
@@ -143,9 +133,9 @@ export async function checkProductFirst(browser,base,out,axe){
    assert.ok(sceneCards.length>=6,'slice scenes draw '+sceneCards.length+' cards');
    for(const c of sceneCards){const card=timing.cards.find(t=>t.seq.join(' ')===c.seq);assert.ok(card,'scene card cites seq '+c.seq+', which no hero card draws');assert.ok(c.text.includes(card.verb),'scene card '+c.seq+' keeps its verb');}
    const hosts=p.locator('#verified tbody');
-   assert.deepEqual(await hosts.locator('th[scope=row]').allTextContents(),['Claude Code','Codex','Antigravity CLI','Cursor CLI','Other agents']);
-   assert.equal(await hosts.getByRole('row',{name:/Antigravity CLI/}).getByRole('link',{name:/stale overwrite/i}).count(),1);
-   assert.equal(await hosts.getByRole('row',{name:/Cursor CLI/}).getByRole('link',{name:/held edit/i}).count(),1);
+   assert.deepEqual(await hosts.locator('th[scope=row]').allTextContents(),['Claude Code','Codex','Grok Build','Antigravity']);
+   assert.equal(await hosts.getByRole('row',{name:/Antigravity/}).getByRole('link',{name:/stale overwrite/i}).count(),1);
+   for(const v of await p.locator('#problem video, #start video').all()){assert.equal(await v.getAttribute('preload'),'none');assert.ok(await v.evaluate(x=>x.paused),'recordings never autoplay');}
    assert.equal(await p.locator('#questions .faq h3').count(),8);
    assert.equal(await p.locator('.mobile-nav').isVisible(),width<=900);
    if(width<=900){
@@ -201,7 +191,6 @@ export async function checkProductFirst(browser,base,out,axe){
  }
  await checkMotion(browser,base);
  await checkPauseResume(browser,base);
- await checkOnboardingAutoplay(browser,base);
  const nojs=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false});
  await nojs.goto(base+'/',{waitUntil:'domcontentloaded'});
  assert.ok(await nojs.locator('[data-static] .card').count()>=2,'no-JS shows a still of the first held moment');
@@ -210,24 +199,8 @@ export async function checkProductFirst(browser,base,out,axe){
  assert.equal(await nojs.locator('[data-copy]:visible').count(),0);
  assert.equal(await nojs.locator('[data-install-switch] [role=tablist]').isVisible(),false,'no-JS hides the tabs');
  assert.deepEqual(await nojs.locator('[data-install-switch] code:visible').allInnerTexts(),['brew install langspan/tap/langspan','npm install -g langspan','curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh'],'no-JS shows every install command');
- const onboarding=nojs.locator('#onboarding');
- assert.equal(await onboarding.locator('[data-setup-credit]').innerText(),'Claude Code on macOS · first-run walkthrough');
- assert.equal(await onboarding.getByText('Recorded',{exact:true}).count(),0,'the caption identifies the session without a badge');
- const video=onboarding.locator('video[controls][playsinline][preload="metadata"]');
- assert.equal(await video.count(),1,'native playback works without JavaScript');
- assert.equal(await onboarding.locator('[data-setup-toggle]:visible').count(),0,'no-JS leaves only native controls');
- assert.equal(await video.locator('track[kind="captions"][srclang="en"]').count(),1);
- assert.equal(await video.getAttribute('poster'),'assets/product/onboarding-poster.webp');
- assert.deepEqual(await video.locator('source').evaluateAll(sources=>sources.map(source=>source.type)),['video/webm','video/mp4']);
- assert.ok(await video.evaluate(el=>el.paused&&!el.autoplay),'with JavaScript disabled the native film waits for Play');
- const transcript=onboarding.locator('details');
- await transcript.locator('summary').click();
- assert.match(await transcript.innerText(),/Claude Code[\s\S]*LangSpan Live/,'the text alternative explains the setup');
- await video.evaluate(el=>el.play());
- await nojs.waitForFunction(()=>document.querySelector('#onboarding video').currentTime>0,null,{timeout:10000});
- await video.evaluate(el=>el.pause());
  await nojs.close();
- console.log('PASS home page: fixture provenance, privacy, order and pacing; five widths, light and dark; section order; hero flow, wires on screen, no overlaps, bounded cards, frame time; details popover, keyboard, drag; pause and resume; loop seam; scenes cite the slice; K1 figure; hosts; install switcher and install order; native onboarding film and transcript; reduced motion; no-JS; automated accessibility');
+ console.log('PASS home page: fixture provenance, privacy, order and pacing; five widths, light and dark; section order; hero flow, wires on screen, no overlaps, bounded cards, frame time; details popover, keyboard, drag; pause and resume; loop seam; scenes cite the slice; K1 figure; hosts; install switcher and install order; reduced motion; no-JS; automated accessibility');
 }
 
 // Popover, keyboard, drag and focus order on the canvas.
@@ -376,34 +349,4 @@ async function checkPauseResume(browser,base){
  for(const el of await r.locator('.wire-label-held, .source-chip').all()){const b=await el.boundingBox();if(b&&b.x>g){await el.click();break;}}assert.ok(await r.locator('[data-pop]').isVisible(),'reduced motion stays interactive');
  assert.equal(await r.evaluate(()=>window.LangSpanHero.clock().playing),false,'reduced motion never resumes');
  await r.close();
-}
-
-// Onboarding is a motion scene, not a native player that waits for a click.
-async function checkOnboardingAutoplay(browser,base){
- const ctx=await browser.newContext({viewport:{width:1280,height:900},colorScheme:'dark',reducedMotion:'no-preference'});
- const page=await ctx.newPage();
- await mockLatestRelease(page,TAG);
- await page.goto(base+'/',{waitUntil:'domcontentloaded'});
- const video=page.locator('#onboarding video');
- const control=page.locator('#onboarding [data-setup-toggle]');
- await video.scrollIntoViewIfNeeded();
- await page.waitForFunction(()=>{
-   const v=document.querySelector('#onboarding video');
-   return v && !v.paused && v.currentTime>0.1;
- },null,{timeout:15000});
- assert.equal(await video.evaluate(v=>v.muted&&v.playsInline&&v.loop),true,'muted inline loop');
- assert.equal(await control.getAttribute('aria-label'),'Pause setup walkthrough');
- await control.click();
- assert.ok(await video.evaluate(v=>v.paused),'user pause stops the video');
- await page.evaluate(()=>window.scrollTo(0,0));
- await page.waitForTimeout(200);
- await video.scrollIntoViewIfNeeded();
- await page.waitForTimeout(350);
- assert.ok(await video.evaluate(v=>v.paused),'scrolling does not override a user pause');
- await control.click();
- await page.waitForFunction(()=>!document.querySelector('#onboarding video').paused,null,{timeout:5000});
- await page.evaluate(()=>window.scrollTo(0,0));
- await page.waitForTimeout(350);
- assert.ok(await video.evaluate(v=>v.paused),'video pauses offscreen');
- await ctx.close();
 }

@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
-  <title>LangSpan coordination protocol: specification, schemas and conformance suite</title>
-  <meta name="description" content="The LangSpan coordination protocol is the contract between a coordinator and its clients. Read the specification, the JSON Schemas, the scenario vectors, the conformance suite and the TypeScript client.">
+  <title>WCP: the open coordination protocol under LangSpan</title>
+  <meta name="description" content="LangSpan runs on the Workspace Coordination Protocol (WCP), an open, local-first protocol for agents sharing one checkout: sessions, file leases, handoffs, gate receipts and a state stream. Read the overview, the WCP 0.1 specification and the conformance record.">
   <link rel="canonical" href="https://langspan.dev/protocol.html">
-  <meta property="og:title" content="LangSpan coordination protocol">
-  <meta property="og:description" content="The contract between a LangSpan coordinator and its clients: a specification, JSON Schemas, scenario vectors and a conformance suite.">
+  <meta property="og:title" content="WCP: the open coordination protocol under LangSpan">
+  <meta property="og:description" content="LangSpan is what you install. WCP is the open protocol underneath that does the coordinating, and any agent or tool can speak it.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://langspan.dev/protocol.html">
   <meta property="og:image" content="https://langspan.dev/assets/product/social-card.png?v=e7ee12d9">
@@ -43,11 +43,11 @@
   <div class="hero-text">
     <div class="lead-row split">
       <div class="lead-text">
-        <h1 id="hero-title">One contract for every coordination tool.</h1>
+        <h1 id="hero-title">WCP, the engine under LangSpan.</h1>
       </div>
       <div class="lead-cta">
-        <p class="lede">How a coordinator decides which agent may edit which files.</p>
-        <div class="cta-row"><a class="btn" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/README.md">Read the specification</a><a class="btn secondary" href="#conformance">How conformance works</a></div>
+        <p class="lede">LangSpan is what you install. The Workspace Coordination Protocol (WCP) underneath does the coordinating: it admits or refuses each write, passes work between sessions, pins check results to an exact revision and streams state to every screen. Any agent or tool that speaks WCP can join.</p>
+        <div class="cta-row"><a class="btn" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/wcp.md">Read the WCP overview</a><a class="btn secondary" href="https://github.com/Langspan/LangSpan.dev/blob/main/spec/wcp/v0.1/spec.md">WCP 0.1 specification</a></div>
       </div>
     </div>
     <figure class="frames" aria-labelledby="frames-cap">
@@ -81,6 +81,18 @@
       </div>
     </figure>
   </div>
+  </div>
+</section>
+
+<section class="section" id="wcp" aria-labelledby="wcp-title">
+  <div class="wrap stack">
+    <h2 id="wcp-title">Why an open protocol.</h2>
+    <div class="stages">
+      <article><span class="stage-n">Any harness can join</span><p>A harness connects through native hooks, the CLI with JSON output, or MCP. It needs no change to its model. Claude Code, Codex, Grok Build and Antigravity connect through hooks today.</p><p class="golink"><a href="https://github.com/Langspan/LangSpan.dev/blob/main/spec/wcp/v0.1/bindings.md">Bindings</a></p></article>
+      <article><span class="stage-n">Specified</span><p>WCP 0.1 defines discovery with <code>wcp/initialize</code>, a JSON Schema for every frame and the error codes. A client reads what the running coordinator supports from its capabilities.</p><p class="golink"><a href="https://github.com/Langspan/LangSpan.dev/blob/main/spec/wcp/v0.1/spec.md">Specification</a> · <a href="https://github.com/Langspan/LangSpan.dev/blob/main/spec/wcp/v0.1/schema.json">Schema</a></p></article>
+      <article><span class="stage-n">Conformance-tested</span><p>Property tests, seeded simulations and protocol tests check LangSpan against the invariants. The overview marks each primitive Built, Partial or Planned.</p><p class="golink"><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/wcp.md#conformance">Conformance record</a></p></article>
+    </div>
+    <p class="body-m">Sessions, exclusive file leases, handoff notes, check receipts and the state stream work today, some with part of their field set. Task and build leases, shared leases, and directory and glob scopes are planned. WCP sits on top of LangSpan’s coordination wire protocol, described below.</p>
   </div>
 </section>
 
@@ -158,7 +170,7 @@
     </div>
     <footer class="footer footer-row">
       <a href="index.html" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" width="118" height="33" alt="LangSpan" loading="lazy"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" width="118" height="33" alt="LangSpan" loading="lazy"></a>
-      <span>The open-source coordination layer for coding agents.</span>
+      <span>Put several coding agents on one feature. Get one working change.</span>
       <nav aria-label="Footer"><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/reference-overview.md#current-availability">Test records</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">Security</a><a href="protocol.html" aria-current="page">Protocol</a><a href="technical.html">Technical guide</a><span>Apache-2.0</span></nav>
     </footer>
   </div>
