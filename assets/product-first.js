@@ -6,7 +6,7 @@
   document.documentElement.classList.remove('no-js');
 
   // Old home-page anchors whose sections now live on the technical guide.
-  const legacy = new Set(['scale','why','research','workflow','capabilities','evidence','benchmark','film','team-story','peer-briefings','source-awareness','commit-ownership','team-awareness','integration-checks','coordination-demo','planned-setup','manual-setup','mission','hosts','semantic-awareness','langspan-live','demo']);
+  const legacy = new Set(['scale','why','research','workflow','capabilities','evidence','benchmark','team-story','peer-briefings','source-awareness','commit-ownership','team-awareness','integration-checks','coordination-demo','planned-setup','manual-setup','mission','hosts','semantic-awareness','langspan-live','demo']);
   function followLegacy() { if (legacy.has(location.hash.slice(1))) { location.replace('technical.html' + location.search + location.hash); return true; } return false; }
   if (followLegacy()) return;
   addEventListener('hashchange', followLegacy);

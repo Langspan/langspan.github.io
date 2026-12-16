@@ -68,26 +68,11 @@
    "hold": 3.0,
    "source": "diagram"
   },
-  "moments": {
-   "beat": 1.8,
-   "hold": 2.5,
-   "source": "assets/evidence/dashboard-captures.md"
-  },
-  "value": {
-   "beat": 2.5,
-   "hold": 4.0,
-   "source": "assets/evidence/delivery-v0.21.0.json"
-  },
   "k1": {
    "beat": 0.12,
    "hold": 0,
    "once": true,
    "source": "LangSpan.dev docs/evidence/k1-told-first-calls"
-  },
-  "ship": {
-   "beat": 2.4,
-   "hold": 4.0,
-   "source": "assets/evidence/ship-v0.35.0.json"
   }
  }
 }

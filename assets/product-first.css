@@ -396,7 +396,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .scene-cap .replay-toggle{align-self:flex-start;margin-top:4px}
 .term .replay-toggle{border-color:var(--term-line);color:var(--term-muted)}
 .term .replay-toggle:hover{background:var(--term-2);color:var(--term-text)}
-.dash-shot{display:block;position:relative}
+.dash-shot{display:block;position:relative;margin:0}
 .dash-shot img{display:block;height:auto}
 .dash-steps{display:grid}
 .dash-steps>picture{grid-area:1/1}

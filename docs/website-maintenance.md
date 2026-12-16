@@ -21,7 +21,7 @@ relay; comparative outcomes remain to be measured.
 
 The [canonical product positioning](https://github.com/Langspan/LangSpan.dev/blob/main/docs/positioning.md)
 owns public messaging and evidence boundaries.
-[LangSpan Live](https://langspan.dev/#langspan-live) · [Parallel work](https://langspan.dev/technical.html#scale) · [Semantic conflict](https://langspan.dev/technical.html#why) ·
+[Story recording](https://langspan.dev/technical.html#langspan-live) · [Parallel work](https://langspan.dev/technical.html#scale) · [Semantic conflict](https://langspan.dev/technical.html#why) ·
 [Research](https://langspan.dev/technical.html#research) · [Recorded evidence](https://langspan.dev/technical.html#evidence)
 
 <a href="https://langspan.dev/#edit-coordination">
@@ -82,7 +82,7 @@ outcomes we intend to test; it does not claim those gains are already measured.
 
 ## Marketing media
 
-The [marketing workspace](../marketing/README.md) owns the canonical demonstration narrative, version-pinned production tools, film plans, reviewed export manifest and launch copy. The optional [33-second local-coordination film](https://langspan.dev/technical.html#film) and short walkthrough use the same Stageshow story and labelled released dashboard evidence. The existing four README-native ChanMeng cards remain lightweight and reproducible.
+The [marketing workspace](../marketing/README.md) owns the canonical demonstration narrative, version-pinned production tools, film plans, reviewed export manifest and launch copy. The launch films, the web dashboard captures and the first-run setup film were removed on 16 December 2026; the site shows only the current terminal recordings (`assets/product/story.*` and `assets/product/claude-code-statusline.*`). The existing four README-native ChanMeng cards remain lightweight and reproducible.
 
 ## Work on the site
 
@@ -249,7 +249,7 @@ The real Stageshow bundle and current release installation remain unchanged.
 
 ## v0.2.0 website
 
-The current installation path uses the v0.2.0 binaries and `langspan setup`. The [LangSpan Live demo](https://langspan.dev/#langspan-live) uses the release's actual renderer and labeled fictional scenes; the older dashboard evidence remains unchanged. The benchmark explorer reflects the current harness design, not comparative results.
+Historical: the v0.2.0 site showed a LangSpan Live web dashboard demo. That demo and the older dashboard evidence were removed on 16 December 2026. The benchmark explorer reflects the current harness design, not comparative results.
 
 ## Release links
 

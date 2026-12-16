@@ -18,7 +18,7 @@ QA method and a table of common failures. If the two disagree, this file wins.
    2026: a product view that replays a real recorded session needs no
    visible label when the view shows the real repository, branch and file
    paths, and the fixture with its provenance (seq range and date) is in
-   this repository. Simulated and illustrative visuals keep their labels.
+   this repository. Simulated and illustrative visuals keep their labels. Owner decision, 16 December 2026: a public clip carries no Simulated badge and no "staged" or "scripted" wording; its caption says literally what it shows (for example, "An illustration of how a held edit plays out") and never claims a live customer run or quotes run numbers.
 2. Write the clock before any motion. One timing file drives the picture,
    the captions and the cuts. The hero loop's clock is
    [`marketing/motion/hero-loop/timing.json`](../../../marketing/motion/hero-loop/timing.json).

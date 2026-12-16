@@ -132,39 +132,16 @@ for(const width of [1440,1280,768,390,358]){
  for(let i=0;i<await scenes.count();i++){await scenes.nth(i).click();assert.equal(await scenes.nth(i).getAttribute('aria-pressed'),'true');if(width===1440||width===390)await p.locator('#coordination-demo').screenshot({path:out+'/'+width+'-demo-'+i+'.png'});}
  const replay=p.getByRole('button',{name:'Replay coordination illustration from the beginning'});await replay.click();
  await p.locator('[data-motion-toggle]').click();assert.equal(await p.locator('html').getAttribute('data-motion-paused'),'true');
- await p.locator('#film').scrollIntoViewIfNeeded();
- const film=p.locator('.launch-film'),v=film.locator('video');
- assert.equal(await v.getAttribute('autoplay'),null,'no autoplay');assert.equal(await v.getAttribute('preload'),'none');
- assert.equal(await film.getAttribute('open'),null,'film initially closed');
- await film.locator('summary').click();assert.ok(await v.isVisible());
- if(width===1440||width===390){
-  await v.evaluate(e=>{e.preload='metadata';e.load();});
-  await p.waitForFunction(()=>document.querySelector('.launch-film video').readyState>=1,{},{timeout:15000});
-  assert.ok(Math.abs(await v.evaluate(e=>e.duration)-33)<.1,'launch duration');
-  await v.evaluate(async e=>{e.muted=true;await e.play();});
-  await p.waitForFunction(()=>document.querySelector('.launch-film video').currentTime>0.1,{},{timeout:10000});
-  await v.evaluate(e=>e.pause());
-  await p.locator('#film').screenshot({path:out+'/'+width+'-launch-film.png'});
- }
- await film.locator('summary').click();
  await p.locator('#evidence').scrollIntoViewIfNeeded();
- await p.locator('#langspan-live iframe').scrollIntoViewIfNeeded();
- const live=p.frameLocator('#langspan-live iframe');
- await live.locator('#status-text').getByText('Simulated data',{exact:true}).waitFor();
- assert.equal(await live.locator('#kpis li').count(),7);
- await live.locator('#demo-prev').click();
- assert.ok((await live.locator('#demo-caption').innerText()).startsWith('Scene 3 of 4'));
- if(width===1440||width===390)await p.locator('#langspan-live').screenshot({path:out+'/'+width+'-langspan-live.png'});
- await p.locator('.dashboard-proof').scrollIntoViewIfNeeded();
- assert.equal(await p.locator('.proof-crop img').count(),2);
- for(const img of await p.locator('.proof-crop img').all()){
-   await img.evaluate(img=>img.decode());
-   assert.equal(await img.evaluate(img=>img.naturalWidth),2560,'original dashboard proof loaded');
-   assert.equal(await img.evaluate(img=>img.naturalHeight),2394,'original capture height');
+ const rec=p.locator('#langspan-live video');
+ assert.equal(await rec.getAttribute('autoplay'),null,'no autoplay');assert.equal(await rec.getAttribute('preload'),'none');
+ assert.deepEqual(await rec.locator('source').evaluateAll(s=>s.map(x=>x.getAttribute('src'))),['assets/product/story.webm','assets/product/story.mp4']);
+ if(width===1440||width===390){
+  await rec.evaluate(async e=>{e.muted=true;await e.play();});
+  await p.waitForFunction(()=>document.querySelector('#langspan-live video').currentTime>0.1,{},{timeout:10000});
+  await rec.evaluate(e=>e.pause());
+  await p.locator('#langspan-live').screenshot({path:out+'/'+width+'-langspan-live.png'});
  }
- assert.equal(await p.getByRole('link',{name:'Full dashboard capture'}).getAttribute('href'),'assets/evidence/dashboard-v0.1.0.png');
- assert.ok(await p.locator('.dashboard-proof').getByText('Scripted hook events, no live model invoked.',{exact:false}).isVisible());
- await p.locator('.dashboard-proof').screenshot({path:out+'/'+width+'-dashboard-proof.png'});
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'proof overflow '+width);
  await p.locator('#evidence').screenshot({path:out+'/'+width+'-evidence.png'});
  await p.locator('#start').scrollIntoViewIfNeeded();

@@ -762,7 +762,7 @@ The terminal used a test home. The native player starts on request, has a
 poster from the first question, and supports captions and full screen. The
 nearby text walkthrough also works without JavaScript. Both encodings are
 silent, 1488 × 670 at 25 fps for 578 frames (23.12 seconds).
-[Caption timings](../assets/product/onboarding.en.vtt) follow the recording,
+Caption timings (in `onboarding.en.vtt`, removed on 16 December 2026) followed the recording,
 including the unchecked hook and MCP checks and the final dashboard HTTP
 response. The caption links to the setup instructions for the released CLI.
 
