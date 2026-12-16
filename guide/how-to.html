@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>How-to guides | LangSpan docs</title>
-  <meta name="description" content="Task guides for LangSpan: connect a host, commit your own lines, ship or land them, catch up, promote, stop the line, send messages, record decisions, reconcile collisions, share across computers and watch the dashboard.">
+  <meta name="description" content="Task guides for LangSpan: connect a host, commit your own lines, ship or land them, catch up, promote, stop the line, send messages, record decisions, reconcile collisions, share across computers and watch every session in the terminal.">
   <link rel="canonical" href="https://langspan.dev/guide/how-to.html">
   <link rel="icon" href="../assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/inter-5.2.5/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -53,9 +53,9 @@
 <li>Run setup. It prints one plan (hosts, files, login service and state directory), asks once, then installs the hooks, starts the coordinator and runs <code>langspan doctor</code>.
 <pre data-command tabindex="0"><code>langspan setup</code></pre></li>
 </ol>
-<p>Setup detects Claude Code, Codex, Grok Build and Antigravity. To choose hosts yourself, for example a custom Antigravity installation, pass <code>--hosts claude-code,codex,cursor,antigravity</code> or a subset. Add <code>--yes</code> to apply the plan without asking, for scripts. The Hermes agent is set up only when you name it:</p>
-<pre data-command tabindex="0"><code>langspan install --hosts hermes
-langspan install --hosts hermes --apply</code></pre>
+<p>Setup detects Claude Code, Codex and Antigravity. When it installs Claude Code’s hooks and a Grok home exists, it writes Grok Build’s hooks too. To choose hosts yourself, for example a custom Antigravity installation, pass <code>--hosts claude-code,codex,antigravity</code> or a subset. Add <code>--yes</code> to apply the plan without asking, for scripts. To write Grok Build’s hooks on their own, preview and then apply:</p>
+<pre data-command tabindex="0"><code>langspan install --grok yes
+langspan install --grok yes --apply</code></pre>
 <p>Result: a second <code>langspan setup</code> prints <code>Already set up; nothing to change.</code> and <code>langspan doctor</code> reports each line as <code>ok</code>. Right after setup, a missing workspace is normal; the first agent session in a Git repository registers one. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/set-up-in-one-command.md">set up in one command</a> and <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/connect-a-native-agent.md">connect a native agent</a> for what each host supports.</p>
 
 <h2 id="commit-your-own-lines">Commit only your own lines</h2>
@@ -158,7 +158,7 @@ langspan message WORKSPACE &quot;upload becomes put_file&quot; --to-symbol uploa
 <li>Reconcile the work, then mark the item resolved:
 <pre data-command tabindex="0"><code>langspan collision resolve WORKSPACE c-27 --request-id res-1</code></pre></li>
 </ol>
-<p>Result: the item shows as <code>resolved</code>. An item also resolves on its own when the refused session's later write of the same paths is admitted, and expires after 24 hours without that. <code>langspan recap WORKSPACE</code> and the dashboard list the same open items. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/collisions.md">collisions</a>.</p>
+<p>Result: the item shows as <code>resolved</code>. An item also resolves on its own when the refused session's later write of the same paths is admitted, and expires after 24 hours without that. <code>langspan recap WORKSPACE</code> lists the same open items. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/collisions.md">collisions</a>.</p>
 
 <h2 id="share-across-computers">Share work across computers</h2>
 <p>Goal: let teammates' coordinators see your work in progress. Remote sharing is off until you turn it on, and it publishes through the Git remote. Source contents never leave; task text leaves only with <code>--share-task on</code>.</p>
@@ -167,22 +167,19 @@ langspan remote outbox WORKSPACE</code></pre>
 <p>Result: <code>remote outbox</code> shows exactly what is, or would be, published, and <code>langspan remote sent WORKSPACE</code> lists what has left. Each <code>remote enable</code> states every choice again, so an enable without a flag turns that choice off. Awareness across computers is advisory, not remote enforcement. See the <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/two-machine/README.md">recorded two-machine run</a>.</p>
 
 <h2 id="watch">Watch every session</h2>
-<p>Goal: see every agent on this machine and every teammate heard from, live.</p>
-<pre data-command tabindex="0"><code>langspan dashboard --open</code></pre>
-<p>Result: the dashboard serves a read-only page on <code>127.0.0.1:7311</code>, prints a URL with this run's access token and opens it. The Live view opens first; the Value and Moments buttons switch views. To try the page before any agent has run, serve the demo instead:</p>
-<pre data-command tabindex="0"><code>langspan dashboard --demo --open</code></pre>
-<p>The demo shows four fictional scenes labelled "Simulated data" and reads nothing from the coordinator. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/the-live-dashboard.md">the live dashboard</a>.</p>
+<p>Goal: see every agent in this checkout as it works.</p>
+<pre data-command tabindex="0"><code>langspan live</code></pre>
+<p>Result: Progress and Map open in the terminal, the same view as <code>langspan</code> with no command. Type <code>/why</code> and an agent’s name to see why it is waiting. The status line at the bottom counts working agents, prompts that need you and conflicts prevented today. For scripts, <code>langspan watch --ndjson</code> streams a snapshot and then one line per event. The browser dashboard is retired: <code>langspan dashboard</code> only prints a notice. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/the-live-dashboard.md">the terminal interface</a>.</p>
 
 <h2 id="see-what-shipped">See what your agents delivered</h2>
-<p>Goal: see what reached a release, how fast, and what coordination did on the way.</p>
+<p>Goal: see what each session did today and what landed.</p>
 <ol>
-<li>Open the dashboard in the repository, naming the branch whose history counts (by default <code>origin/HEAD</code>):
-<pre data-command tabindex="0"><code>langspan dashboard --open --root . --onto origin/main</code></pre></li>
-<li>Select <strong>Value</strong>.</li>
-<li>Optionally, turn on GitHub data for this repository, for CI runs and the backlog:
-<pre data-command tabindex="0"><code>git config langspan.dashboardGithub true</code></pre></li>
+<li>What each session did since local midnight: refusals by kind, checks, landings and what is still open:
+<pre data-command tabindex="0"><code>langspan today WORKSPACE</code></pre></li>
+<li>The commits that landed on <code>origin/main</code>’s first parent in a window, with reverts and fix-ups within seven days:
+<pre data-command tabindex="0"><code>langspan report ledger --since 2026-12-01T00:00:00Z</code></pre></li>
 </ol>
-<p>Result: five sections, each naming its source. Without GitHub data nothing leaves your machine; with it, the dashboard runs your signed-in <code>gh</code> with read-only calls. The figures count what Git and GitHub record, not whether a change helped its users. <a href="concepts.html#value-view">The Value view</a> explains each section.</p>
+<p>Result: both read only. The figures count what the coordinator and Git record, not whether a change helped its users.</p>
 
 <h2 id="more-tasks">More tasks in the product docs</h2>
 <p>These need an owner's grant or more setup than a short recipe can carry, so follow the product guide:</p>

@@ -631,8 +631,8 @@
      first one. renderAt(t) draws any frame from t alone. A replay plays only
      while it is on screen, has its own Pause button and, with reduced motion
      or ?motion=static, shows its last frame still. Without JavaScript every
-     step shows. A [data-film] element is a film of a real dashboard view: its
-     picture is the film's last frame, and the film loads only when it plays. */
+     step shows. A [data-film] element is a film: its picture is the film's last
+     frame, and the film loads only when it plays. No page uses one today. */
   const SC = { enter: 0.28, exit: 0.16, travel: 8, threshold: 0.2 };
   const easeEnter = bezier([0.16, 1, 0.3, 1]), easeExit = bezier([0.7, 0, 0.84, 0]);
   const nameOf = el => {
