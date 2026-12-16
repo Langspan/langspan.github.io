@@ -40,7 +40,7 @@ for(const p of pages){
   }
   for(const m of html.matchAll(/<([a-z]+)\b([^>]*)>\s*(v?\d+\.\d+\.\d+)\s*<\/\1>/g))
     if(!/data-release-(version|number)/.test(m[2]))fail(`${p}: version text "${m[3]}" is not marked data-release-version or data-release-number`);
-  if(/gemini cli/i.test(html.replace(/<script[\s\S]*?<\/script>/g,'')))fail(`${p}: names Gemini CLI; the supported hosts are Claude Code, Codex, Cursor and Antigravity`);
+  if(/gemini cli/i.test(html.replace(/<script[\s\S]*?<\/script>/g,'')))fail(`${p}: names Gemini CLI; the supported hosts are Claude Code, Codex, Grok Build and Antigravity`);
 }
 const markdown=[];
 const walk=d=>{for(const f of readdirSync(join(root,d))){if(['.git','node_modules'].includes(f))continue;const rel=d?join(d,f):f;if(statSync(join(root,rel)).isDirectory())walk(rel);else if(f.endsWith('.md'))markdown.push(rel);}};

@@ -2,7 +2,9 @@
 
 The product-first homepage is `index.html`, styled by `assets/product-first.css` and enhanced by `assets/product-first.js`. The former detailed homepage lives at `technical.html`; the original Stageshow explorer mounts in `walkthrough.html`. The historical notes below describe that detailed walkthrough. Use the current release and source when updating claims.
 
-**Run agents in parallel. Build as a team.**
+**Put several coding agents on one feature. Get one working change.**
+
+That tagline (README v2, 16 December 2026) replaced the earlier category, “the shipping layer for AI coding agents”, and the older lines this guide quotes below. Copy from before that date describes earlier versions of the site.
 
 [![Latest stable release](https://img.shields.io/github/v/release/Langspan/LangSpan.dev?style=flat-square&labelColor=151513&display_name=tag&sort=date&color=A34A34)](https://github.com/Langspan/LangSpan.dev/releases/latest) [![Website deployment on main](https://github.com/Langspan/langspan.github.io/actions/workflows/pages.yml/badge.svg?branch=main&event=push)](https://github.com/Langspan/langspan.github.io/actions/workflows/pages.yml) [![Live-site verification](https://github.com/Langspan/langspan.github.io/actions/workflows/verify-live-marketing.yml/badge.svg?branch=main&event=push)](https://github.com/Langspan/langspan.github.io/actions/workflows/verify-live-marketing.yml) [![Project website](https://img.shields.io/badge/website-langspan.dev-3F3E44?style=flat-square&labelColor=151513)](https://langspan.dev/)
 
@@ -125,7 +127,7 @@ records the pinned upstream files and the one local `Stage` extension.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home page, revision 2: recorded Live replay in the hero, thesis, scenes from the same slice, how it works, the K1 proof, one checkout, across computers, works with, get started, open source, questions, for agents and closing |
+| `index.html` | Home page, revision 2: recorded Live replay in the hero, Without and With LangSpan with the story recording, scenes from the same slice, how it works, the K1 proof, one checkout, across computers, works with, get started, open source, questions, for agents and closing |
 | `assets/product-first.css`, `assets/product-first.js` | Home page layout, light and dark themes, the hero loop clock, camera and inspector, and `window.LangSpanHero` |
 | `assets/evidence/hero-slice.json` | The recorded event slice the hero flows over; every hero card and wire cites its seq numbers. Export it with `marketing/scripts/export-hero-slice.py` and turn it into the clock with `marketing/scripts/build-hero-timeline.py` |
 | `assets/proof.css` | Recorded, Simulated and Illustration chips and the host evidence table, shared by both pages |
@@ -137,7 +139,7 @@ records the pinned upstream files and the one local `Stage` extension.
 | `assets/vendor/motion-14.14.0/` | Pinned Motion mini build, license and provenance |
 | `assets/fonts/inter-5.2.5/` | Self-hosted Inter variable font (Latin subset), OFL licence and provenance |
 | `assets/brand/` | Exact approved SVG kit, reference image and organization avatar |
-| `assets/product/` | Existing animated README illustrations and social preview card |
+| `assets/product/` | Existing animated README illustrations, social preview card, and the story and Claude Code status bar recordings (WebM, MP4 and PNG poster, converted from the GIFs in LangSpan.dev `docs/assets/recordings/`) |
 | `docs/marketing-overhaul.md` | Redesign decisions, source provenance and recorded verification |
 | `docs/readme-animation.md` | Card storyboard, source references, embedding and verification |
 
@@ -190,10 +192,9 @@ validation, whose evidence files were not published. A [real Codex run](https://
 records a Codex edit refused while a live Claude Code session held the same
 function; that session's edit was waiting at its permission prompt, not
 writing. Two agents writing at the same moment, and comparative reductions in
-team rework or manual relay, remain unverified. The site lists four hosts: Claude Code, Codex, Cursor and Antigravity.
-Cursor support is built from its documentation and has not yet run on a real
-host. Antigravity was corrected after one real run; a repeat run is pending.
-`technical.html#hosts` holds that list for every page. The page's authored illustrations are separate
+team rework or manual relay, remain unverified. The homepage lists the four supported hosts: Claude Code, Codex, Grok Build and
+Antigravity. Other hosts, and rows for hosts LangSpan doesn’t offer, stay off
+the page. `technical.html#hosts` still holds an older list that names Cursor. The page's authored illustrations are separate
 from these evidence records.
 
 Supported edit checks do not cover every filesystem write. Writes outside the

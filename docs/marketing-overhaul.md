@@ -835,3 +835,35 @@ On shorter laptop windows the hero grows to fit its timeline. At 1280 × 720
 users can scroll to all of the activity cards. At 1440 × 1100 the hero
 still fits one screen. The browser check now verifies that the timeline
 fits within the hero and starts its drag from visible status text.
+
+## README v2 copy and recordings (16 December 2026)
+
+The homepage, protocol page and guide follow the owner-approved README v2
+copy. The hero uses the new tagline, “Put several coding agents on one
+feature. Get one working change.”, which replaces the earlier category, “the
+shipping layer for AI coding agents”. The hero line under the install
+switcher links the private-decision study: 5 of 5 combined builds passed with
+LangSpan, 0 of 5 with separate clones. The problem section is now Without
+LangSpan and With LangSpan. The host table and diagram list Claude Code,
+Codex, Grok Build and Antigravity. Get started shows three ways in: the
+`langspan` screen, your own Claude Code or Codex session, and headless JSON.
+`protocol.html` presents WCP as the open protocol under LangSpan and links
+`docs/wcp.md` and `spec/wcp/v0.1` on LangSpan.dev `main`. No lead agent is
+shown before 0.64.0.
+
+The story and Claude Code status bar recordings come from the GIFs in
+LangSpan.dev `docs/assets/recordings/` (story at `main` 5c7d441, status bar
+at PR #1675's 4ed58b8). The motion standard doesn't allow a GIF on the site,
+so each GIF was converted with ffmpeg into WebM (VP9) and MP4 (H.264) with
+the same size, frame rate and frame count, and its last frame became a PNG
+poster. Both use `controls muted playsinline preload="none"` and never
+autoplay. The story recording is labeled Simulated: the real binary with
+scripted stand-in agents.
+
+Checks run: `node review/link-check.mjs` and `node review/site-check.mjs`
+against `python3 -m http.server`, `sh tools/assemble-site.sh`, a tag-balance
+parse of the edited pages, ffprobe frame counts, a Playwright playback check
+of both videos (paused and unloaded until played, then playing WebM), and
+screenshots of the changed sections at 1440 and 390 px with no horizontal
+overflow or console errors. No phone or second reviewer has checked the
+recordings yet.

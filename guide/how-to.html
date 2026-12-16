@@ -53,7 +53,7 @@
 <li>Run setup. It prints one plan (hosts, files, login service and state directory), asks once, then installs the hooks, starts the coordinator and runs <code>langspan doctor</code>.
 <pre data-command tabindex="0"><code>langspan setup</code></pre></li>
 </ol>
-<p>Setup detects Claude Code, Codex, Cursor and Antigravity. To choose hosts yourself, for example a custom Antigravity installation, pass <code>--hosts claude-code,codex,cursor,antigravity</code> or a subset. Add <code>--yes</code> to apply the plan without asking, for scripts. The Hermes agent is set up only when you name it:</p>
+<p>Setup detects Claude Code, Codex, Grok Build and Antigravity. To choose hosts yourself, for example a custom Antigravity installation, pass <code>--hosts claude-code,codex,cursor,antigravity</code> or a subset. Add <code>--yes</code> to apply the plan without asking, for scripts. The Hermes agent is set up only when you name it:</p>
 <pre data-command tabindex="0"><code>langspan install --hosts hermes
 langspan install --hosts hermes --apply</code></pre>
 <p>Result: a second <code>langspan setup</code> prints <code>Already set up; nothing to change.</code> and <code>langspan doctor</code> reports each line as <code>ok</code>. Right after setup, a missing workspace is normal; the first agent session in a Git repository registers one. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/set-up-in-one-command.md">set up in one command</a> and <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/connect-a-native-agent.md">connect a native agent</a> for what each host supports.</p>

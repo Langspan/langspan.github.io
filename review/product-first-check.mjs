@@ -64,8 +64,8 @@ export async function checkProductFirst(browser,base,out,axe){
    p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
    await mockLatestRelease(p,TAG);
    await p.goto(base+'/?motion=static',{waitUntil:'networkidle'});
-   assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Run AI coding agents in parallel. Ship one build that works.');
-   assert.equal(await p.locator('#top .lede .shipping-category').innerText(),'LangSpan is the shipping layer for AI coding agents.');
+   assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Put several coding agents on one feature. Get one working change.');
+   assert.equal(await p.locator('#top .ship-receipt').innerText(),'5 of 5 combined builds passed with LangSpan, 0 of 5 with separate clones.');
    // Regression: desktop copy must use the page width, not the five-column
    // slot that wrapped the approved hero into seven lines on iPad.
    const h1box=await p.locator('#hero-title').boundingBox();
@@ -81,8 +81,7 @@ export async function checkProductFirst(browser,base,out,axe){
    assert.deepEqual(await p.locator('main > section').evaluateAll(s=>s.map(x=>x.id)),ORDER);
    assert.equal(await p.locator('#top .btn').count(),0,'the install switcher is the only primary hero action');
    assert.equal(await p.locator('#onboarding #try-demo').count(),1,'the old homepage demo bookmark points to onboarding');
-   assert.equal(await p.locator('#top a[href="https://github.com/Langspan/LangSpan.dev/pull/1029"]').count(),1);
-   assert.equal(await p.locator('#top a[href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.33.0"]').count(),1);
+   assert.equal(await p.locator('#top a[href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-private-decision/README.md"]').count(),1);
    assert.equal(await overflow(p),false,'overflow '+width+' '+colorScheme);
    assert.deepEqual(await smallText(p),[],'text under 11 px at '+width+' '+colorScheme);
    assert.equal(await p.locator('[data-release-version]').first().textContent(),TAG);
@@ -143,9 +142,9 @@ export async function checkProductFirst(browser,base,out,axe){
    assert.ok(sceneCards.length>=6,'slice scenes draw '+sceneCards.length+' cards');
    for(const c of sceneCards){const card=timing.cards.find(t=>t.seq.join(' ')===c.seq);assert.ok(card,'scene card cites seq '+c.seq+', which no hero card draws');assert.ok(c.text.includes(card.verb),'scene card '+c.seq+' keeps its verb');}
    const hosts=p.locator('#verified tbody');
-   assert.deepEqual(await hosts.locator('th[scope=row]').allTextContents(),['Claude Code','Codex','Antigravity CLI','Cursor CLI','Other agents']);
-   assert.equal(await hosts.getByRole('row',{name:/Antigravity CLI/}).getByRole('link',{name:/stale overwrite/i}).count(),1);
-   assert.equal(await hosts.getByRole('row',{name:/Cursor CLI/}).getByRole('link',{name:/held edit/i}).count(),1);
+   assert.deepEqual(await hosts.locator('th[scope=row]').allTextContents(),['Claude Code','Codex','Grok Build','Antigravity']);
+   assert.equal(await hosts.getByRole('row',{name:/Antigravity/}).getByRole('link',{name:/stale overwrite/i}).count(),1);
+   for(const v of await p.locator('#problem video, #start video').all()){assert.equal(await v.getAttribute('preload'),'none');assert.ok(await v.evaluate(x=>x.paused),'recordings never autoplay');}
    assert.equal(await p.locator('#questions .faq h3').count(),8);
    assert.equal(await p.locator('.mobile-nav').isVisible(),width<=900);
    if(width<=900){
