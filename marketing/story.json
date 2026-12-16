@@ -106,12 +106,6 @@
         "kind": "workflow",
         "asset": "agent-b-3",
         "scope": "Illustrated local workflow"
-      },
-      "cta": {
-        "title": "Keep building.\\nTogether.",
-        "body": "Get LangSpan v0.1.0 for macOS and Linux.",
-        "kind": "cta",
-        "scope": "Apache-2.0"
       }
     },
     "plans": {
@@ -142,10 +136,6 @@
           [
             "outcome",
             4
-          ],
-          [
-            "cta",
-            3
           ]
         ]
       },
@@ -171,10 +161,6 @@
           ],
           [
             "choose",
-            2.5
-          ],
-          [
-            "cta",
             2.5
           ]
         ]
@@ -202,10 +188,6 @@
           [
             "choose",
             2.5
-          ],
-          [
-            "cta",
-            2.5
           ]
         ]
       },
@@ -231,10 +213,6 @@
           ],
           [
             "choose",
-            2.5
-          ],
-          [
-            "cta",
             2.5
           ]
         ]

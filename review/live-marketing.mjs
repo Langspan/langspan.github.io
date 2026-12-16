@@ -56,9 +56,9 @@ const b=await chromium.launch();try{
  for(const mode of ['light','dark']){
   const p=await b.newPage({viewport:{width:1440,height:900},colorScheme:mode,reducedMotion:'no-preference'});
   await p.goto('https://github.com/Langspan/LangSpan.dev',{waitUntil:'domcontentloaded',timeout:45000});
-  // The README leads with a still of the Live view (docs/assets/dashboard/live/held-write.png, 1280x640),
-  // one PNG for both themes, since the docs rewrite of LangSpan.dev#766.
-  const card=p.locator('article.markdown-body img[alt^="The Live view from a real run"]').first();
+  // The README leads with the terminal recording (docs/assets/recordings/story.gif, 1064x628),
+  // one GIF for both themes, since README v2.
+  const card=p.locator('article.markdown-body img[alt^="LangSpan\'s terminal with four agents"]').first();
   // GitHub re-renders the README after load, which can detach the image the
   // locator first resolved to. Each step re-resolves the locator and retries
   // once if the element went away mid-action.
@@ -67,11 +67,11 @@ const b=await chromium.launch();try{
   await settle(()=>card.scrollIntoViewIfNeeded());
   await settle(()=>card.evaluate(img=>img.decode()));
   const img=await settle(()=>card.evaluate(i=>({complete:i.complete,w:i.naturalWidth,h:i.naturalHeight,src:i.currentSrc})));
-  assert.ok(img.complete,'GitHub-rendered '+mode+' Live view still loaded');
-  assert.match(img.src,/docs\/assets\/dashboard\/live\/held-write\.png/,'GitHub-rendered '+mode+' Live view still source');
-  assert.deepEqual([img.w,img.h],[1280,640],'GitHub-rendered '+mode+' Live view still decoded at its natural size');
-  assert.ok((await settle(()=>card.screenshot())).length>0,'GitHub-rendered '+mode+' Live view still painted');
-  console.log('PASS GitHub '+mode+' README lead image decoded at 1280x640: '+img.src);
+  assert.ok(img.complete,'GitHub-rendered '+mode+' README recording loaded');
+  assert.match(img.src,/docs\/assets\/recordings\/story\.gif/,'GitHub-rendered '+mode+' README recording source');
+  assert.deepEqual([img.w,img.h],[1064,628],'GitHub-rendered '+mode+' README recording decoded at its natural size');
+  assert.ok((await settle(()=>card.screenshot())).length>0,'GitHub-rendered '+mode+' README recording painted');
+  console.log('PASS GitHub '+mode+' README lead recording decoded at 1064x628: '+img.src);
   await p.close();
  }
 }finally{await b.close()}
