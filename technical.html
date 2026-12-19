@@ -11,15 +11,15 @@
   <meta property="og:description" content="See how LangSpan handles overlapping edits, flags changes to a function, and checks whether two branches work together.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://langspan.dev/technical.html">
-  <meta property="og:image" content="https://langspan.dev/assets/product/social-card.png?v=e7ee12d9">
+  <meta property="og:image" content="https://langspan.dev/assets/product/social-card.png?v=942bf609">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="LangSpan. Split the work across agents. Ship it in one piece. PR #1034 merged 11 changes to main. All four GitHub workflows passed.">
+  <meta property="og:image:alt" content="LangSpan. Put several coding agents on one feature. Get one working change. PR #1034 merged 11 changes to main. All four GitHub workflows passed.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LangSpan — Technical walkthrough and evidence">
   <meta name="twitter:description" content="See how LangSpan handles overlapping edits, flags changes to a function, and checks whether two branches work together.">
-  <meta name="twitter:image" content="https://langspan.dev/assets/product/social-card.png?v=e7ee12d9">
-  <meta name="twitter:image:alt" content="LangSpan. Split the work across agents. Ship it in one piece. PR #1034 merged 11 changes to main. All four GitHub workflows passed.">
+  <meta name="twitter:image" content="https://langspan.dev/assets/product/social-card.png?v=942bf609">
+  <meta name="twitter:image:alt" content="LangSpan. Put several coding agents on one feature. Get one working change. PR #1034 merged 11 changes to main. All four GitHub workflows passed.">
   <link rel="icon" href="assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-5.2.5/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
@@ -270,7 +270,7 @@ Command blocked by PreToolUse hook: LangSpan coordination conflict. Coordination
     </div></section>
     <section class="evidence-section wrap" id="evidence" aria-labelledby="evidence-title">
       <div class="evidence-lead"><div><h2 id="evidence-title">What has run on real agents, and what hasn’t.</h2></div><p>Separate shipped behavior from retained real-host evidence and the team outcomes we still need to measure.</p></div>
-      <div class="host-evidence" id="hosts"><table><caption class="sr-only">Evidence for each supported host</caption><thead><tr><th scope="col">Host</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>Claude Code</td><td>Recorded on real sessions</td></tr><tr><td>Codex</td><td>Recorded on real sessions</td></tr><tr><td>Grok Build</td><td>Hooks written by setup; no real swarm run recorded yet</td></tr><tr><td>Antigravity</td><td>Verified on a real host (Antigravity CLI 1.5.14)</td></tr><tr><td>Benchmark</td><td>No published result yet</td></tr></tbody></table></div>
+      <div class="host-evidence" id="hosts"><table><caption class="sr-only">Evidence for each supported host</caption><thead><tr><th scope="col">Host</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/claude-code.md">Claude Code</a></td><td>Recorded on real sessions</td></tr><tr><td><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/codex.md">Codex</a></td><td>Recorded on real sessions</td></tr><tr><td><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/grok-build.md">Grok Build</a></td><td>Hooks written by setup; no real swarm run recorded yet</td></tr><tr><td><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/antigravity.md">Antigravity</a></td><td>Verified on a real host (Antigravity CLI 1.5.14)</td></tr><tr><td>Benchmark</td><td>No published result yet</td></tr></tbody></table></div>
       <div class="evidence-details evidence-records" data-lx-evidence><div class="lx-controls" role="group" aria-label="Inspect evidence" hidden><button type="button" data-lx-proof="host" aria-pressed="true">Real host</button><button type="button" data-lx-proof="remote" aria-pressed="false">Two machines</button><button type="button" data-lx-proof="fixture" aria-pressed="false">Reproducible fixture</button></div><div class="evidence-ledger">
         <article class="evidence-item"><div class="evidence-kind">Native host</div><div><h3>Supported overlaps and stale edits</h3><p>A real Codex edit was refused while a live Claude Code session held the same function; that session’s edit was waiting at its permission prompt, not writing. A stale Codex edit was refused once and admitted after a reread.</p></div><a class="text-link" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/codex-real-host/README.md">Read the recorded run</a></article>
         <article class="evidence-item"><div class="evidence-kind">Two machines</div><div><h3>Work updates reached real sessions</h3><p>Claude Code and Codex received briefings between a Mac and a cloud machine through GitHub. A change of approach caused by the briefing was not demonstrated.</p></div><a class="text-link" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/two-machine/README.md">Inspect the evidence</a></article>

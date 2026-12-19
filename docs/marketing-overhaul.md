@@ -867,3 +867,27 @@ of both videos (paused and unloaded until played, then playing WebM), and
 screenshots of the changed sections at 1440 and 390 px with no horizontal
 overflow or console errors. No phone or second reviewer has checked the
 recordings yet.
+
+## Hosts, tagline and social card (18 December 2026)
+
+F06b items 1-3. Cursor and Hermes were already gone from `technical.html`,
+`guide/concepts.html` and `guide/reference.html`. The `technical.html#hosts`
+table now links each of the four hosts to its page in LangSpan.dev
+`docs/hosts/`, including `grok-build.md`. `guide/concepts.html` links the same
+four pages. `marketing/profile-copy.md` and `marketing/social-copy.md` use the
+tagline "Put several coding agents on one feature. Get one working change."
+in place of "the shipping layer for AI coding agents".
+
+The social card headline is the new tagline. Only the `<h1>` and `<title>` of
+`marketing/film/social-card.html` changed; the lockup, palette and PR #1034
+receipt are as before. `node marketing/scripts/social-card.mjs` rendered it
+at 1280x640 with Playwright 1.65.1 on macOS. Its hash in
+`marketing/published-assets.json`, the `?v=` query and the alt text on the
+four pages follow.
+
+Checks run: `node review/link-check.mjs`, `node review/web-rules-check.mjs`,
+`node review/release-links-check.mjs`, `sh tools/assemble-site.sh`, and,
+against `python3 -m http.server`, `review/site-check.mjs`,
+`review/guide-check.mjs`, `review/case-study-visual-check.mjs` and
+`review/check-parallel-story.mjs`: all passed. The rendered card was
+inspected by eye.

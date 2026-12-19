@@ -202,7 +202,7 @@ function; that session's edit was waiting at its permission prompt, not
 writing. Two agents writing at the same moment, and comparative reductions in
 team rework or manual relay, remain unverified. The homepage lists the four supported hosts: Claude Code, Codex, Grok Build and
 Antigravity. Other hosts, and rows for hosts LangSpan doesn’t offer, stay off
-the page. `technical.html#hosts` still holds an older list that names Cursor. The page's authored illustrations are separate
+the page. `technical.html#hosts` lists the same four and links each host's setup page. The page's authored illustrations are separate
 from these evidence records.
 
 Supported edit checks do not cover every filesystem write. Writes outside the
