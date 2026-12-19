@@ -19,7 +19,7 @@ literally what a clip shows and carry no label about how it was made.
 
 | Clip | What it shows | Real or scripted (internal: what marketing may claim; never shown on the site, README or posts) | Recorded on build | Duration | Where used | Suggested post line |
 | --- | --- | --- | --- | --- | --- | --- |
-| [`story`](story/) | LangSpan's terminal: three agents start on "add dark mode", claude-3 waits while claude-2 edits `src/theme.css`, the edit lands on main and claude-3 resumes. | Scripted: stand-in agents, not live model sessions. Don't present it as a real agent run. | `1fe8d63e` | 18.96 s | Code README: under the lede, captioned "Product demo" (`docs/assets/recordings/story.gif`). Site: `index.html` "With LangSpan" panel in `#problem`, closing still in `#get-langspan`; `technical.html` `#evidence`. | LangSpan's terminal on a dark-mode task: one agent waits while another edits the same file, the edit lands on main, and the waiting agent picks up where it left off. |
+| [`story`](story/) | LangSpan's terminal, 100×30: Claude Code is connected and a swarm starts on "add dark mode"; claude-1, claude-2 and claude-3 join; claude-2 works on `src/theme.css` and claude-3 waits because claude-2 is editing it; `/why claude-3` explains that claude-3 resumes when that edit finishes; the change lands on main and claude-3 resumes on `src/theme.css`. Footer at the end: "~/app (main) · 3 agents · 1 conflict prevented". | Scripted: stand-in agents on a real coordinator, langspan 0.66.0. Don't present it as a real agent run. | langspan 0.66.0 (npm); `story.gif` sha256 `0efc8b570cacb59c56ef022968366e5b48af256ecd304f5ab46c01eb8b517622` | 20.36 s | Code README: under the lede, captioned "Product demo" (`docs/assets/recordings/story.gif`). Site: `index.html` "With LangSpan" panel in `#problem`, closing still in `#get-langspan`; `technical.html` `#evidence`. | Three agents start on dark mode in LangSpan's terminal. One waits while another edits the same file, `/why` says why it's waiting, and once the change lands on main it picks up where it left off. |
 | [`claude-code-statusline`](claude-code-statusline/) | Claude Code with LangSpan's status line: the session sets `--bg` and `--fg` in `src/theme.css` while a second Claude Code session adds variables to the same file; the status line ends at "2 working · all clear · 1 conflict prevented". | Real: two Claude Code sessions in one scratch checkout. The second session's write was refused while the first held the file, then its retry was admitted (LangSpan.dev#1675). | main, 16 Dec (pre-0.63.0) | 19.2 s | Code README: "Works inside Claude Code". Site: `index.html` `#start`, "Pick how you work". | Two Claude Code sessions edit the same CSS file. LangSpan holds one write until the other edit is done, both changes end up in the file, and the status line counts one conflict prevented. |
 
 ## Files
@@ -27,14 +27,18 @@ literally what a clip shows and carry no label about how it was made.
 Every MP4 is H.264 High, yuv420p, with `+faststart` and no audio track, except
 `story/langspan-story.mp4`, which is the original export kept byte for byte.
 Padding uses the terminal background (`#171717`); nothing is cropped or scaled.
+For the story clip the pad colour was sampled from its poster's background
+pixel (`#171717`). The site's copies in `assets/product/` (`story.webm`,
+`story.mp4`, `story-poster.png`) are encoded from `story/langspan-story.mp4`
+at the same size, frame rate and frame count; the poster is the same file.
 
 | File | Bytes | Size | Duration |
 | --- | ---: | --- | --- |
-| `story/story.gif` (same bytes as the code README's) | 199,826 | 1064×628, 474 frames | 18.96 s |
-| `story/langspan-story.mp4` (full-quality source, 25 fps) | 165,705 | 1064×628 | 18.96 s |
-| `story/story-x-16x9.mp4` | 151,588 | 1120×630 | 18.96 s |
-| `story/story-square.mp4` | 161,256 | 1064×1064 | 18.96 s |
-| `story/story-poster.png` (last frame) | 58,625 | 1064×628 | |
+| `story/story.gif` (same bytes as the code README's) | 114,134 | 1064×628, 509 frames | 20.36 s |
+| `story/langspan-story.mp4` (full-quality source, 25 fps) | 151,213 | 1064×628, 509 frames | 20.36 s |
+| `story/story-x-16x9.mp4` | 141,136 | 1120×630, 509 frames | 20.36 s |
+| `story/story-square.mp4` | 152,461 | 1064×1064, 509 frames | 20.36 s |
+| `story/story-poster.png` (last frame) | 56,278 | 1064×628 | |
 | `claude-code-statusline/claude-code-statusline.gif` (same bytes as the code README's) | 240,711 | 1058×544, 192 frames | 19.2 s |
 | `claude-code-statusline/claude-code-statusline-x-16x9.mp4` (10 fps) | 206,449 | 1120×630 | 19.2 s |
 | `claude-code-statusline/claude-code-statusline-square.mp4` (10 fps) | 194,315 | 1058×1058 | 19.2 s |
