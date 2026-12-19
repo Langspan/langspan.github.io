@@ -7,7 +7,7 @@
     {
       "source": "marketing/film/social-card.html, rendered at 1280x640 by marketing/scripts/social-card.mjs with the approved dark lockup. The 11-change promotion is recorded in assets/evidence/delivery-v0.35.0.json, and its four successful workflows in Langspan/LangSpan.dev pull/1034/checks.",
       "path": "assets/product/social-card.png",
-      "sha256": "e7ee12d9b992d9aed32e361607bb0bd19929dc555b4a221122ce0284c830ee13"
+      "sha256": "942bf6097ac4b7cbf03a383b288b7e9a5ad62b791395110e8a2e268b01b185b2"
     },
     {
       "source": "demo-src/CoordinationDemo.tsx and CapabilityExplorer.tsx (generated from marketing/story.json; restored geometry and PR #24 copy; dashboard evidence block, proof film scene and v0.1.0 closing card removed in F06)",
