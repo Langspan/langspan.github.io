@@ -891,3 +891,22 @@ against `python3 -m http.server`, `review/site-check.mjs`,
 `review/guide-check.mjs`, `review/case-study-visual-check.mjs` and
 `review/check-parallel-story.mjs`: all passed. The rendered card was
 inspected by eye.
+
+## Story recording on langspan 0.66.0 (19 December 2026)
+
+The story recording is the 0.66.0 take: three agents start on "add dark
+mode", claude-3 waits while claude-2 edits `src/theme.css`, `/why claude-3`
+explains the wait, the change lands on main and claude-3 resumes; the footer
+ends at "3 agents · 1 conflict prevented". `assets/product/story.webm` (VP9)
+and `story.mp4` (H.264, `+faststart`) are encoded from the clip's MP4 at
+1064x628, 25 fps, 509 frames, 20.36 s; the poster is the GIF's last frame.
+The media kit in `marketing/media/story/` has the same clip. Captions,
+`aria-label`s and the closing still's alt text describe the new clip.
+
+Checks run: ffprobe size, frame count, duration, profile, pixel format and
+audio of every export; the source-frame text scan for tokens, emails,
+account IDs, home paths and bypass text; decoded frames of each MP4 and the
+WebM inspected by eye, with padding sampled at `#171717`;
+`node review/link-check.mjs`, `node review/web-rules-check.mjs`,
+`sh tools/assemble-site.sh`, and `review/site-check.mjs` against
+`python3 -m http.server`: all passed.
