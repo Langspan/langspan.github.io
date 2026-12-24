@@ -51,7 +51,7 @@ body[data-guide] .nav-cta{margin-left:auto}
 .guide-pager span{font-size:13px;font-weight:500;color:var(--muted)}
 .guide-next{grid-column:2;text-align:right}
 .guide-cmd{position:relative}
-.guide-cmd pre{padding-right:84px}
+.guide-cmd pre{padding-right:84px;white-space:pre-wrap;overflow-wrap:anywhere}
 .guide-copy{position:absolute;top:6px;right:6px;min-height:36px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:var(--night-text);font:600 13px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media (hover:hover){.guide-copy:hover{color:var(--night-muted)}}
 .diagram:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
