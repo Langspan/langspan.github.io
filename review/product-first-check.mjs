@@ -113,7 +113,7 @@ export async function checkProductFirst(browser,base,out,axe){
     await menu.locator('summary').click();
     const links=menu.locator('nav a:visible');
     const destinations=await links.evaluateAll(items=>items.map(link=>link.getAttribute('href')));
-    assert.deepEqual(destinations,['#how-it-works','case-study.html','#start','guide/','https://github.com/Langspan/LangSpan.dev']);
+    assert.deepEqual(destinations,['#how-it-works','#start','guide/','https://github.com/Langspan/LangSpan.dev']);
     const bounds=await menu.locator('nav').boundingBox();
     assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width+1);
     await links.first().focus();

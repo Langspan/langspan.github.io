@@ -1,6 +1,6 @@
 # Dogfooding evidence, November 25–December 2, 2026
 
-The public report is [Building LangSpan with LangSpan](../../case-study.html). The machine-readable, **time-bounded** summary is [dogfood-2026-12-02.json](dogfood-2026-12-02.json). The [frozen event ledger](dogfood-2026-12-02-events.json) retains **442 PR merge records, 53 release commit and publication timestamps and 38 promotion commits**, including the next-release assignment for every PR. The offline checker is [audit-dogfood-evidence.mjs](../scripts/audit-dogfood-evidence.mjs), and [collect-delivery-evidence.py](../scripts/collect-delivery-evidence.py) reconstructs the timing metric from live GitHub data.
+The machine-readable, **time-bounded** summary is [dogfood-2026-12-02.json](dogfood-2026-12-02.json). The [frozen event ledger](dogfood-2026-12-02-events.json) retains **442 PR merge records, 53 release commit and publication timestamps and 38 promotion commits**, including the next-release assignment for every PR. The offline checker is [audit-dogfood-evidence.mjs](../scripts/audit-dogfood-evidence.mjs), and [collect-delivery-evidence.py](../scripts/collect-delivery-evidence.py) reconstructs the timing metric from live GitHub data.
 
 ## Claim ledger
 

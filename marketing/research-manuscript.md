@@ -139,4 +139,4 @@ The correct venue name is **[arXiv](https://arxiv.org/)**. Its [submission guide
 
 Before considering a preprint, join accepted changes to published tag ancestry, conduct pre-registered matched comparisons, perform an independent reproduction of the data and analysis, add relevant software-engineering literature, and document authorship and conflicts of interest. A potential subject area is software engineering (cs.SE), subject to arXiv's requirements and editorial judgment. Submission requires the author's own review and action; nothing has been submitted.
 
-For immediate public feedback, link the [marketing field notes](../case-study.html) after they are published. Preserve the negative evidence and limitations rather than advertising a causal “54% speedup.”
+For immediate public feedback, link the [claim ledger](evidence/README.md). Preserve the negative evidence and limitations rather than advertising a causal “54% speedup.”

@@ -63,7 +63,7 @@ The film pipeline's social preview is an independently composed 1200×630 frame,
 
 ## Dogfooding delivery research
 
-The [public field-notes page](../case-study.html) presents the eight-day observational study of how LangSpan was built while its development team used LangSpan. This is a report about **public GitHub delivery events**, not a claim of production deployment savings or an independent LangSpan treatment effect.
+The retained records cover the eight-day observational study of how LangSpan was built while its development team used LangSpan. This is a report about **public GitHub delivery events**, not a claim of production deployment savings or an independent LangSpan treatment effect.
 
 - [Claim ledger, method and exact cohort definitions](evidence/README.md)
 - [Frozen summary, daily CI counts and claim boundaries](evidence/dogfood-2026-12-02.json)

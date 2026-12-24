@@ -43,8 +43,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 marketing/scripts/verify-release-ancestry.py
-      - name: Verify visual case-study figures against frozen metrics
-        run: node review/case-study-evidence-check.mjs
       - name: Check anchors, version text, hosts and the social card
         run: node review/link-check.mjs
       - name: Verify generated Stageshow bundle
@@ -58,12 +56,10 @@ jobs:
         run: |
           npm install --no-save --ignore-scripts playwright@1.65.1 axe-core@4.10.3 puppeteer-core@24.39.0
           npx playwright install --with-deps chromium
-      - name: Capture and audit case-study figures at desktop and phone widths
-        run: |
-          python3 -m http.server 8125 --bind 127.0.0.1 >/tmp/langspan-study-http.log 2>&1 &
-          SITE_URL=http://127.0.0.1:8125 node review/case-study-visual-check.mjs
       - name: Check the documentation guide at desktop and phone widths
-        run: SITE_URL=http://127.0.0.1:8125 node review/guide-check.mjs
+        run: |
+          python3 -m http.server 8125 --bind 127.0.0.1 >/tmp/langspan-guide-http.log 2>&1 &
+          SITE_URL=http://127.0.0.1:8125 node review/guide-check.mjs
       - name: Validate user journey
         run: |
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/langspan-site-http.log 2>&1 &

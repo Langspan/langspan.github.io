@@ -14,7 +14,7 @@ import {readFileSync,readdirSync,statSync} from 'node:fs';
 import {join,posix} from 'node:path';
 const root=new URL('..',import.meta.url).pathname;
 const read=p=>readFileSync(join(root,p),'utf8');
-const pages=['index.html','case-study.html','404.html',...readdirSync(join(root,'guide')).filter(f=>f.endsWith('.html')).sort().map(f=>'guide/'+f)];
+const pages=['index.html','404.html',...readdirSync(join(root,'guide')).filter(f=>f.endsWith('.html')).sort().map(f=>'guide/'+f)];
 const failures=[];
 const fail=m=>failures.push(m);
 const ids={};

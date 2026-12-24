@@ -6,7 +6,7 @@
 import {readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
-export const PAGES = ['index.html', 'case-study.html', '404.html',
+export const PAGES = ['index.html', '404.html',
   ...readdirSync('guide').filter(f => f.endsWith('.html')).sort().map(f => 'guide/' + f)];
 
 const RULE = '?motion=static must show the complete still state: guard every animation, transition, requestAnimationFrame loop and autoplaying video with the page\'s motion=static check.';

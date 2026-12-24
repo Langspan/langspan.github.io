@@ -1,6 +1,6 @@
 # Website maintenance
 
-The home page is `index.html`, styled by `assets/product-first.css` and `assets/product-first.js`. The documentation guide is in `guide/`, and `case-study.html` is the delivery study. Use the current release and source when updating claims.
+The home page is `index.html`, styled by `assets/product-first.css` and `assets/product-first.js`. The documentation guide is in `guide/`. Use the current release and source when updating claims.
 
 **Put several coding agents on one feature. Get one working change.**
 
@@ -43,7 +43,7 @@ installation or whole-site build.
 
 Only the public site is published. The `Deploy website` workflow
 (`.github/workflows/pages.yml`) runs `tools/assemble-site.sh`, which copies
-`index.html`, `case-study.html`, `404.html`, `robots.txt`, `sitemap.xml`,
+`index.html`, `404.html`, `robots.txt`, `sitemap.xml`,
 `CNAME`, `assets/` and `guide/` into `_site` and deploys that folder. Documentation, review scripts, marketing
 sources, `demo-src/` and agent instructions stay in the repository and are not
 served. A new public file outside `assets/` and `guide/` must be added to that script.
@@ -88,7 +88,6 @@ records the pinned upstream files and the one local `Stage` extension.
 | --- | --- |
 | `index.html` | Home page: hero with the install line, Without and With LangSpan, how it works, one checkout, supported agents, get started, questions and closing |
 | `guide/` | Documentation guide. `marketing/scripts/build-guide-chrome.py` writes the shared header and footer, `marketing/scripts/build-guide-reference.py` the command and tool tables from the product repository |
-| `case-study.html`, `assets/delivery-study.css`, `assets/study-receipt.js` | The delivery study |
 | `assets/product-first.css`, `assets/product-first.js` | Home page layout, light and dark themes, the hero loop clock, camera and inspector, and `window.LangSpanHero` |
 | `assets/evidence/hero-slice.json` | The recorded event slice the hero flows over; every hero card and wire cites its seq numbers. Export it with `marketing/scripts/export-hero-slice.py` and turn it into the clock with `marketing/scripts/build-hero-timeline.py` |
 | `demo-src/` | React demonstration source, selected Stageshow kit, pinned dependencies and build script |
