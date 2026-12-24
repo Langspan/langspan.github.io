@@ -6,29 +6,30 @@ import {readFileSync} from 'node:fs';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const timing=JSON.parse(read('marketing/motion/scenes/timing.json'));
 const land=JSON.parse(read('assets/evidence/land-gate-v0.21.0.json'));
-const delivery=JSON.parse(read('assets/evidence/delivery-v0.35.0.json'));
 
 function checkEvidence(){
- for(const [name,doc] of [['land',land],['delivery',delivery]]){
+ for(const [name,doc] of [['land',land]]){
   const text=JSON.stringify(doc);
   for(const banned of [/\/Users\//,/\/Volumes\//,/\/home\//,/\/private\/tmp/,/claude-code\.[0-9a-f]{8}/,/ghp_|github_pat_/])
    assert.ok(!banned.test(text),name+' evidence contains '+banned);
  }
- assert.equal(land.kind,'Simulated');assert.equal(delivery.kind,'Recorded');
+ assert.equal(land.kind,'Simulated');
  assert.deepEqual(land.steps.map(s=>s.exit),[0,1,0],'the run lands, fails, then lands after the fix');
  assert.ok(land.coordinator_events.filter(e=>e.event.type==='landed').length===2,'the coordinator logged two landings');
 }
 
 export async function checkSceneReplays(browser,base){
  checkEvidence();
- const names=Object.keys(timing.scenes);
  // Markup: one element per replay, carrying the clock of timing.json.
  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/',{waitUntil:'networkidle'});
- const marks=await page.locator('[data-replay]').evaluateAll(els=>els.map(e=>({name:e.dataset.replay,beat:+e.dataset.beat,hold:+e.dataset.hold,once:e.hasAttribute('data-once'),steps:e.querySelectorAll('[data-step]').length})));
- assert.deepEqual(marks.map(m=>m.name).sort(),[...names].sort(),'one element per replay in timing.json');
- for(const m of marks){const t=timing.scenes[m.name];assert.equal(m.beat,t.beat,m.name+' beat');assert.equal(m.hold,t.hold,m.name+' hold');assert.equal(m.once,!!t.once,m.name+' once');assert.ok(m.steps>=1,m.name+' has steps');}
+ const marks=await page.locator('[data-replay]').evaluateAll(els=>els.map(e=>({name:e.dataset.replay,beat:+e.dataset.beat,hold:+e.dataset.hold,steps:e.querySelectorAll('[data-step]').length})));
+ const names=marks.map(m=>m.name);
+ assert.equal(new Set(names).size,names.length,'one element per replay');
+ assert.deepEqual([...names].sort(),['checkout','combined','held','land','message','overlap','waiting','worktrees'],'the replays on the page');
+ for(const n of names)assert.ok(timing.scenes[n],n+' has its clock in timing.json');
+ for(const m of marks){const t=timing.scenes[m.name];assert.equal(m.beat,t.beat,m.name+' beat');assert.equal(m.hold,t.hold,m.name+' hold');assert.ok(m.steps>=1,m.name+' has steps');}
  // Cards say only what their evidence holds.
  const landText=await page.locator('[data-replay=land]').innerText();
  for(const s of land.steps)if(s.exit===0)assert.ok(landText.includes(s.output.match(/LANDED ([0-9a-f]{7})/)[1]),'land cites '+s.commit);
@@ -36,17 +37,15 @@ export async function checkSceneReplays(browser,base){
  assert.ok(landText.includes('total 2 3 gave total: 5, expected 5')&&land.steps[1].output.includes('gate: total 2 3 gave total: 5, expected 5'),'land quotes the failing gate');
  const gateCaption=page.locator('.scene-src').filter({has:page.locator('a[href$="land-gate-v0.21.0.json"]')});
  assert.match(await gateCaption.innerText(),/illustration of a landing check/i,'readers can identify the illustration');
- const deliverText=await page.locator('[data-replay=deliver]').innerText();
- for(const b of delivery.batches){assert.ok(deliverText.includes('#'+b.promoted)&&deliverText.includes(b.changes+' changes'),'deliver cites #'+b.promoted);if(b.release)assert.ok(deliverText.includes(b.release),'deliver cites '+b.release);}
  // Reduced motion: every step shows, nothing plays, no film loads.
  const hidden=await page.locator('[data-step]').evaluateAll(els=>els.filter(e=>+getComputedStyle(e).opacity<0.999).length);
  assert.equal(hidden,0,'reduced motion shows the last frame of every replay');
  const clocks=await page.evaluate(n=>n.map(x=>window.LangSpanScenes.clock(x)),names);
  assert.ok(clocks.every(c=>!c.playing),'reduced motion plays nothing on its own');
- await page.locator('#proof').scrollIntoViewIfNeeded();await page.waitForTimeout(500);
+ await page.locator('#questions').scrollIntoViewIfNeeded();await page.waitForTimeout(500);
  assert.ok(await page.locator('.replay-toggle').evaluateAll(b=>b.every(x=>/^Play /.test(x.getAttribute('aria-label')))),'every control offers Play');
  // Seek parity and the loop seam, per replay, with nothing else playing.
- for(const n of names.filter(x=>!timing.scenes[x].once)){
+ for(const n of names){
   const root=page.locator('[data-replay='+n+']');await root.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await page.waitForTimeout(200);
   // Chrome keeps a just-moved element in its own layer for a moment, which
   // shifts antialiasing by a few pixels; compare once the frame has settled.
@@ -67,22 +66,19 @@ export async function checkSceneReplays(browser,base){
  await p.goto(base+'/',{waitUntil:'networkidle'});
  const clock=n=>p.evaluate(x=>window.LangSpanScenes.clock(x),n);
  await p.waitForTimeout(1200);
- assert.equal((await clock('deliver')).elapsed,0,'a replay off screen does not play');
- await p.locator('[data-replay=deliver]').scrollIntoViewIfNeeded();await p.waitForTimeout(1500);
- const a=(await clock('deliver')).elapsed;assert.ok(a>0.8,'an on-screen replay plays: '+a);
- const deliveryScene=p.locator('li.scene').filter({has:p.locator('[data-replay=deliver]')});
- const btn=deliveryScene.getByRole('button',{name:/^Pause /});await btn.click();
- const b1=(await clock('deliver')).elapsed;await p.waitForTimeout(800);
- assert.equal((await clock('deliver')).elapsed,b1,'Pause stops the clock');
- assert.equal(await deliveryScene.getByRole('button',{name:/^Play /}).count(),1,'the control then offers Play');
- await deliveryScene.getByRole('button',{name:/^Play /}).click();await p.waitForTimeout(400);
- assert.ok((await clock('deliver')).elapsed>b1,'Play resumes');
- await p.locator('#proof').scrollIntoViewIfNeeded();await p.waitForTimeout(300);
- const c1=(await clock('deliver')).elapsed;await p.waitForTimeout(600);
- assert.equal((await clock('deliver')).elapsed,c1,'a replay scrolled away stops');
- // The K1 figure plays once, then stays still.
- await p.waitForTimeout(1500);
- const k=await clock('k1');assert.equal(k.playing,false);assert.equal(k.elapsed,k.end,'K1 plays once and stays at its last frame');
+ assert.equal((await clock('land')).elapsed,0,'a replay off screen does not play');
+ await p.locator('[data-replay=land]').scrollIntoViewIfNeeded();await p.waitForTimeout(1500);
+ const a=(await clock('land')).elapsed;assert.ok(a>0.8,'an on-screen replay plays: '+a);
+ const landScene=p.locator('li.scene').filter({has:p.locator('[data-replay=land]')});
+ const btn=landScene.getByRole('button',{name:/^Pause /});await btn.click();
+ const b1=(await clock('land')).elapsed;await p.waitForTimeout(800);
+ assert.equal((await clock('land')).elapsed,b1,'Pause stops the clock');
+ assert.equal(await landScene.getByRole('button',{name:/^Play /}).count(),1,'the control then offers Play');
+ await landScene.getByRole('button',{name:/^Play /}).click();await p.waitForTimeout(400);
+ assert.ok((await clock('land')).elapsed>b1,'Play resumes');
+ await p.locator('#questions').scrollIntoViewIfNeeded();await p.waitForTimeout(300);
+ const c1=(await clock('land')).elapsed;await p.waitForTimeout(600);
+ assert.equal((await clock('land')).elapsed,c1,'a replay scrolled away stops');
  await p.close();
 
  // Without JavaScript every step shows and no control appears.
@@ -92,5 +88,5 @@ export async function checkSceneReplays(browser,base){
  assert.equal(await nojs.locator('[data-step]').evaluateAll(els=>els.filter(e=>+getComputedStyle(e).opacity<0.999).length),0,'no-JS shows every step');
  await nojs.close();
  assert.deepEqual(errors,[],'replay page errors');
- console.log('PASS replays: clock equals timing.json for '+names.length+' replays; cards match their evidence; illustration identified; reduced motion and no-JS show the last frame; plays only on screen; Pause and Play; K1 plays once; seek parity at '+timing.seek_samples_s.join(', ')+' s; loop seam; the film loads and plays only on screen');
+ console.log('PASS replays: clock equals timing.json for '+names.length+' replays; cards match their evidence; illustration identified; reduced motion and no-JS show the last frame; plays only on screen; Pause and Play; seek parity at '+timing.seek_samples_s.join(', ')+' s; loop seam; the film loads and plays only on screen');
 }

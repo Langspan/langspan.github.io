@@ -1,17 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {mockLatestRelease} from './release-links-check.mjs';
-// Home page, revision 2 (langspan.github.io#39). The hero is LangSpan Live's
-// "Now" view flowing over a recorded slice: assets/evidence/hero-slice.json,
+// Home page, revision 2 (langspan.github.io#39). The hero draws a recorded slice: assets/evidence/hero-slice.json,
 // turned into a clock by marketing/scripts/build-hero-timeline.py.
-const ORDER=['top','problem','how-it-works','one-checkout','proof','field-notes','verified','start','questions','get-langspan'];
+const ORDER=['top','problem','how-it-works','one-checkout','verified','start','questions','get-langspan'];
 const TAG='v0.16.1';
-const K1=[
- ['Separate worktrees','0 of 5','95,975'],
- ['Worktrees + LangSpan','4 of 5','225,106'],
- ['One checkout','5 of 5','182,492'],
- ['One checkout + LangSpan','5 of 5','327,102']
-];
 const fixture=JSON.parse(readFileSync(new URL('../assets/evidence/hero-slice.json',import.meta.url),'utf8'));
 const timing=JSON.parse(readFileSync(new URL('../marketing/motion/hero-loop/timing.json',import.meta.url),'utf8'));
 const bySeq=new Map(fixture.events.map(e=>[e.seq,e]));
@@ -65,7 +58,6 @@ export async function checkProductFirst(browser,base,out,axe){
    await mockLatestRelease(p,TAG);
    await p.goto(base+'/?motion=static',{waitUntil:'networkidle'});
    assert.equal((await p.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Put several coding agents on one feature. Get one working change.');
-   assert.equal(await p.locator('#top .ship-receipt').innerText(),'5 of 5 combined builds passed with LangSpan, 0 of 5 with separate clones.');
    // Regression: desktop copy must use the page width, not the five-column
    // slot that wrapped the approved hero into seven lines on iPad.
    const h1box=await p.locator('#hero-title').boundingBox();
@@ -74,8 +66,7 @@ export async function checkProductFirst(browser,base,out,axe){
      assert.ok(h1box.height<210,'hero headline must not push the demo out of view at '+width);
    }
    assert.deepEqual(await p.locator('main > section').evaluateAll(s=>s.map(x=>x.id)),ORDER);
-   assert.equal(await p.locator('#top .btn').count(),0,'the install switcher is the only primary hero action');
-   assert.equal(await p.locator('#top a[href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-private-decision/README.md"]').count(),1);
+   assert.equal(await p.locator('#top .btn').count(),0,'the install line is the only primary hero action');
    assert.equal(await overflow(p),false,'overflow '+width+' '+colorScheme);
    assert.deepEqual(await smallText(p),[],'text under 11 px at '+width+' '+colorScheme);
    assert.equal(await p.locator('[data-release-version]').first().textContent(),TAG);
@@ -102,31 +93,11 @@ export async function checkProductFirst(browser,base,out,axe){
    if(width<1280)for(const b of await tools.all()){const r=await b.boundingBox();assert.ok(r.width>=44&&r.height>=44,'camera control at least 44 px');}
    assert.equal(await hero.locator('[data-hero-play]').textContent(),'Play');
    // Keep dated filler and replay labels out of the live scenes.
-   const cohorts=await p.locator('#field-notes .study-bar-label > span').allInnerTexts();
-   assert.deepEqual(cohorts,['Nov 25–28','Nov 29–Dec 2'],'chart labels identify the two measured cohorts');
-   // Remove each verified chart label once. A repeated date elsewhere still fails.
-   const visible=cohorts.reduce((text,date)=>text.replace(date,''),(await p.locator('main > section').allInnerTexts()).join(' '));
-   assert.ok(!/\b20\d\d\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d|\bas of\b|recorded|replay/i.test(visible.replace(/arXiv \d{4}\.\d+/g,'').replace(/\blines \d+(?:(?:–| to )\d+)?(?:, \d+(?:(?:–| to )\d+)?)*/g,'')),'no decorative as-of/recorded labels outside provenance-backed film');
-   // Independently published trials cover the interface notices and the cost of the ten-agent setups.
-   const proof=p.locator('#proof');
-   assert.match(await proof.locator('a[href$="k1-rework/README.md"]').innerText(),/nine held writes/i);
-   assert.match(await proof.locator('.proof-worktrees').innerText(),/25 of 25/);
-   assert.equal(await proof.locator('[data-replay=k1] rect.k1-pass').count(),25,'one square per agent who received the notice');
-   assert.equal(await proof.locator('a[href$="k1-told-first-calls/README.md"]').count(),1);
-   const comparison=proof.locator('#benchmark-details');
-   assert.equal(await comparison.evaluate(el=>el.open),false,'raw comparison starts collapsed');
-   await comparison.locator('summary').press('Enter');
-   assert.equal(await comparison.locator('table').isVisible(),true,'keyboard opens the full cost comparison');
-   assert.match(await comparison.innerText(),/all ten requested behaviors/);
-   assert.match(await comparison.innerText(),/Python fixture’s full test suite/);
-   assert.match(await comparison.innerText(),/hosted CI, deployment or user outcomes/);
-   assert.equal(await comparison.locator('a[href$="k1-shared-checkout-n10/results.md"]').count(),1);
-   assert.deepEqual(await comparison.locator('tbody tr').evaluateAll(rows=>rows.map(row=>[...row.children].map(cell=>cell.textContent.trim()))),K1);
-   await comparison.locator('summary').press('Enter');
-   assert.equal(await proof.locator('a[href$="k1-shared-checkout-n10/README.md"]').count(),1);
+   const visible=(await p.locator('main > section').allInnerTexts()).join(' ');
+   assert.ok(!/\b20\d\d\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d|\bas of\b|recorded|replay/i.test(visible),'no dates and no as-of/recorded labels');
    const body=await p.locator('main').innerText();
    assert.ok(!/pending|recording needed|coming soon|coming in the next release/i.test(body),'no placeholder wording');
-   assert.equal(await p.locator('#how-it-works .scene').count(),4,'four stages: awareness, coordination, integration, delivery');
+   assert.equal(await p.locator('#how-it-works .scene').count(),3,'three stages: awareness, coordination, landing');
    // The scenes from the hero's slice: every card cites seq numbers the clock draws.
    // The other replays cite their own evidence files (review/scene-replay-check.mjs).
    const sceneCards=await p.locator('.scene-live[data-source="assets/evidence/hero-slice.json"] .card').evaluateAll(cs=>cs.map(c=>({seq:c.dataset.seq,text:c.innerText})));
@@ -134,7 +105,6 @@ export async function checkProductFirst(browser,base,out,axe){
    for(const c of sceneCards){const card=timing.cards.find(t=>t.seq.join(' ')===c.seq);assert.ok(card,'scene card cites seq '+c.seq+', which no hero card draws');assert.ok(c.text.includes(card.verb),'scene card '+c.seq+' keeps its verb');}
    const hosts=p.locator('#verified tbody');
    assert.deepEqual(await hosts.locator('th[scope=row]').allTextContents(),['Claude Code','Codex','Grok Build','Antigravity']);
-   assert.equal(await hosts.getByRole('row',{name:/Antigravity/}).getByRole('link',{name:/stale overwrite/i}).count(),1);
    for(const v of await p.locator('#problem video, #start video').all()){assert.equal(await v.getAttribute('preload'),'none');assert.ok(await v.evaluate(x=>x.paused),'recordings never autoplay');}
    assert.equal(await p.locator('#questions .faq h3').count(),8);
    assert.equal(await p.locator('.mobile-nav').isVisible(),width<=900);
@@ -143,7 +113,7 @@ export async function checkProductFirst(browser,base,out,axe){
     await menu.locator('summary').click();
     const links=menu.locator('nav a:visible');
     const destinations=await links.evaluateAll(items=>items.map(link=>link.getAttribute('href')));
-    assert.deepEqual(destinations,['#how-it-works','#proof','case-study.html','#start','guide/','https://github.com/Langspan/LangSpan.dev']);
+    assert.deepEqual(destinations,['#how-it-works','case-study.html','#start','guide/','https://github.com/Langspan/LangSpan.dev']);
     const bounds=await menu.locator('nav').boundingBox();
     assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width+1);
     await links.first().focus();
@@ -151,14 +121,12 @@ export async function checkProductFirst(browser,base,out,axe){
     assert.equal(await menu.getAttribute('open'),null);
    }
    if(colorScheme==='light'){
-    await p.locator('[data-copy=setup-command]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'langspan setup');
-    await p.locator('[data-copy=install-step]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh');
     // The install choices are visible without opening a disclosure.
-    const BREW='brew install langspan/tap/langspan',NPM='npm install -g langspan',SCRIPT='curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh',RELEASES='https://github.com/Langspan/LangSpan.dev/releases/latest';
+    const BREW='brew install langspan/tap/langspan && langspan setup',NPM='npm install -g langspan && langspan setup',SCRIPT='curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh',RELEASES='https://github.com/Langspan/LangSpan.dev/releases/latest';
     const copies=async(id,cmd)=>{await p.locator('[data-copy='+id+']').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),cmd,'copy '+id);};
     const install=p.locator('#start .install-list');
-    assert.deepEqual(await install.locator('dt').allInnerTexts(),['Homebrew','npm','Install script','Manual install','Next'],'install order');
-    for(const [id,cmd] of [['install-brew',BREW],['install-npm',NPM],['install-step',SCRIPT]]){
+    assert.deepEqual(await install.locator('dt').allInnerTexts(),['Install script','Homebrew','npm','Manual install'],'install order');
+    for(const [id,cmd] of [['install-step',SCRIPT],['install-brew',BREW],['install-npm',NPM]]){
      assert.ok(await install.locator('#'+id).isVisible(),id+' shows without a click');await copies(id,cmd);
     }
     assert.equal(await install.locator('a[href="'+RELEASES+'"]').count(),1,'manual install links to releases');
@@ -166,21 +134,11 @@ export async function checkProductFirst(browser,base,out,axe){
     assert.equal(await p.locator('#get-langspan code, #get-langspan .install-list').count(),0,'the closing section repeats no install command');
     assert.ok(await p.locator('#close-title').isVisible());
     assert.deepEqual(await p.locator('#get-langspan .cta-row a').evaluateAll(a=>a.map(x=>[x.innerText,x.getAttribute('href')])),[['Get started','#start'],['View on GitHub','https://github.com/Langspan/LangSpan.dev']],'the closing call to action');
-    // The hero switcher: Homebrew first, one command at a time, arrow keys, Home and End.
-    const sw=p.locator('[data-install-switch]'),tabs=sw.locator('[role=tab]');
-    assert.deepEqual(await tabs.allInnerTexts(),['Homebrew','npm','Install script']);
-    const shown=async()=>(await sw.locator('[role=tabpanel]:visible code').allInnerTexts());
-    const selected=()=>sw.locator('[role=tab][aria-selected=true]').innerText();
-    const swHeight=(await sw.boundingBox()).height;
-    assert.equal(await selected(),'Homebrew');assert.deepEqual(await shown(),[BREW]);await copies('hero-brew',BREW);
-    await tabs.first().focus();await p.keyboard.press('ArrowRight');
-    assert.equal(await selected(),'npm');assert.deepEqual(await shown(),[NPM]);assert.equal(await p.evaluate(()=>document.activeElement.id),'tab-npm','focus follows the arrow key');await copies('hero-npm',NPM);
-    await tabs.nth(1).focus();await p.keyboard.press('End');assert.equal(await selected(),'Install script');assert.deepEqual(await shown(),[SCRIPT]);await copies('hero-shell',SCRIPT);
-    assert.equal((await sw.boundingBox()).height,swHeight,'switching keeps the switcher height, so the animation never moves');
-    await tabs.nth(2).focus();await p.keyboard.press('ArrowRight');assert.equal(await selected(),'Homebrew','arrow keys wrap');
-    await tabs.nth(2).click();assert.equal(await selected(),'Install script');await p.keyboard.press('Home');assert.equal(await selected(),'Homebrew');
-    assert.deepEqual(await tabs.evaluateAll(t=>t.map(x=>x.tabIndex)),[0,-1,-1],'one tab stop');
-    const swBox=await sw.boundingBox(),liveBox=await hero.boundingBox();assert.ok(swBox.y+swBox.height<=liveBox.y,'the switcher sits above the animation');
+    // The hero shows the same line, whole, above the animation.
+    const line=p.locator('#top .install-line');
+    assert.equal(await line.count(),1);await copies('hero-shell',SCRIPT);
+    assert.ok(await line.locator('code').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'the install line is not cut off at '+width);
+    const lineBox=await line.boundingBox(),liveBox=await hero.boundingBox();assert.ok(lineBox.y+lineBox.height<=liveBox.y,'the install line sits above the animation');
     if(width===1440||width===390)await checkCanvas(p,hero,width);
     await p.addScriptTag({content:axe});const report=await p.evaluate(()=>axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));
     assert.deepEqual(report.violations.map(x=>({id:x.id,nodes:x.nodes.map(n=>n.target)})),[],'homepage accessibility '+width);
@@ -197,10 +155,9 @@ export async function checkProductFirst(browser,base,out,axe){
  assert.equal(await nojs.locator('[data-pop]').isVisible(),false,'no-JS keeps the details closed');
  assert.equal(await nojs.locator('[data-camera]').isVisible(),false);
  assert.equal(await nojs.locator('[data-copy]:visible').count(),0);
- assert.equal(await nojs.locator('[data-install-switch] [role=tablist]').isVisible(),false,'no-JS hides the tabs');
- assert.deepEqual(await nojs.locator('[data-install-switch] code:visible').allInnerTexts(),['brew install langspan/tap/langspan','npm install -g langspan','curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh'],'no-JS shows every install command');
+ assert.deepEqual(await nojs.locator('#hero-shell, #start .install-list code[id]').allInnerTexts(),['curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh','curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh','brew install langspan/tap/langspan && langspan setup','npm install -g langspan && langspan setup'],'no-JS shows every install command');
  await nojs.close();
- console.log('PASS home page: fixture provenance, privacy, order and pacing; five widths, light and dark; section order; hero flow, wires on screen, no overlaps, bounded cards, frame time; details popover, keyboard, drag; pause and resume; loop seam; scenes cite the slice; K1 figure; hosts; install switcher and install order; reduced motion; no-JS; automated accessibility');
+ console.log('PASS home page: fixture provenance, privacy, order and pacing; five widths, light and dark; section order; hero flow, wires on screen, no overlaps, bounded cards, frame time; details popover, keyboard, drag; pause and resume; loop seam; scenes cite the slice; hosts; install line and install order; reduced motion; no-JS; automated accessibility');
 }
 
 // Popover, keyboard, drag and focus order on the canvas.
@@ -316,10 +273,6 @@ async function checkMotion(browser,base){
   console.log('Frame time at '+width+': '+ms.map(x=>x.toFixed(2)+' ms').join(' at full size, ')+' zoomed out');
   await p.close();
  }
- const p=await browser.newPage({viewport:{width:1440,height:900}});
- await p.goto(base+'/#benchmark');await p.waitForURL('**/technical.html#benchmark');assert.ok(await p.locator('#benchmark').isVisible());
- await p.goto(base+'/#langspan-live');await p.waitForURL('**/technical.html#langspan-live');
- await p.close();
 }
 
 // Left alone the view flows; an interaction pauses it, and it resumes after 8 s, or at once on Follow newest or Play.

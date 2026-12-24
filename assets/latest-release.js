@@ -22,13 +22,6 @@
     return tag;
   }
   function apply(tag) {
-    const download = base + '/download/' + tag + '/';
-    // Synchronous update: version, checksums and platform links always agree.
-    by('[data-release-target]').forEach(a => {
-      const target = a.dataset.releaseTarget;
-      if (targets.includes(target)) a.href = download + 'langspan-' + tag + '-' + target + '.tar.gz';
-    });
-    by('[data-release-checksums]').forEach(a => a.href = download + 'SHA256SUMS');
     by('[data-release-tag-link]').forEach(a => a.href = base + '/tag/' + tag);
     by('[data-release-version]').forEach(n => n.textContent = tag);
     by('[data-release-number]').forEach(n => n.textContent = tag.slice(1));

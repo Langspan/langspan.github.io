@@ -126,27 +126,11 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 .hero-meta{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 0;font-size:14px;color:var(--slate)}
 .hero-meta li+li{border-left:1px solid var(--line);margin-left:12px;padding-left:12px}
 @media (max-width:600px){.hero-meta{gap:4px 16px}.hero-meta li+li{border-left:0;margin-left:0;padding-left:0}}
-/* Hero install switcher: one command per package manager, Homebrew first.
-   Without JavaScript the tabs stay hidden and every command shows. */
-.cta-line{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
-.install-switch{display:flex;align-items:center;gap:12px;min-width:0}
-.install-tabs{flex:none;display:flex;padding:4px;gap:4px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}
-.install-tabs button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:transparent;color:var(--slate);font-size:14px;font-weight:600}@media (prefers-reduced-motion:no-preference){.install-tabs button{transition:background 150ms var(--ease-in)}}
-@media (hover:hover){.install-tabs button:hover{background:var(--hover);color:var(--ink)}}
-.install-tabs button:active{transform:translateY(1px)}
-.install-tabs button[aria-selected=true]{background:var(--btn-bg);color:var(--btn-fg)}
-.install-panes{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
-.install-panes .cmd{padding:4px 4px 4px 16px}
-.install-panes code{word-break:normal;overflow-wrap:normal;white-space:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
-.install-panes code:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
-.install-panes button{min-width:72px}
-/* With JavaScript the panes share one cell, so switching never moves the animation. */
-html:not(.no-js) .install-panes{display:grid}
-html:not(.no-js) .install-panes>.cmd{grid-area:1/1}
-html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidden}
-@media (max-width:600px){.install-switch{flex-direction:column;align-items:stretch}.install-tabs button{flex:1;padding:0 8px}}
+/* Hero install command, shown whole. */
+.install-line{padding:4px 4px 4px 16px}
+.install-line button{min-width:72px}
 
-/* Hero: the LangSpan Live "Now" view replaying the recorded slice.
+/* Hero: a recorded slice of agents' work.
    Two layouts. Wide (1280 px and up): time runs left to right, and the
    inspector sits over the right of the canvas. Narrow: time runs top to bottom
    in two lane columns, and the inspector sits beside the canvas or under it. */
@@ -301,7 +285,6 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
   .live-static .cards{transform:scale(.62);transform-origin:0 0}
   html.no-js .gutter{--s:.62}
   .live-tools{gap:6px}.live-tools button{padding:0 12px}
-  .install-panes code{white-space:normal;overflow-wrap:anywhere}
 }
 /* Splits: twelve columns, 24px apart; text in the left five, its visual in the right seven. */
 .split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px;align-items:start}
@@ -457,33 +440,6 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .flow svg{max-width:420px;margin-left:auto}
 
 
-/* Proof: the K1 result, a chart, then its numbers */
-.k1-tok{fill:var(--night-muted)}.k1-tok.k1-tok-ls{fill:var(--night-coral)}
-.k1-chart .k1-g{font-size:13px;font-weight:700;fill:var(--night-muted)}
-.k1-chart .k1-lead{fill:var(--night-text);font-weight:700}
-.k1-miss{fill:none;stroke:var(--night-muted);stroke-width:1.5}
-.k1-pass{fill:var(--night-good)}
-.k1{display:flex;flex-direction:column;gap:16px}
-#proof .proof-worktrees{align-self:center}
-#proof .notice-chart{width:100%;max-width:440px;height:auto}
-.proof-comparison{margin-top:16px;color:var(--night-text)}
-.proof-comparison summary{list-style:none;display:flex;align-items:center;gap:12px;width:fit-content;min-height:44px;padding:12px 0;cursor:pointer;font-weight:600}
-.proof-comparison summary::-webkit-details-marker{display:none}
-.proof-comparison summary::after{content:'+';font-size:20px;color:var(--night-coral)}
-.proof-comparison[open] summary::after{content:'−'}
-.proof-comparison .k1{max-width:840px}
-.k1-table{width:100%;border-collapse:collapse;font-size:15px}
-.k1-table thead th{font-size:13px;font-weight:600;color:var(--night-muted);text-align:left;padding:0 12px 8px 0}
-.k1-n th{font-size:13px;font-weight:700;color:var(--night-text);text-align:left;padding:16px 0 8px}
-.k1-table tbody th[scope=row]{font-weight:500;color:var(--night-soft);text-align:left;padding:8px 12px 8px 0;white-space:nowrap}
-.k1-table td{padding:8px 12px 8px 0;vertical-align:middle;white-space:nowrap}
-.k1-bar{display:inline-block;vertical-align:middle;height:12px;width:calc(var(--v) * 70%);border-radius:0 4px 4px 0;background:var(--night-muted);margin-right:8px}
-.k1-with .k1-bar{background:var(--night-coral)}
-.k1-with th[scope=row]{color:var(--night-text);font-weight:700}
-.k1-v{font-variant-numeric:tabular-nums;color:var(--night-text)}
-.k1 figcaption{display:flex;flex-direction:column;gap:8px;color:var(--night-soft);max-width:820px}
-.k1-limits{font-size:14px;color:var(--night-muted)}
-.proof-foot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
 .night .golink{color:var(--night-text)}
 .night code{color:var(--night-coral)}
 
@@ -508,10 +464,6 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 @media (max-width:600px){.install-list>div{grid-template-columns:minmax(0,1fr);gap:4px}.install-list dt{grid-row:auto;padding-top:0}.install-list dd{grid-column:1}}
 .install-list dd>a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--term-text);text-underline-offset:4px}
 @media (hover:hover){.install-list dd>a:hover{color:var(--term-muted)}}
-/* The demo's own output, as the command prints it */
-/* A first-run recording visitors can play, seek or read at their own pace. */
-.ship-receipt{font-size:14px;line-height:1.5;color:var(--slate)}
-.ship-receipt a,.setup-film-controls a,.story-links a{color:inherit;text-underline-offset:.18em}
 .onboarding{position:relative}
 .old-setup-anchor{position:absolute;top:0}
 .setup-wrap{max-width:none;display:grid;gap:20px}
@@ -540,11 +492,6 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .setup-transcript[open] summary::after{content:'−'}
 .setup-transcript ol{padding-left:1.5em;max-width:75ch}
 .setup-transcript li+li{margin-top:8px}
-.checkout-story{display:grid;gap:8px;min-width:0}
-.checkout-story p{color:var(--slate);font-size:16px}
-.checkout-story .story-links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
-@media (max-width:760px){.setup-intro{display:block}.setup-intro p{margin-top:12px}.setup-wrap{gap:16px}}
-
 /* Questions: each answer opens under its question. */
 .faq{display:flex;flex-direction:column}
 .faq details{border-top:1px solid var(--line)}
@@ -571,12 +518,6 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 @media (min-width:1024px) and (min-height:720px){
   .hero{min-height:100svh;padding:calc(var(--nav-h) + 16px) 0 0}
   main>.section{min-height:calc(var(--h,1) * 100svh);padding:var(--padt) 0 var(--padb);display:flex;flex-direction:column;justify-content:center}
-  main>.g2{justify-content:flex-start}
-  .g2 .screen{min-height:calc(100svh - var(--padt) - var(--padb) - 1px)}
-  .g2 .screen:first-child{justify-content:center}
-  .g2 .screen:last-child{justify-content:center}
-  main>.g2{--h:2}
-  .g2 .screen:first-child{margin-bottom:calc(var(--padt) + var(--padb))}
 }
 
 /* Narrower screens */
@@ -601,12 +542,6 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
   .hero{padding:calc(var(--nav-h) + 16px) 0 40px}
   h1{font-size:44px}h2{font-size:32px}h3{font-size:20px}
   .lede,.body-l{font-size:16px}
-  .k1-table thead{display:none}
-  .k1-table tr:not(.k1-n){display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:8px 0}
-  .k1-table tbody th[scope=row]{grid-column:1/-1;padding:0}
-  .k1-table td{padding:0;width:auto!important}
-  .k1-table td::before{content:attr(data-label);display:block;font-size:12px;color:var(--night-muted)}
-  .k1-bar{width:calc(var(--v) * 45%)}
   .scene-live{padding:12px;display:flex;flex-direction:column;align-items:stretch;gap:8px}
   .sl-lane{display:flex;flex-direction:column;gap:8px}.sl-lane .cards{display:flex;flex-wrap:wrap;gap:8px}
   /* Stacked lanes: the wire is one vertical line from the cards above to the cards below. */
@@ -632,13 +567,10 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 .hero .lead-row{display:grid;grid-template-columns:minmax(0,1fr);row-gap:12px}
 .hero .lead-row>.lead-text,.hero .lead-row>.lead-cta{grid-column:1/-1}
 .hero #hero-title{font-size:clamp(40px,3.75vw,50px);line-height:1.035;letter-spacing:-.04em;max-width:none}
-.hero .lead-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px 24px;align-items:start}
-.hero .lead-cta .lede{grid-column:1;grid-row:1/span 3;max-width:53ch;line-height:1.5}
-.hero .lead-cta .install-switch{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;gap:8px}
-.hero .lead-cta .install-tabs{align-self:flex-start}
-.hero .lead-cta .install-panes{width:100%}
+.hero .lead-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:8px 24px;align-items:start}
+.hero .lead-cta .lede{grid-column:1;grid-row:1/span 2;max-width:53ch;line-height:1.5}
+.hero .lead-cta .install-line{grid-column:2;grid-row:1}
 .hero .lead-cta .install-next{grid-column:2;grid-row:2}
-.hero .lead-cta .ship-receipt{grid-column:2;grid-row:3;margin:0}
 .hero .hero-text{gap:12px}
 
 /* Three full agent lanes fit in the first desktop viewport. Keep row
@@ -652,34 +584,9 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 @media (min-width:1024px){
   #onboarding .setup-film{max-width:1080px}
 }
-/* Editorial film alongside the explanation: a full-size scene, one screen. */
-@media (min-width:1024px) and (min-height:720px){
-  #dashboard > .wrap > .screen:first-child{
-    display:grid;
-    grid-template-columns:280px minmax(0,1fr);
-    grid-template-rows:auto auto;
-    align-content:center;
-    align-items:start;
-    gap:16px 32px;
-  }
-  #dashboard .screen:first-child .dash-title{
-    grid-column:1;grid-row:1;font-size:42px;line-height:1.12;
-    max-width:9ch;margin:0;
-  }
-  #dashboard .screen:first-child .dash-story-intro{
-    grid-column:1;grid-row:2;max-width:29ch;margin:0;
-  }
-  #dashboard .screen:first-child .dash-story-wrap{
-    grid-column:2;grid-row:1 / span 2;align-self:center;
-    max-width:none;margin:0;
-  }
-}
-/* Evidence links on the dark proof surface must reach WCAG AA contrast. */
-.night .k1-limits a{color:var(--night-coral);text-underline-offset:3px}
-@media (hover:hover){.night .k1-limits a:hover{color:var(--night-text)}}
 /* Phone links outside prose have a full touch target. */
 @media (max-width:760px){
-  a.golink,.scene-src a,.setup-links a,.story-links a,.hosts td a{
+  a.golink,.scene-src a,.setup-links a,.hosts th a,.install-next a{
     display:inline-flex;align-items:center;min-height:44px
   }
   .brand{min-height:44px;display:inline-flex;align-items:center}
@@ -692,9 +599,7 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
 
 @media (max-width:900px){
   .hero .lead-cta{display:flex;flex-direction:column;gap:16px}
-  .hero .lead-cta .install-switch{width:100%}
   .hero .lead-cta .lede{max-width:65ch}
-  .hero .lead-cta .ship-receipt{margin:0}
   .hero #hero-title{font-size:clamp(38px,5.1vw,50px)}
 }
 @media (max-width:600px){
@@ -702,11 +607,5 @@ html:not(.no-js) .install-panes>[hidden]{display:flex!important;visibility:hidde
   .hero .hero-text{gap:16px}
   .hero #hero-title{font-size:clamp(34px,9vw,42px);line-height:1.08}
   .hero .lead-cta .lede{font-size:16px;line-height:1.5}
-  .hero .lead-cta .install-switch{gap:8px}
   .setup-film-controls{align-items:flex-start}
 }
-
-/* At phone widths, the notice labels must scale alongside the five trial columns. */
-.notice-chart .k1-g,.notice-chart .k1-lead,.notice-chart .fl-title{font-size:20px}
-#proof .k1-table tr{border-bottom:1px solid var(--night-line)}
-#proof .k1-table td{font-variant-numeric:tabular-nums}

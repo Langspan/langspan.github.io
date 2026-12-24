@@ -25,18 +25,17 @@
   <link rel="icon" href="assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-5.2.5/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/product-first.css">
-<link rel="stylesheet" href="assets/delivery-study.css">
   <script src="assets/product-first.js" defer></script>
   <script src="assets/latest-release.js" defer></script>
 </head>
 <body data-product-first>
 <header class="nav"><div class="wrap top-header"><a class="skip" href="#main">Skip to content</a>
   <a class="brand" href="#top" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" width="144" height="40" alt="LangSpan"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" width="144" height="40" alt="LangSpan"></a>
-  <nav class="nav-links" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#proof">Evidence</a><a href="case-study.html">Case study</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav>
+  <nav class="nav-links" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="case-study.html">Case study</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav>
   <a class="version" data-release-tag-link href="https://github.com/Langspan/LangSpan.dev/releases/latest" aria-label="Latest LangSpan release"><span data-release-version>Releases</span></a>
   <a class="btn nav-cta" href="#start"><span class="wide-only">Install LangSpan</span><span class="narrow-only">Install</span></a>
   <details class="mobile-nav"><summary>Menu</summary>
-    <nav aria-label="Explore LangSpan"><a href="#how-it-works">How it works</a><a href="#proof">Evidence</a><a href="case-study.html">Case study</a><a href="#start">Get started</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav></details>
+    <nav aria-label="Explore LangSpan"><a href="#how-it-works">How it works</a><a href="case-study.html">Case study</a><a href="#start">Get started</a><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav></details>
 </div></header>
 
 <main id="main">
@@ -49,16 +48,8 @@
       </div>
       <div class="lead-cta">
         <p class="lede">Tools that give each agent its own worktree avoid conflicts until the merge, where they break your build. LangSpan settles them while Claude Code, Codex, Grok Build and Antigravity are still editing the same checkout.</p>
-        <div class="install-switch" data-install-switch>
-          <div class="install-tabs" role="tablist" aria-label="Install LangSpan with" hidden><button type="button" role="tab" id="tab-brew" aria-controls="pane-brew" aria-selected="true">Homebrew</button><button type="button" role="tab" id="tab-npm" aria-controls="pane-npm" aria-selected="false" tabindex="-1">npm</button><button type="button" role="tab" id="tab-shell" aria-controls="pane-shell" aria-selected="false" tabindex="-1">Install script</button></div>
-          <div class="install-panes">
-            <div class="cmd" id="pane-brew" role="tabpanel" aria-labelledby="tab-brew"><code id="hero-brew" tabindex="0">brew install langspan/tap/langspan</code><button type="button" data-copy="hero-brew" hidden>Copy</button></div>
-            <div class="cmd" id="pane-npm" role="tabpanel" aria-labelledby="tab-npm"><code id="hero-npm" tabindex="0">npm install -g langspan</code><button type="button" data-copy="hero-npm" hidden>Copy</button></div>
-            <div class="cmd" id="pane-shell" role="tabpanel" aria-labelledby="tab-shell"><code id="hero-shell" tabindex="0">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="hero-shell" hidden>Copy</button></div>
-          </div>
-        </div>
-        <p class="install-next">Then run <code>langspan setup</code> in your repo · macOS and Linux · free, Apache-2.0</p>
-        <p class="ship-receipt"><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/k1-private-decision/README.md"><strong>5 of 5</strong> combined builds passed with LangSpan, <strong>0 of 5</strong> with separate clones.</a></p>
+        <div class="install-line cmd"><code id="hero-shell">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="hero-shell" hidden>Copy</button></div>
+        <p class="install-next">The script shows what it would connect. Nothing changes until you answer yes. macOS and Linux · free, Apache-2.0. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/install.md">Homebrew, npm and installing by hand</a></p>
       </div>
     </div>
 
@@ -126,12 +117,11 @@
         </ul>
       </div>
       <figure class="rec-film">
-        <video controls muted playsinline preload="none" width="1064" height="628" poster="assets/product/story-poster.png" aria-label="Three agents in LangSpan’s terminal on add dark mode: claude-3 waits while claude-2 edits src/theme.css, /why claude-3 explains the wait, the change lands on main, then claude-3 resumes">
-          <source src="assets/product/story.webm" type="video/webm">
-          <source src="assets/product/story.mp4" type="video/mp4">
-          <a href="assets/product/story.mp4">Download the recording</a>
+        <video controls muted playsinline preload="none" width="1058" height="544" poster="assets/product/claude-code-statusline-poster.png" aria-label="Claude Code with LangSpan in its status bar while two sessions edit src/theme.css: 2 working, all clear, 1 conflict prevented">
+          <source src="assets/product/claude-code-statusline.webm" type="video/webm">
+          <source src="assets/product/claude-code-statusline.mp4" type="video/mp4">
+          <a href="assets/product/claude-code-statusline.mp4">Download the recording</a>
         </video>
-        <figcaption class="scene-src">An illustration of how a held edit plays out: three agents start on add dark mode, claude-3 waits while claude-2 edits src/theme.css, /why explains the wait, then the change lands on main and claude-3 resumes.</figcaption>
       </figure>
     </div>
   </div>
@@ -146,33 +136,22 @@
         <div class="scene-cap"><h3>Tell a teammate what changed</h3>
         <p>The agent working on signature alerts sent a message to the agent handling renames. It arrived with that agent’s next prompt.</p>
         <p class="scene-src"><a href="assets/evidence/hero-slice.json">Message log</a></p>
-        <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/recap-notes-and-messages.md">How messages work</a></div>
-        <!-- BEGIN SCENE message --><div class="scene-live" role="img" data-ui data-scene="message" data-replay="message" data-beat="1.2" data-hold="3.5" data-source="assets/evidence/hero-slice.json" data-slot="scene-message" data-kind="product" style="--steps:2" aria-label="LangSpan Live. Agent · #28 signature alerts: sent a message (to #29 renames). Agent · #29 renames: got a message (with its next prompt)."><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#28 signature alerts</span></span></span><ol class="cards"><li class="card sent lane-b" data-seq="29178" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Sent a message</span><span class="sub">to #29 renames</span></span></li></ol></div><div class="sl-wire message elbow" aria-hidden="true" data-step="1" style="grid-row:2;grid-column:2 / 4;--span:2"><span>Message</span></div><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:3"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#29 renames</span></span></span><ol class="cards"><li class="card got lane-a" data-seq="29196" data-step="1" style="grid-row:3;grid-column:3"><span class="card-hit"><span class="verb">Got a message</span><span class="sub">with its next prompt</span></span></li></ol></div></div><!-- END SCENE message -->
+        <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/notes-and-messages.md#messages-and-handoffs">How messages work</a></div>
+        <!-- BEGIN SCENE message --><div class="scene-live" role="img" data-ui data-scene="message" data-replay="message" data-beat="1.2" data-hold="3.5" data-source="assets/evidence/hero-slice.json" data-slot="scene-message" data-kind="product" style="--steps:2" aria-label="Agent · #28 signature alerts: sent a message (to #29 renames). Agent · #29 renames: got a message (with its next prompt)."><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#28 signature alerts</span></span></span><ol class="cards"><li class="card sent lane-b" data-seq="29178" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Sent a message</span><span class="sub">to #29 renames</span></span></li></ol></div><div class="sl-wire message elbow" aria-hidden="true" data-step="1" style="grid-row:2;grid-column:2 / 4;--span:2"><span>Message</span></div><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:3"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#29 renames</span></span></span><ol class="cards"><li class="card got lane-a" data-seq="29196" data-step="1" style="grid-row:3;grid-column:3"><span class="card-hit"><span class="verb">Got a message</span><span class="sub">with its next prompt</span></span></li></ol></div></div><!-- END SCENE message -->
       </li>
       <li class="scene split">
         <div class="scene-cap"><h3>Hold a stale file edit</h3>
         <p>Both agents edited the same test. LangSpan held the second write until the agent reread its teammate’s changes.</p>
         <p class="scene-src"><a href="assets/evidence/hero-slice.json">Edit log</a></p>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/shared-checkout.md">How the shared checkout works</a></div>
-        <!-- BEGIN SCENE held --><div class="scene-live" role="img" data-ui data-scene="held" data-replay="held" data-beat="1.2" data-hold="3.5" data-source="assets/evidence/hero-slice.json" data-slot="scene-held" data-kind="product" style="--steps:4" aria-label="LangSpan Live. Agent · #29 renames: saved after re-reading tests/break_alerts.rs. Agent · #28 signature alerts: write held tests/break_alerts.rs (changed since this agent read it), then read tests/break_alerts.rs, then saved after re-reading tests/break_alerts.rs."><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#29 renames</span></span></span><ol class="cards"><li class="card saved lane-a" data-seq="28617" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Saved after re-reading</span><code class="path">tests/<wbr><wbr>break_alerts.rs</code></span></li></ol></div><div class="sl-wire held elbow" aria-hidden="true" data-step="1" style="grid-row:2;grid-column:2 / 4;--span:2"><span>Held</span></div><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:3"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#28 signature alerts</span></span></span><ol class="cards"><li class="card held lane-b" data-seq="29204" data-step="1" style="grid-row:3;grid-column:3"><span class="card-hit"><span class="who">LangSpan</span><span class="verb">Write held</span><code class="path">tests/<wbr><wbr>break_alerts.rs</code><span class="sub">changed since this agent read it</span></span></li><li class="card read lane-b" data-seq="29230" data-step="2" style="grid-row:3;grid-column:4"><span class="card-hit"><span class="verb">Read</span><code class="path">tests/<wbr><wbr>break_alerts.rs</code></span></li><li class="card saved lane-b" data-seq="29243 29244" data-step="3" style="grid-row:3;grid-column:5"><span class="card-hit"><span class="verb">Saved after re-reading</span><code class="path">tests/<wbr><wbr>break_alerts.rs</code></span></li></ol></div></div><!-- END SCENE held -->
+        <!-- BEGIN SCENE held --><div class="scene-live" role="img" data-ui data-scene="held" data-replay="held" data-beat="1.2" data-hold="3.5" data-source="assets/evidence/hero-slice.json" data-slot="scene-held" data-kind="product" style="--steps:4" aria-label="Agent · #29 renames: saved after re-reading tests/break_alerts.rs. Agent · #28 signature alerts: write held tests/break_alerts.rs (changed since this agent read it), then read tests/break_alerts.rs, then saved after re-reading tests/break_alerts.rs."><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#29 renames</span></span></span><ol class="cards"><li class="card saved lane-a" data-seq="28617" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Saved after re-reading</span><code class="path">tests/<wbr><wbr>break_alerts.rs</code></span></li></ol></div><div class="sl-wire held elbow" aria-hidden="true" data-step="1" style="grid-row:2;grid-column:2 / 4;--span:2"><span>Held</span></div><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:3"><i></i><span><span class="lane-kind">Agent</span> <span class="lane-task">#28 signature alerts</span></span></span><ol class="cards"><li class="card held lane-b" data-seq="29204" data-step="1" style="grid-row:3;grid-column:3"><span class="card-hit"><span class="who">LangSpan</span><span class="verb">Write held</span><code class="path">tests/<wbr><wbr>break_alerts.rs</code><span class="sub">changed since this agent read it</span></span></li><li class="card read lane-b" data-seq="29230" data-step="2" style="grid-row:3;grid-column:4"><span class="card-hit"><span class="verb">Read</span><code class="path">tests/<wbr><wbr>break_alerts.rs</code></span></li><li class="card saved lane-b" data-seq="29243 29244" data-step="3" style="grid-row:3;grid-column:5"><span class="card-hit"><span class="verb">Saved after re-reading</span><code class="path">tests/<wbr><wbr>break_alerts.rs</code></span></li></ol></div></div><!-- END SCENE held -->
       </li>
-    </ol>
-    </div>
-    <div class="screen">
-    <ol class="scenes stages4" start="3">
       <li class="scene split">
         <div class="scene-cap"><h3>Check the combined tree</h3>
-        <p>The first agent’s change passed. The second broke a test when the two changes ran together. <code>langspan land</code> held it off trunk until the fix passed.</p>
-        <p class="scene-src">An illustration of a landing check, with gate output from LangSpan 0.21.0. <a href="assets/evidence/land-gate-v0.21.0.json">Gate output</a></p>
+        <p>The first agent’s change passed. The second broke a test when the two changes ran together. <code>langspan land</code> kept it off the branch until the fix passed.</p>
+        <p class="scene-src">An illustration of a landing check. <a href="assets/evidence/land-gate-v0.21.0.json">Gate output</a></p>
         <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/land-and-promote.md">How landing works</a></div>
         <!-- BEGIN SCENE land --><div class="scene-live" role="img" data-ui data-scene="land" data-replay="land" data-beat="1.0" data-hold="4.0" data-source="assets/evidence/land-gate-v0.21.0.json" data-slot="scene-land" data-kind="product" style="--steps:4" aria-label="langspan land, two example sessions. agent-a: committed src/total.sh, the gate passed on the combined tree, landed 632f89a on trunk. agent-b: committed src/total.sh, the gate failed (total 2 3 gave total: 5, expected 5), nothing was pushed; after a fix the gate passed and 6825303 landed on trunk."><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Session</span> <span class="lane-task">agent-a</span></span></span><ol class="cards"><li class="card edit lane-a" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Committed</span><code class="path">src/<wbr>total.sh</code><span class="sub">Accept an optional third number in total</span></span></li><li class="card saved lane-a" data-step="1" style="grid-row:1;grid-column:3"><span class="card-hit"><span class="verb">Gate passed</span><span class="sub">on the combined tree</span></span></li><li class="card saved lane-a" data-step="2" style="grid-row:1;grid-column:4"><span class="card-hit"><span class="verb">Landed on trunk</span><code class="path">632f89a</code></span></li></ol></div><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:2"><i></i><span><span class="lane-kind">Session</span> <span class="lane-task">agent-b</span></span></span><ol class="cards"><li class="card edit lane-b" data-step="3" style="grid-row:2;grid-column:2"><span class="card-hit"><span class="verb">Committed</span><code class="path">src/<wbr>total.sh</code><span class="sub">Label the total in its output</span></span></li><li class="card held lane-b" data-step="4" style="grid-row:2;grid-column:3"><span class="card-hit"><span class="verb">Gate failed</span><span class="sub">total 2 3 gave total: 5, expected 5</span></span></li><li class="card command lane-b" data-step="5" style="grid-row:2;grid-column:4"><span class="card-hit"><span class="verb">Nothing pushed</span><span class="sub">fix, commit, land again</span></span></li><li class="card saved lane-b" data-step="6" style="grid-row:2;grid-column:5"><span class="card-hit"><span class="verb">Landed on trunk</span><code class="path">6825303</code><span class="sub">after the fix, gate passed</span></span></li></ol></div></div><!-- END SCENE land -->
-      </li>
-      <li class="scene split">
-        <div class="scene-cap"><h3>Track merged changes to a release</h3>
-        <p>LangSpan opened three pull requests to move work from <code>trunk</code> to <code>main</code>. Each passed our GitHub checks and shipped in its own release.</p>
-        <p class="scene-src"><a href="assets/evidence/delivery-v0.35.0.json">Pull requests and release tags</a></p>
-        <a class="golink" href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.35.0">Read the v0.35.0 release notes</a></div>
-        <!-- BEGIN SCENE deliver --><div class="scene-live" role="img" data-ui data-scene="deliver" data-replay="deliver" data-beat="1.0" data-hold="4.0" data-source="assets/evidence/delivery-v0.35.0.json" data-slot="scene-deliver" data-kind="product" style="--steps:3" aria-label="LangSpan’s own delivery: #1029 merged 38 changes from trunk to main, then v0.33.0 released them; #1031 merged 3 changes from trunk to main, then v0.34.0 released them; #1034 merged 11 changes from trunk to main, then v0.35.0 released them."><div class="sl-lane lane-a"><span class="sl-name" style="grid-row:1"><i></i><span><span class="lane-kind">Pull request</span> <span class="lane-task">trunk to main</span></span></span><ol class="cards"><li class="card saved lane-a" data-step="0" style="grid-row:1;grid-column:2"><span class="card-hit"><span class="verb">Merged to main</span><code class="path">#1029</code><span class="sub">38 changes from trunk</span></span></li><li class="card saved lane-a" data-step="2" style="grid-row:1;grid-column:3"><span class="card-hit"><span class="verb">Merged to main</span><code class="path">#1031</code><span class="sub">3 changes from trunk</span></span></li><li class="card saved lane-a" data-step="4" style="grid-row:1;grid-column:4"><span class="card-hit"><span class="verb">Merged to main</span><code class="path">#1034</code><span class="sub">11 changes from trunk</span></span></li></ol></div><div class="sl-lane lane-b"><span class="sl-name" style="grid-row:2"><i></i><span><span class="lane-kind">Release</span> <span class="lane-task">LangSpan.dev</span></span></span><ol class="cards"><li class="card saved lane-b" data-step="1" style="grid-row:2;grid-column:2"><span class="card-hit"><span class="verb">Released v0.33.0</span><span class="sub">#1030</span></span></li><li class="card saved lane-b" data-step="3" style="grid-row:2;grid-column:3"><span class="card-hit"><span class="verb">Released v0.34.0</span><span class="sub">#1032</span></span></li><li class="card saved lane-b" data-step="5" style="grid-row:2;grid-column:4"><span class="card-hit"><span class="verb">Released v0.35.0</span><span class="sub">#1035</span></span></li></ol></div></div><!-- END SCENE deliver -->
       </li>
     </ol>
     </div>
@@ -184,11 +163,6 @@
     <div class="stack">
       <h2 id="checkout-title">Whose changes go in this commit?</h2>
       <p class="body-l">Two agents can change different functions in the same file. With <code>langspan commit --mine</code>, each can commit its own lines and leave the other’s edits in place.</p>
-      <div class="checkout-story">
-        <h3>When Codex tried to message another agent</h3>
-        <p>On our shared Mac, LangSpan mistook Codex for Antigravity and refused its message to another agent. The fix passed all four GitHub workflows in a batch of 11 changes. We merged it to <code>main</code> and shipped v0.35.0. The release checks installed the published binaries on macOS and Linux.</p>
-        <p class="story-links"><a href="https://github.com/Langspan/LangSpan.dev/issues/1013">Issue #1013</a><a href="https://github.com/Langspan/LangSpan.dev/pull/1034/checks">CI results</a><a href="https://github.com/Langspan/LangSpan.dev/pull/1034">Merged PR #1034</a><a href="https://github.com/Langspan/LangSpan.dev/releases/tag/v0.35.0">v0.35.0 release notes</a><a href="https://github.com/Langspan/LangSpan.dev/actions/runs/46818709798">Installer checks</a></p>
-      </div>
       <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/commits-in-a-shared-checkout.md">How commits work in one checkout</a>
     </div>
     <div class="compare" data-diagram>
@@ -198,84 +172,27 @@
   </div>
 </section>
 
-<section class="section night" id="proof" aria-labelledby="proof-title">
-  <div class="wrap stack">
-    <div class="split">
-      <div class="stack">
-        <h2 id="proof-title">What happens to a stale edit?</h2>
-        <p class="body-l">In a shared checkout, an agent can write to a file that’s changed since it last read it. LangSpan can hold that write and tell the agent which file to reread.</p>
-        <p class="body-m">In ten trials, two Claude Code agents edited different functions in <code>shelf/labels.py</code>. LangSpan held nine stale writes. In every case, the same agent later wrote to the file successfully.</p>
-        <div class="proof-foot"><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-rework/README.md">See the nine held writes</a></div>
-      </div>
-      <div class="stack proof-worktrees">
-        <h3>Using separate worktrees?</h3>
-        <p class="body-m">In ten trials, one agent changed a function while others worked on its callers. The new signature reached <strong>25 of 25</strong> sessions working on callers before their first relevant write.</p>
-        <svg class="diagram k1-chart notice-chart" data-replay="k1" data-beat="0.12" data-hold="0" data-once viewBox="0 0 560 394" role="img" aria-label="Every dependent agent received notice before its first relevant write. Five of five in two-agent trials and twenty of twenty in five-agent trials. Each square is one dependent agent."><text class="fl-title" x="0" y="28">Who heard before writing?</text><text class="k1-g" x="0" y="114" dominant-baseline="central">With 2 agents</text><rect data-step="0" class="k1-pass" x="190" y="100" width="28" height="28" rx="6"/><rect data-step="1" class="k1-pass" x="234" y="100" width="28" height="28" rx="6"/><rect data-step="2" class="k1-pass" x="278" y="100" width="28" height="28" rx="6"/><rect data-step="3" class="k1-pass" x="322" y="100" width="28" height="28" rx="6"/><rect data-step="4" class="k1-pass" x="366" y="100" width="28" height="28" rx="6"/><text data-step="5" class="k1-lead" x="428" y="114" dominant-baseline="central">5 of 5</text><text class="k1-g" x="0" y="239" dominant-baseline="central">With 5 agents</text><rect data-step="0" class="k1-pass" x="190" y="225" width="28" height="28" rx="6"/><rect data-step="1" class="k1-pass" x="234" y="225" width="28" height="28" rx="6"/><rect data-step="2" class="k1-pass" x="278" y="225" width="28" height="28" rx="6"/><rect data-step="3" class="k1-pass" x="322" y="225" width="28" height="28" rx="6"/><rect data-step="4" class="k1-pass" x="366" y="225" width="28" height="28" rx="6"/><text data-step="5" class="k1-lead" x="428" y="239" dominant-baseline="central">20 of 20</text><rect data-step="0" class="k1-pass" x="190" y="266" width="28" height="28" rx="6"/><rect data-step="1" class="k1-pass" x="234" y="266" width="28" height="28" rx="6"/><rect data-step="2" class="k1-pass" x="278" y="266" width="28" height="28" rx="6"/><rect data-step="3" class="k1-pass" x="322" y="266" width="28" height="28" rx="6"/><rect data-step="4" class="k1-pass" x="366" y="266" width="28" height="28" rx="6"/><rect data-step="0" class="k1-pass" x="190" y="307" width="28" height="28" rx="6"/><rect data-step="1" class="k1-pass" x="234" y="307" width="28" height="28" rx="6"/><rect data-step="2" class="k1-pass" x="278" y="307" width="28" height="28" rx="6"/><rect data-step="3" class="k1-pass" x="322" y="307" width="28" height="28" rx="6"/><rect data-step="4" class="k1-pass" x="366" y="307" width="28" height="28" rx="6"/><rect data-step="0" class="k1-pass" x="190" y="348" width="28" height="28" rx="6"/><rect data-step="1" class="k1-pass" x="234" y="348" width="28" height="28" rx="6"/><rect data-step="2" class="k1-pass" x="278" y="348" width="28" height="28" rx="6"/><rect data-step="3" class="k1-pass" x="322" y="348" width="28" height="28" rx="6"/><rect data-step="4" class="k1-pass" x="366" y="348" width="28" height="28" rx="6"/></svg>
-        <div class="proof-foot"><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-told-first-calls/README.md">Read the interface-change trials</a><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-told-first-calls/live-claude.txt">See the notice an agent received</a></div>
-      </div>
-    </div>
-    <details class="proof-comparison" id="benchmark-details">
-      <summary>Compare test results and token costs for ten agents</summary>
-      <div class="k1">
-        <p class="body-m">One Claude Code agent changed a function signature while nine wrote code that called it. On one Mac, both shared-checkout setups delivered all ten requested behaviors to the test repository’s <code>main</code> branch in all five trials. Neither needed repair. LangSpan used 1.79 times as many tokens per accepted task.</p>
-        <table class="k1-table">
-          <caption class="sr-only">Combined builds passing before repair and tokens per accepted task on the private-decision benchmark</caption>
-          <thead><tr><th scope="col">Setup</th><th scope="col">Local checks passed before repair</th><th scope="col">Tokens per accepted task</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Separate worktrees</th><td data-label="Local checks passed before repair">0 of 5</td><td data-label="Tokens per accepted task">95,975</td></tr>
-            <tr><th scope="row">Worktrees + LangSpan</th><td data-label="Local checks passed before repair">4 of 5</td><td data-label="Tokens per accepted task">225,106</td></tr>
-            <tr><th scope="row">One checkout</th><td data-label="Local checks passed before repair">5 of 5</td><td data-label="Tokens per accepted task">182,492</td></tr>
-            <tr><th scope="row">One checkout + LangSpan</th><td data-label="Local checks passed before repair">5 of 5</td><td data-label="Tokens per accepted task">327,102</td></tr>
-          </tbody>
-        </table>
-        <p class="k1-limits">A pass required all ten assignments and the Python fixture’s full test suite to pass together. Token counts include repair work. The benchmark ended at local integration. It did not measure hosted CI, deployment or user outcomes.</p>
-        <p class="k1-limits">The logs show a successful push from every agent in all five plain Git trials and three of the five LangSpan trials in a shared checkout. <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-shared-checkout-n10/results.md">Trial records</a> or <a href="https://github.com/Langspan/LangSpan.dev/blob/7a7a57da9cd5355f417e7c9781c5eb6b0a5ea299/benchmarks/coordination/oracle.py#L354-L375">check acceptance</a>. <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-shared-checkout-n10/README.md">Four-arm results</a>.</p>
-      </div>
-    </details>
-  </div>
-</section>
-
-<section class="section study-home" id="field-notes" aria-labelledby="field-notes-title">
-  <div class="wrap study-home-grid">
-    <div>
-      <h2 id="field-notes-title">We built LangSpan with LangSpan, and measured our own release path.</h2>
-      <p class="body-l">Over eight days and 53 GitHub releases, we followed agent changes from local checks to published source. Some trails broke. Half the releases we traced were published before a passing check on that exact revision. The report keeps all of it.</p>
-      <p class="body-m">The median wait from merge to publication also fell from 172 to 80 minutes, while we changed release automation and batching. That is an observation, not proof that LangSpan caused it.</p>
-      <a class="btn secondary" href="case-study.html">Read the case study</a>
-    </div>
-    <div class="study-home-bars" aria-label="Observed median merge-to-release interval">
-      <h3>Median wait for the matched release</h3>
-      <div class="study-bar-label"><span>Nov 25–28</span><strong>172.3 min</strong></div>
-      <div class="study-track"><div class="study-fill"></div></div>
-      <div class="study-bar-label"><span>Nov 29–Dec 2</span><strong>79.7 min</strong></div>
-      <div class="study-track"><div class="study-fill study-fill-later"></div></div>
-      <p class="note">Observed over changing workflows, not a causal LangSpan speedup. GitHub releases are not production deployments.</p>
-    </div>
-  </div>
-</section>
-
 <section class="section band" id="verified" aria-labelledby="hosts-title">
   <div class="wrap split">
     <div class="stack">
       <h2 id="hosts-title">Supported agents</h2>
       <table class="hosts">
-        <caption class="sr-only">How well LangSpan is tested with each agent, and how each one connects</caption>
-        <thead><tr><th scope="col">Agent</th><th scope="col">What the agent can do</th><th scope="col">Setup</th></tr></thead>
+        <caption class="sr-only">How each agent connects, and its role in a swarm</caption>
+        <thead><tr><th scope="col">Agent</th><th scope="col">Setup</th><th scope="col">Swarm role</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Claude Code</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-rework/README.md">Retry stale edits</a></td><td>Setup adds the hooks.</td></tr>
-          <tr><th scope="row">Codex</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/codex-real-host/README.md#results">Commit own edits</a></td><td>Turn on <code>features.hooks</code>, then trust LangSpan’s hooks in <code>/hooks</code>.</td></tr>
-          <tr><th scope="row">Grok Build</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/adr/0066-grok-build-native-hooks.md">Native hooks</a></td><td>Setup adds the hooks when <code>grok</code> is on <code>PATH</code>.</td></tr>
-          <tr><th scope="row">Antigravity</th><td><a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/antigravity-whole-file-write/README.md">Stale overwrite</a></td><td><code>langspan setup --hosts antigravity</code></td></tr>
+          <tr><th scope="row"><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/claude-code.md">Claude Code</a></th><td>Installed by <code>langspan setup</code></td><td>Lead or member</td></tr>
+          <tr><th scope="row"><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/codex.md">Codex</a></th><td>Turn on <code>features.hooks</code>; <code>langspan setup</code> shows LangSpan’s hooks and asks you to approve them</td><td>Lead or member</td></tr>
+          <tr><th scope="row"><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/grok-build.md">Grok Build</a></th><td>Installed by <code>langspan setup</code></td><td>Lead or member</td></tr>
+          <tr><th scope="row"><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/antigravity.md">Antigravity</a></th><td>Installed by <code>langspan setup</code></td><td>Lead or member</td></tr>
         </tbody>
       </table>
     </div>
-    <svg class="diagram hub-art" viewBox="0 0 560 400" role="img" aria-label="Claude Code, Codex, Grok Build and Antigravity connect to LangSpan through hooks. Other tools connect through MCP.">
-      <g class="fl-box"><rect x="0" y="8" width="200" height="56" rx="12"/><rect x="0" y="88" width="200" height="56" rx="12"/><rect x="0" y="168" width="200" height="56" rx="12"/><rect x="0" y="248" width="200" height="56" rx="12"/><rect x="0" y="328" width="200" height="56" rx="12"/></g>
-      <text class="fl-title" x="20" y="42">Claude Code</text><text class="fl-title" x="20" y="122">Codex</text><text class="fl-title" x="20" y="202">Grok Build</text><text class="fl-title" x="20" y="282">Antigravity</text><text class="fl-title" x="20" y="362">Other tools</text>
-      <g class="fl-arrow"><path d="M200 36C290 36 290 196 376 196M200 116C290 116 290 196 376 196M200 196H376M200 276C290 276 290 196 376 196"/></g>
-      <g class="fl-arrow fl-accent"><path d="M200 356C300 356 300 196 376 196"/></g>
-      <text class="d-note" x="240" y="178">hooks</text><text class="d-note fl-accent-text" x="300" y="340">MCP</text>
-      <g class="fl-box fl-core"><rect x="380" y="152" width="180" height="88" rx="14"/><text class="fl-title" x="400" y="190">LangSpan</text><text x="400" y="216">on your computer</text></g>
+    <svg class="diagram hub-art" viewBox="0 0 560 320" role="img" aria-label="Claude Code, Codex, Grok Build and Antigravity connect to LangSpan through hooks.">
+      <g class="fl-box"><rect x="0" y="8" width="200" height="56" rx="12"/><rect x="0" y="88" width="200" height="56" rx="12"/><rect x="0" y="168" width="200" height="56" rx="12"/><rect x="0" y="248" width="200" height="56" rx="12"/></g>
+      <text class="fl-title" x="20" y="42">Claude Code</text><text class="fl-title" x="20" y="122">Codex</text><text class="fl-title" x="20" y="202">Grok Build</text><text class="fl-title" x="20" y="282">Antigravity</text>
+      <g class="fl-arrow"><path d="M200 36C290 36 290 156 376 156M200 116C290 116 290 156 376 156M200 196C290 196 290 156 376 156M200 276C290 276 290 156 376 156"/></g>
+      <text class="d-note" x="214" y="160">hooks</text>
+      <g class="fl-box fl-core"><rect x="380" y="112" width="180" height="88" rx="14"/><text class="fl-title" x="400" y="150">LangSpan</text><text x="400" y="176">on your computer</text></g>
     </svg>
   </div>
 </section>
@@ -285,37 +202,26 @@
     <h2 id="start-title">Install on macOS or Linux</h2>
     <div class="split">
       <div class="stack">
-        <p class="body-l">Choose an installer, then run <code>langspan setup</code> in your repository. You can review the hook and MCP configuration before applying it.</p>
+        <p class="body-l">The script checks the download, installs one program in <code>~/.local/bin</code> and runs <code>langspan setup</code>, which shows each file it would change and asks once.</p>
         <p><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/install.md">Installation guide</a></p>
       </div>
       <div class="install-col">
       <dl class="term install-list" data-ui>
-        <div><dt>Homebrew</dt><dd class="cmd"><code id="install-brew">brew install langspan/tap/langspan</code><button type="button" data-copy="install-brew" hidden>Copy</button></dd></div>
-        <div><dt>npm</dt><dd class="cmd"><code id="install-npm">npm install -g langspan</code><button type="button" data-copy="install-npm" hidden>Copy</button></dd></div>
         <div><dt>Install script</dt><dd class="cmd"><code id="install-step">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="install-step" hidden>Copy</button></dd></div>
+        <div><dt>Homebrew</dt><dd class="cmd"><code id="install-brew">brew install langspan/tap/langspan &amp;&amp; langspan setup</code><button type="button" data-copy="install-brew" hidden>Copy</button></dd></div>
+        <div><dt>npm</dt><dd class="cmd"><code id="install-npm">npm install -g langspan &amp;&amp; langspan setup</code><button type="button" data-copy="install-npm" hidden>Copy</button></dd></div>
         <div><dt>Manual install</dt><dd><a href="https://github.com/Langspan/LangSpan.dev/releases/latest">Archives and checksums</a></dd></div>
-        <div><dt>Next</dt><dd class="cmd"><code id="setup-command">langspan setup</code><button type="button" data-copy="setup-command" hidden>Copy</button></dd><dd class="cmd"><code id="live-command">langspan live</code><button type="button" data-copy="live-command" hidden>Copy</button></dd></div>
       </dl>
       </div>
     </div>
-    <div class="split ways-in">
-      <div class="stack">
-        <h3 id="ways-title">Pick how you work</h3>
-        <dl class="ways">
-          <div><dt>One screen for every agent: who’s working, who’s waiting, what needs you</dt><dd><code>langspan</code></dd></div>
-          <div><dt>LangSpan inside the Claude Code or Codex you already use, with a line in Claude Code’s status bar</dt><dd><code>langspan setup</code>, then <code>langspan install --hosts claude-code --statusline on --apply</code></dd></div>
-          <div><dt>No screen: events for scripts and CI</dt><dd><code>langspan watch --ndjson</code> and <code>langspan status --json</code></dd></div>
-        </dl>
-        <p class="body-m">All three run on the same engine, the <a href="protocol.html">open Workspace Coordination Protocol</a>.</p>
-      </div>
-      <figure class="rec-film">
-        <video controls muted playsinline preload="none" width="1058" height="544" poster="assets/product/claude-code-statusline-poster.png" aria-label="Claude Code with LangSpan in its status bar: 2 working, all clear, 1 conflict prevented">
-          <source src="assets/product/claude-code-statusline.webm" type="video/webm">
-          <source src="assets/product/claude-code-statusline.mp4" type="video/mp4">
-          <a href="assets/product/claude-code-statusline.mp4">Download the recording</a>
-        </video>
-        <figcaption class="scene-src">Two real Claude Code sessions edit <code>src/theme.css</code> at once. LangSpan holds one write until the other finishes, and both sets of edits end up in the file.</figcaption>
-      </figure>
+    <div class="stack ways-in">
+      <h3 id="ways-title">Pick how you work</h3>
+      <p class="body-m">LangSpan has no screen of its own: your agents’ status lines show it.</p>
+      <dl class="ways">
+        <div><dt>Who works, who waits and what needs you</dt><dd><code>langspan</code></dd></div>
+        <div><dt>The same in Claude Code’s status bar</dt><dd><code>langspan install --hosts claude-code --statusline on --apply</code></dd></div>
+        <div><dt>Status for scripts and CI</dt><dd><code>langspan status --json</code></dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -325,11 +231,11 @@
     <h2 id="questions-title">Questions before you install.</h2>
     <div class="faq">
       <details><summary><h3>Do my agents have to share one checkout?</h3></summary><p>No. One checkout is the default, and worktrees still work. In one checkout, LangSpan holds overlapping edits, and one agent’s unfinished edit can break another’s build. If you give each agent its own worktree, LangSpan tells each one about the others’ work, but it doesn’t hold an edit in one worktree for another.</p></details>
-      <details><summary><h3>How does LangSpan decide what lands?</h3></summary><p><code>langspan land</code> puts an agent’s own commits on top of the newest integration branch and runs the gate your repository declares on that exact tree. It pushes only if the gate passes, and never forces. <code>langspan promote</code> keeps one pull request open to your default branch, where your CI and review rules still apply.</p></details>
+      <details><summary><h3>How does LangSpan decide what lands?</h3></summary><p><code>langspan land</code> puts an agent’s own commits on top of the newest integration branch and runs the gate your repository declares on that exact tree. It pushes only if the gate passes, and never forces.</p></details>
       <details><summary><h3>Can an agent get past a LangSpan hold?</h3></summary><p>Yes. LangSpan sees edits that an agent makes with its edit tools. An edit made another way, such as by a script, can get past it. So can an edit you approve after a hold has ended. Your agent’s own permission prompts and your review still apply.</p></details>
-      <details><summary><h3>Do I need LangSpan if my agents use one checkout?</h3></summary><p>A plain checkout may be enough. In the ten-agent interface-change trials, it delivered all ten behaviors to the test repository’s main branch every time. When edits overlap, LangSpan can catch a write based on an old read and help each agent commit just its own changes. See <a href="#proof">what happened when two agents edited one file</a> and <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.37.0/docs/evidence/k1-shared-checkout-n10/README.md">how the ten-agent trials compared</a>.</p></details>
-      <details><summary><h3>Does LangSpan send my code anywhere?</h3></summary><p>No. LangSpan keeps its records on your computer. If you turn on sharing, it posts a short status to your Git remote: which agents are working, on which branches and files. Your agents still send code to their AI providers, as they do today.</p></details>
-      <details><summary><h3>Does this work with Claude Code and its subagents?</h3></summary><p>Yes. When Claude delegates, LangSpan tracks which files each subagent reads and edits. If one tries to overwrite a change its sibling just made, LangSpan can ask it to reread the file. Their edits belong to the parent session when it commits. See <a href="https://github.com/Langspan/LangSpan.dev/blob/v0.38.0/docs/adr/0026-commit-guard-and-commit-mine.md">how LangSpan attributes commits</a>.</p></details>
+      <details><summary><h3>Do I need LangSpan if my agents use one checkout?</h3></summary><p>A plain checkout may be enough. When edits overlap, LangSpan can catch a write based on an old read and help each agent commit just its own changes.</p></details>
+      <details><summary><h3>Does LangSpan send my code anywhere?</h3></summary><p>No. LangSpan has no account and no telemetry, and keeps its records on your computer. <code>langspan land</code> pushes to your own Git remote. Your agents still send code to their AI providers, as they do today. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/reference/what-leaves-your-machine.md">what leaves your machine</a>.</p></details>
+      <details><summary><h3>Does this work with Claude Code and its subagents?</h3></summary><p>Yes. When Claude delegates, LangSpan tracks which files each subagent reads and edits. If one tries to overwrite a change its sibling just made, LangSpan can ask it to reread the file. Their edits belong to the parent session when it commits. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/adr/0026-commit-guard-and-commit-mine.md">how LangSpan attributes commits</a>.</p></details>
       <details><summary><h3>Which languages does LangSpan read for changed functions?</h3></summary><p>Rust, Python, TypeScript, JavaScript, Go, Java, C#, C, Ruby, PHP, C++, Kotlin and Swift. LangSpan matches function names, not their full meaning, so treat each notice as a heads-up.</p></details>
       <details><summary><h3>What does LangSpan cost?</h3></summary><p>Nothing. LangSpan is open source under the Apache-2.0 license. There’s no account and no hosted service.</p></details>
     </div>
@@ -341,16 +247,16 @@
     <div class="split">
     <div class="close-call">
       <h2 id="close-title">Turn your agents’ work into working software.</h2>
-      <p class="body-l">Start with two agents on one feature. Watch their edits, test their combined work, and see what is ready to land.</p>
+      <p class="body-l">Start with two agents on one feature. Each is told what the other is changing, and nothing lands until your check passes.</p>
       <div class="cta-row"><a class="btn" href="#start">Get started</a><a class="btn secondary" href="https://github.com/Langspan/LangSpan.dev">View on GitHub</a></div>
     </div>
     <figure class="dash-shot close-shot">
-      <img src="assets/product/story-poster.png" width="1064" height="628" loading="lazy" decoding="async" alt="LangSpan’s terminal after three agents worked on add dark mode: claude-3 waited while claude-2 edited src/theme.css, the change landed on main, claude-3 resumed, and the footer reads 3 agents, 1 conflict prevented.">
+      <img src="assets/product/claude-code-statusline-poster.png" width="1058" height="544" loading="lazy" decoding="async" alt="Claude Code with LangSpan in its status bar: 2 working, all clear, 1 conflict prevented.">
     </figure>
     </div>
     <footer class="footer footer-row">
       <a href="#top" aria-label="LangSpan home"><img class="lk-light" src="assets/brand/langspan-lockup-light.svg" width="118" height="33" alt="LangSpan" loading="lazy"><img class="lk-dark" src="assets/brand/langspan-lockup-dark.svg" width="118" height="33" alt="LangSpan" loading="lazy"></a>
-      <nav aria-label="Footer"><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/reference-overview.md#current-availability">Test records</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">Security</a><a href="protocol.html">Protocol</a><a href="technical.html">Technical guide</a><a href="case-study.html">Case study</a><span>Apache-2.0</span></nav>
+      <nav aria-label="Footer"><a href="guide/">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/reference-overview.md#current-availability">Test records</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">Security</a><a href="case-study.html">Case study</a><span>Apache-2.0</span></nav>
     </footer>
   </div>
   <p class="sr-only" role="status" data-copy-status></p>

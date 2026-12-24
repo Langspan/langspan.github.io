@@ -4,7 +4,7 @@ import {chromium} from 'playwright';
 // Objective acceptance criteria for this site's approved design.
 // Hallmark and Taste provide additional editorial suggestions, but their
 // generic "no eyebrow / no captions / hero button" rules conflict with the
-// approved product category, source provenance and install switcher.
+// approved product category, source provenance and install line.
 const browser = await chromium.launch({headless:true});
 try {
  for(const [width,height] of [[1440,900],[390,844],[320,640]]) {
@@ -20,11 +20,11 @@ try {
    return {
     overflow:document.documentElement.scrollWidth-innerWidth,
     hero:bounds('#top'),heroCanvas:bounds('#edit-coordination'),
-    tapTargets:[...document.querySelectorAll('.golink,.scene-src a,.setup-links a,.story-links a,.hosts td a,.brand')]
+    tapTargets:[...document.querySelectorAll('.golink,.scene-src a,.hosts td a,.brand')]
      .filter(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.visibility!=='hidden'&&s.display!=='none'&&r.width>0})
      .map(e=>({text:e.textContent.trim().slice(0,45),height:e.getBoundingClientRect().height})),
     contrast:(()=>{
-      const el=document.querySelector('#proof .k1-limits a'),section=document.querySelector('#proof');
+      const el=document.querySelector('#verified .hosts a'),section=document.querySelector('#verified');
       const channel=x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4};
       const lum=s=>{const rgb=s.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number);return .2126*channel(rgb[0])+.7152*channel(rgb[1])+.0722*channel(rgb[2])};
       const a=lum(getComputedStyle(el).color),b=lum(getComputedStyle(section).backgroundColor);
@@ -33,10 +33,10 @@ try {
    };
   });
   assert.ok(layout.overflow<=2,`horizontal overflow at ${width}: ${layout.overflow}px`);
-  assert.ok(layout.contrast>=4.5,`proof links need 4.5:1 contrast (got ${layout.contrast})`);
+  assert.ok(layout.contrast>=4.5,`links need 4.5:1 contrast (got ${layout.contrast})`);
   if(width===1440){
    assert.ok(Math.abs(layout.hero.height-height)<=2,`desktop hero is not one viewport: ${layout.hero.height}`);
-   assert.ok(layout.heroCanvas.bottom<=layout.hero.bottom+1,'recorded Live view is clipped below the hero');
+   assert.ok(layout.heroCanvas.bottom<=layout.hero.bottom+1,'recorded view is clipped below the hero');
   }else{
    for(const t of layout.tapTargets){
     // Running prose links are excluded; standalone navigation / evidence links

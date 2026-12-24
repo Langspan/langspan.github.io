@@ -5,16 +5,11 @@
   const all = (s, r = document) => [...r.querySelectorAll(s)];
   document.documentElement.classList.remove('no-js');
 
-  // Old home-page anchors whose sections now live on the technical guide.
-  const legacy = new Set(['scale','why','research','workflow','capabilities','evidence','benchmark','team-story','peer-briefings','source-awareness','commit-ownership','team-awareness','integration-checks','coordination-demo','planned-setup','manual-setup','mission','hosts','semantic-awareness','langspan-live','demo']);
-  function followLegacy() { if (legacy.has(location.hash.slice(1))) { location.replace('technical.html' + location.search + location.hash); return true; } return false; }
-  if (followLegacy()) return;
-  addEventListener('hashchange', followLegacy);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const forcedStatic = new URLSearchParams(location.search).get('motion') === 'static';
   const isStatic = () => reduce.matches || forcedStatic;
 
-  /* ---------- Hero: LangSpan Live "Now" view over a recorded slice ----------
+  /* ---------- Hero: agents' work over a recorded slice ----------
      One clock. TIMING is an equal copy of marketing/motion/hero-loop/timing.json,
      written by marketing/scripts/build-hero-timeline.py from
      assets/evidence/hero-slice.json (the site publishes only assets/). Each card
@@ -908,29 +903,6 @@
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.open = false; }));
   document.addEventListener('pointerdown', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
-  /* ---------- Hero install switcher: tabs with arrow keys, Home and End ---------- */
-  const sw = $('[data-install-switch]');
-  if (sw) {
-    const list = $('[role=tablist]', sw), tabs = all('[role=tab]', sw);
-    const select = (tab, focus) => {
-      tabs.forEach(t => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-      if (focus) tab.focus();
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => select(t, false));
-      t.addEventListener('keydown', e => {
-        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-        if (to === undefined) return;
-        e.preventDefault(); select(tabs[(to + tabs.length) % tabs.length], true);
-      });
-    });
-    list.hidden = false;
-    select(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0], false);
-  }
   all('[data-copy]').forEach(b => {
     b.hidden = false;
     b.addEventListener('click', async () => {
