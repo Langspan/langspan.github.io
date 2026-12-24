@@ -19,7 +19,6 @@ export const RULES = {
 const SCANNED = /^(?:[^/]+\.html|guide\/.+\.html|assets\/.+\.(?:css|html)|demo-src\/[^/]+\.css)$/;
 // Byte-for-byte copies of something else, which a fix here would falsify.
 const EXEMPT = new Map([
-  ['assets/product/langspan-live-v0.2.0.html', 'the v0.2.0 binary\'s own dashboard response; review/capture-dashboard-v02.mjs pins its sha256'],
 ]);
 
 function stripComments(css) {

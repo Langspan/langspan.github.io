@@ -43,8 +43,8 @@ Product and evidence: https://langspan.dev/
 
 ## Evidence and media
 
-Use the [parallel-work illustration](https://langspan.dev/technical.html#scale) or
-[semantic example](https://langspan.dev/technical.html#why) when the post discusses scale
+Use the [conflict illustrations](https://langspan.dev/#problem) or the
+[landing check](https://langspan.dev/#how-it-works) when the post discusses scale
 or cross-file compatibility. The published marketing media spans real LangSpan Live captures, an onboarding
 walkthrough and explicitly scripted examples. Credit each image or recording
 according to its actual provenance, not as an inferred live model run. Do not present the illustrative 5+5 topology as a

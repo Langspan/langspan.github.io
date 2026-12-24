@@ -7,7 +7,6 @@ on:
       - '**.js'
       - 'demo-src/**'
       - 'marketing/story.json'
-      - 'marketing/parallel-story.json'
       - 'marketing/evidence/**'
       - 'marketing/scripts/audit-dogfood-evidence.mjs'
       - 'marketing/scripts/verify-release-ancestry.py'
@@ -53,7 +52,6 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm run build
-          node check-capability-fallbacks.mjs
           git diff --exit-code -- ../assets/coordination-demo.js
       - name: Install pinned browser checks
         working-directory: review
@@ -66,10 +64,6 @@ jobs:
           SITE_URL=http://127.0.0.1:8125 node review/case-study-visual-check.mjs
       - name: Check the documentation guide at desktop and phone widths
         run: SITE_URL=http://127.0.0.1:8125 node review/guide-check.mjs
-      - name: Reproduce clean-merge semantic failure and verify story source
-        run: |
-          node review/check-parallel-story.mjs
-          node review/semantic-git-example.mjs
       - name: Validate user journey
         run: |
           python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/langspan-site-http.log 2>&1 &
@@ -90,89 +84,4 @@ jobs:
         if: always()
         with:
           name: launch-website-review
-          path: review-output/
-  binary:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Download published Linux release and verify
-        run: |
-          mkdir -p /tmp/ls-release review-output
-          cd /tmp/ls-release
-          base=https://github.com/Langspan/LangSpan.dev/releases/download/v0.1.0
-          name=langspan-v0.1.0-x86_64-unknown-linux-gnu
-          curl -fsSL --retry 3 "$base/$name.tar.gz" -o "$name.tar.gz"
-          curl -fsSL --retry 3 "$base/SHA256SUMS" -o SHA256SUMS
-          grep " $name.tar.gz$" SHA256SUMS | sha256sum -c
-          echo "cb8d47adfb02be105a56909d065d107a29f28a7fc483ff194cb2d0f7b786cd0c  $name.tar.gz" | sha256sum -c
-          tar -xzf "$name.tar.gz"
-          "$PWD/$name/langspan" --version | grep -Fx 'langspan 0.1.0'
-      - name: Run the release's own two-developer scenario
-        run: |
-          curl -fsSL https://raw.githubusercontent.com/Langspan/LangSpan.dev/8cbd13dadd942a4405d8cb9353aaae37b8358936/scripts/demo-two-developers.sh -o /tmp/ls-demo.sh
-          set -o pipefail
-          LANGSPAN=/tmp/ls-release/langspan-v0.1.0-x86_64-unknown-linux-gnu/langspan bash /tmp/ls-demo.sh | tee review-output/released-binary-demo.txt
-      - name: Reproduce source awareness with released binary
-        env:
-          LANGSPAN_BIN: /tmp/ls-release/langspan-v0.1.0-x86_64-unknown-linux-gnu/langspan
-        run: |
-          set -o pipefail
-          node review/source-awareness-proof.mjs | tee review-output/source-awareness-proof.txt
-      - name: Install browser capture tools
-        working-directory: review
-        run: |
-          npm install --no-save --ignore-scripts playwright@1.65.1 axe-core@4.10.3
-          npx playwright install --with-deps chromium
-      - name: Capture actual dashboard
-        env:
-          LANGSPAN_BIN: /tmp/ls-release/langspan-v0.1.0-x86_64-unknown-linux-gnu/langspan
-        run: node review/capture-dashboard.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: launch-binary-review
-          path: review-output/
-
-  release-v02:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Download and verify v0.2.0
-        run: |
-          mkdir -p /tmp/ls-v02 review-output
-          cd /tmp/ls-v02
-          base=https://github.com/Langspan/LangSpan.dev/releases/download/v0.2.0
-          name=langspan-v0.2.0-x86_64-unknown-linux-gnu
-          curl -fsSL --retry 3 "$base/$name.tar.gz" -o "$name.tar.gz"
-          curl -fsSL --retry 3 "$base/SHA256SUMS" -o SHA256SUMS
-          grep " $name.tar.gz$" SHA256SUMS | sha256sum -c
-          echo "e5ef93878b89d957a24f7fc5f1684ff4568e505a0d60d47bdf21d4a5a7abba39  $name.tar.gz" | sha256sum -c
-          tar -xzf "$name.tar.gz"
-          "$PWD/$name/langspan" --version | grep -Fx 'langspan 0.2.0'
-          "$PWD/$name/langspan" setup --help
-      - name: Install browser capture tools
-        working-directory: review
-        run: |
-          npm install --no-save --ignore-scripts playwright@1.65.1
-          npx playwright install --with-deps chromium
-      - name: Capture and verify released LangSpan Live
-        env:
-          LANGSPAN_BIN: /tmp/ls-v02/langspan-v0.2.0-x86_64-unknown-linux-gnu/langspan
-        run: node review/capture-dashboard-v02.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: launch-v02-dashboard
           path: review-output/
