@@ -95,7 +95,7 @@ records the pinned upstream files and the one local `Stage` extension.
 | `assets/vendor/motion-14.14.0/` | Pinned Motion mini build, license and provenance |
 | `assets/fonts/inter-5.2.5/` | Self-hosted Inter variable font (Latin subset), OFL licence and provenance |
 | `assets/brand/` | Exact approved SVG kit, reference image and organization avatar |
-| `assets/product/` | Existing animated README illustrations, social preview card, and the Claude Code status bar and story recordings (WebM, MP4 and PNG poster, converted from the GIFs in LangSpan.dev `docs/assets/recordings/`) |
+| `assets/product/` | Existing animated README illustrations, social preview card, and the Claude Code status bar recording (WebM, MP4 and PNG poster, converted from the GIFs in LangSpan.dev `docs/assets/recordings/`) |
 | `docs/marketing-overhaul.md` | Redesign decisions, source provenance and recorded verification |
 | `docs/readme-animation.md` | Card storyboard, source references, embedding and verification |
 

@@ -28,9 +28,7 @@ Every MP4 is H.264 High, yuv420p, with `+faststart` and no audio track, except
 `story/langspan-story.mp4`, which is the original export kept byte for byte.
 Padding uses the terminal background (`#171717`); nothing is cropped or scaled.
 For the story clip the pad colour was sampled from its poster's background
-pixel (`#171717`). The site's copies in `assets/product/` (`story.webm`,
-`story.mp4`, `story-poster.png`) are encoded from `story/langspan-story.mp4`
-at the same size, frame rate and frame count; the poster is the same file.
+pixel (`#171717`).
 
 | File | Bytes | Size | Duration |
 | --- | ---: | --- | --- |
