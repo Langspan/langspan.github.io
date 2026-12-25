@@ -85,6 +85,8 @@ h3{font-size:22px;line-height:1.25;letter-spacing:-.01em}
 .hero{padding:calc(var(--nav-h) + 24px) 0 48px}
 .hero-text{display:flex;flex-direction:column;gap:24px}
 .install-next{font-size:14px;line-height:1.5;color:var(--slate);margin:0}
+.nowrap{white-space:nowrap}
+.install-next.more{display:flex;flex-wrap:wrap;gap:0 24px}
 .install-next code{font-size:13px;color:var(--ink)}
 h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 #hero-title span{display:block;text-wrap:balance}

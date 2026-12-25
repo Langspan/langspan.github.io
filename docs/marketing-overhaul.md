@@ -897,7 +897,7 @@ Eight questions stay, with a link to `docs/faq.md`.
 The start page tells one story: two agents and a renamed function, then the
 same requests with LangSpan there. The two quotes are what Claude Code and
 Codex said in real sessions in one folder. The recording follows as a second
-example; its poster is the frame at 7.5 seconds. Six questions stay.
+example; its poster is the frame at 7.5 seconds. Eight questions stay.
 
 Checks run: every script in `review/` except `live-marketing.mjs`, which reads
 the public site, and `sh tools/assemble-site.sh`. The page was also opened in

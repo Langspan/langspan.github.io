@@ -48,15 +48,15 @@
       <p class="lede ideas-intro">LangSpan is a small program on your computer that connects them:</p>
     </div>
     <ul class="ideas">
-      <li><h2>You keep your tools.</h2><p>Stay in <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/claude-code.md">Claude Code</a>, <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/codex.md">Codex</a>, <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/grok-build.md">Grok Build</a> and <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/antigravity.md">Antigravity</a>. Use one of them or several.</p></li>
+      <li><h2>You keep your tools.</h2><p>Stay in <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/claude-code.md">Claude Code</a>, <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/codex.md">Codex</a>, <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/grok-build.md">Grok Build</a> and <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/antigravity.md">Antigravity</a>. Use one or several.</p></li>
       <li><h2>Your agents know about each other.</h2><p>Each one is told what the others are working on, so it can deal with a clash while it’s still working.</p></li>
       <li><h2>Finished work goes in by itself, if you want that.</h2><p>LangSpan tests each piece on top of your newest main branch. If it passes, it’s pushed. If it doesn’t, the agent gets it back. You’re asked before the first push.</p></li>
     </ul>
     <div class="hero-install">
-      <p>Close Claude Code if it’s open, go to your project, and run:</p>
+      <p>Close Claude Code if it’s open, because setup changes its settings. Then go to your project and run:</p>
       <div class="install-line cmd"><code id="hero-shell">curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code><button type="button" data-copy="hero-shell" hidden>Copy</button></div>
-      <p class="install-next">Free and open source, for macOS and Linux. No account, no tracking. It shows what it would change in your tools and asks first. <a href="#start">Homebrew, npm and other ways to install</a></p>
-      <p class="install-next">Your agents send what they see to their own AI providers, as they do today. With LangSpan, that includes a short line of what you asked the other agents. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/reference/what-leaves-your-machine.md">What leaves your machine</a></p>
+      <p class="install-next">Free and open source, for macOS and Linux. No account, no tracking. It shows you what it would add to your tools’ own settings and asks first. After that, it runs in the background only while your agents work.</p>
+      <p class="install-next more"><a href="#start">Homebrew, npm and other ways to install</a> <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/reference/what-leaves-your-machine.md">What leaves your machine</a></p>
     </div>
   </div>
 </section>
@@ -64,19 +64,19 @@
 <section class="section band" id="see-it" aria-labelledby="see-title">
   <div class="wrap stack">
     <h2 id="see-title">Back to that renamed function</h2>
-    <p class="body-l">This time, LangSpan is there. We asked Codex to rename <code>fetch_user</code> to <code>load_user</code>. A moment later, we asked Claude Code to add a page that uses <code>fetch_user</code>. We told neither of them about the other. Before it wrote any code, Claude Code said:</p>
+    <p class="body-l">This time, LangSpan is there. We asked Codex to rename <code>fetch_user</code> to <code>load_user</code>, and a moment later Claude Code to add a page that uses <code>fetch_user</code>. We told neither about the other. Before it wrote any code, Claude Code said:</p>
     <blockquote class="said"><p>“The other session is renaming <code>fetch_user</code> to <code>load_user</code>, so I’ll check where that stands before I write the import.”</p></blockquote>
-    <p class="body-l">It wrote its page with the new name. Codex had finished the rename by then, and its tests passed. Still, it didn’t stop there:</p>
+    <p class="body-l">It wrote its page with the new name. Codex had finished the rename by then, and its tests passed. Still, it checked once more:</p>
     <blockquote class="said said-next"><p>“LangSpan flagged another session adding a newest-users page that may call <code>fetch_user</code>. I’ll check for that page and any new references before finishing.”</p></blockquote>
-    <p class="body-l">The page already used the new name, and all the tests passed. Nobody had to step in.</p>
-    <p class="small">Real sessions of Codex and Claude Code, working in one folder. The quotes are their own words.</p>
+    <p class="body-l">The page already used the new name, and all tests passed. Nobody had to step in.</p>
+    <p class="small">Real sessions of Codex and Claude Code in one folder, in their own words.</p>
   </div>
 </section>
 
 <section class="section" id="same-file" aria-labelledby="same-title">
   <div class="wrap stack">
     <h2 id="same-title">It works inside one file, too</h2>
-    <p class="body-l">Here, two Claude Code sessions are working on the same file. One of them is asked to make the theme dark. Before it edits anything, it says that another session is adding to this file, so it will touch only its own two lines. The other session’s work stays in the file.</p>
+    <p class="body-l">Two Claude Code sessions work on the same file. One is asked to make the theme dark. Before it edits anything, it says that another session is adding to the file, and that it will touch only its own two lines.</p>
     <figure class="rec-film">
       <video id="recording" controls muted playsinline preload="none" width="1058" height="544" poster="assets/product/claude-code-statusline-poster.png" aria-label="Claude Code says that another session is adding variables to the same file, then changes only its own two lines">
         <source src="assets/product/claude-code-statusline.webm" type="video/webm">
@@ -85,14 +85,14 @@
       </video>
       <figcaption><button type="button" class="btn" data-play="recording" hidden>Play the recording</button> <span>A real recording of two Claude Code sessions in one folder, made with an earlier version.</span></figcaption>
     </figure>
-    <p class="body-l">That’s what LangSpan looks like: your own tool, with an agent in it that knows what’s going on around it. There’s no extra window to watch.</p>
+    <p class="body-l">That’s what LangSpan looks like: your own tool, with an agent that knows what’s going on around it.</p>
   </div>
 </section>
 
 <section class="section band" id="finished" aria-labelledby="finished-title">
   <div class="wrap stack">
     <h2 id="finished-title">Finished work goes in by itself</h2>
-    <p class="body-l">After your yes to the setup, each Claude Code, Grok Build and Antigravity session works in its own copy of your project. LangSpan makes the copies, and your folder stays yours. When an agent finishes a piece, LangSpan puts it on top of the newest version of your main branch and runs your tests on exactly that.</p>
+    <p class="body-l">The agents above shared one folder. Normally, after your yes to the setup, each Claude Code, Grok Build and Antigravity session works in its own copy of your project. Your own folder stays yours. When an agent finishes a piece, LangSpan puts it on top of your newest main branch and runs your tests on exactly that.</p>
     <div class="way" role="img" aria-label="An agent finishes a piece. Do your tests pass on the newest main? If yes, the piece is pushed to your main branch. If no, it goes back to the agent, with the reason.">
       <div class="way-box">An agent finishes a piece</div>
       <i class="way-arrow"></i>
@@ -102,12 +102,12 @@
         <div class="way-arm"><span>No</span><i class="way-arrow"></i><div class="way-box">Back to the agent, with the reason</div></div>
       </div>
     </div>
-    <p class="body-m">If several pieces are waiting and one of them breaks the tests, only that one goes back. The others still go in. To get them into your own folder, pull as you always do.</p>
-    <p class="body-m">Codex works in your own folder. There, the agent hands in its finished work with <code>langspan land</code>, and the same steps follow.</p>
+    <p class="body-m">If one of several pieces breaks the tests, only that one goes back. Your own folder doesn’t change until you pull.</p>
+    <p class="body-m">Codex normally writes only in the folder you open it in, so it works in yours. It hands in finished work with <code>langspan land</code>, and the same steps follow.</p>
     <div class="split yes-first">
       <div class="stack">
         <h3>You say yes first</h3>
-        <p>Before anything is pushed, you see this question. Its last line means what it says: after your yes, work that passes goes to your main branch without waiting for you to read it. So pick a check you trust.</p>
+        <p>Your agent asks you once which command tests your project, and suggests the one it finds, such as <code>npm test</code>. Then, before anything is pushed, you see this question:</p>
       </div>
       <figure class="screen">
         <pre tabindex="0">Push to main of https://github.com/you/shop.git?
@@ -117,8 +117,8 @@ From then on, finished work that passes goes there by itself.</pre>
       </figure>
     </div>
     <div class="pair">
-      <p>Your yes covers exactly this project, this address, this branch and this check. If one of them changes, you’re asked again. Your agents can’t answer for you, and LangSpan never forces a push. If the project already names its check for LangSpan, you see the question during the install, as part of the same yes.</p>
-      <p>Would you rather read everything first, or does your main branch only take pull requests? Run <code>langspan line off</code> in the project. Your agents then work in your folder and still hear about each other, and you review and push the way you do now. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/checks-and-landing.md">More about checks and pushing</a></p>
+      <p>From then on, work that passes goes in without waiting for you to read it, so pick a check you trust. Your yes covers exactly this project, address, branch and check. If one of them changes, you’re asked again. Your agents can’t answer for you, and LangSpan never forces a push.</p>
+      <p>Would you rather read everything first, or merge only through pull requests? Run <code>langspan line off</code> in the project to turn the pushing off. Your agents then work in your folder and still hear about each other. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/checks-and-landing.md">More about checks and pushing</a></p>
     </div>
   </div>
 </section>
@@ -128,14 +128,16 @@ From then on, finished work that passes goes there by itself.</pre>
     <h2 id="questions-title">Questions people ask</h2>
     <div class="faq-groups">
       <div class="faq">
-        <details><summary><h3>I already give each agent its own worktree. Why would I need this?</h3></summary><p>Worktrees keep agents out of each other’s files, but the surprise is still there when you merge. LangSpan tells each agent what the others are working on, before anything is merged. It also makes the worktrees for you.</p></details>
-        <details><summary><h3>Can’t Claude Code do this by itself?</h3></summary><p>Partly. Its sessions can send each other messages. LangSpan also connects Codex, Grok Build and Antigravity, tells agents about each other without anyone writing a message, and tests and pushes what they finish.</p></details>
-        <details><summary><h3>I already have CI and pull requests. What’s left for LangSpan?</h3></summary><p>The time before the pull request. CI finds a clash once the work is done. LangSpan tells the agents about each other while they’re still writing. You can use only that part and turn the pushing off.</p></details>
+        <details><summary><h3>I already give each agent its own worktree. Why would I need this?</h3></summary><p>Worktrees keep agents out of each other’s files, but the surprise comes when you merge. LangSpan tells each agent what the others are working on before it gets that far. It also makes the worktrees for you.</p></details>
+        <details><summary><h3>Can’t Claude Code do this by itself?</h3></summary><p>Partly. Its sessions can send each other messages. LangSpan also connects your other tools, tells agents about each other without anyone writing a message, and tests and pushes what they finish.</p></details>
+        <details><summary><h3>I already have CI and pull requests. What’s left for LangSpan?</h3></summary><p>The time before that. CI finds a clash once the work is done. LangSpan tells the agents about each other while they’re still writing.</p></details>
+        <details><summary><h3>What if two agents want the same file?</h3></summary><p>In their own copies, both can work, and a clash comes back to the one that commits second. In a shared folder, one waits a moment or is told who has the file.</p></details>
       </div>
       <div class="faq">
-        <details><summary><h3>What if two agents want the same file?</h3></summary><p>In separate copies, both can work, and a clash comes back to the agent that commits second. In a shared folder, one waits a moment or is told who has the file.</p></details>
-        <details><summary><h3>What does it cost?</h3></summary><p>LangSpan is free. Your AI tools use some more tokens, because agents read short notes about each other’s work. <code>langspan status</code> shows an estimate of how much the notes added.</p></details>
-        <details><summary><h3>How do I get rid of it?</h3></summary><p>Run <code>langspan uninstall --purge</code> to see what would go, and add <code>--apply</code> to do it. If an agent still has work that isn’t on main, it stops and shows you where that work is. If you installed with Homebrew or npm, remove the program there too.</p></details>
+        <details><summary><h3>Where do the copies live, and what about my <code>.env</code> files?</h3></summary><p>In <code>~/.local/state/langspan/folders</code>. Each one is a Git worktree. Name your <code>.env</code> in a file called <code>.worktreeinclude</code>, and LangSpan copies it along. Your agent installs the dependencies there, as after a fresh clone.</p></details>
+        <details><summary><h3>Does my code leave my machine?</h3></summary><p>LangSpan pushes only to your own Git remote, after your yes. If you ask Codex for something, Claude Code may see a short line about it, and so does its AI provider. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/reference/what-leaves-your-machine.md">What leaves your machine</a></p></details>
+        <details><summary><h3>What does it cost?</h3></summary><p>LangSpan is free. Your AI tools use some more tokens for the short notes about each other’s work. <code>langspan status</code> shows an estimate.</p></details>
+        <details><summary><h3>How do I get rid of it?</h3></summary><p>Run <code>langspan uninstall --purge</code> to see what would go, and add <code>--apply</code> to do it. If an agent still has work that isn’t on main, it stops and shows you where. If you installed with Homebrew or npm, remove it there too.</p></details>
       </div>
     </div>
     <p><a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/faq.md">More questions</a></p>
@@ -145,7 +147,7 @@ From then on, finished work that passes goes there by itself.</pre>
   <div class="wrap">
     <div class="stack">
       <h2 id="start-title">Try it with two agents</h2>
-      <p class="body-l">You need a project in Git with at least one commit and a remote, such as GitHub, and at least one of the four tools.</p>
+      <p class="body-l">You need Git 2.45 or newer, a project with at least one commit and a remote, such as GitHub, and at least one of the four tools.</p>
       <ol class="steps try">
         <li><b>Install LangSpan</b> from your project’s folder.
         <dl class="term install-list" data-ui>
@@ -154,13 +156,12 @@ From then on, finished work that passes goes there by itself.</pre>
           <div><dt>npm</dt><dd class="cmd"><code id="install-npm">npm install -g langspan &amp;&amp; langspan setup</code><button type="button" data-copy="install-npm" hidden>Copy</button></dd></div>
           <div><dt>Manual install</dt><dd><a href="https://github.com/Langspan/LangSpan.dev/releases/latest">Archives and checksums</a></dd></div>
         </dl>
-        <p class="small">Close Claude Code first. For Codex, setup asks you separately.</p></li>
-        <li><b>Open two new sessions</b>, in the same tool or in two different ones.</li>
-        <li><b>Give both of them work, one right after the other.</b> Each agent hears about the other.
-        <dl class="asks"><div><dt>First</dt><dd>“Rename fetch_user to load_user, update every place that calls it, and add a test for each of those places.”</dd></div><div><dt>Second</dt><dd>“Add a page that shows the newest users. Use fetch_user.”</dd></div></dl>
-        <p class="small">Use a function of your own, and don’t wait with the second request. A rename doesn’t take an agent long.</p></li>
+        <p class="small">If the installer shows two lines for your <span class="nowrap"><code>PATH</code>,</span> run both. If it didn’t ask you anything, run <code>langspan setup</code>. For Codex, setup asks separately.</p></li>
+        <li><b>Open two new sessions</b>, in the same tool or two different ones.</li>
+        <li><b>Give both of them work, one right after the other</b>, with a function of your own. Each agent hears about the other.
+        <dl class="asks"><div><dt>First</dt><dd>“Rename fetch_user to load_user, update every place that calls it, and add a test for each of those places.”</dd></div><div><dt>Second</dt><dd>“Add a page that shows the newest users. Use fetch_user.”</dd></div></dl></li>
       </ol>
-      <p class="body-m">You can also hand over something bigger. In Claude Code, Codex or Antigravity, say: “Start a team on this: fix the failing parser test and run the parser suite.” Your agent splits the work, starts the others and tells you who’s done or stuck. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/start-a-team.md">Start a team</a></p>
+      <p class="body-m">For something bigger, tell your agent in Claude Code, Codex or Antigravity: “Start a team on this: fix the failing parser test and run the parser suite.” It splits the work and starts the others. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/start-a-team.md">Start a team</a></p>
       <p class="next"><a class="btn" href="guide/quickstart.html">Read the quickstart</a> <a class="golink" href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/install.md">Install guide</a></p>
     </div>
     <footer class="footer footer-row">

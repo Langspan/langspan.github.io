@@ -3,7 +3,7 @@ import {mockLatestRelease} from './release-links-check.mjs';
 // Home page: the README's order, headline and install line.
 const ORDER=['top','see-it','same-file','finished','questions','start'];
 // The questions that decide whether somebody installs; docs/faq.md has the rest.
-const QUESTIONS=['I already give each agent its own worktree. Why would I need this?', 'Can’t Claude Code do this by itself?', 'I already have CI and pull requests. What’s left for LangSpan?', 'What if two agents want the same file?', 'What does it cost?', 'How do I get rid of it?'];
+const QUESTIONS=['I already give each agent its own worktree. Why would I need this?', 'Can’t Claude Code do this by itself?', 'I already have CI and pull requests. What’s left for LangSpan?', 'What if two agents want the same file?', 'Where do the copies live, and what about my .env files?', 'Does my code leave my machine?', 'What does it cost?', 'How do I get rid of it?'];
 // What the two agents said, word for word.
 const SAID=['“The other session is renaming fetch_user to load_user, so I’ll check where that stands before I write the import.”','“LangSpan flagged another session adding a newest-users page that may call fetch_user. I’ll check for that page and any new references before finishing.”'];
 const DOCS='https://github.com/Langspan/LangSpan.dev/blob/main/docs/';
