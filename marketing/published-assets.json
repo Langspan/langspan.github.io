@@ -5,9 +5,9 @@
   "previewRevision": "20d21399fb0a309a93f3032754e84606959add7e",
   "files": [
     {
-      "source": "marketing/film/social-card.html, rendered at 1280x640 by marketing/scripts/social-card.mjs with the approved dark lockup. The 11-change promotion is recorded in assets/evidence/delivery-v0.35.0.json, and its four successful workflows in Langspan/LangSpan.dev pull/1034/checks.",
+      "source": "marketing/film/social-card.html, rendered at 1280x640 by marketing/scripts/social-card.mjs with the approved dark lockup.",
       "path": "assets/product/social-card.png",
-      "sha256": "942bf6097ac4b7cbf03a383b288b7e9a5ad62b791395110e8a2e268b01b185b2"
+      "sha256": "02ab8f4190d35291331a33140eb1d804b9b9fb9c612fc2e094c43fc6ce212e67"
     }
   ]
 }
