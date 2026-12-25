@@ -53,11 +53,11 @@
 <p>If a call finds no coordinator and can't start one, the edit goes through under your tool's own permission rules, and the agent is told that its edits aren't coordinated. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/how-langspan-works.md">How LangSpan works</a> follows one call from start to end.</p>
 
 <h2 id="own-folders">Where each agent works</h2>
-<p>Once you have said yes to letting LangSpan push finished work, each Claude Code, Grok Build and Antigravity session works in its own copy of the project, a Git worktree that LangSpan makes. Agents share one folder in these cases:</p>
+<p>After your yes to <code>langspan setup</code>, in a project with a Git remote and at least one commit, each Claude Code, Grok Build and Antigravity session works in its own copy of the project, a Git worktree that LangSpan makes. Agents share one folder in these cases:</p>
 <ul>
 <li>The agents a session starts, such as a team, work in that session's folder.</li>
 <li>Codex sessions work in your project folder, all in the same one.</li>
-<li>Before your yes, or with <code>langspan line off</code>, every agent works in your project folder.</li>
+<li>In a project without a remote or a commit, or with <code>langspan line off</code>, every agent works in your project folder.</li>
 </ul>
 <p>Between folders each agent is told about the others' work, but an edit in one is never held for another. A clash comes up when the second agent commits.</p>
 
@@ -103,7 +103,7 @@
 <text class="lbl" x="10" y="268" text-anchor="start">A hunk whose author isn&#x27;t known is named and left out, not guessed.</text></svg><figcaption>One working tree holds two sessions' hunks. commit --mine takes the hunks the journal credits to you and leaves the rest.</figcaption></figure>
 
 <h2 id="land">From a commit to your main branch</h2>
-<p>What an agent commits in its own copy goes in by itself. LangSpan puts it on the newest version of your main branch, runs your check on exactly that and pushes it if the check passes. In your project folder, as in Codex, the agent hands in its commits with <code>langspan land</code> for the same steps.</p>
+<p>What an agent commits in its own copy goes in by itself once you have said yes, for that project, to the check and the push. LangSpan puts it on the newest version of your main branch, runs your check on exactly that and pushes it if the check passes. In your project folder, as in Codex, the agent hands in its commits with <code>langspan land</code> for the same steps.</p>
 <figure class="diagram" tabindex="0"><svg viewBox="0 0 572 190" role="img" aria-label="Landing: a finished commit goes to LangSpan, which runs your check on the exact result; when it passes the commit is pushed to your main branch, and when it fails nothing is pushed and the agent repairs it"><defs><marker id="concepts-d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="concepts-d4-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="hl-fill"/></marker></defs>
 <rect class="box" x="10" y="20" width="140" height="60" rx="6"/><text x="80" y="46" text-anchor="middle">Finished commit</text><text x="80" y="63" text-anchor="middle">from an agent</text>
 <rect class="box hl" x="216" y="20" width="140" height="60" rx="6"/><text x="286" y="46" text-anchor="middle" class="mono">LangSpan</text><text x="286" y="63" text-anchor="middle">runs your check</text>
