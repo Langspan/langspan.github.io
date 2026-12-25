@@ -4,7 +4,7 @@ Working editorial guide for the website, social channels and the public field no
 
 ## Message hierarchy
 
-- **Tagline:** Put several coding agents on one feature. Get one working change. (Replaced the category “The shipping layer for AI coding agents” on 16 December 2026.)
+- **Tagline:** Keep your AI coding tools. Get them working together. (Replaced “Put several coding agents on one feature. Get one working change.”)
 - **Plain-language promise:** AI agents write code faster. LangSpan helps make their work shippable.
 - **Mechanism:** Bring related work to agents while they edit, hold supported overlapping or stale writes, keep changes attributable, and check the combined tree before landing.
 - **Enterprise reason to care:** More generated code is not necessarily more accepted, releasable software. The goal is higher verified delivery yield from existing engineering and AI spending.
