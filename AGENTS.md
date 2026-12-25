@@ -48,14 +48,7 @@ The homepage has eight sections: the hero with the install line above the animat
 ## Source and delivery
 
 GitHub Pages serves static HTML, CSS and JavaScript; the whole site has no
-build step. The Stageshow demonstration is a React island built separately
-from `demo-src/` into the committed `assets/coordination-demo.js`. Read its
-[guide](demo-src/README.md) before changing that component. Rebuild with
-`npm ci --ignore-scripts` and `npm run build` inside `demo-src`, and keep its
-source, generated asset and dependency provenance together.
-
-The bundle and the Motion mini in `assets/vendor/` are used by the film scripts
-in `marketing/`, not by a page. Preserve
+build step. Preserve
 upstream licences and distinguish actual vendored components from design
 guidance. Edit the source files identified in the maintenance guide.
 Keep content readable without JavaScript, with keyboard controls and reduced motion.

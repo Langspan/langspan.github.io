@@ -36,27 +36,8 @@ Typography, spacing and motion follow the installed Impeccable guidance.
 
 ### Stageshow
 
-The primary demonstration uses actual selectively vendored React components
-from [benjitaylor/skills](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow),
-pinned to `299140fafd08df55a9c234e610c3f64af3f45531`.
-
-`Stage`, `Window`, `Prompt`, `Code`, `Roll` and `Collapse` supply the scene
-composition and motion primitives. A documented controlled-state extension
-lets the LangSpan scene own its playback clock. Source, licenses, hashes and
-build instructions are in [demo-src](../demo-src/README.md).
-No third-party product logos or upstream example artwork are included.
-
-The built `assets/coordination-demo.js` is self-contained and loaded only as
-the section approaches the viewport. Its current gzip size is approximately
-102 KB. React, ReactDOM and esbuild are pinned in the lockfile. The source
-build is isolated to this component; GitHub Pages serves committed static
-files without a build step.
-
-The demonstration plays once over 14.3 seconds and ends on the complete
-outcome. Play/Pause, Replay and four manual scene buttons remain available.
-Reduced motion and `?motion=static` show the complete poster with manual steps.
-A separate compact composition stacks the actors instead of shrinking the
-wide scene into an unreadable miniature.
+The Stageshow demonstration, its source and its bundle are gone; the commit
+that removed them says why.
 
 ### living-canvas
 
@@ -146,15 +127,7 @@ review environment and are separate from page code.
 ## Maintenance
 
 Edit the page in `index.html`, layout in `assets/site.css`, and page controls
-in `assets/site.js`. Rebuild the demonstration after editing `demo-src`:
-
-```sh
-cd demo-src
-npm ci --ignore-scripts
-npm run build
-```
-
-Commit the generated bundle alongside its source. Do not publish development
+in `assets/site.js`. Do not publish development
 dependencies, local preview wrappers or baseline snapshots. The older
 team-story assets remain in repository history/context but are no longer
 loaded by the page. CNAME and the existing Pages hosting remain unchanged.

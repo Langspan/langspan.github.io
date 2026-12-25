@@ -16,7 +16,7 @@ export const RULES = {
   hover: 'Hover only where it exists: put each :hover rule inside @media (hover: hover) { ... }, so touch screens never keep a stuck hover.',
 };
 
-const SCANNED = /^(?:[^/]+\.html|guide\/.+\.html|assets\/.+\.(?:css|html)|demo-src\/[^/]+\.css)$/;
+const SCANNED = /^(?:[^/]+\.html|guide\/.+\.html|assets\/.+\.(?:css|html))$/;
 // Byte-for-byte copies of something else, which a fix here would falsify.
 const EXEMPT = new Map([
 ]);

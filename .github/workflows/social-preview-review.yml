@@ -28,7 +28,7 @@ jobs:
         continue-on-error: true
         run: |
           set +e
-          npx --yes impeccable@4.11.0 detect --json index.html marketing/film/beats.html marketing/film/social-preview.html > marketing/exports/preview/impeccable.json 2>marketing/exports/preview/impeccable-stderr.txt
+          npx --yes impeccable@4.11.0 detect --json index.html marketing/film/social-preview.html > marketing/exports/preview/impeccable.json 2>marketing/exports/preview/impeccable-stderr.txt
           code=$?
           echo "$code" > marketing/exports/preview/impeccable-exit.txt
           set -e

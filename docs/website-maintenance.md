@@ -37,15 +37,14 @@ The [marketing workspace](../marketing/README.md) owns the canonical demonstrati
 
 ## Work on the site
 
-GitHub Pages serves static HTML, CSS and JavaScript. The generated demonstration
-bundle is committed, so previewing or deploying the site needs no package
-installation or whole-site build.
+GitHub Pages serves static HTML, CSS and JavaScript. Previewing or deploying
+the site needs no package installation and no build.
 
 Only the public site is published. The `Deploy website` workflow
 (`.github/workflows/pages.yml`) runs `tools/assemble-site.sh`, which copies
 `index.html`, `404.html`, `robots.txt`, `sitemap.xml`,
 `CNAME`, `assets/` and `guide/` into `_site` and deploys that folder. Documentation, review scripts, marketing
-sources, `demo-src/` and agent instructions stay in the repository and are not
+sources and agent instructions stay in the repository and are not
 served. A new public file outside `assets/` and `guide/` must be added to that script.
 Run `sh tools/assemble-site.sh` to check the allowlist and the page's local
 references before opening a pull request.
@@ -68,30 +67,11 @@ Open `http://127.0.0.1:8080/`. JavaScript adds the animations; the page's copy,
 setup instructions and a still remain available without it. Reduced-motion preferences
 and `?motion=static` present the stories without animated playback.
 
-The Stageshow demonstration is used by the film scripts in `marketing/`, not by
-a page. When changing its source, rebuild that one asset:
-
-```sh
-cd demo-src
-npm ci --ignore-scripts
-npm run build
-```
-
-This runs the pinned esbuild tool through `demo-src/build.mjs`, producing
-`assets/coordination-demo.js`. Commit source and generated output together.
-There is no React application build for the rest of the site. The
-[demo guide](../demo-src/README.md) describes mounting, playback, fallback and
-the shared pause control; its [source manifest](../demo-src/UPSTREAM.json)
-records the pinned upstream files and the one local `Stage` extension.
-
 | File | Purpose |
 | --- | --- |
 | `index.html` | Home page: hero with the install line, Without and With LangSpan, how it works, one checkout, supported agents, get started, questions and closing |
 | `guide/` | Documentation guide. `marketing/scripts/build-guide-chrome.py` writes the shared header and footer, `marketing/scripts/build-guide-reference.py` the command and tool tables from the product repository |
 | `assets/product-first.css`, `assets/product-first.js` | Home page layout, light and dark themes, the phone menu and the copy buttons |
-| `demo-src/` | React demonstration source, selected Stageshow kit, pinned dependencies and build script |
-| `assets/coordination-demo.js` | Generated, self-contained Stageshow demonstration bundle |
-| `assets/vendor/motion-14.14.0/` | Pinned Motion mini build, license and provenance |
 | `assets/fonts/inter-5.2.5/` | Self-hosted Inter variable font (Latin subset), OFL licence and provenance |
 | `assets/brand/` | Exact approved SVG kit, reference image and organization avatar |
 | `assets/product/` | Existing animated README illustrations, social preview card, and the Claude Code status bar recording (WebM, MP4 and PNG poster, converted from the GIFs in LangSpan.dev `docs/assets/recordings/`) |
@@ -111,10 +91,7 @@ The [brand assets](../assets/brand/README.md) use the updated supplied SVG kit
 verbatim, including its outlined lettering and palette. `langspan-avatar.png`
 is a padded export of that mark for GitHub.
 Keep the supplied mark and wordmark intact. The page's composition, copy and
-product scenarios were created for LangSpan. Stageshow supplies selected scene
-components; living-canvas informs the hero's visual storytelling rather than
-supplying a copied runtime. Their provenance and licences are recorded with
-the implementation.
+product scenarios were created for LangSpan.
 
 Install commands follow the product's
 [README](https://github.com/Langspan/LangSpan.dev/blob/main/README.md): the

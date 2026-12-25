@@ -2,24 +2,10 @@
   "version": 1,
   "skills": [
     {
-      "repo": "benjitaylor/skills",
-      "ref": "299140fafd08df55a9c234e610c3f64af3f45531",
-      "path": "stageshow",
-      "role": "vendored actual kit",
-      "license": "MIT + NOTICE"
-    },
-    {
       "repo": "ChanMeng666/chanmeng-svg-animation-studio",
       "ref": "539208618e6ca68963474f77921f62e39713bb0e",
       "path": "skills/chanmeng-svg-product-card",
       "role": "actual init-kit, card, glyphs, timelines, check and capture",
-      "license": "MIT"
-    },
-    {
-      "repo": "display-dev/product-film",
-      "ref": "fd9db88a76945bbd1d678739cad411c1a61bce1e",
-      "path": "skills/product-film",
-      "role": "actual new-film, walkthrough/render and audit",
       "license": "MIT"
     },
     {
@@ -58,12 +44,6 @@
       "ref": "9b20964e32f07f8ac7e2948cd175746fa4a7712f",
       "path": ".",
       "role": "calm motion guidance only; mascot rig irrelevant"
-    },
-    {
-      "repo": "rizaardiyanto1412/stageshow-js",
-      "ref": "462eae8bcec7d4e039ccb325a842fe594a7cb725",
-      "path": ".",
-      "role": "reviewed alternative; existing React island avoids duplication"
     },
     {
       "repo": "emilkowalski/skills",

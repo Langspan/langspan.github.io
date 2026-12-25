@@ -16,14 +16,11 @@ it, and record its provenance as the existing components do.
 
 | Need | Use |
 | --- | --- |
-| A scene with windows, prompts and code | The vendored scene kit in `demo-src/` ([guide](../demo-src/README.md)), built to `assets/coordination-demo.js` |
-| Short state transitions on the page | The vendored animation library in `assets/vendor/`; content is never hidden by default |
 | Drawn or diagram motion | Plain HTML, CSS and JavaScript in `assets/`, with a seek function |
 | README cards | `motion/cards/build.mjs` ([guide](../motion/cards/README.md)) |
-| Other films and social cuts | `marketing/scripts/` ([guide](../marketing/README.md)) |
 
-GitHub Pages serves committed static files. `demo-src/` is the only build
-step; commit its generated bundle with its source.
+GitHub Pages serves committed static files. There is no
+build step.
 
 ## Before you start
 
@@ -77,7 +74,6 @@ drift. Land a sound hit one frame after its picture event.
 
 | Piece | Timing file |
 | --- | --- |
-| Scene kit demo and the older films | `marketing/story.json` (scene offsets and `motion`) |
 | Scale and semantic stories | `marketing/parallel-story.json` |
 
 ### The `renderAt(t)` contract
@@ -90,7 +86,6 @@ scripts can capture it. The site's contracts:
   `window.LangSpanParallel.seek(seconds, count)`,
   `window.LangSpanBenchmark.seek(seconds)` and
   `window.LangSpanProduct.seek(seconds)`.
-- The `controlled` state prop on the scene kit's `Stage`.
 
 Seeking pauses playback. The same `t` draws the same pixels whether you
 reach it by playing or by jumping.
@@ -119,10 +114,7 @@ table when its surface is next rebuilt, and check it again at that time.
 
 | Surface | Current values |
 | --- | --- |
-| `marketing/story.json` `motion` (scene kit demo, older films) | `cubic-bezier(.2,0,0,1)`, 300 ms enter, 24 fps |
 | `assets/site.css` `--action-ease` | `cubic-bezier(.2,0,0,1)` |
-| `demo-src/capability-explorer.css` | `cubic-bezier(.2,0,0,1)` at 270 and 620 ms |
-| `demo-src/coordination-demo.css` | `ease` and `cubic-bezier(.25,.8,.25,1)`, 220 to 480 ms |
 
 ## Provenance
 
@@ -270,7 +262,7 @@ Piece:        <name> for <surface: page section | README card | film | still>
 Provenance:   <Recorded | Simulated | Illustration>
 Evidence:     <link, or "none: illustration only">
 Story:        <one sentence of state change, for example hold -> refusal -> new choice>
-Tool:         <scene kit | animation library | plain HTML/CSS/JS | card builder | film scripts>
+Tool:         <plain HTML/CSS/JS | recording>
 Clock:        <timing file; events with times; total duration; fps>
 Seek:         <function name, for example renderAt(seconds)>
 Size:         <desktop px>; phone cut 1080 x 1350; text at least 28 px in frame
