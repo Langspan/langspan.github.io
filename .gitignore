@@ -1,10 +1,6 @@
 .openai/
 *.baseline
 _site/
-motion/cards/lib/
-motion/cards/node_modules/
-motion/cards/fonts/
-motion/frames/
 review/node_modules/
 review-output/
 visual-review-output/

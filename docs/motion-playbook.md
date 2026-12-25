@@ -17,7 +17,6 @@ it, and record its provenance as the existing components do.
 | Need | Use |
 | --- | --- |
 | Drawn or diagram motion | Plain HTML, CSS and JavaScript in `assets/`, with a seek function |
-| README cards | `motion/cards/build.mjs` ([guide](../motion/cards/README.md)) |
 
 GitHub Pages serves committed static files. There is no
 build step.
@@ -147,7 +146,7 @@ motion as well:
    review it. The reviewer gets the brief and the output and tries to break
    it: clipped text, wrong claims, seams, reduced motion, no JavaScript.
 6. **Press play.** A person watches anything that moves or makes sound, on
-   a phone and in the browser, and for README cards in GitHub's image view,
+   a phone and in the browser,
    before it ships. Screenshots aren't playback.
 
 Design collisions out rather than fixing them later: give each actor its own
@@ -229,9 +228,6 @@ subheads, rather than remove them, so say what to remove.
 - **Social.** Check the target platform's current limits on file size,
   dimensions and frame count before you render, and write them into the
   brief as numbers.
-- **README cards.** Finite or short loops, a motionless still for each
-  variant, no scripts or external resources, as
-  [the card guide](../motion/cards/README.md) describes.
 
 ## When it goes wrong
 
@@ -258,7 +254,7 @@ Fill in every line with a number or a named value. A line you can't fill is
 a question for the owner.
 
 ```text
-Piece:        <name> for <surface: page section | README card | film | still>
+Piece:        <name> for <surface: page section | film | still>
 Provenance:   <Recorded | Simulated | Illustration>
 Evidence:     <link, or "none: illustration only">
 Story:        <one sentence of state change, for example hold -> refusal -> new choice>
@@ -272,7 +268,7 @@ Banned:       <defaults list, plus additions>
 Loop:         <none | frames 0 to N - 1, N = ...>; stops after <n> loops
 Reduced:      <what the static state shows>
 No JS:        <what the fallback shows>
-Delivery:     <WebM then MP4, poster, preload none | inline HTML | SVG card>
+Delivery:     <WebM then MP4, poster, preload none | inline HTML>
 Done when:    <checks with thresholds: freezes, decode, sizes, seam, seeks, playback by a person>
 Model:        <pinned model>; effort <medium for stills, high for build>
 Limits:       <at most N processes, N stills per round>

@@ -2,13 +2,6 @@
   "version": 1,
   "skills": [
     {
-      "repo": "ChanMeng666/chanmeng-svg-animation-studio",
-      "ref": "539208618e6ca68963474f77921f62e39713bb0e",
-      "path": "skills/chanmeng-svg-product-card",
-      "role": "actual init-kit, card, glyphs, timelines, check and capture",
-      "license": "MIT"
-    },
-    {
       "repo": "jakubkrehel/skills",
       "ref": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
       "path": "skills/better-motion",

@@ -1,6 +1,6 @@
 ---
 name: langspan-motion
-description: Plan, build and check LangSpan motion and media, such as page transitions, README cards, films and stills. Use before you add or change anything that moves or any video, GIF or poster on the site or in a README.
+description: Plan, build and check LangSpan motion and media, such as page transitions, films and stills. Use before you add or change anything that moves or any video, GIF or poster on the site or in a README.
 ---
 
 # LangSpan motion standard

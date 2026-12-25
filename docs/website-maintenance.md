@@ -13,27 +13,9 @@ That tagline (README v2, 16 December 2026) replaced the earlier category, “the
 The [canonical product positioning](https://github.com/Langspan/LangSpan.dev/blob/main/docs/positioning.md)
 owns public messaging and evidence boundaries.
 
-<a href="https://langspan.dev/#edit-coordination">
-  <picture>
-    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="../assets/product/langspan-card-compact-dark-still.svg">
-    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="../assets/product/langspan-card-compact-light-still.svg">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/product/langspan-card-compact-dark.svg">
-    <source media="(max-width: 600px)" srcset="../assets/product/langspan-card-compact-light.svg">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="../assets/product/langspan-card-dark-still.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="../assets/product/langspan-card-light-still.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/product/langspan-card-dark.svg">
-    <img src="../assets/product/langspan-card-light.svg" alt="LangSpan: in a shared checkout Agent A holds src/auth/session.ts, Agent B’s overlapping request is refused, and B independently chooses tests/session.test.ts." width="1300">
-  </picture>
-</a>
-
-*An authored 12-second illustration of local coordination, not a session recording.
-[Explore each step](https://langspan.dev/#edit-coordination) with Play, Pause and Replay, or open
-the motionless [light](../assets/product/langspan-card-light-still.svg) or
-[dark](../assets/product/langspan-card-dark-still.svg) version.*
-
 ## Marketing media
 
-The [marketing workspace](../marketing/README.md) owns the canonical demonstration narrative, version-pinned production tools, film plans, reviewed export manifest and launch copy. The home page shows `assets/product/claude-code-statusline.*`. The existing four README-native ChanMeng cards remain lightweight and reproducible.
+The [marketing workspace](../marketing/README.md) owns the canonical demonstration narrative, version-pinned production tools, film plans, reviewed export manifest and launch copy. The home page shows `assets/product/claude-code-statusline.*`.
 
 ## Work on the site
 
@@ -74,9 +56,8 @@ and `?motion=static` present the stories without animated playback.
 | `assets/product-first.css`, `assets/product-first.js` | Home page layout, light and dark themes, the phone menu and the copy buttons |
 | `assets/fonts/inter-5.2.5/` | Self-hosted Inter variable font (Latin subset), OFL licence and provenance |
 | `assets/brand/` | Exact approved SVG kit, reference image and organization avatar |
-| `assets/product/` | Existing animated README illustrations, social preview card, and the Claude Code status bar recording (WebM, MP4 and PNG poster, converted from the GIFs in LangSpan.dev `docs/assets/recordings/`) |
+| `assets/product/` | The social preview card and the Claude Code status bar recording (WebM, MP4 and PNG poster, converted from the GIFs in LangSpan.dev `docs/assets/recordings/`) |
 | `docs/marketing-overhaul.md` | Redesign decisions, source provenance and recorded verification |
-| `docs/readme-animation.md` | Card storyboard, source references, embedding and verification |
 
 Earlier refresh and validation documents record earlier versions of the site;
 they do not establish that this redesign passed those checks. Record new
