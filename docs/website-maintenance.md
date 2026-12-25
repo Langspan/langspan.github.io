@@ -2,9 +2,9 @@
 
 The home page is `index.html`, styled by `assets/product-first.css` and `assets/product-first.js`. The documentation guide is in `guide/`. Use the current release and source when updating claims.
 
-**Put several coding agents on one feature. Get one working change.**
+**Keep your AI coding tools. Get them working together.**
 
-That tagline (README v2, 16 December 2026) replaced the earlier category, “the shipping layer for AI coding agents”, and the older lines this guide quotes below. Copy from before that date describes earlier versions of the site.
+The home page follows the README of the product repository: the same headline, the same three ideas, the same limits, and the questions of its `docs/faq.md` with the same answers. Change the README first, then this page. The guide follows `docs/quickstart.md`, `docs/common-tasks.md` and `docs/concepts/`; `docs/reference/cli.md` says which commands exist.
 
 [![Latest stable release](https://img.shields.io/github/v/release/Langspan/LangSpan.dev?style=flat-square&labelColor=151513&display_name=tag&sort=date&color=A34A34)](https://github.com/Langspan/LangSpan.dev/releases/latest) [![Website deployment on main](https://github.com/Langspan/langspan.github.io/actions/workflows/pages.yml/badge.svg?branch=main&event=push)](https://github.com/Langspan/langspan.github.io/actions/workflows/pages.yml) [![Live-site verification](https://github.com/Langspan/langspan.github.io/actions/workflows/verify-live-marketing.yml/badge.svg?branch=main&event=push)](https://github.com/Langspan/langspan.github.io/actions/workflows/verify-live-marketing.yml) [![Project website](https://img.shields.io/badge/website-langspan.dev-3F3E44?style=flat-square&labelColor=151513)](https://langspan.dev/)
 
@@ -45,13 +45,14 @@ Serve the repository root for a preview, for example:
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8080/`. JavaScript adds the animations; the page's copy,
-setup instructions and a still remain available without it. Reduced-motion preferences
-and `?motion=static` present the stories without animated playback.
+Open `http://127.0.0.1:8080/`. JavaScript adds the phone menu and
+the copy buttons; everything else works without it. The recording of the status
+line in `#use` plays only on a click. A new recording takes its place there, as
+WebM and MP4 with a poster.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home page: hero with the install line, Without and With LangSpan, how it works, one checkout, supported agents, get started, questions and closing |
+| `index.html` | Home page: headline and three ideas with the install line, how it works, how to use it, supported tools, limits, questions, install |
 | `guide/` | Documentation guide. `marketing/scripts/build-guide-chrome.py` writes the shared header and footer, `marketing/scripts/build-guide-reference.py` the command and tool tables from the product repository |
 | `assets/product-first.css`, `assets/product-first.js` | Home page layout, light and dark themes, the phone menu and the copy buttons |
 | `assets/fonts/inter-5.2.5/` | Self-hosted Inter variable font (Latin subset), OFL licence and provenance |
@@ -103,10 +104,8 @@ for design critique, focused refinement and final review alongside the existing
 brand and product evidence. [AGENTS.md](../AGENTS.md) records the workflow for
 contributors and coding agents.
 
-Check the hero and every demonstration step, Play/Pause, Replay, keyboard
-controls, copy fallback and setup choices. Inspect desktop and narrow layouts,
-normal and reduced motion, JavaScript disabled, and behavior when the page or
-demonstration is offscreen. Keep availability beside setup. Report only checks
+Check the recording, keyboard controls and the copy buttons. Inspect phone and
+desktop widths, light and dark, reduced motion and JavaScript disabled. Keep availability beside setup. Report only checks
 actually performed, with the source revision and remaining limitations.
 Publish through a feature branch and pull request to this GitHub Pages repo.
 

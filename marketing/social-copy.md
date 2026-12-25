@@ -20,7 +20,7 @@ Open source: https://langspan.dev/
 
 Your AI agents can all say “done” while the feature still fails when their work comes together.
 
-LangSpan: Put several coding agents on one feature. Get one working change. It helps agents coordinate their edits and tests the combined code before landing.
+LangSpan: Keep your AI coding tools. Get them working together. It helps agents coordinate their edits and tests the combined code before landing.
 
 More working software from the AI and engineering investment you already make—that's the goal.
 
@@ -35,7 +35,7 @@ AI can generate code faster. But customers don't benefit from code that isn't re
 
 Three coding agents can complete their assignments while their changes still conflict, fail together, or wait on an integration branch. Developers then have to reconcile the work before it becomes one working feature.
 
-I'm building LangSpan. Put several coding agents on one feature. Get one working change. It brings related work into existing agent sessions, catches supported overlapping and stale edits, keeps changes attributable, and checks the actual combined tree before landing.
+I'm building LangSpan. Keep your AI coding tools. Get them working together. It brings related work into existing agent sessions, catches supported overlapping and stale edits, keeps changes attributable, and checks the actual combined tree before landing.
 
 The goal is more accepted software from the engineering and AI investment teams already make, without sacrificing quality. We have recorded technical behavior and controlled local benchmarks. We don't yet have evidence of reduced production time to market, lower token spend, or ROI for outside customers.
 
@@ -43,9 +43,8 @@ Product and evidence: https://langspan.dev/
 
 ## Evidence and media
 
-Use the [conflict illustrations](https://langspan.dev/#problem) or the
-[landing check](https://langspan.dev/#how-it-works) when the post discusses scale
-or cross-file compatibility. The published marketing media spans real LangSpan Live captures, an onboarding
+Link [how it works](https://langspan.dev/#how-it-works) when the post discusses
+how finished work reaches the main branch. The published marketing media spans real LangSpan Live captures, an onboarding
 walkthrough and explicitly scripted examples. Credit each image or recording
 according to its actual provenance, not as an inferred live model run. Do not present the illustrative 5+5 topology as a
 measured benchmark. Link the [benchmark specification](https://github.com/Langspan/LangSpan.dev/issues/172)
