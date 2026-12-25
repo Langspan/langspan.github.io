@@ -160,8 +160,16 @@ def slug(text):
     return s
 
 
+def commands(cell):
+    """The commands of one cell: one code span, or several joined by commas."""
+    if not re.fullmatch(r'`[^`]+`(, `[^`]+`)*', cell):
+        raise Unusable(f'command cell is not `langspan ...` code spans: {cell!r}')
+    return re.findall(r'`[^`]+`', cell)
+
+
 def command_slug(cell):
     """`langspan check run WORKSPACE --name NAME` -> check-run."""
+    cell = commands(cell)[0]
     if cell == '`langspan`':
         return 'langspan'
     m = re.fullmatch(r'`langspan ([^`]+)`', cell)
@@ -180,6 +188,8 @@ def command_slug(cell):
 def command_html(cell):
     """Neither the name (`langspan check run`) nor an argument (`--name`) wraps
     inside itself; the line may break between arguments."""
+    if len(commands(cell)) > 1:
+        return ', '.join(command_html(c) for c in commands(cell))
     cell = cell.replace('\\|', '|')
     command_slug(cell)  # validates the cell
     words = cell.strip('`').split()

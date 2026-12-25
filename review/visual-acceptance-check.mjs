@@ -19,8 +19,8 @@ try {
    };
    return {
     overflow:document.documentElement.scrollWidth-innerWidth,
-    hero:bounds('#top'),heroCanvas:bounds('#edit-coordination'),
-    tapTargets:[...document.querySelectorAll('.golink,.scene-src a,.hosts td a,.brand')]
+    hero:bounds('#top'),heroInstall:bounds('#top .hero-install'),
+    tapTargets:[...document.querySelectorAll('.golink,.hosts th a,.install-next a,.brand')]
      .filter(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.visibility!=='hidden'&&s.display!=='none'&&r.width>0})
      .map(e=>({text:e.textContent.trim().slice(0,45),height:e.getBoundingClientRect().height})),
     contrast:(()=>{
@@ -36,7 +36,7 @@ try {
   assert.ok(layout.contrast>=4.5,`links need 4.5:1 contrast (got ${layout.contrast})`);
   if(width===1440){
    assert.ok(Math.abs(layout.hero.height-height)<=2,`desktop hero is not one viewport: ${layout.hero.height}`);
-   assert.ok(layout.heroCanvas.bottom<=layout.hero.bottom+1,'recorded view is clipped below the hero');
+   assert.ok(layout.heroInstall.bottom<=layout.hero.bottom+1,'the install line is clipped below the hero');
   }else{
    for(const t of layout.tapTargets){
     // Running prose links are excluded; standalone navigation / evidence links

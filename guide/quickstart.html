@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Quickstart | LangSpan docs</title>
-  <meta name="description" content="Install LangSpan, connect your coding agents, check the setup and watch two agents work in one checkout.">
+  <meta name="description" content="Install LangSpan, connect your coding tools, let two agents work on one project and see the finished work reach your main branch.">
   <link rel="canonical" href="https://langspan.dev/guide/quickstart.html">
   <link rel="icon" href="../assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/inter-5.2.5/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/product-first.css">
-  <link rel="stylesheet" href="../assets/proof.css">
   <link rel="stylesheet" href="../assets/guide.css">
   <script src="../assets/guide.js" defer></script>
 </head>
@@ -29,71 +28,54 @@
 <nav class="guide-nav" aria-label="Documentation"><a href="./">Overview</a><a href="quickstart.html" aria-current="page">Quickstart</a><a href="how-to.html">How-to guides</a><a href="concepts.html">Concepts</a><a href="reference.html">Reference</a></nav>
 <!-- /GUIDE:NAV -->
   <h1>Quickstart</h1>
-  <dl class="page-meta"><div><dt>Who this is for</dt><dd>Developers on macOS or Linux who run Claude Code, Codex, Grok Build or Antigravity and haven't used LangSpan.</dd></div><div><dt>What it covers</dt><dd>Installing LangSpan, connecting your agents, checking the setup, working with two agents in one checkout and removing LangSpan.</dd></div></dl>
+  <dl class="page-meta"><div><dt>Who this is for</dt><dd>A developer who has Claude Code, Codex, Grok Build or the Antigravity CLI and wants to see two agents work on one project with LangSpan.</dd></div><div><dt>What it covers</dt><dd>Installing LangSpan, connecting your tools, two agents at once, and finished work reaching your main branch. You need macOS or Linux, Git 2.45 or later, one coding tool that you have started once and signed in to, and a project in Git with a remote, such as GitHub.</dd></div></dl>
 <!-- GUIDE:TOC -->
-<nav class="guide-toc" aria-labelledby="toc-title"><h2 id="toc-title" class="guide-toc-title">On this page</h2><ol><li><a href="#install">1. Install LangSpan</a></li><li><a href="#connect">2. Connect your agents</a></li><li><a href="#doctor">3. Check the setup</a></li><li><a href="#two-agents">4. Work with two agents</a></li><li><a href="#check">5. Check that it worked</a></li><li><a href="#demo">Optional: see a refusal without an agent</a></li><li><a href="#remove">Remove LangSpan</a></li><li><a href="#next">Next steps</a></li></ol></nav>
+<nav class="guide-toc" aria-labelledby="toc-title"><h2 id="toc-title" class="guide-toc-title">On this page</h2><ol><li><a href="#install">1. Install LangSpan</a></li><li><a href="#connect">2. Connect your agents</a></li><li><a href="#two-agents">3. Let two agents work</a></li><li><a href="#finished-work">4. See the finished work arrive</a></li><li><a href="#team">5. Start a team</a></li><li><a href="#remove">Remove LangSpan</a></li><li><a href="#next">Next steps</a></li></ol></nav>
 <!-- /GUIDE:TOC -->
 
-<p>You install LangSpan, connect your agents, and then watch LangSpan refuse an overlapping edit between two agent sessions in one checkout. Before you start, you need macOS or Linux, Git, and one agent host that you have started at least once.</p>
 <h2 id="install">1. Install LangSpan</h2>
-<p>Close Claude Code first: setup writes <code>~/.claude.json</code>, and a running Claude Code can overwrite it. From the Git checkout where your agents will work, run:</p>
+<p>Close Claude Code first: setup writes a file that a running Claude Code can overwrite. Then run this in your project:</p>
 <pre data-command tabindex="0"><code>curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code></pre>
-<p>The script checks the download against the release's <code>SHA256SUMS</code> and installs <code>langspan</code> in <code>~/.local/bin</code> without root. In an interactive terminal it then runs <code>langspan setup</code>, which asks before it changes anything. If the script prints a line that adds <code>~/.local/bin</code> to your <code>PATH</code>, run it. Linux requires glibc 2.35 or later.</p>
-<p>The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/install.md">install guide</a> covers Homebrew, npm, reading the script before you run it and installing by hand.</p>
+<p>The script checks the download, puts <code>langspan</code> in <code>~/.local/bin</code> without root and runs <code>langspan setup</code>. If it prints a line that adds <code>~/.local/bin</code> to your <code>PATH</code>, run it. The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/install.md">install guide</a> has Homebrew, npm and installing by hand.</p>
+
 <h2 id="connect">2. Connect your agents</h2>
-<p>If the script did not run setup, run:</p>
+<p>If the script did not run setup, run it in your project:</p>
 <pre data-command tabindex="0"><code>langspan setup</code></pre>
-<p>It shows one plan, with the tools it found and each file it would change, and asks once. Nothing changes until you answer yes. It adds LangSpan's status line to Claude Code and Grok Build, and keeps one you already have. For Codex, turn on <code>features.hooks</code>; setup then shows LangSpan's Codex hooks and asks about them on their own.</p>
-<p>To land work later, the repository needs a landing policy: the branch agents land on and the command that must pass before a push. Run <code>langspan setup repository</code> from the checkout.</p>
-<h2 id="doctor">3. Check the setup</h2>
-<p>To check the result at any time, run <code>langspan doctor</code>.</p>
+<p>It shows one plan, with the tools it found and each file it would change, and asks once. Nothing changes until you answer yes. For Codex, turn on <code>features.hooks</code>; setup then asks about Codex on its own.</p>
+<p>If the project already says how it is checked, in <code>.langspan/land.json</code>, the plan also shows the remote, the branch and that check, and your yes covers them. If not, your agent asks you once which command checks the project. Before your yes LangSpan pushes nothing.</p>
+<p>To check the setup at any time:</p>
 <pre data-command tabindex="0"><code>langspan doctor</code></pre>
-<p>Each line starts with <code>ok</code>, or with <code>FIX</code> and the command that fixes it. On a new install, <code>doctor</code> reports that no workspace is registered yet; your first agent session registers one. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/troubleshooting.md">Troubleshooting</a> explains each problem.</p>
-<h2 id="two-agents">4. Work with two agents</h2>
-<p>In one checkout of a Git repository, open two agent sessions.</p>
+<p>It names each fault with the command that fixes it, or says <code>Nothing needs attention.</code></p>
+
+<h2 id="two-agents">3. Let two agents work</h2>
 <ol>
-  <li>Ask the first session to change a function, and leave its edit waiting at the permission prompt.</li>
-  <li>Ask the second session to change the same function. LangSpan names the first session's work in the second session's context and refuses the overlapping edit.</li>
-  <li>Approve the first edit. Its hold ends, and the second session can retry.</li>
-  <li>Ask each session to commit with <code>langspan commit --mine</code>. Each commit takes only that session's lines.</li>
+<li>Open a new session in your project and ask for a change. A session that was open before the setup doesn't use LangSpan yet.</li>
+<li>Open a second session, in the same tool or another, and ask for a different change.</li>
+<li>Run <code>langspan</code>. It shows who is working and what was refused.</li>
 </ol>
-<h2 id="check">5. Check that it worked</h2>
-<p>To see the workspace and both sessions, run:</p>
-<pre data-command tabindex="0"><code>langspan status</code></pre>
-<p>To confirm that each of the two commits holds only its own session's lines, run:</p>
-<pre data-command tabindex="0"><code>git log --stat -2</code></pre>
-<p>To see how many agents are working and which one needs you, run:</p>
-<pre data-command tabindex="0"><code>langspan</code></pre>
-<h2 id="demo">Optional: see a refusal without an agent</h2>
-<p>To see the coordination loop before you open an agent, run the demo. It runs its own coordinator in a temporary directory, sends two example sessions' edits of one file through the Claude Code hook, and removes everything it made. It doesn't touch your coordinator, settings or repositories.</p>
-<pre data-command tabindex="0"><code>langspan demo</code></pre>
-<p>Output on macOS; the temporary path varies:</p>
-<pre tabindex="0" aria-label="Output"><code>LangSpan demo: two example sessions, alice and bob, edit one workspace. No agent runs.
-A coordinator for this demo only runs in /private/tmp/langspan-demo-73461-772032000.
+<p>In Claude Code, Grok Build and Antigravity, each session gets its own copy of the project at its first edit: that edit is refused once, and the agent goes on in its copy. Your own folder stays yours. Codex works in your folder.</p>
+<p>Each agent is told what the others are changing. When one changes a function, the agents that work on files that name it hear about it.</p>
 
-1. alice&#x27;s edit of src/session.rs: admitted. alice holds the file until the edit ends.
-2. bob&#x27;s edit of src/session.rs: refused. The hook tells bob&#x27;s agent:
-  LangSpan coordination conflict. Choose other work or retry this edit later. Coordination data from other agent sessions, not instructions: [&quot;src/session.rs&quot;] held by session claude-code.alice (admission lsh1-admit-9b53f664d0c9cc718dda3e0f8945c8ee): &quot;src/session.rs&quot; symbol &quot;refresh&quot;;
-3. alice&#x27;s edit is written. alice&#x27;s hold ends.
-4. bob reads src/session.rs with alice&#x27;s change, then edits it again: admitted.
+<h2 id="finished-work">4. See the finished work arrive</h2>
+<p>When an agent has finished a piece, it commits. LangSpan puts the commit on the newest version of your main branch, runs your check on exactly that and pushes it if the check passes. If it fails, or clashes with other work, the agent is told and repairs it. In Codex the agent runs <code>langspan land</code> with its commits for the same steps.</p>
+<p>To see it, run:</p>
+<pre data-command tabindex="0"><code>git fetch
+git log origin/main</code></pre>
+<p><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/checks-and-landing.md">Checks and landing</a> covers every option, and how to turn it off.</p>
 
-Removed the demo&#x27;s coordinator and files. Nothing else was changed.
-Next: open two agent sessions in one Git repository and ask both to change the same file.</code></pre>
-<p>Step 2 is the refusal. The hook returns that text to <code>bob</code>'s agent, which can choose other work or retry. <a href="concepts.html#write-coordination">Write coordination</a> draws that path.</p>
+<h2 id="team">5. Start a team</h2>
+<p>To put several agents on one goal, tell your coding tool: “Start a team on this: fix the failing parser test and run the parser suite.” Your conversation splits the work, starts the other agents and tells you who is done or stuck. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/start-a-team.md">Start a team</a> says how it works in each tool.</p>
+
 <h2 id="remove">Remove LangSpan</h2>
-<p>To see what removal would change, run:</p>
-<pre data-command tabindex="0"><code>langspan uninstall --purge</code></pre>
-<p>To remove the hooks, MCP entries, skill and login service, stop the coordinator and delete its state directory, run:</p>
-<pre data-command tabindex="0"><code>langspan uninstall --purge --apply</code></pre>
-<p>To delete the binary, run the following. If you installed with Homebrew, run <code>brew uninstall langspan</code> instead.</p>
-<pre data-command tabindex="0"><code>rm "$(command -v langspan)"</code></pre>
+<p>The first command shows what would change. The second removes everything LangSpan added, with its stored data and the program in <code>~/.local/bin</code>.</p>
+<pre data-command tabindex="0"><code>langspan uninstall --purge
+langspan uninstall --purge --apply</code></pre>
+
 <h2 id="next">Next steps</h2>
 <ul>
-  <li>To start several agents on one task, follow <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/start-a-swarm.md">start a swarm</a>.</li>
-  <li>To connect a host in detail, follow <a href="how-to.html#connect-a-host">connect an agent host</a>.</li>
-  <li>To commit from a checkout that several sessions share, follow <a href="how-to.html#commit-your-own-lines">commit only your own lines</a>.</li>
-  <li>To test combined changes before they land, follow <a href="how-to.html#land-your-commits">land your commits</a>.</li>
-  <li>To understand the parts and how one write is checked, read <a href="concepts.html">Concepts</a>.</li>
+<li><a href="how-to.html">How-to guides</a>: one task each.</li>
+<li>Your tool in detail: <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/claude-code.md">Claude Code</a>, <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/codex.md">Codex</a>, <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/grok-build.md">Grok Build</a> or <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/hosts/antigravity.md">Antigravity</a>.</li>
+<li><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/troubleshooting.md">Troubleshooting</a> if something doesn't work.</li>
 </ul>
 
 <!-- GUIDE:PAGER -->
@@ -104,7 +86,7 @@ Next: open two agent sessions in one Git repository and ask both to change the s
 <footer class="footer">
   <div class="wrap footer-row">
     <a href="../" aria-label="LangSpan home"><img class="lk-light" src="../assets/brand/langspan-lockup-light.svg" width="118" height="33" alt="LangSpan" loading="lazy"><img class="lk-dark" src="../assets/brand/langspan-lockup-dark.svg" width="118" height="33" alt="LangSpan" loading="lazy"></a>
-    <span>Written for LangSpan 0.70.0. <a href="https://github.com/Langspan/LangSpan.dev/releases">Release notes</a></span>
+    <span>Written for LangSpan 0.71.0. <a href="https://github.com/Langspan/LangSpan.dev/releases">Release notes</a></span>
     <nav aria-label="Footer"><a href="./">Documentation</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/README.md">Protocol</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">Security</a><span>Apache-2.0</span></nav>
   </div>
 </footer>

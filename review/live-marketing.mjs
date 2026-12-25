@@ -7,31 +7,29 @@ const origin='https://langspan.dev';
 const manifest=JSON.parse(readFileSync('marketing/published-assets.json','utf8'));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 let html='';
-for(let i=0;i<30;i++){try{const r=await fetch(origin+'/?verify=marketing-v1',{cache:'no-store'});html=await r.text();if(r.ok&&html.includes('data-hero-loop')&&html.includes('assets/product/claude-code-statusline.webm')&&html.includes('data-release-version'))break;}catch{}await new Promise(r=>setTimeout(r,3000));}
-assert.ok(html.includes('data-hero-loop')&&html.includes('assets/product/claude-code-statusline.webm')&&html.includes('data-release-version'),'homepage with the status-line recording not yet deployed');
-for(const path of ['assets/latest-release.js','assets/product-first.js','assets/product-first.css','assets/evidence/hero-slice.json','assets/product/claude-code-statusline.webm','assets/product/claude-code-statusline.mp4','assets/product/claude-code-statusline-poster.png']){const r=await fetch(origin+'/'+path,{cache:'no-store'});assert.ok(r.ok,path);assert.equal(hash(Buffer.from(await r.arrayBuffer())),hash(readFileSync(path)),path+' served hash');}
+for(let i=0;i<30;i++){try{const r=await fetch(origin+'/?verify=marketing-v1',{cache:'no-store'});html=await r.text();if(r.ok&&html.includes('Keep your AI coding tools.')&&html.includes('assets/product/claude-code-statusline.webm')&&html.includes('data-release-version'))break;}catch{}await new Promise(r=>setTimeout(r,3000));}
+assert.ok(html.includes('Keep your AI coding tools.')&&html.includes('assets/product/claude-code-statusline.webm')&&html.includes('data-release-version'),'homepage with the status-line recording not yet deployed');
+for(const path of ['assets/latest-release.js','assets/product-first.js','assets/product-first.css','assets/product/claude-code-statusline.webm','assets/product/claude-code-statusline.mp4','assets/product/claude-code-statusline-poster.png']){const r=await fetch(origin+'/'+path,{cache:'no-store'});assert.ok(r.ok,path);assert.equal(hash(Buffer.from(await r.arrayBuffer())),hash(readFileSync(path)),path+' served hash');}
 for(const f of manifest.files){const r=await fetch(origin+'/'+f.path);assert.ok(r.ok,f.path+' HTTP '+r.status);const data=Buffer.from(await r.arrayBuffer());assert.equal(hash(data),f.sha256,f.path+' served hash');}
 const b=await chromium.launch();try{
  const page=await b.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
  await page.goto(origin+'/?motion=static',{waitUntil:'domcontentloaded'});
  assert.ok(await page.locator('[data-product-first]').isVisible());
- assert.ok(await page.locator('[data-hero-loop] .card.held').first().isVisible(),'reduced motion shows the first held moment');
- assert.equal(await page.evaluate(()=>window.LangSpanHero.timing.cards.length),JSON.parse(readFileSync('marketing/motion/hero-loop/timing.json','utf8')).cards.length);
  const release=await page.locator('[data-release-tag-link]').evaluate(link=>({label:link.textContent.trim(),url:link.href}));
  if(release.label==='Releases')assert.equal(release.url,'https://github.com/Langspan/LangSpan.dev/releases/latest');
  else {
   assert.match(release.label,/^v\d+\.\d+\.\d+$/);
   assert.equal(release.url,'https://github.com/Langspan/LangSpan.dev/releases/tag/'+release.label);
  }
- console.log('PASS live home page: recorded hero replay and release version');
- const v=page.locator('#problem video');
- await v.scrollIntoViewIfNeeded();await v.evaluate(async e=>{e.muted=true;await e.play()});await page.waitForFunction(()=>document.querySelector('#problem video').currentTime>.1,{},{timeout:15000});await v.evaluate(e=>e.pause());
+ console.log('PASS live home page: headline and release version');
+ const v=page.locator('#use video');
+ await v.scrollIntoViewIfNeeded();await v.evaluate(async e=>{e.muted=true;await e.play()});await page.waitForFunction(()=>document.querySelector('#use video').currentTime>.1,{},{timeout:15000});await v.evaluate(e=>e.pause());
  console.log('PASS public site and all committed media hashes; actual video playback');
  await page.close();
  for(const mode of ['light','dark']){
   const p=await b.newPage({viewport:{width:1440,height:900},colorScheme:mode,reducedMotion:'no-preference'});
   await p.goto('https://github.com/Langspan/LangSpan.dev',{waitUntil:'domcontentloaded',timeout:45000});
-  // The README leads with the status-line recording
+  // The README shows the status-line recording
   // (docs/assets/recordings/claude-code-statusline.gif, 1058x544), one GIF for both themes.
   const card=p.locator('article.markdown-body img[alt^="Claude Code\'s status bar shows LangSpan"]').first();
   // GitHub re-renders the README after load, which can detach the image the

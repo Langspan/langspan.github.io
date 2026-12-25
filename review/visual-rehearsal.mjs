@@ -28,7 +28,7 @@ try{
     }
    }
   }
-  for(const id of ['problem','how-it-works','one-checkout','verified','start','questions','get-langspan'])await capture(id,page.locator('#'+id));
+  for(const id of ['how-it-works','use','verified','limits','questions','start'])await capture(id,page.locator('#'+id));
   const overflow=await page.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:innerWidth}));
   if(overflow.document>overflow.viewport+2)findings.push({width,kind:'horizontal-overflow',...overflow});
   await page.close();

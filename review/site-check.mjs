@@ -1,6 +1,5 @@
 import {chromium} from 'playwright';
 import {checkProductFirst} from './product-first-check.mjs';
-import {checkSceneReplays} from './scene-replay-check.mjs';
 import {checkLatestRelease} from './release-links-check.mjs';
 import {checkMotionStatic} from './motion-static-check.mjs';
 import {readFileSync,mkdirSync} from 'node:fs';
@@ -11,7 +10,6 @@ const axe=readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.
 const browser=await chromium.launch({headless:true});
 await checkLatestRelease(browser,base);
 await checkProductFirst(browser,base,out,axe);
-await checkSceneReplays(browser,base);
 await checkMotionStatic(browser,base);
 await browser.close();
-console.log('PASS: release links, home page, replays and the still state of every page.');
+console.log('PASS: release links, home page and the still state of every page.');

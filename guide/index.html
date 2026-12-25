@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Documentation | LangSpan docs</title>
-  <meta name="description" content="LangSpan puts several coding agents on one feature and gets one working change: quickstart, how-to guides, concepts and reference.">
+  <meta name="description" content="LangSpan documentation: quickstart, how-to guides, concepts and reference.">
   <link rel="canonical" href="https://langspan.dev/guide/">
   <link rel="icon" href="../assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/inter-5.2.5/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/product-first.css">
-  <link rel="stylesheet" href="../assets/proof.css">
   <link rel="stylesheet" href="../assets/guide.css">
   <script src="../assets/guide.js" defer></script>
 </head>
@@ -29,33 +28,32 @@
 <nav class="guide-nav" aria-label="Documentation"><a href="./" aria-current="page">Overview</a><a href="quickstart.html">Quickstart</a><a href="how-to.html">How-to guides</a><a href="concepts.html">Concepts</a><a href="reference.html">Reference</a></nav>
 <!-- /GUIDE:NAV -->
   <h1>Documentation</h1>
-  <dl class="page-meta"><div><dt>Who this is for</dt><dd>Developers who run several AI coding agents in one repository.</dd></div><div><dt>What it covers</dt><dd>What LangSpan does, where to start and how these pages are organized.</dd></div></dl>
+  <dl class="page-meta"><div><dt>Who this is for</dt><dd>Developers who let more than one AI coding agent work on the same project.</dd></div><div><dt>What it covers</dt><dd>What LangSpan does, where to start and how these pages are organized.</dd></div></dl>
 <!-- GUIDE:TOC -->
 <nav class="guide-toc" aria-labelledby="toc-title"><h2 id="toc-title" class="guide-toc-title">On this page</h2><ol><li><a href="#start-here">Start here</a></li><li><a href="#pages">Documentation pages</a></li><li><a href="#more">More</a></li></ol></nav>
 <!-- /GUIDE:TOC -->
 
-<p>LangSpan puts several coding agents on one feature and gets one working change. It keeps agents that work in parallel aware of each other's changes, catches conflicting edits before they are written, and checks the combined changes before they land. It works with Claude Code, Codex, Grok Build and Antigravity, Git and your existing CI. It does not replace code review or deploy to production.</p>
+<p>LangSpan is a small program on your computer. It tells each of your agents what the others are changing, and pushes finished work to your main branch once it passes your tests, after your yes. It works with Claude Code, Codex, Grok Build and Antigravity.</p>
+
 <h2 id="start-here">Start here</h2>
-<ol>
-  <li><strong>Install</strong> with the script:
-<pre data-command tabindex="0"><code>curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code></pre></li>
-  <li><strong>Connect</strong> your agents with <code>langspan setup</code>, which the script runs, then check the result with <code>langspan doctor</code>.</li>
-  <li><strong>Land</strong> each session's own commits with <code>langspan commit --mine</code> and <code>langspan land</code>, which pushes only after your repository's check passes.</li>
-</ol>
-<p>The <a href="quickstart.html">Quickstart</a> walks through the first two steps and a first session with two agents.</p>
+<p>Install LangSpan. The script then runs <code>langspan setup</code>, which shows what it would change and asks once.</p>
+<pre data-command tabindex="0"><code>curl -fsSL https://github.com/Langspan/LangSpan.dev/releases/latest/download/install.sh | sh</code></pre>
+<p>Then open a new session in your project and ask for work. Open a second one and give it something else. The <a href="quickstart.html">quickstart</a> goes through this step by step.</p>
+
 <h2 id="pages">Documentation pages</h2>
 <div class="guide-cards">
-<a class="guide-card" href="quickstart.html"><h3>Quickstart</h3><p>Install LangSpan, connect your agents and watch two of them work in one checkout.</p></a>
-<a class="guide-card" href="how-to.html"><h3>How-to guides</h3><p>Commit your own lines, land them, catch up with the remote, send messages and record decisions.</p></a>
-<a class="guide-card" href="concepts.html"><h3>Concepts</h3><p>How LangSpan works: write coordination, landing, message delivery and the limits.</p></a>
+<a class="guide-card" href="quickstart.html"><h3>Quickstart</h3><p>Install LangSpan, let two agents work and see the finished work arrive.</p></a>
+<a class="guide-card" href="how-to.html"><h3>How-to guides</h3><p>Start a team, commit your own lines, let finished work go in, send a message, record a decision.</p></a>
+<a class="guide-card" href="concepts.html"><h3>Concepts</h3><p>What happens around an edit and a commit, and where LangSpan stops.</p></a>
 <a class="guide-card" href="reference.html"><h3>Reference</h3><p>Every command and MCP tool.</p></a>
 </div>
+
 <h2 id="more">More</h2>
 <ul>
-<li>The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/README.md">local protocol</a> between the hooks, the CLI and the coordinator.</li>
-<li>The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/IMPLEMENTATION_STATUS.md">implementation status</a>: what is built and what evidence exists.</li>
-<li>The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/limits.md">limits</a>: what isn't verified yet.</li>
-<li>The <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">threat model</a> and <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/reference/what-leaves-your-machine.md">what leaves your machine</a>.</li>
+<li><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/faq.md">Questions people ask</a>, with short answers.</li>
+<li><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/troubleshooting.md">Troubleshooting</a>: problems and refusals, each with its cause and fix.</li>
+<li><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/concepts/limits.md">Limits</a>: what LangSpan doesn't cover and what isn't measured.</li>
+<li><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">Threat model</a> and <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/reference/what-leaves-your-machine.md">what leaves your machine</a>.</li>
 </ul>
 
 <!-- GUIDE:PAGER -->
@@ -66,7 +64,7 @@
 <footer class="footer">
   <div class="wrap footer-row">
     <a href="../" aria-label="LangSpan home"><img class="lk-light" src="../assets/brand/langspan-lockup-light.svg" width="118" height="33" alt="LangSpan" loading="lazy"><img class="lk-dark" src="../assets/brand/langspan-lockup-dark.svg" width="118" height="33" alt="LangSpan" loading="lazy"></a>
-    <span>Written for LangSpan 0.70.0. <a href="https://github.com/Langspan/LangSpan.dev/releases">Release notes</a></span>
+    <span>Written for LangSpan 0.71.0. <a href="https://github.com/Langspan/LangSpan.dev/releases">Release notes</a></span>
     <nav aria-label="Footer"><a href="./">Documentation</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/README.md">Protocol</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">Security</a><span>Apache-2.0</span></nav>
   </div>
 </footer>
