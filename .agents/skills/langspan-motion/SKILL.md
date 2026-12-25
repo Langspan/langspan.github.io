@@ -1,6 +1,6 @@
 ---
 name: langspan-motion
-description: Plan, build and check LangSpan motion and media, such as the hero loop, page transitions, README cards, films and stills. Use before you add or change anything that moves or any video, GIF or poster on the site or in a README.
+description: Plan, build and check LangSpan motion and media, such as page transitions, README cards, films and stills. Use before you add or change anything that moves or any video, GIF or poster on the site or in a README.
 ---
 
 # LangSpan motion standard
@@ -20,8 +20,7 @@ QA method and a table of common failures. If the two disagree, this file wins.
    paths, and the fixture with its provenance (seq range and date) is in
    this repository. Simulated and illustrative visuals keep their labels. Owner decision, 16 December 2026: a public clip carries no Simulated badge and no "staged" or "scripted" wording; its caption says literally what it shows (for example, "An illustration of how a held edit plays out") and never claims a live customer run or quotes run numbers.
 2. Write the clock before any motion. One timing file drives the picture,
-   the captions and the cuts. The hero loop's clock is
-   [`marketing/motion/hero-loop/timing.json`](../../../marketing/motion/hero-loop/timing.json).
+   the captions and the cuts.
 3. Expose one `renderAt(t)` that draws any frame from `t` alone. Write every
    value as a closed-form function of `t`, with no state carried between frames.
 4. Put each number in the brief. An adjective such as "smooth" or "subtle"
@@ -41,11 +40,8 @@ most 8 px. Don't use zooms, glow, particles, typing effects or gradients.
 
 ## The phone cut
 
-The hero loop's film is a 1080 × 1350 phone cut, rendered from the same
-timing file as the hero, so the two can't drift. All text in the frame is at
-least 28 px tall, which is about 10 px on a 390 px phone. To render it and
-check it, run the commands in
-[Render the phone cut](../../../docs/motion-playbook.md#render-the-phone-cut).
+A film for a phone is 1080 × 1350. All text in the frame is at
+least 28 px tall, which is about 10 px on a 390 px phone.
 
 ## Media delivery
 

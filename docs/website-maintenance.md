@@ -88,8 +88,7 @@ records the pinned upstream files and the one local `Stage` extension.
 | --- | --- |
 | `index.html` | Home page: hero with the install line, Without and With LangSpan, how it works, one checkout, supported agents, get started, questions and closing |
 | `guide/` | Documentation guide. `marketing/scripts/build-guide-chrome.py` writes the shared header and footer, `marketing/scripts/build-guide-reference.py` the command and tool tables from the product repository |
-| `assets/product-first.css`, `assets/product-first.js` | Home page layout, light and dark themes, the hero loop clock, camera and inspector, and `window.LangSpanHero` |
-| `assets/evidence/hero-slice.json` | The recorded event slice the hero flows over; every hero card and wire cites its seq numbers. Export it with `marketing/scripts/export-hero-slice.py` and turn it into the clock with `marketing/scripts/build-hero-timeline.py` |
+| `assets/product-first.css`, `assets/product-first.js` | Home page layout, light and dark themes, the phone menu and the copy buttons |
 | `demo-src/` | React demonstration source, selected Stageshow kit, pinned dependencies and build script |
 | `assets/coordination-demo.js` | Generated, self-contained Stageshow demonstration bundle |
 | `assets/vendor/motion-14.14.0/` | Pinned Motion mini build, license and provenance |
