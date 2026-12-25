@@ -160,8 +160,18 @@ def slug(text):
     return s
 
 
+def commands(cell):
+    """The commands of one cell: one code span, or several joined by commas."""
+    if not re.fullmatch(r'`[^`]+`(, `[^`]+`)*', cell):
+        raise Unusable(f'command cell is not `langspan ...` code spans: {cell!r}')
+    return re.findall(r'`[^`]+`', cell)
+
+
 def command_slug(cell):
     """`langspan check run WORKSPACE --name NAME` -> check-run."""
+    cell = commands(cell)[0]
+    if cell == '`langspan`':
+        return 'langspan'
     m = re.fullmatch(r'`langspan ([^`]+)`', cell)
     if not m:
         raise Unusable(f'command cell is not one `langspan ...` code span: {cell!r}')
@@ -178,6 +188,9 @@ def command_slug(cell):
 def command_html(cell):
     """Neither the name (`langspan check run`) nor an argument (`--name`) wraps
     inside itself; the line may break between arguments."""
+    if len(commands(cell)) > 1:
+        return ', '.join(command_html(c) for c in commands(cell))
+    cell = cell.replace('\\|', '|')
     command_slug(cell)  # validates the cell
     words = cell.strip('`').split()
     k = 1
@@ -227,7 +240,7 @@ def build(core):
             by_name[name] = blocks
 
     # Every `| \`langspan ...` row in the file must land in one group table.
-    stated = len(re.findall(r'^\| `langspan ', cli_text, flags=re.M))
+    stated = len(re.findall(r'^\| `langspan[ `]', cli_text, flags=re.M))
 
     def paras(blocks):
         return ''.join(f'<p>{inline(b[1], CLI, links)}</p>\n' for b in blocks if b[0] == 'para')
@@ -254,16 +267,25 @@ def build(core):
                '<code>langspan COMMAND --help</code> prints the full usage.</p>')
     total = 0
     counts['groups'] = []
+    seen_cmd = set()
     for name, blocks in groups:
-        rows = one_table(blocks, ['Command', 'What it does', 'Guide'], name)
+        tabs = [t for t in blocks if t[0] == 'table']
+        two = len(tabs) == 1 and tabs[0][1] == ['Command', 'What it does']
+        head = ['Command', 'What it does'] if two else ['Command', 'What it does', 'Guide']
+        rows = one_table(blocks, head, name)
         gid = claim(slug(name))
         rendered = []
-        for cmd, what, guide in rows:
-            rid = claim('cmd-' + command_slug(cmd))
-            rendered.append((rid, [command_html(cmd), inline(what, CLI, links), inline(guide, CLI, links)]))
+        for cmd, what, *guide in rows:
+            rid, k = 'cmd-' + command_slug(cmd), 2
+            base = rid
+            while rid in seen_cmd:
+                rid, k = f'{base}-{k}', k + 1
+            seen_cmd.add(rid)
+            rid = claim(rid)
+            rendered.append((rid, [command_html(cmd), inline(what, CLI, links)] + [inline(g, CLI, links) for g in guide]))
         out.append(f'<h3 id="{gid}">{esc(name)}</h3>')
         out.append(paras(blocks).rstrip('\n'))
-        out.append(table(f'Commands: {name}', ['Command', 'What it does', 'Guide'], rendered, 'ref ref-cmd'))
+        out.append(table(f'Commands: {name}', head, rendered, 'ref ref-cmd'))
         counts['groups'].append((name, len(rows)))
         total += len(rows)
     if total == 0 or total != stated:
@@ -366,7 +388,7 @@ def main():
         sys.exit(f'build-guide-reference: {e}')
 
     scope = (f'<p class="scope">Generated from LangSpan.dev <code>docs/reference/cli.md</code> and the MCP tool table '
-             f'at <code>{esc(commit)}</code>, release {esc(ver)}.</p>')
+             f'of release {esc(ver)}.</p>')
     block = f'{BEGIN}\n{scope}\n{body}\n{END}'
 
     page = PAGE.read_text(encoding='utf-8')

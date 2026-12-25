@@ -16,15 +16,10 @@ it, and record its provenance as the existing components do.
 
 | Need | Use |
 | --- | --- |
-| A scene with windows, prompts and code | The vendored scene kit in `demo-src/` ([guide](../demo-src/README.md)), built to `assets/coordination-demo.js` |
-| Short state transitions on the page | The vendored animation library in `assets/vendor/`; content is never hidden by default |
 | Drawn or diagram motion | Plain HTML, CSS and JavaScript in `assets/`, with a seek function |
-| README cards | `motion/cards/build.mjs` ([guide](../motion/cards/README.md)) |
-| The hero loop's phone cut | `marketing/scripts/render-hero-loop.py` and `check-hero-loop.py` ([render the phone cut](#render-the-phone-cut)) |
-| Other films and social cuts | `marketing/scripts/` ([guide](../marketing/README.md)) |
 
-GitHub Pages serves committed static files. `demo-src/` is the only build
-step; commit its generated bundle with its source.
+GitHub Pages serves committed static files. There is no
+build step.
 
 ## Before you start
 
@@ -78,15 +73,7 @@ drift. Land a sound hit one frame after its picture event.
 
 | Piece | Timing file |
 | --- | --- |
-| Hero loop and its phone cut | `marketing/motion/hero-loop/timing.json` |
-| Scene kit demo and the older films | `marketing/story.json` (scene offsets and `motion`) |
 | Scale and semantic stories | `marketing/parallel-story.json` |
-
-The hero loop's file holds the clock at 30 fps, built from the recorded
-slice and `pacing.json` by `marketing/scripts/build-hero-timeline.py`: every
-card and wire with its time and seq numbers, the stops for coordination
-moments, the status line and the phone cut's size. The site publishes only `assets/`, so the hero script carries the same
-values; the phone cut's renderer fails if they differ.
 
 ### The `renderAt(t)` contract
 
@@ -94,13 +81,10 @@ Expose one function that draws any frame from a time, with no other input.
 An agent can then render, check and fix any frame on its own, and the film
 scripts can capture it. The site's contracts:
 
-- `window.LangSpanHero = { element, timing, renderAt(seconds) }` for the
-  hero loop.
 - `window.LangSpanCanvas.render(seconds)`,
   `window.LangSpanParallel.seek(seconds, count)`,
   `window.LangSpanBenchmark.seek(seconds)` and
   `window.LangSpanProduct.seek(seconds)`.
-- The `controlled` state prop on the scene kit's `Stage`.
 
 Seeking pauses playback. The same `t` draws the same pixels whether you
 reach it by playing or by jumping.
@@ -129,10 +113,7 @@ table when its surface is next rebuilt, and check it again at that time.
 
 | Surface | Current values |
 | --- | --- |
-| `marketing/story.json` `motion` (scene kit demo, older films) | `cubic-bezier(.2,0,0,1)`, 300 ms enter, 24 fps |
 | `assets/site.css` `--action-ease` | `cubic-bezier(.2,0,0,1)` |
-| `demo-src/capability-explorer.css` | `cubic-bezier(.2,0,0,1)` at 270 and 620 ms |
-| `demo-src/coordination-demo.css` | `ease` and `cubic-bezier(.25,.8,.25,1)`, 220 to 480 ms |
 
 ## Provenance
 
@@ -142,8 +123,7 @@ repository, branch and paths, with its fixture and provenance in this
 repository, needs no visible label), **Simulated** (a controlled run with constructed input) or
 **Illustration** (authored). Put the label on the visual and in its
 caption. Never show an outcome LangSpan hasn't measured. A film made from
-the page's own component carries the page's labels; the phone cut's footer
-reads "LangSpan’s own agents at work".
+the page's own component carries the page's labels.
 
 ## QA that measures motion
 
@@ -166,7 +146,7 @@ motion as well:
    review it. The reviewer gets the brief and the output and tries to break
    it: clipped text, wrong claims, seams, reduced motion, no JavaScript.
 6. **Press play.** A person watches anything that moves or makes sound, on
-   a phone and in the browser, and for README cards in GitHub's image view,
+   a phone and in the browser,
    before it ships. Screenshots aren't playback.
 
 Design collisions out rather than fixing them later: give each actor its own
@@ -185,40 +165,11 @@ Record the checks you ran, with their values, in
 - Cut on the beat instead of zooming to add energy.
 - Keep text fully in frame or fully out. Never crop a provenance label.
 
-### Render the phone cut
-
-The phone cut is 540 × 675 CSS px captured at 2x, which gives 1080 × 1350.
-At that size, 14 CSS px of text is 28 px in the frame and about 10 px on a
-390 px phone. A 1920 × 1080 film shown on that phone shrinks its panel to
-about 195 px, and its text can't be read.
-
-Install the tools that the
-[Hero loop motion QA workflow](../.github/workflows/hero-loop-motion-qa.yml)
-installs, then run from the site root:
-
-```sh
-python marketing/scripts/render-hero-loop.py --out marketing/exports/hero-loop
-python marketing/scripts/check-hero-loop.py marketing/exports/hero-loop
-```
-
-Use `--stills` to write only the four seek samples and the poster while you
-iterate. Set `CHROMIUM_PATH` only for a browser binary you supply yourself.
-
-The renderer frames the home page's own component with `film.css` and
-drives it with `film.js`; it doesn't redraw a copy. It blocks every network
-request and runs no agent or daemon. On every frame it checks that all
-text is inside the frame, unclipped and at least 28 px. It writes
-`hero-loop-phone.webm`, `hero-loop-phone.mp4`, a poster at the refusal
-frame and `render-report.json`. The check decodes both files and writes
-`motion-qa.json`: size, frame rate, frame count, seam, beat changes,
-feedback changes and freezes against the declared holds. `exports/` stays
-out of Git; the workflow uploads the outputs for review.
-
 ## Media delivery
 
 The goal is a largest first-screen element that renders in 2.5 seconds or
-less on a mid-range phone. The hero loop stays HTML and CSS, so that
-element is the headline text, not an image or a video.
+less on a mid-range phone. That element is the headline text, not
+an image or a video.
 
 - **No GIFs on the site.** A video of the same loop is several times
   smaller.
@@ -229,9 +180,7 @@ element is the headline text, not an image or a video.
   `loading="lazy"`. A first-screen image never has `loading="lazy"`.
 - **Pause.** Anything that moves for more than 5 seconds, starts on its own
   and sits beside other content has a visible pause control (WCAG 2.2.2).
-  Starting on scroll counts as starting on its own. The hero loops
-  without stopping while it is on screen; its Pause control sits with the
-  canvas controls.
+  Starting on scroll counts as starting on its own.
 - **Reduced motion.** Animate only under
   `prefers-reduced-motion: no-preference`, and listen for changes. With
   reduced motion, nothing plays on its own and the static state is
@@ -274,15 +223,11 @@ subheads, rather than remove them, so say what to remove.
 - **Render frame by frame.** Capture headless from the seek function, not by
   recording the screen. For motion blur, average sub-frames.
 - **Video.** MP4: H.264 High profile, `yuv420p`, fast start (the index at
-  the front of the file). WebM: VP9, `yuv420p`. At most 60 fps; the hero
-  loop uses 30. With sound: AAC, -14 LUFS integrated and a true peak at or
+  the front of the file). WebM: VP9, `yuv420p`. At most 60 fps. With sound: AAC, -14 LUFS integrated and a true peak at or
   below -2 dBTP, measured after the encode. The current films are silent.
 - **Social.** Check the target platform's current limits on file size,
   dimensions and frame count before you render, and write them into the
   brief as numbers.
-- **README cards.** Finite or short loops, a motionless still for each
-  variant, no scripts or external resources, as
-  [the card guide](../motion/cards/README.md) describes.
 
 ## When it goes wrong
 
@@ -309,13 +254,13 @@ Fill in every line with a number or a named value. A line you can't fill is
 a question for the owner.
 
 ```text
-Piece:        <name> for <surface: page section | README card | film | still>
+Piece:        <name> for <surface: page section | film | still>
 Provenance:   <Recorded | Simulated | Illustration>
 Evidence:     <link, or "none: illustration only">
 Story:        <one sentence of state change, for example hold -> refusal -> new choice>
-Tool:         <scene kit | animation library | plain HTML/CSS/JS | card builder | film scripts>
+Tool:         <plain HTML/CSS/JS | recording>
 Clock:        <timing file; events with times; total duration; fps>
-Seek:         <function name, for example window.LangSpanHero.renderAt(seconds)>
+Seek:         <function name, for example renderAt(seconds)>
 Size:         <desktop px>; phone cut 1080 x 1350; text at least 28 px in frame
 Motion:       entrance, exit, feedback and state values from the standard; exceptions <list or none>
 Palette:      brand tokens only; extra colors <list or none>
@@ -323,7 +268,7 @@ Banned:       <defaults list, plus additions>
 Loop:         <none | frames 0 to N - 1, N = ...>; stops after <n> loops
 Reduced:      <what the static state shows>
 No JS:        <what the fallback shows>
-Delivery:     <WebM then MP4, poster, preload none | inline HTML | SVG card>
+Delivery:     <WebM then MP4, poster, preload none | inline HTML>
 Done when:    <checks with thresholds: freezes, decode, sizes, seam, seeks, playback by a person>
 Model:        <pinned model>; effort <medium for stills, high for build>
 Limits:       <at most N processes, N stills per round>

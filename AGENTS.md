@@ -1,9 +1,10 @@
 # LangSpan website context
 
-Read [docs/launch-readiness.md](docs/launch-readiness.md) and [website maintenance](docs/website-maintenance.md) for the product story, current claims,
-implementation evidence, local preview and review process.
-The current redesign's rationale, provenance and verification belong in
-[docs/marketing-overhaul.md](docs/marketing-overhaul.md).
+Read [website maintenance](docs/website-maintenance.md) for the product basis,
+the source of each page, local preview and the review process.
+[docs/marketing-overhaul.md](docs/marketing-overhaul.md) and
+[docs/launch-readiness.md](docs/launch-readiness.md) record earlier versions;
+they don't describe the current page or product.
 
 ## Design workflow
 
@@ -15,14 +16,16 @@ and the relevant playbook in its `reference/` directory.
 Use existing project context when optional tooling cannot run.
 
 Before any motion or media work (an animation, loop, film, still, video,
-poster or README card), read the
+poster or social card), read the
 [LangSpan motion standard](.agents/skills/langspan-motion/SKILL.md). Its
 reference is the [motion playbook](docs/motion-playbook.md). Write the timing
 before the motion, reuse the page's own components, and check decoded video
 against the declared holds and the loop seam, not only stills.
 
 Treat the marketing page as a Persuade surface: explain the coordination
-problem, show a useful example and help visitors choose their next step.
+problem, show how LangSpan works and help visitors choose their next step.
+Don't list on it what LangSpan can't do; that is in the product repository's
+`docs/concepts/limits.md`. What the page does say must be true.
 
 For a substantial change, critique the section being changed, then refine
 the relevant layout, typography, copy or interaction. Use audit and adapt
@@ -35,7 +38,10 @@ review to the change and report only checks actually performed.
 The maintenance guide's “Brand and product basis” section supplies the existing direction.
 Use the [approved brand assets](assets/brand/README.md) without redrawing them.
 Keep the warm-white, near-black, slate and coral identity.
-The approved tagline is **Put several coding agents on one feature. Get one working change.** It replaced the earlier category, “the shipping layer for AI coding agents”, on 16 December 2026 (owner decision, README v2); don’t reuse the old category. LangSpan is the product people install; the open Workspace Coordination Protocol (WCP) is the engine underneath, and `protocol.html` presents it. The homepage offers three ways in: the `langspan` terminal screen, the Claude Code or Codex session you already run, and headless JSON for scripts. Name only the four supported hosts: Claude Code, Codex, Grok Build and Antigravity. Don’t show or claim a lead agent before LangSpan 0.64.0. Do not claim production deployments, faster customer delivery or financial ROI as measured outcomes. Keep the official logo and approved social card without replacing them.
+The approved tagline is **Keep your AI coding tools. Get them working together.** Use it word for word, also in page titles and on the social card.
+The description of the start page is: "LangSpan is a small program on your computer that connects Claude Code, Codex, Grok Build and Antigravity. Each agent is told what the others are changing, and finished work goes in once it passes your tests."
+LangSpan has no screen of its own. Name only the four supported hosts: Claude Code, Codex, Grok Build and Antigravity. Do not claim production deployments, faster customer delivery or financial ROI as measured outcomes. Keep the official logo.
+The social card is `assets/product/social-card.png`: the lockup, the tagline and the four hosts. Change it in `marketing/film/social-card.html`, render it with `node marketing/scripts/social-card.mjs`, and update its hash in `marketing/published-assets.json`, the `?v=` query and the alt text in `index.html`.
 Distinguish authored illustrations, observed behavior and outcomes
 the product still needs to demonstrate.
 Use the core repository's current mission, implementation status and retained
@@ -43,23 +49,16 @@ evidence for product claims. Its published binary availability and live-host ver
 different statements; local edit checks and remote awareness have different
 scope. Older status notes do not override newer retained evidence.
 
-The homepage (revision 2, langspan.github.io#39; story v2 in #44) has ten sections: a hero ("Put several coding agents on one feature. Get one working change.", the README v2 lede, the 5 of 5 against 0 of 5 study result and an install switcher for Homebrew, npm and the script above the animation), Without LangSpan and With LangSpan (three cards, each with a small diagram drawn step by step, then four outcomes beside the story recording), how it works (four examples: messages, conflicting edits, the landing check and releases, each a replay: the first two from the hero's slice, integration from an illustrated `langspan land` run in `assets/evidence/land-gate-v0.21.0.json`, delivery from three published releases in `assets/evidence/delivery-v0.35.0.json`), many agents in one checkout (a side-by-side SVG), proof (the interface-notice and shared-checkout trials, with the full ten-agent comparison one disclosure away), works with (the host table), get started (with the three ways in and the Claude Code status bar recording), questions, and a closing call to action (Get started and View on GitHub, no install commands, LangSpan.dev#861) beside a still of the story recording, with the footer. The install list in Get started keeps one order: Homebrew, npm, the install script, then GitHub releases (LangSpan.dev#858). Every section after the hero is one or two screens tall at 1440x900, as the visual design review requires. The scenes are stills of the hero's view: `build-hero-timeline.py` writes them between the `BEGIN SCENE` markers from cards of the same slice, named by seq in its `SCENES` table, so a scene can show only what the log holds. The hero is LangSpan Live's "Now" view flowing right to left over a recorded slice of LangSpan's own agents, `assets/evidence/hero-slice.json`, with no caption or date. `marketing/scripts/export-hero-slice.py` exports the slice read-only from a coordinator log and keeps only types, seq numbers, times, tools, paths, line ranges, lane labels and the links of holds and messages; `marketing/scripts/build-hero-timeline.py` turns it and `marketing/motion/hero-loop/pacing.json` into `timing.json`, the equal TIMING copy in `assets/product-first.js`, the lane names, the scenes and a still for pages without JavaScript. Lanes come from the fixture, so a recording with more agents needs no redesign. Every card and wire cites its seq numbers, and `review/product-first-check.mjs` checks them against the fixture. `assets/product-first.js` draws any frame with one `renderAt(t)` and exposes `window.LangSpanHero`. Each motion scene below the hero uses a `[data-replay]` element (LangSpan.dev#862): its clock is `marketing/motion/scenes/timing.json`, `marketing/scripts/build-scenes.py` (run after `build-hero-timeline.py`) writes it and the land and delivery scenes into `index.html`, `assets/product-first.js` draws any frame with `window.LangSpanScenes.renderAt(name, t)`, and `review/scene-replay-check.mjs` checks the clock, the evidence, visible-only playback, Pause, seeks, the loop seam, reduced motion and no-JS. On the homepage, credit recordings in plain language and identify scripted examples beside their source. Keep state labels inside the product UI. The technical pages use `assets/proof.css` for evidence types. One exception (owner decision, 27 November 2026): a product view that replays a real recorded session needs no visible label when it shows the real repository, branch and file paths, and its fixture with provenance (seq range and date) is in this repository. Simulated and illustrative visuals keep their labels. Owner decision, 16 December 2026: a public clip carries no Simulated badge and no "staged" or "scripted" wording; its caption says literally what it shows (for example, "An illustration of how a held edit plays out") and never claims a live customer run or quotes run numbers. Keep placeholders and dates off the home page.
+The homepage has six sections: the hero with the tagline, three ideas and the install line; how it works, as a picture; how you use it, with the recording of the status line; the tools it works with; eight questions with a link to the product repository's `docs/faq.md`; and the install commands with the footer. It says once each that LangSpan pushes to the main branch only after the person's yes, that it runs on macOS and Linux, that each agent sends what it sees to its own AI provider, and how to remove it. The install line is the README's: the script first, then Homebrew, npm and by hand. The documentation guide is in `guide/`; every link into the product repository must point to a page that exists there. Show no measured number unless it was measured on the current version, and no dates on results.
 
 ## Source and delivery
 
 GitHub Pages serves static HTML, CSS and JavaScript; the whole site has no
-build step. The Stageshow demonstration is a React island built separately
-from `demo-src/` into the committed `assets/coordination-demo.js`. Read its
-[guide](demo-src/README.md) before changing that component. Rebuild with
-`npm ci --ignore-scripts` and `npm run build` inside `demo-src`, and keep its
-source, generated asset and dependency provenance together.
-
-The hero's `assets/shared-work-canvas.js` is original code informed by
-living-canvas. Page transitions use the locally included Motion mini. Preserve
+build step. Preserve
 upstream licences and distinguish actual vendored components from design
 guidance. Edit the source files identified in the maintenance guide.
 Keep content readable without JavaScript, with keyboard controls and reduced motion.
-Check visible playback and pause behavior as well as static screenshots.
+Check that recordings play and pause as well as static screenshots.
 Earlier validation documents describe earlier page versions; record the
 checks actually run for this revision in `docs/marketing-overhaul.md`.
 Use the existing preview and pull-request workflow.

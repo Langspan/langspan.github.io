@@ -11,7 +11,7 @@ rewriting the history of main.
 - Audience: engineers already running multiple coding agents.
 - Primary job: install the released LangSpan binary.
 - Preserve approved wordmark, warm-white/near-black/coral palette, existing
-  page hierarchy, actual vendored Stageshow scenes and real captured evidence.
+  page hierarchy and real captured evidence.
 - Do not add another animation runtime, a framework migration, placeholder
   product screenshots, invented reviews or benchmark results.
 - Explain actual behavior in existing scenes. Make narrow-screen compositions
@@ -29,7 +29,7 @@ layout, copy and motion problems must be fixed before a new release.
 
 Read the upstream frontend-design, Marketing Skills CRO, product-showcase and
 landing-page-guru guidance. For this site, real product evidence means captured
-CLI/dashboard behavior from the released binary; diagrams and Stageshow
+CLI/dashboard behavior from the released binary; diagrams and
 illustrations must remain honestly labeled. Conversion is an outcome to measure,
 not a property proven by a linter.
 

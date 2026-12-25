@@ -12,10 +12,10 @@ The strings below are proposed **GitHub About/settings** values. Changing these 
 
 | Surface | Description | Website |
 | --- | --- | --- |
-| Langspan/LangSpan.dev | Put several coding agents on one feature. Get one working change. | https://langspan.dev/ |
-| Langspan/langspan.github.io | LangSpan website: demos and evidence. Put several coding agents on one feature. Get one working change. | https://langspan.dev/ |
+| Langspan/LangSpan.dev | Keep your AI coding tools. Get them working together. | https://langspan.dev/ |
+| Langspan/langspan.github.io | LangSpan website and guide. Keep your AI coding tools. Get them working together. | https://langspan.dev/ |
 | Langspan/.github | LangSpan organization profile, releases and project links. | https://langspan.dev/ |
-| Langspan/homebrew-tap | Homebrew installer for LangSpan. Put several coding agents on one feature. Get one working change. | https://langspan.dev/ |
+| Langspan/homebrew-tap | Homebrew installer for LangSpan. Keep your AI coding tools. Get them working together. | https://langspan.dev/ |
 
 Suggested core topics: ai-agents, coding-agents, agent-coordination,
 multi-agent, git, worktrees, claude-code, codex, mcp, rust, local-first.
@@ -23,7 +23,7 @@ Check current topics before editing; preserve relevant existing tags.
 
 ## GitHub organization
 
-Description: Put several coding agents on one feature. Get one working change.
+Description: Keep your AI coding tools. Get them working together.
 Website: https://langspan.dev/
 Feature the core repository and product website. Keep the organization logo.
 
@@ -42,9 +42,8 @@ Portfolio repository description: Personal portfolio: LangSpan, independent AI p
 publishes them on a versioned tag. Changes on `trunk` are not retroactively
 applied to existing npm versions.
 
-- `langspan` description: “LangSpan: Put several coding agents on one feature. Get one working change. Installs the verified native CLI for macOS and Linux.”
+- `langspan` description: “LangSpan: Keep your AI coding tools. Get them working together. Installs the verified native CLI for macOS and Linux.”
 - `langspan` homepage: https://langspan.dev/
-- `@langspan/client` description: “Typed TypeScript client for LangSpan. Put several coding agents on one feature. Get one working change.”
 - Keep versioned package READMEs accurate: installation and API limits still matter.
 
 The npm publisher's account settings are a separate identity. For a personal
@@ -68,7 +67,7 @@ Do not post it without approval.
 Keep the current professional headline and employment experience. Add LangSpan
 as an independent Featured project with https://langspan.dev/ as the link.
 
-Title: LangSpan — Put several coding agents on one feature. Get one working change.
+Title: LangSpan — Keep your AI coding tools. Get them working together.
 Description: Coding agents can finish tasks without delivering a working feature. LangSpan coordinates their changes and verifies the combined code before landing. Keep existing agents, Git and CI.
 
 Use the [LinkedIn draft](social-copy.md#linkedin) for a project update only

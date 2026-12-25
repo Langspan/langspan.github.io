@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>How-to guides | LangSpan docs</title>
-  <meta name="description" content="Task guides for LangSpan: connect a host, commit your own lines, ship or land them, catch up, promote, stop the line, send messages, record decisions, reconcile collisions, share across computers and watch every session in the terminal.">
+  <meta name="description" content="LangSpan how-to guides: start a team, let finished work go to your main branch, commit your own lines, send a message and record a decision.">
   <link rel="canonical" href="https://langspan.dev/guide/how-to.html">
   <link rel="icon" href="../assets/brand/langspan-favicon-16px.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/inter-5.2.5/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/product-first.css">
-  <link rel="stylesheet" href="../assets/proof.css">
   <link rel="stylesheet" href="../assets/guide.css">
   <script src="../assets/guide.js" defer></script>
 </head>
@@ -19,8 +18,8 @@
 <header class="nav"><div class="wrap top-header">
   <a class="skip" href="#main">Skip to content</a>
   <a class="brand" href="../" aria-label="LangSpan home"><img class="lk-light" src="../assets/brand/langspan-lockup-light.svg" width="144" height="40" alt="LangSpan"><img class="lk-dark" src="../assets/brand/langspan-lockup-dark.svg" width="144" height="40" alt="LangSpan"></a>
-  <nav class="nav-links" aria-label="Main navigation"><a href="../#how-it-works">How it works</a><a href="../#proof">Evidence</a><a href="../case-study.html">Case study</a><a href="./" aria-current="page">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav>
-  <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Explore LangSpan"><a href="../#how-it-works">How it works</a><a href="../#proof">Evidence</a><a href="../case-study.html">Case study</a><a href="./" aria-current="page">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav></details>
+  <nav class="nav-links" aria-label="Main navigation"><a href="../#how-it-works">How it works</a><a href="./" aria-current="page">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav>
+  <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Explore LangSpan"><a href="../#how-it-works">How it works</a><a href="./" aria-current="page">Docs</a><a href="https://github.com/Langspan/LangSpan.dev">GitHub</a></nav></details>
   <a class="btn nav-cta" href="../#start"><span class="wide-only">Install LangSpan</span><span class="narrow-only">Install</span></a>
 </div></header>
 <!-- /GUIDE:HEADER -->
@@ -29,166 +28,59 @@
 <nav class="guide-nav" aria-label="Documentation"><a href="./">Overview</a><a href="quickstart.html">Quickstart</a><a href="how-to.html" aria-current="page">How-to guides</a><a href="concepts.html">Concepts</a><a href="reference.html">Reference</a></nav>
 <!-- /GUIDE:NAV -->
   <h1>How-to guides</h1>
-  <dl class="page-meta"><div><dt>Who this is for</dt><dd>Developers who have LangSpan installed and want to do a specific task.</dd></div><div><dt>What it covers</dt><dd>Thirteen tasks, each with its goal, the commands to run and what to expect. <a href="concepts.html">Concepts</a> explains why each works the way it does.</dd></div></dl>
+  <dl class="page-meta"><div><dt>Who this is for</dt><dd>Developers who have finished the <a href="quickstart.html">quickstart</a> and want to do one specific task.</dd></div><div><dt>What it covers</dt><dd>One common way to do each task. The linked guide has every option. Commands that take <code>WORKSPACE</code> need the workspace ID that <code>langspan status</code> prints.</dd></div></dl>
 <!-- GUIDE:TOC -->
-<nav class="guide-toc" aria-labelledby="toc-title"><h2 id="toc-title" class="guide-toc-title">On this page</h2><ol><li><a href="#contents">The workflow at a glance</a></li><li><a href="#connect-a-host">Connect an agent host</a></li><li><a href="#commit-your-own-lines">Commit only your own lines</a></li><li><a href="#ship-your-commits">Put your commits on a pull-request branch</a></li><li><a href="#catch-up">Bring the checkout current with the remote</a></li><li><a href="#land-your-commits">Land your commits</a></li><li><a href="#promote">Promote the integration branch</a></li><li><a href="#stop-the-line">Land a fix while the line is stopped</a></li><li><a href="#send-a-message">Send a message to another session</a></li><li><a href="#record-a-decision">Record a decision every session keeps</a></li><li><a href="#reconcile-collisions">Reconcile collisions</a></li><li><a href="#share-across-computers">Share work across computers</a></li><li><a href="#watch">Watch every session</a></li><li><a href="#see-what-shipped">See what your agents delivered</a></li><li><a href="#more-tasks">More tasks in the product docs</a></li></ol></nav>
+<nav class="guide-toc" aria-labelledby="toc-title"><h2 id="toc-title" class="guide-toc-title">On this page</h2><ol><li><a href="#start-a-team">Start a team</a></li><li><a href="#land-your-commits">Let finished work go to your main branch</a></li><li><a href="#commit-your-own-lines">Commit only your session's lines</a></li><li><a href="#catch-up">Bring your folder up to date</a></li><li><a href="#send-a-message">Tell the agents working on a file</a></li><li><a href="#record-a-decision">Record a decision</a></li><li><a href="#watch">See who is working</a></li><li><a href="#find-a-name">Find what uses a function</a></li><li><a href="#take-over">Take over an ended session's work</a></li></ol></nav>
 <!-- /GUIDE:TOC -->
 
-<h2 id="contents">The workflow at a glance</h2>
-<p>Most tasks on this page fit one path through a shared checkout: agents edit in place, each commits only its own lines, lands them on the integration branch, and one pull request takes them to the default branch.</p>
-<figure class="diagram" tabindex="0"><svg viewBox="0 0 760 110" role="img" aria-label="Shared-checkout workflow: edit in place under write coordination, commit your own hunks with commit --mine, land on the integration branch through the gate, promote with one pull request to main"><defs><marker id="how-to-d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<rect class="box" x="10" y="25" width="140" height="60" rx="6"/><text x="80" y="51" text-anchor="middle">Edit in place</text><text x="80" y="68" text-anchor="middle">write coordination</text>
-<rect class="box" x="216" y="25" width="140" height="60" rx="6"/><text x="286" y="51" text-anchor="middle" class="mono">commit --mine</text><text x="286" y="68" text-anchor="middle">your hunks only</text>
-<rect class="box hl" x="422" y="25" width="140" height="60" rx="6"/><text x="492" y="51" text-anchor="middle" class="mono">langspan land</text><text x="492" y="68" text-anchor="middle">turn, gate, push</text>
-<rect class="box" x="628" y="25" width="122" height="60" rx="6"/><text x="689" y="51" text-anchor="middle" class="mono">promote</text><text x="689" y="68" text-anchor="middle">one PR to main</text>
-<path class="arr" d="M150 55L216 55" marker-end="url(#how-to-d1-a)"/><path class="arr" d="M356 55L422 55" marker-end="url(#how-to-d1-a)"/><path class="arr" d="M562 55L628 55" marker-end="url(#how-to-d1-a)"/></svg><figcaption>The shared-checkout workflow: edit in place, commit only your lines, land, then promote.</figcaption></figure>
-<p>If your team merges through a pull request per task instead, <a href="#ship-your-commits">ship</a> the commits to a branch of their own.</p>
+<h2 id="start-a-team">Start a team</h2>
+<p>In your project, tell your coding tool: “Start a team on this: fix the failing parser test.” Your conversation leads and starts the agents. In Grok Build, open one window for each agent yourself and give each its part. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/start-a-team.md">Start a team</a> says how in each tool.</p>
 
-<h2 id="connect-a-host">Connect an agent host</h2>
-<p>Goal: every agent host you use runs LangSpan's hooks, so its sessions coordinate with each other.</p>
-<ol>
-<li>Start each host once, then close it. Claude Code must be closed while setup writes its settings.</li>
-<li>See which hosts LangSpan finds and whether each is set up:
-<pre data-command tabindex="0"><code>langspan hosts</code></pre></li>
-<li>Run setup. It prints one plan (hosts, files, login service and state directory), asks once, then installs the hooks, starts the coordinator and runs <code>langspan doctor</code>.
-<pre data-command tabindex="0"><code>langspan setup</code></pre></li>
-</ol>
-<p>Setup detects Claude Code, Codex and Antigravity. When it installs Claude Code’s hooks and a Grok home exists, it writes Grok Build’s hooks too. To choose hosts yourself, for example a custom Antigravity installation, pass <code>--hosts claude-code,codex,antigravity</code> or a subset. Add <code>--yes</code> to apply the plan without asking, for scripts. To write Grok Build’s hooks on their own, preview and then apply:</p>
-<pre data-command tabindex="0"><code>langspan install --grok yes
-langspan install --grok yes --apply</code></pre>
-<p>Result: a second <code>langspan setup</code> prints <code>Already set up; nothing to change.</code> and <code>langspan doctor</code> reports each line as <code>ok</code>. Right after setup, a missing workspace is normal; the first agent session in a Git repository registers one. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/set-up-in-one-command.md">set up in one command</a> and <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/connect-a-native-agent.md">connect a native agent</a> for what each host supports.</p>
+<h2 id="land-your-commits">Let finished work go to your main branch</h2>
+<p>Commit <code>.langspan/land.json</code> once. It names the branch and the command that checks the project:</p>
+<pre tabindex="0" aria-label="Example .langspan/land.json"><code>{&quot;version&quot;: 1, &quot;onto&quot;: &quot;main&quot;, &quot;gate&quot;: [&quot;cargo&quot;, &quot;test&quot;]}</code></pre>
+<p>If the file is missing, your agent asks you which command to use. Then say yes, unless you did so during <code>langspan setup</code>. Run this in a terminal of your own; it shows the remote, the branch and the check, and asks:</p>
+<pre data-command tabindex="0"><code>langspan line on</code></pre>
+<p>From then on, a commit in a copy that LangSpan made goes in by itself once it passes. In your own project folder, as in Codex, name the commits, oldest first:</p>
+<pre data-command tabindex="0"><code>langspan land COMMIT...</code></pre>
+<pre tabindex="0" aria-label="Output"><code>4d4ab73 &quot;count the open sessions&quot; is on main.</code></pre>
+<p>LangSpan checks exactly the result it pushes and never forces. A commit that fails the check or clashes stays off the branch, and its agent is told. To stop this for the project, run <code>langspan line off</code>. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/checks-and-landing.md">Checks and landing</a> has every answer.</p>
 
-<h2 id="commit-your-own-lines">Commit only your own lines</h2>
-<p>Goal: commit what your session wrote in a checkout that other sessions share, without taking their unfinished lines.</p>
-<p>Sessions in one checkout share one Git index, so <code>git add -A</code> would stage another session's lines. The shell hook holds such a command once and names the other session. Instead:</p>
-<ol>
-<li>Preview what would be committed:
-<pre data-command tabindex="0"><code>langspan status --mine</code></pre></li>
-<li>Commit:
-<pre data-command tabindex="0"><code>langspan commit --mine -m &quot;fix: refresh the session token&quot;</code></pre></li>
-</ol>
-<p>Result: files whose every change is yours go in whole, and in a shared file only your hunks go in. Other sessions' lines stay uncommitted in the working tree. If the journal can't tell whose a hunk is, the command names the hunk and the reason, commits the rest and exits with code 3. <a href="concepts.html#commit-mine">Commits in a shared checkout</a> draws how hunks are credited, and <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/commits-in-a-shared-checkout.md">commits in a shared checkout</a> covers the mixed cases.</p>
+<h2 id="commit-your-own-lines">Commit only your session's lines</h2>
+<p>When agents share a folder, <code>git add -A</code> would take another agent's unfinished lines. Instead, see which lines are yours and commit only those:</p>
+<pre data-command tabindex="0"><code>langspan status --mine
+langspan commit --mine -m &quot;Log every login&quot;</code></pre>
+<pre tabindex="0" aria-label="Output"><code>Committed this session&#x27;s changes of 2 file(s) as 4d4ab73: src/login.rs, src/session.rs.
+Left as they are, uncommitted: src/session.rs (claude-code.11111111-0000-4000-8000-00000000000a).</code></pre>
+<p>From a terminal of your own, add <code>--session ID</code>. If LangSpan can't tell whose some lines are, it names them and leaves them out. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/commits-in-a-shared-checkout.md">Commits in a shared checkout</a> covers the mixed cases.</p>
 
-<h2 id="ship-your-commits">Put your commits on a pull-request branch</h2>
-<p>Goal: give one task's <code>commit --mine</code> commits a branch and a pull request of their own, without checking anything out in the shared checkout.</p>
-<ol>
-<li>Name the branch and the commits <code>commit --mine</code> printed, oldest first:
-<pre data-command tabindex="0"><code>langspan ship feat/upload COMMIT...</code></pre></li>
-<li>Open the pull request once, as the output says:
-<pre data-command tabindex="0"><code>gh pr create --head feat/upload</code></pre></li>
-</ol>
-<p>Result: <code>ship</code> applies each commit in memory onto the remote's branch, or onto its default branch when the branch is new, and pushes a fast-forward. It never forces, and your working tree, index, <code>HEAD</code> and branches stay as they were. Shipping the same commits again pushes nothing.</p>
-<pre tabindex="0" aria-label="Output"><code>Shipped 2 commit(s) to origin/feat/upload at 4f1c… (a new branch from origin/main). Your checkout was not changed. Open its pull request once with: gh pr create --head feat/upload</code></pre>
-<p>If a commit doesn't apply cleanly, nothing is pushed and the conflicting paths are listed (exit 1). Edit those files so your change fits, commit with <code>commit --mine</code> and ship that commit too. To bring a pull-request branch that is behind up to date, run <code>langspan ship feat/upload --sync</code>. <code>ship</code> refuses the remote's default branch; use <a href="#land-your-commits"><code>land</code></a> for that. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/commits-in-a-shared-checkout.md#ship-your-commits-to-a-pull-request-branch">ship your commits</a>.</p>
-
-<h2 id="catch-up">Bring the checkout current with the remote</h2>
-<p>Goal: move the shared checkout's branch to include what others landed or merged, without disturbing the edits sessions have in progress.</p>
+<h2 id="catch-up">Bring your folder up to date</h2>
+<p>To take in what reached the main branch without disturbing edits in progress, run:</p>
 <pre data-command tabindex="0"><code>langspan catch-up</code></pre>
-<p><code>catch-up</code> fetches the remote's copy of the branch the checkout is on (choose another with <code>--onto BRANCH</code>) and merges in memory. A file nobody edits takes the new version. A file with an uncommitted edit gets the incoming change merged into its working copy, and the edit stays uncommitted. The sessions whose edits were merged into are told.</p>
-<pre tabindex="0" aria-label="Output"><code>Moved main to d02e8246c5b623d84fd32092791180ca6ee40c19, which contains origin/main: 1 file(s) taken, 1 merged into uncommitted edits.
-  merged into an edit: notes.txt
-Told 1 session(s) editing those files: claude-code.carol.</code></pre>
-<p>Result: the branch moves, or nothing moves at all. If an incoming change conflicts with an uncommitted edit, a file has a staged change, or the branch's own commits conflict with the incoming ones, it lists why and exits 1; run it again once that is resolved. When the branch's own commits reach the integration branch through <code>land</code>, <code>--upstream-wins</code> settles a conflict with them in the incoming side's favour. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/commits-in-a-shared-checkout.md#keep-the-checkout-current-with-the-integration-branch">keep the checkout current</a>.</p>
+<p>It fetches and merges. A file nobody edits takes the new version. A file with uncommitted edits gets the incoming change merged in, and the edit stays uncommitted. If something conflicts, nothing moves and it says why. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/commits-in-a-shared-checkout.md#keep-the-checkout-current-with-the-integration-branch">keep the checkout current</a>.</p>
 
-<h2 id="land-your-commits">Land your commits</h2>
-<p>Goal: put your commits on the integration branch, the branch that collects landed work, only if the repository's gate passes on exactly the result.</p>
-<ol>
-<li>Once per repository, declare the integration branch and the gate. In your checkout, run:
-<pre data-command tabindex="0"><code>langspan setup repository</code></pre>
-It shows the remote's default branch and any existing policy, and can create <code>.langspan/land.json</code>:
-<pre tabindex="0" aria-label="Example .langspan/land.json"><code>{&quot;version&quot;: 1, &quot;onto&quot;: &quot;trunk&quot;, &quot;gate&quot;: [&quot;sh&quot;, &quot;scripts/land-gate.sh&quot;]}</code></pre>
-Commit the file on the integration branch.</li>
-<li>Land the commits <code>commit --mine</code> printed, oldest first. With no commits named, <code>land</code> takes your session's own <code>commit --mine</code> commits that the integration branch doesn't have yet.
-<pre data-command tabindex="0"><code>langspan land COMMIT...</code></pre></li>
-</ol>
-<p>Result: <code>land</code> waits for the push turn, replays the commits in memory onto the newest tip, runs the gate in a temporary checkout of that result and pushes without force. Your checkout, index and branches don't change.</p>
-<pre tabindex="0" aria-label="Output"><code>LANDED 050db4eafc9a245942489bb61324569bd2eb6db4 on origin/trunk: 1 commit(s), the gate passed on exactly its tree.</code></pre>
-<p>If the gate fails, <code>land</code> prints the end of its output and pushes nothing; fix the cause and land again. A landing waits for the turn up to <code>--wait-s</code> seconds (default 240), then exits 7 having done nothing. <code>langspan land-queue WORKSPACE --onto trunk</code> shows who holds the turn and who waits.</p>
-<p>To land named branches on an explicit target behind a recorded check instead, use the <code>--onto</code> form. <code>--rebase</code> replays the branch's commits for linear history, and <code>--check-again</code> runs the check inside the push turn on the new tree:</p>
-<pre data-command tabindex="0"><code>langspan land WORKSPACE --onto main --name tests my-branch --apply --rebase --check-again -- cargo test</code></pre>
-<p>In a hooked session, an agent's <code>git push</code> to the default branch is refused and routed to <code>land</code>. See <a href="concepts.html#land-and-promote">land and promote</a> and <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/checks-and-landing.md#land-your-own-commits-under-the-repositorys-gate">checks and landing</a>.</p>
+<h2 id="send-a-message">Tell the agents working on a file</h2>
+<pre data-command tabindex="0"><code>langspan message WORKSPACE &quot;refresh now needs a deadline.&quot; src/session.rs --to-path --request-id m1</code></pre>
+<p>Each agent working on that file gets the message once, at its next briefing within 30 minutes. To reach one session, use <code>--to SESSION</code>; to reach all of them, leave out every recipient option. Repeat the same <code>--request-id</code> to retry safely, and use a new one for a new message. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/notes-and-messages.md#messages-and-handoffs">messages and handoffs</a>.</p>
 
-<h2 id="promote">Promote the integration branch</h2>
-<p>Goal: take landed work to the default branch through one pull request.</p>
-<ol>
-<li>Preview the pull request's title and body; this changes nothing:
-<pre data-command tabindex="0"><code>langspan promote --dry-run</code></pre></li>
-<li>Open or update the pull request, and merge it once its checks pass:
-<pre data-command tabindex="0"><code>langspan promote --merge</code></pre></li>
-</ol>
-<p>Result: one pull request from the integration branch lists each landing and a <code>Fixes #N</code> line for each issue they close. <code>--merge</code> merges only when every check the default branch requires has passed on the pull request's head; while a check still runs, it asks GitHub to auto-merge. It exits 1 when a check failed. <code>--follow</code> repeats <code>--merge</code> until nothing waits. <code>promote</code> needs a <code>github.com</code> remote and your own signed-in <code>gh</code>.</p>
+<h2 id="record-a-decision">Record a decision</h2>
+<p>To stop an agent from bringing back a line you decided against, name the file and the exact line to avoid (<code>--avoid</code>) or to keep (<code>--keep</code>):</p>
+<pre data-command tabindex="0"><code>langspan decide WORKSPACE &quot;The field is upload_id, not uploadId.&quot; src/types.ts --avoid &quot;  uploadId: string,&quot; --request-id dec-1
+langspan decisions WORKSPACE</code></pre>
+<p>An agent in that folder whose edit breaks the decision is stopped once and told why. A second try goes through. The check doesn't cover the other agents' own copies. To remove it, run <code>langspan forget WORKSPACE dec-1 --request-id forget-1</code>. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/notes-and-messages.md#standing-decisions">standing decisions</a>.</p>
 
-<h2 id="stop-the-line">Land a fix while the line is stopped</h2>
-<p>Goal: land a fix after <code>promote</code> found a failed check on the integration branch's head.</p>
-<p>While the line is stopped, <code>land</code> holds every commit that doesn't say it fixes that failure. A held landing pushes nothing, exits 7 and names the red commit. End the fix's commit message with the red commit's ID, at least seven digits:</p>
-<pre tabindex="0" aria-label="Commit message trailer"><code>Fixes-promotion: 3f9c2a1</code></pre>
-<p>Result: that commit lands through the gate as usual. The hold lifts when <code>promote</code> finds every check passed on a later head. <a href="concepts.html#land-and-promote">Land and promote</a> draws the whole path.</p>
+<h2 id="watch">See who is working</h2>
+<pre data-command tabindex="0"><code>langspan</code></pre>
+<p>It shows who is working, who waits for you and what was refused. <code>langspan status</code> lists every session and open edit, and <code>langspan status --json</code> gives a script the same.</p>
 
-<h2 id="send-a-message">Send a message to another session</h2>
-<p>Goal: tell other sessions something they need before their next edit. <code>langspan workspace list</code> shows the workspace ID. State-changing commands take a <code>--request-id</code>; repeat the same ID to retry safely, and use a new one for a new message.</p>
-<p>Choose the recipients:</p>
-<ul>
-<li>One session: add <code>--to SESSION</code>.</li>
-<li>Every other session in the workspace: leave out every recipient option.</li>
-<li>The sessions working on a file: add <code>--to-path</code>, and the paths after the text choose them.</li>
-<li>The sessions whose files define or mention a name: add <code>--to-symbol NAME</code>.</li>
-</ul>
-<pre data-command tabindex="0"><code>langspan message WORKSPACE &quot;refresh() now takes a deadline&quot; src/session.rs --to-path --request-id m-1
-langspan message WORKSPACE &quot;upload becomes put_file&quot; --to-symbol upload --request-id m-2</code></pre>
-<p>Result: each session concerned is told once, at its next briefing within 30 minutes, including a session that starts on the file later. To see who received it, and how:</p>
-<pre data-command tabindex="0"><code>langspan messages status WORKSPACE m-1</code></pre>
-<p>Delivered means placed in the session's context, not that the agent acted on it. To withdraw a message that no longer holds, run <code>langspan messages retract WORKSPACE m-1 --request-id r-1</code>. See <a href="concepts.html#message-delivery">message delivery</a> for when a session sees it, and <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/recap-notes-and-messages.md#messages-and-handoffs">messages and handoffs</a> for every option.</p>
+<h2 id="find-a-name">Find what uses a function</h2>
+<pre data-command tabindex="0"><code>langspan graph references WORKSPACE refresh</code></pre>
+<p>It lists where the name is defined and which files mention it. Matches are by name, so check them. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/look-up-symbols-and-affected-files.md">look up symbols</a>.</p>
 
-<h2 id="record-a-decision">Record a decision every session keeps</h2>
-<p>Goal: stop any session from bringing back a line the team decided against, or removing one it decided to keep.</p>
-<ol>
-<li>Record the decision, with the file and the literal line to avoid (<code>--avoid</code>) or keep (<code>--keep</code>):
-<pre data-command tabindex="0"><code>langspan decide WORKSPACE &quot;The field is upload_id, not uploadId.&quot; src/types.ts --avoid &quot;  uploadId: string,&quot; --request-id dec-1</code></pre></li>
-<li>List the decisions in force:
-<pre data-command tabindex="0"><code>langspan decisions WORKSPACE</code></pre></li>
-</ol>
-<p>Result: briefings repeat the decision, and the pre-write hook refuses once a write that adds an avoided line or removes a kept one, quoting the decision; the retry is admitted. To remove a decision, run <code>langspan forget WORKSPACE ID --request-id forget-1</code> with the ID <code>decide</code> printed. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/recap-notes-and-messages.md#standing-decisions">standing decisions</a>.</p>
-
-<h2 id="reconcile-collisions">Reconcile collisions</h2>
-<p>Goal: review in one place the refused writes and held commits that nobody has reconciled yet.</p>
-<ol>
-<li>List the open items:
-<pre data-command tabindex="0"><code>langspan collisions WORKSPACE --open</code></pre>
-<pre tabindex="0" aria-label="Output"><code>c-27  conflict  src/cli.rs  claude-code.dave vs claude-code.carol  0s ago</code></pre></li>
-<li>Reconcile the work, then mark the item resolved:
-<pre data-command tabindex="0"><code>langspan collision resolve WORKSPACE c-27 --request-id res-1</code></pre></li>
-</ol>
-<p>Result: the item shows as <code>resolved</code>. An item also resolves on its own when the refused session's later write of the same paths is admitted, and expires after 24 hours without that. <code>langspan recap WORKSPACE</code> lists the same open items. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/collisions.md">collisions</a>.</p>
-
-<h2 id="share-across-computers">Share work across computers</h2>
-<p>Goal: let teammates' coordinators see your work in progress. Remote sharing is off until you turn it on, and it publishes through the Git remote. Source contents never leave; task text leaves only with <code>--share-task on</code>.</p>
-<pre data-command tabindex="0"><code>langspan remote enable WORKSPACE --name NAME --request-id remote-1
-langspan remote outbox WORKSPACE</code></pre>
-<p>Result: <code>remote outbox</code> shows exactly what is, or would be, published, and <code>langspan remote sent WORKSPACE</code> lists what has left. Each <code>remote enable</code> states every choice again, so an enable without a flag turns that choice off. Awareness across computers is advisory, not remote enforcement. See the <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/two-machine/README.md">recorded two-machine run</a>.</p>
-
-<h2 id="watch">Watch every session</h2>
-<p>Goal: see every agent in this checkout as it works.</p>
-<pre data-command tabindex="0"><code>langspan live</code></pre>
-<p>Result: Progress and Map open in the terminal, the same view as <code>langspan</code> with no command. Type <code>/why</code> and an agent’s name to see why it is waiting. The status line at the bottom counts working agents, prompts that need you and conflicts prevented today. For scripts, <code>langspan watch --ndjson</code> streams a snapshot and then one line per event. The browser dashboard is retired: <code>langspan dashboard</code> only prints a notice. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/the-live-dashboard.md">the terminal interface</a>.</p>
-
-<h2 id="see-what-shipped">See what your agents delivered</h2>
-<p>Goal: see what each session did today and what landed.</p>
-<ol>
-<li>What each session did since local midnight: refusals by kind, checks, landings and what is still open:
-<pre data-command tabindex="0"><code>langspan today WORKSPACE</code></pre></li>
-<li>The commits that landed on <code>origin/main</code>’s first parent in a window, with reverts and fix-ups within seven days:
-<pre data-command tabindex="0"><code>langspan report ledger --since 2026-12-01T00:00:00Z</code></pre></li>
-</ol>
-<p>Result: both read only. The figures count what the coordinator and Git record, not whether a change helped its users.</p>
-
-<h2 id="more-tasks">More tasks in the product docs</h2>
-<p>These need an owner's grant or more setup than a short recipe can carry, so follow the product guide:</p>
-<ul>
-<li><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/wake-an-agent.md">Wake an agent for a message nobody took</a>: <code>langspan wake enable</code>, off until you turn it on.</li>
-<li><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/dispatch-agents.md">Dispatch agents from an issue queue</a>: <code>langspan dispatch run</code>, off until <code>config.json</code> allows it.</li>
-<li><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/commits-in-a-shared-checkout.md#take-over-an-ended-sessions-uncommitted-work">Take over an ended session's work</a>: <code>langspan adopt</code>.</li>
-<li><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/common-tasks.md">Common tasks</a> in the product repository.</li>
-</ul>
+<h2 id="take-over">Take over an ended session's work</h2>
+<p>If a session ended and left uncommitted work that you continue, run:</p>
+<pre data-command tabindex="0"><code>langspan adopt SESSION</code></pre>
+<p><code>status --mine</code> and <code>commit --mine</code> then treat its lines as yours. See <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/commits-in-a-shared-checkout.md#take-over-an-ended-sessions-uncommitted-work">take over an ended session's work</a>.</p>
 
 <!-- GUIDE:PAGER -->
 <nav class="guide-pager" aria-label="Previous and next page"><a class="guide-prev" href="quickstart.html" rel="prev"><span>Previous</span>Quickstart</a><a class="guide-next" href="concepts.html" rel="next"><span>Next</span>Concepts</a></nav>
@@ -198,7 +90,7 @@ langspan remote outbox WORKSPACE</code></pre>
 <footer class="footer">
   <div class="wrap footer-row">
     <a href="../" aria-label="LangSpan home"><img class="lk-light" src="../assets/brand/langspan-lockup-light.svg" width="118" height="33" alt="LangSpan" loading="lazy"><img class="lk-dark" src="../assets/brand/langspan-lockup-dark.svg" width="118" height="33" alt="LangSpan" loading="lazy"></a>
-    <span>Written for LangSpan 0.39.0. <a href="https://github.com/Langspan/LangSpan.dev/releases">Release notes</a></span>
+    <span>Written for LangSpan 0.71.0. <a href="https://github.com/Langspan/LangSpan.dev/releases">Release notes</a></span>
     <nav aria-label="Footer"><a href="./">Documentation</a><a href="https://github.com/Langspan/LangSpan.dev">Source</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/protocol/README.md">Protocol</a><a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/security/threat-model.md">Security</a><span>Apache-2.0</span></nav>
   </div>
 </footer>

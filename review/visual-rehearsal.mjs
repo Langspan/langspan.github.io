@@ -12,8 +12,6 @@ try{
   await page.goto('http://127.0.0.1:8124/?motion=static',{waitUntil:'networkidle'});
   await page.screenshot({path:out+'/'+width+'-product-first-hero.png'});
   await page.screenshot({path:out+'/'+width+'-product-first-full.png',fullPage:true});
-  await page.goto('http://127.0.0.1:8124/technical.html?motion=static',{waitUntil:'networkidle'});
-  await page.screenshot({path:out+'/'+width+'-technical-hero.png'});
   async function capture(name,locator){
    // Capture the real viewport with its sticky header; do not resize
    // the viewport or hide the header to make a long scene fit a screenshot.
@@ -30,22 +28,7 @@ try{
     }
    }
   }
-  for(const selector of ['#agent-sees','[data-semantic-story]','#semantic-awareness','#capabilities','#benchmark','#evidence','#start']){
-   const el=page.locator(selector).first();
-   await capture(selector.replace(/[^a-z-]/g,''),el);
-  }
-  await page.locator('#demo').scrollIntoViewIfNeeded();
-  for(const id of ['peer-briefings','edit-coordination','source-awareness','commit-ownership','team-awareness','integration-checks']){
-   await page.locator('#cap-tab-'+id).click();
-   const panel=page.locator('#'+id);
-   const steps=panel.locator(id==='edit-coordination'?'.ls-scene-button':'.cx-step');
-   await steps.first().waitFor();
-   const count=await steps.count();
-   for(let i=0;i<count;i++){
-    await steps.nth(i).click();
-    await capture(id+'-'+i,panel);
-   }
-  }
+  for(const id of ['how-it-works','use','verified','questions','start'])await capture(id,page.locator('#'+id));
   const overflow=await page.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:innerWidth}));
   if(overflow.document>overflow.viewport+2)findings.push({width,kind:'horizontal-overflow',...overflow});
   await page.close();
