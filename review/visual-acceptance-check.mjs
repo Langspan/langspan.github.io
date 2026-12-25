@@ -20,11 +20,11 @@ try {
    return {
     overflow:document.documentElement.scrollWidth-innerWidth,
     hero:bounds('#top'),heroInstall:bounds('#top .hero-install'),
-    tapTargets:[...document.querySelectorAll('.golink,.hosts th a,.install-next a,.brand')]
+    tapTargets:[...document.querySelectorAll('.golink,.install-next a,.brand,.btn')]
      .filter(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.visibility!=='hidden'&&s.display!=='none'&&r.width>0})
      .map(e=>({text:e.textContent.trim().slice(0,45),height:e.getBoundingClientRect().height})),
     contrast:(()=>{
-      const el=document.querySelector('#verified .hosts a'),section=document.querySelector('#verified');
+      const el=document.querySelector('#finished a'),section=document.querySelector('#finished');
       const channel=x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4};
       const lum=s=>{const rgb=s.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number);return .2126*channel(rgb[0])+.7152*channel(rgb[1])+.0722*channel(rgb[2])};
       const a=lum(getComputedStyle(el).color),b=lum(getComputedStyle(section).backgroundColor);

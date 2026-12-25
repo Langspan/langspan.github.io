@@ -8,7 +8,7 @@ const manifest=JSON.parse(readFileSync('marketing/published-assets.json','utf8')
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 let html='';
 for(let i=0;i<30;i++){try{const r=await fetch(origin+'/?verify=marketing-v1',{cache:'no-store'});html=await r.text();if(r.ok&&html.includes('Keep your AI coding tools.')&&html.includes('assets/product/claude-code-statusline.webm')&&html.includes('data-release-version'))break;}catch{}await new Promise(r=>setTimeout(r,3000));}
-assert.ok(html.includes('Keep your AI coding tools.')&&html.includes('assets/product/claude-code-statusline.webm')&&html.includes('data-release-version'),'homepage with the status-line recording not yet deployed');
+assert.ok(html.includes('Keep your AI coding tools.')&&html.includes('assets/product/claude-code-statusline.webm')&&html.includes('data-release-version'),'homepage with the recording not yet deployed');
 for(const path of ['assets/latest-release.js','assets/product-first.js','assets/product-first.css','assets/product/claude-code-statusline.webm','assets/product/claude-code-statusline.mp4','assets/product/claude-code-statusline-poster.png']){const r=await fetch(origin+'/'+path,{cache:'no-store'});assert.ok(r.ok,path);assert.equal(hash(Buffer.from(await r.arrayBuffer())),hash(readFileSync(path)),path+' served hash');}
 for(const f of manifest.files){const r=await fetch(origin+'/'+f.path);assert.ok(r.ok,f.path+' HTTP '+r.status);const data=Buffer.from(await r.arrayBuffer());assert.equal(hash(data),f.sha256,f.path+' served hash');}
 const b=await chromium.launch();try{
@@ -22,16 +22,16 @@ const b=await chromium.launch();try{
   assert.equal(release.url,'https://github.com/Langspan/LangSpan.dev/releases/tag/'+release.label);
  }
  console.log('PASS live home page: headline and release version');
- const v=page.locator('#use video');
- await v.scrollIntoViewIfNeeded();await v.evaluate(async e=>{e.muted=true;await e.play()});await page.waitForFunction(()=>document.querySelector('#use video').currentTime>.1,{},{timeout:15000});await v.evaluate(e=>e.pause());
+ const v=page.locator('#same-file video');
+ await v.scrollIntoViewIfNeeded();await v.evaluate(async e=>{e.muted=true;await e.play()});await page.waitForFunction(()=>document.querySelector('#same-file video').currentTime>.1,{},{timeout:15000});await v.evaluate(e=>e.pause());
  console.log('PASS public site and all committed media hashes; actual video playback');
  await page.close();
  for(const mode of ['light','dark']){
   const p=await b.newPage({viewport:{width:1440,height:900},colorScheme:mode,reducedMotion:'no-preference'});
   await p.goto('https://github.com/Langspan/LangSpan.dev',{waitUntil:'domcontentloaded',timeout:45000});
-  // The README shows the status-line recording
+  // The README shows the recording of the two sessions
   // (docs/assets/recordings/claude-code-statusline.gif, 1058x544), one GIF for both themes.
-  const card=p.locator('article.markdown-body img[alt^="Claude Code\'s status bar shows LangSpan"]').first();
+  const card=p.locator('article.markdown-body img[alt^="Claude Code says that another session"]').first();
   // GitHub re-renders the README after load, which can detach the image the
   // locator first resolved to. Each step re-resolves the locator and retries
   // once if the element went away mid-action.
