@@ -4,7 +4,7 @@ The home page is `index.html`, styled by `assets/product-first.css` and `assets/
 
 **Keep your AI coding tools. Get them working together.**
 
-The home page follows the README of the product repository: the same headline, the same three ideas, the same limits, and the questions of its `docs/faq.md` with the same answers. Change the README first, then this page. The guide follows `docs/quickstart.md`, `docs/common-tasks.md` and `docs/concepts/`; `docs/reference/cli.md` says which commands exist.
+The home page follows the README of the product repository: the same headline, the same three ideas, and eight questions taken from the README and `docs/faq.md`, with their answers shortened. Change the README first, then this page. The guide follows `docs/quickstart.md`, `docs/common-tasks.md` and `docs/concepts/`; `docs/reference/cli.md` says which commands exist.
 
 [![Latest stable release](https://img.shields.io/github/v/release/Langspan/LangSpan.dev?style=flat-square&labelColor=151513&display_name=tag&sort=date&color=A34A34)](https://github.com/Langspan/LangSpan.dev/releases/latest) [![Website deployment on main](https://github.com/Langspan/langspan.github.io/actions/workflows/pages.yml/badge.svg?branch=main&event=push)](https://github.com/Langspan/langspan.github.io/actions/workflows/pages.yml) [![Live-site verification](https://github.com/Langspan/langspan.github.io/actions/workflows/verify-live-marketing.yml/badge.svg?branch=main&event=push)](https://github.com/Langspan/langspan.github.io/actions/workflows/verify-live-marketing.yml) [![Project website](https://img.shields.io/badge/website-langspan.dev-3F3E44?style=flat-square&labelColor=151513)](https://langspan.dev/)
 
@@ -52,7 +52,7 @@ WebM and MP4 with a poster.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home page: headline and three ideas with the install line, how it works, how to use it, supported tools, limits, questions, install |
+| `index.html` | Home page: headline and three ideas with the install line, how it works, how to use it, supported tools, questions, install |
 | `guide/` | Documentation guide. `marketing/scripts/build-guide-chrome.py` writes the shared header and footer, `marketing/scripts/build-guide-reference.py` the command and tool tables from the product repository |
 | `assets/product-first.css`, `assets/product-first.js` | Home page layout, light and dark themes, the phone menu and the copy buttons |
 | `assets/fonts/inter-5.2.5/` | Self-hosted Inter variable font (Latin subset), OFL licence and provenance |
@@ -88,9 +88,9 @@ LangSpan doesn’t offer, stay off the page.
 
 Supported edit checks do not cover every filesystem write. Writes outside the
 hooks and edits approved after a hold expires can proceed; shell coverage is
-partial. The host's own permissions still decide what can run. Keep those
-limits and current availability near setup without making the product story
-an engineering manual.
+partial. The host's own permissions still decide what can run. The product
+repository's `docs/concepts/limits.md` says so; the home page makes no claim
+that contradicts it, and doesn't list limits itself.
 
 Copy follows the canonical mission, approved brand and Impeccable guidance:
 one clear headline, then sentences that name the agent, file and action.

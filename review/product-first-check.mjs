@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import {mockLatestRelease} from './release-links-check.mjs';
 // Home page: the README's order, headline and install line.
-const ORDER=['top','how-it-works','use','verified','limits','questions','start'];
+const ORDER=['top','how-it-works','use','verified','questions','start'];
+// The questions that decide whether somebody installs; docs/faq.md has the rest.
+const QUESTIONS=['Does it work with plain Claude Code in the terminal?', 'How is this different from Git worktrees?', 'When a function changes, do the other agents find out?', 'What if two agents want the same file?', 'Does LangSpan merge for me?', 'Does my code leave my machine?', 'What does it cost?', 'Is it open source?'];
 const TAG='v0.16.1';
 const overflow=p=>p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
 // Visible text smaller than 11 px.
@@ -40,7 +42,8 @@ export async function checkProductFirst(browser,base,out,axe){
    const hosts=p.locator('#verified tbody');
    assert.deepEqual(await hosts.locator('th[scope=row]').allTextContents(),['Claude Code','Codex','Grok Build','Antigravity']);
    for(const v of await p.locator('main video').all()){assert.equal(await v.getAttribute('preload'),'none');assert.ok(await v.evaluate(x=>x.paused),'recordings never autoplay');}
-   assert.equal(await p.locator('#questions .faq h4').count(),20,'the questions of docs/faq.md');
+   assert.deepEqual(await p.locator('#questions .faq h3').allTextContents(),QUESTIONS);
+   assert.equal(await p.locator('#questions a[href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/faq.md"]').count(),1,'the questions link to the full list');
    assert.equal(await p.locator('.mobile-nav').isVisible(),width<=900);
    if(width<=900){
     const menu=p.locator('.mobile-nav');

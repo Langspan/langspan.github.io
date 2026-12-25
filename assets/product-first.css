@@ -121,9 +121,9 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 .flow-down::after,.flow-both::after,.flow-both::before{content:"";position:absolute;left:-4px;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;box-sizing:content-box}
 .flow-down::after,.flow-both::after{bottom:1px;transform:rotate(45deg)}
 .flow-both::before{top:1px;transform:rotate(225deg)}
-/* How you use it, limits */
-.steps,.limits{padding-left:22px;display:flex;flex-direction:column;gap:12px;max-width:780px}
-.steps li,.limits li{padding-left:4px}
+/* How you use it */
+.steps{padding-left:22px;display:flex;flex-direction:column;gap:12px;max-width:780px}
+.steps li{padding-left:4px}
 .steps li::marker{font-weight:700;color:var(--accent)}
 /* Tools it works with */
 .hosts{width:100%;border-collapse:collapse;font-size:15px}
@@ -151,11 +151,9 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 /* 64px under the picture keep the browser's controls off the status line. */
 .rec-film video{display:block;width:100%;height:calc(100cqw * 544 / 1058 + 64px);object-fit:contain;object-position:top;border:1px solid var(--line);border-radius:12px;background:var(--night)}
 /* Questions: each answer opens under its question. */
-.faq-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;align-items:start}
-.faq-groups>div{display:flex;flex-direction:column;gap:40px;min-width:0}
-.faq-group{display:flex;flex-direction:column;gap:12px;min-width:0}
-.faq h4{margin:0;font-size:16px;line-height:1.4;font-weight:600}
-.faq{display:flex;flex-direction:column}
+.faq-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;align-items:start}
+.faq h3{margin:0;font-size:16px;line-height:1.4;font-weight:600}
+.faq{display:flex;flex-direction:column;min-width:0}
 .faq details{border-top:1px solid var(--line)}
 .faq details:last-child{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:8px 0;cursor:pointer}
@@ -167,7 +165,7 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 .faq details:not([open])>:not(summary){display:none}
 .faq p{padding:0 0 20px;color:var(--slate);max-width:720px}
 /* Closing, with the footer as its last row */
-.closing{padding-bottom:32px}
+.closing{padding-bottom:32px;border-top:1px solid var(--line)}
 .closing p code{display:inline-block}
 .closing>.wrap{display:flex;flex-direction:column;gap:72px}
 .footer-row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;font-size:14px;color:var(--slate)}
@@ -182,6 +180,7 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 @media (max-width:1023px){
   .split,.faq-groups,.ideas{grid-template-columns:minmax(0,1fr)}
   .split>:first-child,.split>:last-child{grid-column:1/-1}
+  .faq:not(:last-child) details:last-child{border-bottom:0}
 }
 @media (max-width:900px){
   h1{font-size:52px}

@@ -883,3 +883,11 @@ WebM inspected by eye, with padding sampled at `#171717`;
 `node review/link-check.mjs`, `node review/web-rules-check.mjs`,
 `sh tools/assemble-site.sh`, and `review/site-check.mjs` against
 `python3 -m http.server`: all passed.
+
+## Start page for 0.71.0 (25 December 2026)
+
+The start page and the guide follow the product repository's README of 0.71.0,
+with the tagline "Keep your AI coding tools. Get them working together." The
+social card shows the tagline and the four supported hosts. The list of limits
+left the start page; the product repository's `docs/concepts/limits.md` has it.
+Eight questions stay, with a link to `docs/faq.md`.
