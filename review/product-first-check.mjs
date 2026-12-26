@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {mockLatestRelease} from './release-links-check.mjs';
 // Home page: the README's order, headline and install line.
-const ORDER=['top','see-it','same-file','finished','questions','start'];
+const ORDER=['top','see-it','recorded','finished','questions','start'];
 // The questions that decide whether somebody installs; docs/faq.md has the rest.
 const QUESTIONS=['I already give each agent its own worktree. Why would I need this?', 'Can’t Claude Code do this by itself?', 'I already have CI and pull requests. What’s left for LangSpan?', 'What if two agents want the same file?', 'Where do the copies live, and what about my .env files?', 'Does my code leave my machine?', 'What does it cost?', 'How do I get rid of it?'];
 // What the two agents said, word for word.

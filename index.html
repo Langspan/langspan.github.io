@@ -73,17 +73,17 @@
   </div>
 </section>
 
-<section class="section" id="same-file" aria-labelledby="same-title">
+<section class="section" id="recorded" aria-labelledby="recorded-title">
   <div class="wrap stack">
-    <h2 id="same-title">It works inside one file, too</h2>
-    <p class="body-l">Two Claude Code sessions work on the same file. One is asked to make the theme dark. Before it edits anything, it says that another session is adding to the file, and that it will touch only its own two lines.</p>
+    <h2 id="recorded-title">See it happen</h2>
+    <p class="body-l">Here are two Claude Code sessions with the same two jobs. The first renames <code>fetch_user</code> to <code>load_user</code>. The second is then asked for a page that uses <code>fetch_user</code>. Before it writes anything, it says that another session is renaming that function. Then it writes its page with the new name.</p>
     <figure class="rec-film">
-      <video id="recording" controls muted playsinline preload="none" width="1058" height="544" poster="assets/product/claude-code-statusline-poster.png" aria-label="Claude Code says that another session is adding variables to the same file, then changes only its own two lines">
-        <source src="assets/product/claude-code-statusline.webm" type="video/webm">
-        <source src="assets/product/claude-code-statusline.mp4" type="video/mp4">
-        <a href="assets/product/claude-code-statusline.mp4">Download the recording</a>
+      <video id="recording" controls muted playsinline preload="none" width="1060" height="988" poster="assets/product/two-agents-one-rename-poster.png" aria-label="Two Claude Code sessions, one above the other. The first renames fetch_user to load_user. The second is asked for a page that uses fetch_user, says that another session is renaming it, and uses the new name">
+        <source src="assets/product/two-agents-one-rename.webm" type="video/webm">
+        <source src="assets/product/two-agents-one-rename.mp4" type="video/mp4">
+        <a href="assets/product/two-agents-one-rename.mp4">Download the recording</a>
       </video>
-      <figcaption><button type="button" class="btn" data-play="recording" hidden>Play the recording</button> <span>A real recording of two Claude Code sessions in one folder, made with an earlier version.</span></figcaption>
+      <figcaption><button type="button" class="btn" data-play="recording" hidden>Play the recording</button> <span>A real recording of two Claude Code sessions in one folder, at double speed.</span></figcaption>
     </figure>
     <p class="body-l">That’s what LangSpan looks like: your own tool, with an agent that knows what’s going on around it.</p>
   </div>
@@ -92,7 +92,7 @@
 <section class="section band" id="finished" aria-labelledby="finished-title">
   <div class="wrap stack">
     <h2 id="finished-title">Finished work goes in by itself</h2>
-    <p class="body-l">The agents above shared one folder. Normally, after your yes to the setup, each Claude Code, Grok Build and Antigravity session works in its own copy of your project. Your own folder stays yours. When an agent finishes a piece, LangSpan puts it on top of your newest main branch and runs your tests on exactly that.</p>
+    <p class="body-l">The agents above shared one folder. Normally, after your yes to the setup, each session works in its own copy of your project. Your own folder stays yours. When an agent finishes a piece, LangSpan puts it on top of your newest main branch and runs your tests on exactly that.</p>
     <div class="way" role="img" aria-label="An agent finishes a piece. Do your tests pass on the newest main? If yes, the piece is pushed to your main branch. If no, it goes back to the agent, with the reason.">
       <div class="way-box">An agent finishes a piece</div>
       <i class="way-arrow"></i>
@@ -103,7 +103,6 @@
       </div>
     </div>
     <p class="body-m">If one of several pieces breaks the tests, only that one goes back. Your own folder doesn’t change until you pull.</p>
-    <p class="body-m">Codex normally writes only in the folder you open it in, so it works in yours. It hands in finished work with <code>langspan land</code>, and the same steps follow.</p>
     <div class="split yes-first">
       <div class="stack">
         <h3>You say yes first</h3>
@@ -118,7 +117,7 @@ From then on, finished work that passes goes there by itself.</pre>
     </div>
     <div class="pair">
       <p>From then on, work that passes goes in without waiting for you to read it, so pick a check you trust. Your yes covers exactly this project, address, branch and check. If one of them changes, you’re asked again. Your agents can’t answer for you, and LangSpan never forces a push.</p>
-      <p>Would you rather read everything first, or merge only through pull requests? Run <code>langspan line off</code> in the project to turn the pushing off. Your agents then work in your folder and still hear about each other. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/checks-and-landing.md">More about checks and pushing</a></p>
+      <p>Would you rather read everything first, or merge only through pull requests? Run <code>langspan line off</code> in the project to turn the pushing off. Your agents keep their copies and still hear about each other. When you want their work, <code>langspan line land</code> brings it into your folder. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/usage/checks-and-landing.md">More about checks and pushing</a></p>
     </div>
   </div>
 </section>
@@ -128,13 +127,13 @@ From then on, finished work that passes goes there by itself.</pre>
     <h2 id="questions-title">Questions people ask</h2>
     <div class="faq-groups">
       <div class="faq">
-        <details><summary><h3>I already give each agent its own worktree. Why would I need this?</h3></summary><p>Worktrees keep agents out of each other’s files, but the surprise comes when you merge. LangSpan tells each agent what the others are working on before it gets that far. It also makes the worktrees for you.</p></details>
+        <details><summary><h3>I already give each agent its own worktree. Why would I need this?</h3></summary><p>Worktrees keep agents out of each other’s files, but the surprise comes when you merge. LangSpan tells each agent what the others are working on before it gets that far. It also makes a copy of the project for each agent. In our test with Claude Code, four agents at a time brought their work to main about a third sooner than in plain worktrees. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/evidence/three-ways-of-working/README.md">How we tested</a></p></details>
         <details><summary><h3>Can’t Claude Code do this by itself?</h3></summary><p>Partly. Its sessions can send each other messages. LangSpan also connects your other tools, tells agents about each other without anyone writing a message, and tests and pushes what they finish.</p></details>
         <details><summary><h3>I already have CI and pull requests. What’s left for LangSpan?</h3></summary><p>The time before that. CI finds a clash once the work is done. LangSpan tells the agents about each other while they’re still writing.</p></details>
         <details><summary><h3>What if two agents want the same file?</h3></summary><p>In their own copies, both can work, and a clash comes back to the one that commits second. In a shared folder, one waits a moment or is told who has the file.</p></details>
       </div>
       <div class="faq">
-        <details><summary><h3>Where do the copies live, and what about my <code>.env</code> files?</h3></summary><p>In <code>~/.local/state/langspan/folders</code>. Each one is a Git worktree. Name your <code>.env</code> in a file called <code>.worktreeinclude</code>, and LangSpan copies it along. Your agent installs the dependencies there, as after a fresh clone.</p></details>
+        <details><summary><h3>Where do the copies live, and what about my <code>.env</code> files?</h3></summary><p>In <code>~/.local/state/langspan/folders</code>. Each one is a Git clone that shares your project’s history on disk. Name your <code>.env</code> in a file called <code>.worktreeinclude</code>, and LangSpan copies it along. Your agent installs the dependencies there, as after a fresh clone.</p></details>
         <details><summary><h3>Does my code leave my machine?</h3></summary><p>LangSpan pushes only to your own Git remote, after your yes. If you ask Codex for something, Claude Code may see a short line about it, and so does its AI provider. <a href="https://github.com/Langspan/LangSpan.dev/blob/main/docs/reference/what-leaves-your-machine.md">What leaves your machine</a></p></details>
         <details><summary><h3>What does it cost?</h3></summary><p>LangSpan is free. Your AI tools use some more tokens for the short notes about each other’s work. <code>langspan status</code> shows an estimate.</p></details>
         <details><summary><h3>How do I get rid of it?</h3></summary><p>Run <code>langspan uninstall --purge</code> to see what would go, and add <code>--apply</code> to do it. If an agent still has work that isn’t on main, it stops and shows you where. If you installed with Homebrew or npm, remove it there too.</p></details>

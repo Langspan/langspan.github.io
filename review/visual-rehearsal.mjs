@@ -28,7 +28,7 @@ try{
     }
    }
   }
-  for(const id of ['see-it','same-file','finished','questions','start'])await capture(id,page.locator('#'+id));
+  for(const id of ['see-it','recorded','finished','questions','start'])await capture(id,page.locator('#'+id));
   const overflow=await page.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:innerWidth}));
   if(overflow.document>overflow.viewport+2)findings.push({width,kind:'horizontal-overflow',...overflow});
   await page.close();

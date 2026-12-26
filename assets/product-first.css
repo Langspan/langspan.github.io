@@ -163,10 +163,10 @@ h1{font-size:64px;line-height:1.02;letter-spacing:-.035em}
 .asks dt{color:var(--slate)}
 .next{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
 /* A recording. The next recorded clip takes the place of this one. */
-.rec-film{margin:0;min-width:0;container-type:inline-size}
+.rec-film{max-width:760px;margin:0;min-width:0;container-type:inline-size}
 .rec-film figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:14px}
 /* 64px under the picture keep the browser's controls off the status line. */
-.rec-film video{display:block;width:100%;height:calc(100cqw * 544 / 1058 + 64px);object-fit:contain;object-position:top;border:1px solid var(--line);border-radius:12px;background:var(--night)}
+.rec-film video{display:block;width:100%;height:calc(100cqw * 988 / 1060 + 64px);object-fit:contain;object-position:top;border:1px solid var(--line);border-radius:12px;background:var(--night)}
 /* Questions: each answer opens under its question. */
 .faq-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;align-items:start}
 .faq h3{margin:0;font-size:16px;line-height:1.4;font-weight:600}

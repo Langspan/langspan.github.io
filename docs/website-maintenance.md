@@ -15,7 +15,7 @@ owns public messaging and evidence boundaries.
 
 ## Marketing media
 
-The [marketing workspace](../marketing/README.md) owns the canonical demonstration narrative, version-pinned production tools, film plans, reviewed export manifest and launch copy. The home page shows `assets/product/claude-code-statusline.*`.
+The [marketing workspace](../marketing/README.md) owns the canonical demonstration narrative, version-pinned production tools, film plans, reviewed export manifest and launch copy. The home page shows `assets/product/two-agents-one-rename.*`.
 
 ## Work on the site
 
@@ -47,17 +47,17 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 Open `http://127.0.0.1:8080/`. JavaScript adds the phone menu,
 the copy buttons and the play button; everything else works without it. The recording in
-`#same-file` plays only on a click, with its button or the video's own controls. A new recording takes its place there, as
+`#recorded` plays only on a click, with its button or the video's own controls. A new recording takes its place there, as
 WebM and MP4 with a poster.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home page: the problem, three ideas and the install line; two real agents and the renamed function; the recording of two sessions in one file; how finished work goes in; questions; try it |
+| `index.html` | Home page: the problem, three ideas and the install line; two real agents and the renamed function; the recording of two sessions and one rename; how finished work goes in; questions; try it |
 | `guide/` | Documentation guide. `marketing/scripts/build-guide-chrome.py` writes the shared header and footer, `marketing/scripts/build-guide-reference.py` the command and tool tables from the product repository |
 | `assets/product-first.css`, `assets/product-first.js` | Home page layout, light and dark themes, the phone menu, the copy buttons and the play button |
 | `assets/fonts/inter-5.2.5/` | Self-hosted Inter variable font (Latin subset), OFL licence and provenance |
 | `assets/brand/` | Exact approved SVG kit, reference image and organization avatar |
-| `assets/product/` | The social preview card and the Claude Code status bar recording (WebM and MP4, converted from the GIF in LangSpan.dev `docs/assets/recordings/`; the PNG poster is the frame at 7.5 seconds, where the agent mentions the other session) |
+| `assets/product/` | The social preview card and the recording of two Claude Code sessions (WebM and MP4, from the same take as the GIF in LangSpan.dev `docs/assets/recordings/`; the PNG poster is the frame where the second agent mentions the other session) |
 | `docs/marketing-overhaul.md` | Redesign decisions, source provenance and recorded verification |
 
 Earlier refresh and validation documents record earlier versions of the site;
