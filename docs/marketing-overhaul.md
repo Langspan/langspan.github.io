@@ -891,3 +891,15 @@ with the tagline "Keep your AI coding tools. Get them working together." The
 social card shows the tagline and the four supported hosts. The list of limits
 left the start page; the product repository's `docs/concepts/limits.md` has it.
 Eight questions stay, with a link to `docs/faq.md`.
+
+## The story on the start page (25 December 2026)
+
+The start page tells one story: two agents and a renamed function, then the
+same requests with LangSpan there. The two quotes are what Claude Code and
+Codex said in real sessions in one folder. The recording follows as a second
+example; its poster is the frame at 7.5 seconds. Eight questions stay.
+
+Checks run: every script in `review/` except `live-marketing.mjs`, which reads
+the public site, and `sh tools/assemble-site.sh`. The page was also opened in
+macOS's own WebKit at 360 and 1200 pixels, light and dark: no overflow, and the
+recording plays.

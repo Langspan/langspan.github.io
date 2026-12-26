@@ -43,7 +43,7 @@ Product and evidence: https://langspan.dev/
 
 ## Evidence and media
 
-Link [how it works](https://langspan.dev/#how-it-works) when the post discusses
+Link [how it works](https://langspan.dev/#finished) when the post discusses
 how finished work reaches the main branch. The published marketing media spans real LangSpan Live captures, an onboarding
 walkthrough and explicitly scripted examples. Credit each image or recording
 according to its actual provenance, not as an inferred live model run. Do not present the illustrative 5+5 topology as a
