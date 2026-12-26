@@ -31,7 +31,7 @@ const b=await chromium.launch();try{
   await p.goto('https://github.com/Langspan/LangSpan.dev',{waitUntil:'domcontentloaded',timeout:45000});
   // The README shows the recording of the two sessions
   // (docs/assets/recordings/two-agents-one-rename.gif, 1060x988), one GIF for both themes.
-  const card=p.locator('article.markdown-body img[alt^="Claude Code says that another session"]').first();
+  const card=p.locator('article.markdown-body img[alt^="Two Claude Code sessions, one above the other"]').first();
   // GitHub re-renders the README after load, which can detach the image the
   // locator first resolved to. Each step re-resolves the locator and retries
   // once if the element went away mid-action.
